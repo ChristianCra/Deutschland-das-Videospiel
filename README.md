@@ -126,6 +126,18 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **Credits** laufen durch und kommen aus `StreamingAssets/Data/credits.txt` (`#` und `##` sind Überschriften).
 - Alte Szenen bekommen Menü und EventSystem beim Start automatisch. Neu bauen schadet trotzdem nicht.
 
+## Grafik (vor Phase 7)
+
+Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Update einmal **Deutschland → Prototyp-Szene bauen**, damit Gehwege, Wasser, Nachbearbeitung und die Material-Vorlagen in der Szene landen. Mehr in [Docs/Grafik.md](Docs/Grafik.md).
+
+- **Häuser mit Fassaden**: Fensterraster je Bezirk (Altbau, Büro-Glas, Platte, Amt, Lagerhalle, Bauernhaus), halb heruntergelassene Rollläden, Flachdächer mit Brüstung und Aufbauten, Satteldächer mit Schornstein in Altstadt und Dörfern. Steuerbar über `fassade`, `dach`, `dachFarben` in `map.json → styles`.
+- **Straßenraum**: Gehwege innerorts, Straßenlaternen, Bänke und Mülleimer, Leitpfosten an Landstraße und Autobahn.
+- **Bäume**: Laub- und Nadelbäume aus Low-Poly-Formen, Anteil Nadelbäume je Stil.
+- **Rhein** glänzt und fließt nach Norden.
+- **Tag und Nacht**: Ein Spieltag dauert 24 Minuten. Sonne, Mond, Himmel, Umgebungslicht und Nebel aus `grafik.json`. Nachts leuchten Fenster, Laternen, Scheinwerfer und Rücklichter. Uhrzeit im HUD.
+- **Nachbearbeitung**: Bloom, Farbkorrektur, Vignette (eingebaute Render-Pipeline), in den Optionen abschaltbar.
+- **Asset-Pakete (CC0)**: Modelle nach `Assets/Resources/Modelle/` legen und in `grafik.json → modelle` eintragen, dann ersetzen sie Bäume, Laternen, Bänke, Mülleimer, Leitpfosten, Container oder Fahrzeuge. Menü **Deutschland → Modelle aus Asset-Paketen prüfen** zeigt, was gefunden wird. Aktive Pakete erscheinen in den Credits.
+
 ## Projektstruktur
 
 ```
@@ -144,9 +156,11 @@ Assets/
     Dialogue/   DialogueManager
     Npcs/       NPC
     Player/     PlayerController, PlayerInteractor, PlayerDriver, TopDownCamera
-    World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker, ContentSpawner, CasinoWheel, QuestLocator
+    World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker, ContentSpawner, CasinoWheel, QuestLocator,
+                CityMesher, LowPoly, FacadeTextures, WorldMaterials, DayNightCycle, PostEffects, WaterSurface, AssetPacks (Grafik)
     Save/       SaveSystem
-    UI/         HUD, CharacterSelectScreen, MapScreen, FactionScreen, BesitzScreen, UIFactory
+    UI/         HUD, CharacterSelectScreen, MapScreen, FactionScreen, BesitzScreen, UIFactory, MenuSystem, MenuKit
+  Resources/Grafik/                 PostFX.shader, Material-Vorlagen (vom Szenen-Builder)
   StreamingAssets/Data/
     characters.json   Figuren (Questgeber, Meme-NPCs, Politik-Satire, historische Figuren)
     quests.json       34 Quests (31 aus Missions.md, 3 vom Knaller)
@@ -177,7 +191,7 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 
 - Benutzte Welt-Objekte (geöffneter Container, erfasste Falschparker) werden nicht im Spielstand gespeichert. Nach dem Laden sind sie wieder benutzbar, zählen aber nur, wenn die passende Quest aktiv ist.
 - `GameDatabase` liest Dateien mit `File.ReadAllText`. Für Android/WebGL muss das auf `UnityWebRequest` umgestellt werden.
-- Graybox-Grafik aus Würfeln und Kapseln.
+- Figuren sind noch Kapseln, Wahrzeichen und kaufbare Gebäude noch einfache Quader.
 - Musik und Soundeffekte fehlen noch, die Lautstärkeregler für Musik und Effekte sind schon da.
 - Tasten lassen sich noch nicht neu belegen.
 - Die KI überholt nicht und wendet in Sackgassen auf der Stelle. Hängt ein KI-Auto 40 Sekunden fest, wird es woanders neu eingesetzt.

@@ -51,7 +51,10 @@ namespace Deutschland.Vehicles
             col.sharedMaterial = NoFriction;
 
             Color paint = ParseColor(data.farbe, Color.gray);
-            BuildBody(root.transform, data, paint);
+            // Grafik: Modell aus einem Asset-Paket (grafik.json → modelle, id "fahrzeug_{id}"), sonst die eingebaute Form.
+            if (!World.AssetPacks.TrySpawn("fahrzeug_" + data.id, root.transform, Vector3.zero, 0f, new Vector3(data.breite, data.hoehe, data.laenge)))
+                BuildBody(root.transform, data, paint);
+            AddLights(root.transform, data);
 
             var vehicle = root.AddComponent<Vehicle>();
             vehicle.Setup(data, record ?? new OwnedVehicle { vehicleId = data.id, fuel = data.tankLiter * 0.6f }, mode, parkedId);
@@ -114,6 +117,36 @@ namespace Deutschland.Vehicles
             }
         }
 
+        static readonly Color Headlight = new Color(1f, 0.97f, 0.88f);
+        static readonly Color HeadlightGlow = new Color(2.2f, 2.1f, 1.8f);
+        static readonly Color Taillight = new Color(0.6f, 0.05f, 0.05f);
+        static readonly Color TaillightGlow = new Color(1.8f, 0.1f, 0.08f);
+
+        /// <summary>Scheinwerfer und Rücklichter. Leuchten nachts (über den Tag-Nacht-Wechsel), tagsüber leicht.</summary>
+        static void AddLights(Transform root, VehicleData d)
+        {
+            float L = d.laenge, W = d.breite;
+            float y = d.id == "traktor" ? 1.2f : 0.25f + d.hoehe * 0.25f;
+            var front = World.WorldMaterials.Glow(Headlight, HeadlightGlow, alwaysOn: true);
+            var back = World.WorldMaterials.Glow(Taillight, TaillightGlow, alwaysOn: true);
+            foreach (float side in new[] { -1f, 1f })
+            {
+                LightPart(root, "Scheinwerfer", new Vector3(side * W * 0.32f, y, L * 0.5f + 0.01f), new Vector3(W * 0.2f, 0.14f, 0.04f), front);
+                LightPart(root, "Rücklicht", new Vector3(side * W * 0.38f, y, -L * 0.5f - 0.01f), new Vector3(W * 0.14f, 0.12f, 0.04f), back);
+            }
+        }
+
+        static void LightPart(Transform parent, string name, Vector3 localPos, Vector3 scale, Material mat)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = localPos;
+            go.transform.localScale = scale;
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+        }
+
         static GameObject Part(Transform parent, string name, Vector3 localPos, Vector3 scale, Color color)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -122,8 +155,8 @@ namespace Deutschland.Vehicles
             go.transform.SetParent(parent, false);
             go.transform.localPosition = localPos;
             go.transform.localScale = scale;
-            // .material legt eine Instanz des Standardmaterials der aktiven Render-Pipeline an.
-            go.GetComponent<Renderer>().material.color = color;
+            // Gemeinsames Material pro Farbe: weniger Materialien, matter Look wie die Stadt.
+            go.GetComponent<Renderer>().sharedMaterial = World.WorldMaterials.Get(color);
             return go;
         }
 
@@ -136,7 +169,7 @@ namespace Deutschland.Vehicles
             go.transform.localPosition = localPos;
             go.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
             go.transform.localScale = new Vector3(radius * 2f, width / 2f, radius * 2f);
-            go.GetComponent<Renderer>().material.color = color;
+            go.GetComponent<Renderer>().sharedMaterial = World.WorldMaterials.Get(color);
         }
 
         public static Color ParseColor(string hex, Color fallback) =>
@@ -151,7 +184,7 @@ namespace Deutschland.Vehicles
             go.transform.SetParent(parent, false);
             go.transform.position = position;
             go.transform.localScale = scale;
-            go.GetComponent<Renderer>().material.color = color;
+            go.GetComponent<Renderer>().sharedMaterial = World.WorldMaterials.Get(color);
             return go;
         }
 

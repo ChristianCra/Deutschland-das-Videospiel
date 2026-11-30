@@ -118,7 +118,7 @@ Die Karte. Koordinaten in Metern, die Prototyp-Kreuzung liegt bei (0, 0). `tileS
 | `handmade` | Rechtecke, in denen der Generator nichts baut (Prototyp-Ecke, Autobahnbaustelle) |
 | `river` | Rhein von `minX` bis `maxX` über die ganze Kartenhöhe, mit `color` und Höhe der Ufermauer `bankHeight`. Straßen, die ihn queren, werden zu Brücken |
 | `districts` | Bezirke als Rechteck (`minX`, `minZ`, `maxX`, `maxZ`) mit `style` und Bodenfarbe `ground`. Die `id` muss auch in `world.json → districts` stehen. Bei Überlappung gewinnt der erste Eintrag |
-| `styles` | Bau-Stile: Raster `step`, Hausgröße `minSize` bis `maxSize`, Höhe `minHeight` bis `maxHeight`, Dichte `fill` (0–1), `colors`, Deko `props` auf leeren Parzellen (`baum`, `container`, `feld` oder leer). `maxSize` darf nicht größer als `step` sein |
+| `styles` | Bau-Stile: Raster `step`, Hausgröße `minSize` bis `maxSize`, Höhe `minHeight` bis `maxHeight`, Dichte `fill` (0–1), `colors`, Deko `props` auf leeren Parzellen (`baum`, `container`, `feld` oder leer). `maxSize` darf nicht größer als `step` sein. Grafik: `fassade` (`altbau`, `buero`, `platte`, `amt`, `lager`, `bauernhaus` oder leer), `dach` (`flach` oder `sattel`, Satteldach nur bis `dachMaxHoehe` Meter), `dachFarben`, Anteil Nadelbäume `nadelbaeume` (0–1) |
 | `landStyle` | Stil für alles außerhalb der Bezirke |
 | `landmarks` | Wahrzeichen: `x`, `z`, `rotY`, Schild (`label`, `labelHeight`), Quest-Zone (`areaId`, `areaSx`, `areaSz`) und `parts` |
 
@@ -175,3 +175,18 @@ Abgerechnet wird einmal pro Spielmonat (`monatSekunden`, 0 = wie `ordnung.json`,
 | `texte` | Bezeichnungen und `maklerSprueche` |
 
 Gemeinsame Felder für Immobilien und Unternehmen: `id`, `name`, `district`, `beschreibung`, Gebäudemitte `x`, `z`, Größe `sx`, `sy`, `sz`, `rotY`, `schildRichtung` (Seite des Makler-Schilds in Grad, 180 = Süden), `color`, `kaufpreis` und Voraussetzungen `brauchtItem`, `brauchtUnlock` (aus `quests.json → reward.unlocks`), `brauchtFraktion` mit `brauchtRuf`.
+
+## grafik.json (Grafik)
+
+Optional. Fehlt die Datei, gelten die Standardwerte aus `GrafikData.cs`.
+
+| Feld | Inhalt |
+| --- | --- |
+| `tageszeit.tagSekunden` | Echte Sekunden pro Spieltag (Standard 1440 = 24 Minuten, 0 = Zeit steht) |
+| `tageszeit.startStunde` | Uhrzeit beim Start |
+| `tageszeit.farben` | Stützpunkte nach `stunde`: `himmel`, `sonne`, `sonnenStaerke`, `umgebungOben`/`umgebungHorizont`/`umgebungUnten`, `nacht` (0 Tag bis 1 Nacht, steuert die Lichter). Dazwischen wird weich gemischt, auch über Mitternacht |
+| `tageszeit.nebel`, `nebelStart`, `nebelEnde` | Nebel in Himmelsfarbe, endet spätestens an der Sichtweite aus den Optionen |
+| `nachbearbeitung` | `belichtung`, `kontrast`, `saettigung`, `waerme` (-1 bis 1), `vignette`, `bloomSchwelle`, `bloomStaerke` |
+| `strassenDeko` | `laternenAbstand` in Metern, `laternenAn` (Straßentypen), `moebelChance` für Bank oder Mülleimer an einer Laterne. Landstraße und Autobahn bekommen Leitpfosten |
+| `modelle` | Ersatzmodelle: `id`, `resource` (Pfad unter `Assets/Resources` ohne Endung), `skala`, `drehungY`, `einpassen`. IDs: `baum_laub`, `baum_nadel`, `laterne`, `bank`, `muelleimer`, `leitpfosten`, `container`, `fahrzeug_{id}` |
+| `pakete` | Asset-Pakete mit `name`, `autor`, `lizenz`, `url`, `aktiv`. Aktive stehen in den Credits |

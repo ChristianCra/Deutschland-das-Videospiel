@@ -46,8 +46,13 @@ namespace Deutschland.EditorTools
             sun.intensity = 1.2f;
             sun.shadows = LightShadows.Soft;
             sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.55f, 0.57f, 0.62f);
+            RenderSettings.sun = sun;
+            // Grafik: Der Tag-Nacht-Wechsel setzt Umgebungslicht, Himmel und Nebel zur Laufzeit.
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.69f, 0.78f, 0.9f);
+            RenderSettings.ambientEquatorColor = new Color(0.74f, 0.75f, 0.72f);
+            RenderSettings.ambientGroundColor = new Color(0.38f, 0.37f, 0.33f);
+            BuildResourceMaterials();
 
             var world = new GameObject("Welt").transform;
 
@@ -58,7 +63,7 @@ namespace Deutschland.EditorTools
             var asphalt = Mat("Asphalt", new Color(0.18f, 0.18f, 0.2f));
             var gehweg = Mat("Gehweg", new Color(0.62f, 0.6f, 0.57f));
             var weiss = Mat("Markierung", new Color(0.92f, 0.92f, 0.9f));
-            BuildRoads(world, db.Traffic, asphalt, weiss);
+            BuildRoads(world, db.Traffic, asphalt, weiss, gehweg);
             BuildRiver(world, db.Map, db.Traffic);
             // Parkstreifen südlich der Hauptstraße, damit die Falschparker nicht auf der Fahrspur stehen.
             Flat(world, "Parkstreifen", new Vector3(0, 0.012f, -15.25f), new Vector3(150, 0.02f, 2.5f), Mat("Parkstreifen", new Color(0.25f, 0.25f, 0.27f)));
@@ -229,6 +234,7 @@ namespace Deutschland.EditorTools
             cam.fieldOfView = 50;
             cam.farClipPlane = 1500f; // Phase 4: entfernte Kacheln (LOD) sollen beim Rauszoomen sichtbar sein.
             camGo.AddComponent<AudioListener>();
+            camGo.AddComponent<PostEffects>();
             var follow = camGo.AddComponent<TopDownCamera>();
             follow.target = player.transform;
             camGo.transform.position = player.transform.position + follow.offset;
@@ -250,6 +256,7 @@ namespace Deutschland.EditorTools
             systems.AddComponent<Deutschland.Economy.WirtschaftSpawner>();
             systems.AddComponent<BesitzScreen>();
             systems.AddComponent<MenuSystem>();
+            systems.AddComponent<DayNightCycle>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -281,7 +288,7 @@ namespace Deutschland.EditorTools
         /// Zeichnet jede Straße aus traffic.json als Asphaltstreifen mit Mittellinie.
         /// Der Boden darunter ist seit Phase 4 eine durchgehende Fläche über die ganze Karte.
         /// </summary>
-        static void BuildRoads(Transform world, TrafficDatabase traffic, Material asphalt, Material marking)
+        static void BuildRoads(Transform world, TrafficDatabase traffic, Material asphalt, Material marking, Material sidewalk)
         {
             var roads = new GameObject("Straßen").transform;
             roads.SetParent(world);
@@ -300,6 +307,18 @@ namespace Deutschland.EditorTools
                 var strip = Flat(roads, e.name, mid + Vector3.up * 0.01f, new Vector3(e.width, 0.02f, length + e.width), asphalt);
                 strip.transform.rotation = rot;
 
+                // Grafik: Gehwege links und rechts innerorts. Sie liegen etwas tiefer als der Asphalt,
+                // damit querende Straßen an Kreuzungen darüber liegen.
+                if (e.roadType == "innerorts")
+                {
+                    var side = Vector3.Cross(Vector3.up, dir);
+                    foreach (float s in new[] { -1f, 1f })
+                    {
+                        var walk = Flat(roads, "Gehweg " + e.name, mid + side * s * (e.width * 0.5f + 1.25f) + Vector3.up * 0.006f, new Vector3(2.5f, 0.02f, length), sidewalk);
+                        walk.transform.rotation = rot;
+                    }
+                }
+
                 // Gestrichelte Mittellinie, auf der Autobahn durchgezogen.
                 if (e.roadType == "autobahn")
                 {
@@ -317,6 +336,56 @@ namespace Deutschland.EditorTools
                     }
                 }
             }
+        }
+
+        // ---------- Grafik ----------
+
+        /// <summary>
+        /// Vorlagen-Materialien unter Resources, damit der Build die passenden Shader-Varianten enthält
+        /// (ohne und mit Leuchten). Die Stadt erzeugt ihre Materialien zur Laufzeit als Kopien davon.
+        /// </summary>
+        static void BuildResourceMaterials()
+        {
+            Directory.CreateDirectory("Assets/Resources/Grafik");
+            AssetDatabase.Refresh();
+            var welt = ResourceMat("Assets/Resources/Grafik/Welt.mat", false);
+            var leuchte = ResourceMat("Assets/Resources/Grafik/Leuchte.mat", true);
+            EditorUtility.SetDirty(welt);
+            EditorUtility.SetDirty(leuchte);
+        }
+
+        static Material ResourceMat(string path, bool emission)
+        {
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(LitShader());
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            mat.color = Color.white;
+            if (mat.HasProperty("_Glossiness")) mat.SetFloat("_Glossiness", 0.08f);
+            if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", 0.08f);
+            if (emission)
+            {
+                mat.EnableKeyword("_EMISSION");
+                mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                if (mat.HasProperty("_EmissionColor")) mat.SetColor("_EmissionColor", Color.black);
+            }
+            else mat.DisableKeyword("_EMISSION");
+            return mat;
+        }
+
+        [MenuItem("Deutschland/Modelle aus Asset-Paketen prüfen", priority = 22)]
+        public static void CheckModels()
+        {
+            var db = GameDatabase.LoadFromStreamingAssets();
+            int ok = 0, missing = 0;
+            foreach (var (id, resource, found) in AssetPacks.Report(db.Grafik))
+            {
+                if (found) { ok++; Debug.Log($"[Grafik] {id}: Assets/Resources/{resource} gefunden."); }
+                else { missing++; Debug.LogWarning($"[Grafik] {id}: Assets/Resources/{resource} fehlt."); }
+            }
+            Debug.Log($"[Grafik] {ok} Modelle gefunden, {missing} fehlen. Einträge stehen in StreamingAssets/Data/grafik.json unter \"modelle\".");
         }
 
         // ---------- Phase 4: Boden, Bezirke, Rhein ----------
@@ -365,7 +434,8 @@ namespace Deutschland.EditorTools
             root.SetParent(world);
             float size = map.mapSize;
             float zMin = map.mapOriginZ, zMax = map.mapOriginZ + size;
-            Flat(root, "Wasser", new Vector3((r.minX + r.maxX) * 0.5f, 0.003f, zMin + size * 0.5f), new Vector3(r.maxX - r.minX, 0.002f, size), Mat("Wasser", Vehicles.VehicleFactory.ParseColor(r.color, new Color(0.15f, 0.33f, 0.42f))));
+            var wasser = Flat(root, "Wasser", new Vector3((r.minX + r.maxX) * 0.5f, 0.003f, zMin + size * 0.5f), new Vector3(r.maxX - r.minX, 0.002f, size), Mat("Wasser", Vehicles.VehicleFactory.ParseColor(r.color, new Color(0.15f, 0.33f, 0.42f))));
+            wasser.AddComponent<WaterSurface>();
 
             var nodes = new System.Collections.Generic.Dictionary<string, Vector3>();
             foreach (var n in traffic.nodes) nodes[n.id] = new Vector3(n.x, 0, n.z);

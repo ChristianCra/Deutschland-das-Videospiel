@@ -1,0 +1,42 @@
+{
+  "tageszeit": {
+    "tagSekunden": 1440,
+    "startStunde": 9,
+    "nebel": true,
+    "nebelStart": 350,
+    "nebelEnde": 1400,
+    "farben": [
+      { "stunde": 0, "himmel": "#0E1626", "sonne": "#5C6E99", "sonnenStaerke": 0.15, "umgebungOben": "#1C2640", "umgebungHorizont": "#1A2030", "umgebungUnten": "#0E0F14", "nacht": 1 },
+      { "stunde": 5, "himmel": "#2B3354", "sonne": "#8C7AA0", "sonnenStaerke": 0.2, "umgebungOben": "#2E3656", "umgebungHorizont": "#3C3A4A", "umgebungUnten": "#16161C", "nacht": 0.85 },
+      { "stunde": 6.5, "himmel": "#E8A37A", "sonne": "#FFB07A", "sonnenStaerke": 0.7, "umgebungOben": "#8496B8", "umgebungHorizont": "#D29A80", "umgebungUnten": "#4A4038", "nacht": 0.3 },
+      { "stunde": 8.5, "himmel": "#A9CBE6", "sonne": "#FFE9CC", "sonnenStaerke": 1.1, "umgebungOben": "#A8C0DE", "umgebungHorizont": "#B4B8B0", "umgebungUnten": "#5C5A50", "nacht": 0 },
+      { "stunde": 13, "himmel": "#9EC4E8", "sonne": "#FFF6E6", "sonnenStaerke": 1.3, "umgebungOben": "#B0C8E6", "umgebungHorizont": "#BCC0B8", "umgebungUnten": "#605E54", "nacht": 0 },
+      { "stunde": 17.5, "himmel": "#A6BFD6", "sonne": "#FFE0B0", "sonnenStaerke": 1.1, "umgebungOben": "#A0B4CE", "umgebungHorizont": "#C4B4A0", "umgebungUnten": "#5A5248", "nacht": 0 },
+      { "stunde": 19.5, "himmel": "#E07850", "sonne": "#FF8A50", "sonnenStaerke": 0.75, "umgebungOben": "#6A6E9A", "umgebungHorizont": "#D07A60", "umgebungUnten": "#40302A", "nacht": 0.35 },
+      { "stunde": 21, "himmel": "#2A2E52", "sonne": "#7A6A9A", "sonnenStaerke": 0.25, "umgebungOben": "#2A3050", "umgebungHorizont": "#3A3448", "umgebungUnten": "#141418", "nacht": 0.85 }
+    ]
+  },
+  "nachbearbeitung": {
+    "belichtung": 1.0,
+    "kontrast": 1.08,
+    "saettigung": 1.12,
+    "waerme": 0.06,
+    "vignette": 0.28,
+    "bloomSchwelle": 0.85,
+    "bloomStaerke": 0.55
+  },
+  "strassenDeko": {
+    "laternenAbstand": 32,
+    "laternenAn": ["innerorts"],
+    "moebelChance": 0.35
+  },
+  "modelle": [],
+  "pakete": [
+    { "name": "Kenney City Kit (Commercial)", "autor": "Kenney", "lizenz": "CC0", "url": "https://kenney.nl/assets/city-kit-commercial", "aktiv": false },
+    { "name": "Kenney City Kit (Suburban)", "autor": "Kenney", "lizenz": "CC0", "url": "https://kenney.nl/assets/city-kit-suburban", "aktiv": false },
+    { "name": "Kenney Car Kit", "autor": "Kenney", "lizenz": "CC0", "url": "https://kenney.nl/assets/car-kit", "aktiv": false },
+    { "name": "Kenney Nature Kit", "autor": "Kenney", "lizenz": "CC0", "url": "https://kenney.nl/assets/nature-kit", "aktiv": false },
+    { "name": "Quaternius Ultimate Nature Pack", "autor": "Quaternius", "lizenz": "CC0", "url": "https://quaternius.com", "aktiv": false },
+    { "name": "Quaternius Cars Pack", "autor": "Quaternius", "lizenz": "CC0", "url": "https://quaternius.com", "aktiv": false }
+  ]
+}

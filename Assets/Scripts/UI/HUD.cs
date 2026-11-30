@@ -140,6 +140,13 @@ namespace Deutschland.UI
             _toasts.Enqueue(message);
         }
 
+        /// <summary>Uhrzeit aus dem Tag-Nacht-Wechsel, falls vorhanden.</summary>
+        static string Uhrzeit()
+        {
+            var dn = World.DayNightCycle.Instance;
+            return dn != null ? $"   <size=20><color=#{UIFactory.Hex(new Color(0.75f, 0.78f, 0.82f))}>{dn.ClockText}</color></size>" : "";
+        }
+
         public void Refresh()
         {
             var gm = GameManager.Instance;
@@ -150,7 +157,7 @@ namespace Deutschland.UI
 
             var sb = new StringBuilder();
             if (gm.PlayerCharacter != null)
-                sb.AppendLine($"<b>{gm.PlayerCharacter.name}</b>  <color=#{gold}>{gm.Database.FactionName(gm.PlayerCharacter.faction)}</color>");
+                sb.AppendLine($"<b>{gm.PlayerCharacter.name}</b>  <color=#{gold}>{gm.Database.FactionName(gm.PlayerCharacter.faction)}</color>" + Uhrzeit());
             sb.AppendLine($"Kontostand: <b>{s.kontostand:N0} €</b>");
             var amt = gm.Ordnung;
             string rang = gm.Database.Ordnung.Rang(s.almanLevel);

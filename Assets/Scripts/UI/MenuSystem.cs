@@ -474,6 +474,15 @@ namespace Deutschland.UI
         {
             string path = Path.Combine(GameDatabase.DataFolder, "credits.txt");
             string raw = File.Exists(path) ? File.ReadAllText(path) : "# Deutschland – Das Videospiel\nIdee und Spieldesign: Christian";
+            // Aktive Asset-Pakete aus grafik.json automatisch dazu.
+            var gm = GameManager.Instance;
+            if (gm != null && gm.Database != null && gm.Database.Grafik.pakete != null)
+            {
+                var pakete = new System.Text.StringBuilder();
+                foreach (var p in gm.Database.Grafik.pakete)
+                    if (p != null && p.aktiv) pakete.Append($"{p.name}\n<size=22>{p.autor} · {p.lizenz}</size>\n");
+                if (pakete.Length > 0) raw += "\n## Asset-Pakete\n" + pakete;
+            }
             var sb = new System.Text.StringBuilder();
             string gold = UIFactory.Hex(UIFactory.Gold);
             foreach (var line in raw.Replace("\r", "").Split('\n'))

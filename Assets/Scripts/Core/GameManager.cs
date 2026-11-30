@@ -76,6 +76,8 @@ namespace Deutschland.Core
             GameSettings.Apply();
             // Szenen, die vor den Menüs gebaut wurden, bekommen das Menü hier dazu.
             if (FindFirstObjectByType<UI.MenuSystem>() == null) gameObject.AddComponent<UI.MenuSystem>();
+            // Dasselbe für den Tag-Nacht-Wechsel aus der Grafik-Phase.
+            if (FindFirstObjectByType<World.DayNightCycle>() == null) gameObject.AddComponent<World.DayNightCycle>();
         }
 
         void Start()
