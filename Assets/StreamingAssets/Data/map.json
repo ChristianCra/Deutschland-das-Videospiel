@@ -140,7 +140,16 @@
     "#9A5240",
     "#C0C2B4"
    ],
-   "props": "baum"
+   "props": "baum",
+   "fassade": "altbau",
+   "dach": "flach",
+   "dachMaxHoehe": 0,
+   "dachFarben": [
+    "#5A5D63",
+    "#6B6E72",
+    "#4E5156"
+   ],
+   "nadelbaeume": 0.1
   },
   {
    "id": "altstadt",
@@ -157,7 +166,17 @@
     "#EDE6D6",
     "#B9A27F"
    ],
-   "props": ""
+   "props": "",
+   "fassade": "altbau",
+   "dach": "sattel",
+   "dachMaxHoehe": 18,
+   "dachFarben": [
+    "#8E3B2A",
+    "#7A3426",
+    "#9C4A32",
+    "#5E4A44"
+   ],
+   "nadelbaeume": 0.1
   },
   {
    "id": "regierung",
@@ -172,7 +191,15 @@
     "#BDB7A8",
     "#D6D2C7"
    ],
-   "props": "baum"
+   "props": "baum",
+   "fassade": "amt",
+   "dach": "flach",
+   "dachMaxHoehe": 0,
+   "dachFarben": [
+    "#5E6B66",
+    "#6A6F70"
+   ],
+   "nadelbaeume": 0.15
   },
   {
    "id": "finanz",
@@ -188,7 +215,15 @@
     "#6F8FA6",
     "#8A9BA8"
    ],
-   "props": ""
+   "props": "",
+   "fassade": "buero",
+   "dach": "flach",
+   "dachMaxHoehe": 0,
+   "dachFarben": [
+    "#3E4248",
+    "#4A4E55"
+   ],
+   "nadelbaeume": 0.1
   },
   {
    "id": "hafen",
@@ -205,7 +240,15 @@
     "#737780",
     "#D97F1A"
    ],
-   "props": "container"
+   "props": "container",
+   "fassade": "lager",
+   "dach": "flach",
+   "dachMaxHoehe": 0,
+   "dachFarben": [
+    "#6E7176",
+    "#5A5D61"
+   ],
+   "nadelbaeume": 0.2
   },
   {
    "id": "bahnhof",
@@ -221,7 +264,15 @@
     "#A0503C",
     "#C7BFA8"
    ],
-   "props": ""
+   "props": "",
+   "fassade": "altbau",
+   "dach": "flach",
+   "dachMaxHoehe": 0,
+   "dachFarben": [
+    "#55585C",
+    "#6A5A50"
+   ],
+   "nadelbaeume": 0.1
   },
   {
    "id": "wohn",
@@ -237,7 +288,15 @@
     "#D4D0BC",
     "#A9AFA2"
    ],
-   "props": "baum"
+   "props": "baum",
+   "fassade": "platte",
+   "dach": "flach",
+   "dachMaxHoehe": 0,
+   "dachFarben": [
+    "#585B5E",
+    "#65686A"
+   ],
+   "nadelbaeume": 0.25
   },
   {
    "id": "dorf",
@@ -252,7 +311,16 @@
     "#D9C9A3",
     "#C99F7A"
    ],
-   "props": "baum"
+   "props": "baum",
+   "fassade": "bauernhaus",
+   "dach": "sattel",
+   "dachMaxHoehe": 20,
+   "dachFarben": [
+    "#8E3B2A",
+    "#6E2F22",
+    "#4A4A4E"
+   ],
+   "nadelbaeume": 0.45
   },
   {
    "id": "land",
@@ -268,7 +336,12 @@
     "#C9B85E",
     "#6B8E3D"
    ],
-   "props": "feld"
+   "props": "feld",
+   "fassade": "",
+   "dach": "flach",
+   "dachMaxHoehe": 0,
+   "dachFarben": [],
+   "nadelbaeume": 0.5
   }
  ],
  "landmarks": [

@@ -21,10 +21,12 @@ namespace Deutschland.World
 
         public struct Prop
         {
-            public string kind;      // "baum", "container", "feld"
+            /// <summary>"baum", "container", "feld", "laterne", "bank", "muelleimer", "leitpfosten".</summary>
+            public string kind;
             public Vector3 position;
             public Vector3 size;
             public float rotY;
+            /// <summary>Farbe aus dem Stil, bei Bäumen die Art (0 Laubbaum, 1 Nadelbaum).</summary>
             public int colorIndex;
             public string styleId;
         }
@@ -34,7 +36,7 @@ namespace Deutschland.World
             public readonly List<Building> buildings = new List<Building>();
             /// <summary>Felder: flach und billig, stehen auch in entfernten Kacheln.</summary>
             public readonly List<Prop> fields = new List<Prop>();
-            /// <summary>Bäume und Container: nur in voll geladenen Kacheln.</summary>
+            /// <summary>Bäume, Container, Laternen, Bänke: nur in voll geladenen Kacheln.</summary>
             public readonly List<Prop> details = new List<Prop>();
         }
 
@@ -42,9 +44,11 @@ namespace Deutschland.World
         {
             public Vector2 a, b;
             public float halfWidth;
+            public string roadType;
         }
 
         readonly MapDatabase _map;
+        readonly StrassenDekoData _deko;
         readonly List<Segment> _roads = new List<Segment>();
         readonly List<Rect> _landmarkFootprints = new List<Rect>();
 
@@ -53,16 +57,17 @@ namespace Deutschland.World
         /// <summary>Abstand zu Wahrzeichen, damit Plätze frei bleiben.</summary>
         const float LandmarkMargin = 15f;
 
-        public TileGenerator(MapDatabase map, TrafficDatabase traffic, ContentDatabase content = null, IEnumerable<Rect> reserved = null)
+        public TileGenerator(MapDatabase map, TrafficDatabase traffic, ContentDatabase content = null, IEnumerable<Rect> reserved = null, GrafikDatabase grafik = null)
         {
             _map = map;
+            _deko = grafik != null ? grafik.strassenDeko : null;
             var nodes = new Dictionary<string, Vector2>();
             if (traffic != null)
             {
                 foreach (var n in traffic.nodes) nodes[n.id] = new Vector2(n.x, n.z);
                 foreach (var e in traffic.edges)
                     if (nodes.TryGetValue(e.from, out var a) && nodes.TryGetValue(e.to, out var b))
-                        _roads.Add(new Segment { a = a, b = b, halfWidth = e.width * 0.5f });
+                        _roads.Add(new Segment { a = a, b = b, halfWidth = e.width * 0.5f, roadType = e.roadType });
             }
             foreach (var l in map.landmarks) _landmarkFootprints.Add(l.Footprint());
             // Phase 5: Figuren, Quest-Zonen und Quest-Objekte brauchen Platz (mit demselben Rand wie Wahrzeichen).
@@ -107,7 +112,70 @@ namespace Deutschland.World
             if (land != null)
                 FillArea(content, rect, land, nearRoads, nearLandmarks, lot => _map.DistrictAt(lot.x, lot.y) == null);
 
+            // Grafik: Laternen, Bänke und Leitpfosten entlang der Straßen.
+            if (_deko != null) AddStreetDeco(content, rect, nearRoads, nearLandmarks);
+
             return content;
+        }
+
+        /// <summary>
+        /// Punkte in festem Abstand entlang jeder Straße, ab dem Anfangsknoten gezählt.
+        /// Jede Kachel nimmt nur die Punkte, die in ihr liegen, so gibt es keine Doppelten.
+        /// </summary>
+        void AddStreetDeco(TileContent content, Rect rect, List<Segment> roads, List<Rect> landmarks)
+        {
+            foreach (var s in roads)
+            {
+                Vector2 ab = s.b - s.a;
+                float len = ab.magnitude;
+                if (len < 1f) continue;
+                Vector2 dir = ab / len;
+                Vector2 right = new Vector2(dir.y, -dir.x);
+                bool lit = _deko.laternenAbstand > 1f && System.Array.IndexOf(_deko.laternenAn, s.roadType) >= 0;
+                bool posts = s.roadType == "landstrasse" || s.roadType == "autobahn";
+                float spacing = lit ? _deko.laternenAbstand : posts ? 50f : 0f;
+                if (spacing <= 0f) continue;
+                // Abstand zu den Knoten, damit nichts mitten auf einer Kreuzung steht.
+                float margin = s.halfWidth + 4f;
+
+                for (int k = Mathf.CeilToInt(margin / spacing); k * spacing <= len - margin; k++)
+                {
+                    float sideSign = lit ? (k % 2 == 0 ? 1f : -1f) : 1f;
+                    Vector2 along = s.a + dir * (k * spacing);
+                    for (int pass = 0; pass < (posts ? 2 : 1); pass++)
+                    {
+                        if (pass == 1) sideSign = -1f;
+                        Vector2 p = along + right * sideSign * (s.halfWidth + (lit ? 1.2f : 0.8f));
+                        if (p.x < rect.xMin || p.x >= rect.xMax || p.y < rect.yMin || p.y >= rect.yMax) continue;
+                        if (_map.InRiver(p.x, 2f) || _map.InHandmade(p.x, p.y, 1f)) continue;
+                        if (!_map.Contains(p.x, p.y)) continue;
+                        if (HitsLandmark(p, 0.5f, landmarks)) continue;
+
+                        Vector2 toRoad = -right * sideSign;
+                        float rotY = Mathf.Atan2(toRoad.x, toRoad.y) * Mathf.Rad2Deg;
+                        if (!lit)
+                        {
+                            content.details.Add(new Prop { kind = "leitpfosten", position = new Vector3(p.x, 0f, p.y), size = new Vector3(0.12f, 1f, 0.12f), rotY = rotY });
+                            continue;
+                        }
+                        content.details.Add(new Prop { kind = "laterne", position = new Vector3(p.x, 0f, p.y), size = new Vector3(0.3f, 5.4f, 0.3f), rotY = rotY });
+
+                        var rng = new System.Random(Hash(_map.seed, "deko", Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y)));
+                        if (rng.NextDouble() < _deko.moebelChance)
+                        {
+                            bool bank = rng.NextDouble() < 0.5;
+                            Vector2 q = p + dir * 2.5f + right * sideSign * 0.4f;
+                            content.details.Add(new Prop
+                            {
+                                kind = bank ? "bank" : "muelleimer",
+                                position = new Vector3(q.x, 0f, q.y),
+                                size = bank ? new Vector3(1.6f, 0.9f, 0.5f) : new Vector3(0.55f, 0.9f, 0.55f),
+                                rotY = rotY
+                            });
+                        }
+                    }
+                }
+            }
         }
 
         void FillArea(TileContent content, Rect area, BuildingStyle style, List<Segment> roads, List<Rect> landmarks, System.Func<Vector2, bool> belongs)
@@ -169,10 +237,10 @@ namespace Deutschland.World
                                 styleId = style.id
                             });
                         else if (rng.NextDouble() < 0.5)
-                            AddTrees(content, rng, lot, half, 1 + rng.Next(3), style.id);
+                            AddTrees(content, rng, lot, half, 1 + rng.Next(3), style);
                         break;
                     case "baum":
-                        AddTrees(content, rng, lot, half, 1 + rng.Next(3), style.id);
+                        AddTrees(content, rng, lot, half, 1 + rng.Next(3), style);
                         break;
                     case "container":
                         int stacks = 1 + rng.Next(3);
@@ -196,17 +264,22 @@ namespace Deutschland.World
             }
         }
 
-        static void AddTrees(TileContent content, System.Random rng, Vector2 lot, float half, int count, string styleId)
+        static void AddTrees(TileContent content, System.Random rng, Vector2 lot, float half, int count, BuildingStyle style)
         {
             for (int i = 0; i < count; i++)
             {
                 float h = Range(rng, 5f, 9f);
+                var pos = new Vector3(lot.x + Range(rng, -half * 0.6f, half * 0.6f), 0f, lot.y + Range(rng, -half * 0.6f, half * 0.6f));
+                bool nadel = rng.NextDouble() < style.nadelbaeume;
+                if (nadel) h *= 1.3f;
                 content.details.Add(new Prop
                 {
                     kind = "baum",
-                    position = new Vector3(lot.x + Range(rng, -half * 0.6f, half * 0.6f), 0f, lot.y + Range(rng, -half * 0.6f, half * 0.6f)),
-                    size = new Vector3(h * 0.5f, h, h * 0.5f),
-                    styleId = styleId
+                    position = pos,
+                    size = nadel ? new Vector3(h * 0.38f, h, h * 0.38f) : new Vector3(h * 0.55f, h, h * 0.55f),
+                    rotY = Range(rng, 0f, 360f),
+                    colorIndex = nadel ? 1 : 0,
+                    styleId = style.id
                 });
             }
         }

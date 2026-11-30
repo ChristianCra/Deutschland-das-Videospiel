@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Text;
 using Deutschland.Core;
 using Deutschland.Data;
@@ -8,17 +10,22 @@ using UnityEngine.UI;
 namespace Deutschland.UI
 {
     /// <summary>
-    /// Charakterauswahl beim Spielstart. Jede spielbare Figur aus world.json gehört einer Fraktion an
-    /// und startet mit eigenen Boni. Steuerung: Pfeile/A-D blättern, 1-8 direkt wählen,
-    /// Enter/Leertaste bestätigen, F9 Spielstand laden.
+    /// Charakterauswahl für ein neues Spiel. Jede spielbare Figur aus world.json gehört einer Fraktion an
+    /// und startet mit eigenen Boni. Wird aus dem Hauptmenü geöffnet.
+    /// Steuerung: Maus, Pfeile/WASD blättern, 1-8 direkt wählen, Enter/Leertaste bestätigen,
+    /// Esc zurück ins Hauptmenü, F9 Schnellspeicher laden.
     /// </summary>
     public class CharacterSelectScreen : MonoBehaviour
     {
         Canvas _canvas;
-        RectTransform _card, _colorBar;
-        Text _title, _cardText, _list, _footer;
-        Image _colorBarImage;
+        Text _cardText, _footer, _initials, _portraitFaction;
+        Image _colorBar, _portrait;
+        readonly List<Button> _entries = new List<Button>();
+        readonly List<Text> _entryTexts = new List<Text>();
         int _index;
+        int _openedFrame = -1;
+        bool _open;
+        Action _onBack;
         PlayableCharacterData[] _characters;
 
         void Start()
@@ -33,61 +40,110 @@ namespace Deutschland.UI
             }
             Build();
             Render();
+            _canvas.gameObject.SetActive(false);
+            // Ohne Hauptmenü (alte Szene ohne MenuSystem) direkt öffnen.
+            if (MenuSystem.Instance == null && gm.InCharacterSelect) Open(null);
+        }
+
+        /// <summary>Auswahl zeigen. onBack wird bei Esc aufgerufen (zurück ins Hauptmenü).</summary>
+        public void Open(Action onBack)
+        {
+            if (_canvas == null) return;
+            _onBack = onBack;
+            _open = true;
+            _openedFrame = Time.frameCount;
+            _canvas.gameObject.SetActive(true);
+            MenuKit.ClearSelection();
+            Render();
+        }
+
+        public void Hide()
+        {
+            _open = false;
+            if (_canvas != null) _canvas.gameObject.SetActive(false);
         }
 
         void Build()
         {
-            _canvas = UIFactory.CreateCanvas("Charakterauswahl Canvas", 50);
+            MenuKit.EnsureEventSystem();
+            _canvas = UIFactory.CreateCanvas("Charakterauswahl Canvas", 55);
             _canvas.transform.SetParent(transform, false);
             var root = _canvas.transform;
 
-            var bg = UIFactory.Panel(root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.05f, 0.05f, 0.06f, 0.96f));
+            var bg = UIFactory.Panel(root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.04f, 0.04f, 0.05f, 0.9f));
 
             // Schwarz-Rot-Gold-Streifen oben
             Color[] stripes = { new Color(0.08f, 0.08f, 0.08f), UIFactory.Red, UIFactory.Gold };
             for (int i = 0; i < 3; i++)
                 UIFactory.Panel(bg, "Streifen" + i, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(0, -i * 10), new Vector2(0, 10), stripes[i]);
 
-            var titleBox = new GameObject("Titel", typeof(RectTransform));
-            titleBox.transform.SetParent(bg, false);
-            var trt = (RectTransform)titleBox.transform;
-            trt.anchorMin = new Vector2(0, 1);
-            trt.anchorMax = new Vector2(1, 1);
-            trt.pivot = new Vector2(0.5f, 1);
-            trt.anchoredPosition = new Vector2(0, -50);
-            trt.sizeDelta = new Vector2(0, 140);
-            _title = UIFactory.Label(titleBox.transform, "TitelText", 64, TextAnchor.MiddleCenter, Color.white, 0);
-            _title.fontStyle = FontStyle.Bold;
-            _title.text = "DEUTSCHLAND – DAS VIDEOSPIEL\n<size=30><color=#" + UIFactory.Hex(UIFactory.Gold) + ">Wähle deine Figur. Deine Fraktion. Dein Schicksal.</color></size>";
+            var titleBox = UIFactory.Panel(bg, "Titel", new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(0, -50), new Vector2(0, 120), new Color(0, 0, 0, 0));
+            var title = UIFactory.Label(titleBox, "TitelText", 56, TextAnchor.MiddleCenter, Color.white, 0);
+            title.fontStyle = FontStyle.Bold;
+            title.text = "WÄHLE DEINE FIGUR\n<size=28><color=#" + UIFactory.Hex(UIFactory.Gold) + ">Deine Fraktion. Dein Schicksal. Dein Bußgeldbescheid.</color></size>";
 
-            _card = UIFactory.Panel(bg, "Karte", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0.5f), new Vector2(-40, -10), new Vector2(760, 520), new Color(0.12f, 0.12f, 0.14f, 1f));
-            _colorBar = UIFactory.Panel(_card, "Farbe", new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, new Vector2(18, 0), Color.white);
-            _colorBarImage = _colorBar.GetComponent<Image>();
-            _cardText = UIFactory.Label(_card, "KartenText", 30, TextAnchor.UpperLeft, Color.white, 40);
+            // Liste links: anklickbare Einträge.
+            var listPanel = UIFactory.Panel(bg, "Liste", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1, 0.5f), new Vector2(-380, -20), new Vector2(420, 600), new Color(0.09f, 0.09f, 0.1f, 1f));
+            var col = MenuKit.Column(listPanel, "Einträge", 6f, 14);
+            MenuKit.Stretch(col, 0, 0, 0, 0);
+            for (int i = 0; i < _characters.Length; i++)
+            {
+                int idx = i;
+                var b = MenuKit.AddButton(col, _characters[i].name, () => { _index = idx; Render(); }, 64f, 24);
+                b.navigation = new Navigation { mode = Navigation.Mode.None };
+                _entries.Add(b);
+                _entryTexts.Add(MenuKit.LabelOf(b));
+            }
 
-            var listPanel = UIFactory.Panel(bg, "Liste", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1, 0.5f), new Vector2(-80, -10), new Vector2(560, 520), new Color(0.09f, 0.09f, 0.1f, 1f));
-            _list = UIFactory.Label(listPanel, "ListText", 28, TextAnchor.UpperLeft, Color.white, 30);
+            // Porträt: Farbfläche mit Initialen, bis es echte Bilder gibt.
+            var portraitBox = UIFactory.Panel(bg, "Porträt", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-170, 40), new Vector2(380, 480), new Color(0.12f, 0.12f, 0.14f, 1f));
+            _portrait = UIFactory.Panel(portraitBox, "Farbe", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -30), new Vector2(320, 320), Color.white).GetComponent<Image>();
+            _initials = UIFactory.Label(_portrait.transform, "Initialen", 140, TextAnchor.MiddleCenter, new Color(0, 0, 0, 0.75f), 0);
+            _initials.fontStyle = FontStyle.Bold;
+            var factionBox = UIFactory.Panel(portraitBox, "Fraktion", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(-40, 100), new Color(0, 0, 0, 0));
+            _portraitFaction = UIFactory.Label(factionBox, "Text", 26, TextAnchor.MiddleCenter, Color.white, 0);
 
-            var footerBox = new GameObject("Fußzeile", typeof(RectTransform));
-            footerBox.transform.SetParent(bg, false);
-            var frt = (RectTransform)footerBox.transform;
-            frt.anchorMin = new Vector2(0, 0);
-            frt.anchorMax = new Vector2(1, 0);
-            frt.pivot = new Vector2(0.5f, 0);
-            frt.anchoredPosition = new Vector2(0, 40);
-            frt.sizeDelta = new Vector2(0, 60);
-            _footer = UIFactory.Label(footerBox.transform, "FooterText", 26, TextAnchor.MiddleCenter, UIFactory.Gold, 0);
+            // Karte rechts: Beschreibung und Boni.
+            var card = UIFactory.Panel(bg, "Karte", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0.5f), new Vector2(40, -20), new Vector2(760, 600), new Color(0.12f, 0.12f, 0.14f, 1f));
+            _colorBar = UIFactory.Panel(card, "Farbe", new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, new Vector2(18, 0), Color.white).GetComponent<Image>();
+            _cardText = UIFactory.Label(card, "KartenText", 28, TextAnchor.UpperLeft, Color.white, 40);
+
+            // Knöpfe unten.
+            var buttons = UIFactory.Panel(bg, "Knöpfe", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 64), new Color(0, 0, 0, 0));
+            var row = new GameObject("Reihe", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+            row.transform.SetParent(buttons, false);
+            MenuKit.Stretch((RectTransform)row.transform, 0, 0, 0, 0);
+            var h = row.GetComponent<HorizontalLayoutGroup>();
+            h.spacing = 20f;
+            h.childControlWidth = true;
+            h.childControlHeight = true;
+            h.childForceExpandWidth = true;
+            h.childForceExpandHeight = true;
+            var back = MenuKit.AddButton(row.transform, "Zurück  <size=20>(Esc)</size>", GoBack, 64f);
+            back.navigation = new Navigation { mode = Navigation.Mode.None };
+            var go = MenuKit.AddButton(row.transform, "<b>Los geht's</b>  <size=20>(Enter)</size>", Confirm, 64f);
+            go.navigation = new Navigation { mode = Navigation.Mode.None };
+
+            var footerBox = UIFactory.Panel(bg, "Fußzeile", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 36), new Vector2(0, 50), new Color(0, 0, 0, 0));
+            _footer = UIFactory.Label(footerBox, "FooterText", 22, TextAnchor.MiddleCenter, MenuKit.Muted, 0);
         }
 
         void Update()
         {
             var gm = GameManager.Instance;
-            if (_canvas == null || gm == null || !gm.InCharacterSelect) return;
+            if (!_open || _canvas == null || gm == null) return;
+            if (!gm.InCharacterSelect)
+            {
+                Hide();
+                return;
+            }
+            // Derselbe Tastendruck, der die Auswahl geöffnet hat, soll nicht gleich eine Figur wählen.
+            if (Time.frameCount == _openedFrame) return;
 
-            int step = InputReader.HorizontalStep;
+            int step = InputReader.HorizontalStep + InputReader.VerticalStep;
             if (step != 0)
             {
-                _index = (_index + step + _characters.Length) % _characters.Length;
+                _index = (_index + Math.Sign(step) + _characters.Length) % _characters.Length;
                 Render();
             }
 
@@ -98,27 +154,43 @@ namespace Deutschland.UI
                 Render();
             }
 
-            if (InputReader.ConfirmPressed)
-            {
-                gm.StartNewGame(_characters[_index]);
-                Close();
-            }
+            if (InputReader.ConfirmPressed) Confirm();
+            else if (InputReader.BackPressed && _onBack != null) GoBack();
             else if (InputReader.LoadPressed && SaveSystem.HasSave)
             {
-                if (gm.LoadGame()) Close();
+                if (gm.LoadGame()) Hide();
             }
+        }
+
+        void Confirm()
+        {
+            var gm = GameManager.Instance;
+            if (!_open || gm == null) return;
+            Hide();
+            gm.StartNewGame(_characters[_index]);
+        }
+
+        void GoBack()
+        {
+            if (_onBack == null) return;
+            Hide();
+            _onBack();
         }
 
         void Render()
         {
             var gm = GameManager.Instance;
+            if (gm == null || _cardText == null) return;
             var c = _characters[_index];
             if (!ColorUtility.TryParseHtmlString(c.color, out Color color)) color = Color.white;
-            _colorBarImage.color = color;
-
+            _colorBar.color = color;
+            _portrait.color = color;
+            _initials.text = Initials(c.name);
             string gold = UIFactory.Hex(UIFactory.Gold);
+            _portraitFaction.text = $"<b>{gm.Database.FactionName(c.faction)}</b>\n<size=22><color=#{UIFactory.Hex(MenuKit.Muted)}>{c.job}</color></size>";
+
             var sb = new StringBuilder();
-            sb.AppendLine($"<size=48><b>{c.name}</b></size>");
+            sb.AppendLine($"<size=46><b>{c.name}</b></size>");
             sb.AppendLine($"<color=#{gold}>{gm.Database.FactionName(c.faction)}</color>  ·  {c.job}");
             sb.AppendLine();
             sb.AppendLine(c.description);
@@ -130,25 +202,28 @@ namespace Deutschland.UI
             sb.Append($"Fraktionsruf {gm.Database.FactionName(c.faction)} +{c.startFactionRep}");
             _cardText.text = sb.ToString();
 
-            var lb = new StringBuilder();
-            for (int i = 0; i < _characters.Length; i++)
+            for (int i = 0; i < _entryTexts.Count; i++)
             {
                 var p = _characters[i];
-                string line = $"[{i + 1}] {p.name}  <size=22>({gm.Database.FactionName(p.faction)})</size>";
-                lb.AppendLine(i == _index ? $"<color=#{gold}><b>› {line}</b></color>" : $"   {line}");
+                string line = $"{i + 1}  {p.name}\n<size=18><color=#{UIFactory.Hex(MenuKit.Muted)}>{gm.Database.FactionName(p.faction)}</color></size>";
+                _entryTexts[i].text = i == _index ? $"<color=#{gold}><b>{line}</b></color>" : line;
+                var colors = _entries[i].colors;
+                colors.normalColor = i == _index ? MenuKit.ButtonHover : MenuKit.ButtonNormal;
+                _entries[i].colors = colors;
             }
-            _list.text = lb.ToString();
 
-            _footer.text = "← → blättern   ·   1–8 wählen   ·   Enter bestätigen" + (SaveSystem.HasSave ? "   ·   F9 Spielstand laden" : "");
+            _footer.text = "Maus oder ← → ↑ ↓ blättern   ·   1–8 wählen   ·   Enter bestätigen   ·   Esc zurück" + (SaveSystem.HasSave ? "   ·   F9 Schnellspeicher laden" : "");
+        }
+
+        static string Initials(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "?";
+            var sb = new StringBuilder();
+            foreach (var part in name.Split(' '))
+                if (part.Length > 0 && char.IsUpper(part[0]) && sb.Length < 2) sb.Append(part[0]);
+            return sb.Length > 0 ? sb.ToString() : name.Substring(0, 1).ToUpperInvariant();
         }
 
         static string Signed(int v) => v >= 0 ? "+" + v : v.ToString();
-
-        void Close()
-        {
-            if (_canvas != null) Destroy(_canvas.gameObject);
-            _canvas = null;
-            enabled = false;
-        }
     }
 }

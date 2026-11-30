@@ -14,7 +14,7 @@ namespace Deutschland.Core
     /// <summary>
     /// Einstiegspunkt. Lädt die Daten, startet über die Charakterauswahl ein neues Spiel
     /// oder lädt einen Spielstand, und hält Stats, Inventar und Quests.
-    /// F5 speichert, F9 lädt, P bezahlt offene Bußgelder.
+    /// F5 speichert, F9 lädt, P bezahlt offene Bußgelder, Esc pausiert.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class GameManager : MonoBehaviour
@@ -41,8 +41,18 @@ namespace Deutschland.Core
         public Bussgeldstelle Ordnung { get; private set; }
         public PlayableCharacterData PlayerCharacter { get; private set; }
 
-        /// <summary>True, solange die Charakterauswahl offen ist.</summary>
+        /// <summary>True, solange kein Spiel läuft (Hauptmenü oder Charakterauswahl).</summary>
         public bool InCharacterSelect { get; private set; } = true;
+
+        /// <summary>Pausenmenü offen: Zeit steht, Eingaben in der Welt sind gesperrt.</summary>
+        public bool Paused { get; private set; }
+
+        /// <summary>Gespielte Zeit dieses Spielstands in Sekunden.</summary>
+        public float PlayTime { get; private set; }
+
+        [Tooltip("Automatisch speichern alle n Sekunden Spielzeit (0 = aus).")]
+        public float autosaveSeconds = 300f;
+        float _autosaveTimer;
 
         readonly HashSet<string> _metCharacters = new HashSet<string>();
 
@@ -62,6 +72,12 @@ namespace Deutschland.Core
                 Debug.LogWarning("[Daten] " + error);
 
             if (player == null) player = FindFirstObjectByType<PlayerController>();
+
+            GameSettings.Apply();
+            // Szenen, die vor den Menüs gebaut wurden, bekommen das Menü hier dazu.
+            if (FindFirstObjectByType<UI.MenuSystem>() == null) gameObject.AddComponent<UI.MenuSystem>();
+            // Dasselbe für den Tag-Nacht-Wechsel aus der Grafik-Phase.
+            if (FindFirstObjectByType<World.DayNightCycle>() == null) gameObject.AddComponent<World.DayNightCycle>();
         }
 
         void Start()
@@ -69,8 +85,8 @@ namespace Deutschland.Core
             InCharacterSelect = true;
             if (player != null) player.InputLocked = true;
 
-            // Ohne Auswahlbildschirm in der Szene direkt mit der ersten Figur starten.
-            if (FindFirstObjectByType<UI.CharacterSelectScreen>() == null)
+            // Ohne Menü und Auswahlbildschirm in der Szene direkt mit der ersten Figur starten.
+            if (FindFirstObjectByType<UI.MenuSystem>() == null && FindFirstObjectByType<UI.CharacterSelectScreen>() == null)
             {
                 var first = Database.World.playableCharacters.Length > 0 ? Database.World.playableCharacters[0] : null;
                 StartNewGame(first);
@@ -84,13 +100,24 @@ namespace Deutschland.Core
                 Quests?.Unbind();
                 Ordnung?.Unbind();
                 Factions?.Unbind();
+                Time.timeScale = 1f;
                 Instance = null;
             }
         }
 
         void Update()
         {
-            if (InCharacterSelect) return;
+            if (InCharacterSelect || Paused) return;
+            PlayTime += Time.unscaledDeltaTime;
+            if (autosaveSeconds > 0f)
+            {
+                _autosaveTimer += Time.deltaTime;
+                if (_autosaveTimer >= autosaveSeconds && CanSaveNow)
+                {
+                    _autosaveTimer = 0f;
+                    SaveGame(SaveSystem.AutoSlot, quiet: true);
+                }
+            }
             Garage?.Tick(Time.deltaTime, Database, Stats);
             Wirtschaft?.Tick(Time.deltaTime);
             if (Ordnung != null)
@@ -124,6 +151,8 @@ namespace Deutschland.Core
             SetFactions();
             Wirtschaft = new Deutschland.Economy.Wirtschaft(Database, Stats, Inventory);
             _metCharacters.Clear();
+            PlayTime = 0f;
+            _autosaveTimer = 0f;
             BeginPlay();
             if (character != null)
                 GameEvents.RaiseToast($"Du spielst {character.name} ({Database.FactionName(character.faction)}).");
@@ -131,6 +160,7 @@ namespace Deutschland.Core
 
         void BeginPlay()
         {
+            SetPaused(false);
             InCharacterSelect = false;
             if (player != null)
             {
@@ -163,10 +193,39 @@ namespace Deutschland.Core
             if (driver != null && driver.IsDriving) driver.Exit(force: true);
         }
 
+        /// <summary>Pausenmenü: Zeit anhalten und Spielfigur sperren.</summary>
+        public void SetPaused(bool paused)
+        {
+            Paused = paused;
+            Time.timeScale = paused ? 0f : 1f;
+            bool dialog = Dialogue.DialogueManager.Instance != null && Dialogue.DialogueManager.Instance.IsOpen;
+            if (player != null && !InCharacterSelect) player.InputLocked = paused || dialog;
+        }
+
+        /// <summary>Laufendes Spiel verlassen und zurück ins Hauptmenü. Nicht gespeicherter Fortschritt geht verloren.</summary>
+        public void ReturnToMainMenu()
+        {
+            if (Dialogue.DialogueManager.Instance != null) Dialogue.DialogueManager.Instance.Abort();
+            ExitVehicleNow();
+            SetPaused(false);
+            InCharacterSelect = true;
+            if (player != null) player.InputLocked = true;
+            if (UI.HUD.Instance != null)
+            {
+                UI.HUD.Instance.HideDialogue();
+                UI.HUD.Instance.SetGameplayVisible(false);
+            }
+        }
+
+        /// <summary>Während eines Dialogs wird nicht gespeichert.</summary>
+        public bool CanSaveNow => Stats != null && !InCharacterSelect && (Dialogue.DialogueManager.Instance == null || !Dialogue.DialogueManager.Instance.IsOpen);
+
         public bool HasMet(string characterId) => _metCharacters.Contains(characterId);
         public void MarkMet(string characterId) => _metCharacters.Add(characterId);
 
-        public void SaveGame()
+        public void SaveGame() => SaveGame(SaveSystem.QuickSlot);
+
+        public void SaveGame(int slot, bool quiet = false)
         {
             if (Stats == null) return;
             if (TrafficManager.Instance != null) TrafficManager.Instance.WriteBackOwned();
@@ -183,15 +242,19 @@ namespace Deutschland.Core
                 metCharacters = new List<string>(_metCharacters),
                 garage = Garage,
                 fahrer = Ordnung != null ? Ordnung.Record : null,
-                wirtschaft = Wirtschaft != null ? Wirtschaft.State : null
+                wirtschaft = Wirtschaft != null ? Wirtschaft.State : null,
+                figur = PlayerCharacter != null ? PlayerCharacter.name : Stats.playerCharacterId,
+                spielzeit = PlayTime
             };
-            SaveSystem.Write(data);
-            GameEvents.RaiseToast("Spielstand gespeichert.");
+            SaveSystem.Write(data, slot);
+            if (!quiet) GameEvents.RaiseToast($"Gespeichert: {SaveSystem.SlotName(slot)}.");
         }
 
-        public bool LoadGame()
+        public bool LoadGame() => LoadGame(SaveSystem.QuickSlot);
+
+        public bool LoadGame(int slot)
         {
-            var data = SaveSystem.Read();
+            var data = SaveSystem.Read(slot);
             if (data == null || data.stats == null)
             {
                 GameEvents.RaiseToast("Kein Spielstand gefunden.");
@@ -218,6 +281,8 @@ namespace Deutschland.Core
             PlayerCharacter = Database.GetPlayable(Stats.playerCharacterId);
             _metCharacters.Clear();
             foreach (var id in data.metCharacters) _metCharacters.Add(id);
+            PlayTime = data.spielzeit;
+            _autosaveTimer = 0f;
             if (player != null) player.Teleport(data.playerPosition);
 
             BeginPlay();

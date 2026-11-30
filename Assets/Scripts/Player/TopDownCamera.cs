@@ -16,7 +16,7 @@ namespace Deutschland.Player
         void LateUpdate()
         {
             if (target == null) return;
-            Vector3 desired = target.position + offset * zoom;
+            Vector3 desired = target.position + offset * (zoom * Core.GameSettings.CameraDistance01);
             transform.position = Vector3.SmoothDamp(transform.position, desired, ref _velocity, smoothTime);
             transform.LookAt(target.position + Vector3.up);
         }

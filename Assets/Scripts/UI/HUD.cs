@@ -19,9 +19,11 @@ namespace Deutschland.UI
         RectTransform _statsPanel, _questPanel, _dialoguePanel, _promptPanel, _toastPanel, _vehiclePanel;
         Text _statsText, _questText, _promptText, _toastText, _controlsText, _vehicleText;
 
-        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · P Bußgelder zahlen · F5 speichern · F9 laden";
-        const string DriveControls = "W Gas · S Bremse/rückwärts · A/D lenken · Leertaste Handbremse · E aussteigen · T tanken · R Pannenhilfe · F5 speichern";
+        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · P Bußgelder zahlen · F5 speichern · F9 laden · Esc Menü";
+        const string DriveControls = "W Gas · S Bremse/rückwärts · A/D lenken · Leertaste Handbremse · E aussteigen · T tanken · R Pannenhilfe · F5 speichern · Esc Menü";
         Text _dialogueSpeaker, _dialogueBody, _dialogueFooter;
+
+        bool _gameplayVisible;
 
         readonly Queue<string> _toasts = new Queue<string>();
         float _toastUntil;
@@ -40,6 +42,12 @@ namespace Deutschland.UI
             GameEvents.StatsChanged += Refresh;
             GameEvents.QuestsChanged += Refresh;
             GameEvents.Toast += EnqueueToast;
+            GameSettings.Changed += OnSettingsChanged;
+        }
+
+        void OnSettingsChanged()
+        {
+            if (_controlsText != null) _controlsText.gameObject.SetActive(_gameplayVisible && GameSettings.ShowControlHints);
         }
 
         void OnDisable()
@@ -47,6 +55,7 @@ namespace Deutschland.UI
             GameEvents.StatsChanged -= Refresh;
             GameEvents.QuestsChanged -= Refresh;
             GameEvents.Toast -= EnqueueToast;
+            GameSettings.Changed -= OnSettingsChanged;
         }
 
         void Build()
@@ -100,7 +109,8 @@ namespace Deutschland.UI
         {
             _statsPanel.gameObject.SetActive(visible);
             _questPanel.gameObject.SetActive(visible);
-            _controlsText.gameObject.SetActive(visible);
+            _gameplayVisible = visible;
+            _controlsText.gameObject.SetActive(visible && GameSettings.ShowControlHints);
             if (!visible) _vehiclePanel.gameObject.SetActive(false);
             if (visible) Refresh();
         }
@@ -130,6 +140,13 @@ namespace Deutschland.UI
             _toasts.Enqueue(message);
         }
 
+        /// <summary>Uhrzeit aus dem Tag-Nacht-Wechsel, falls vorhanden.</summary>
+        static string Uhrzeit()
+        {
+            var dn = World.DayNightCycle.Instance;
+            return dn != null ? $"   <size=20><color=#{UIFactory.Hex(new Color(0.75f, 0.78f, 0.82f))}>{dn.ClockText}</color></size>" : "";
+        }
+
         public void Refresh()
         {
             var gm = GameManager.Instance;
@@ -140,7 +157,7 @@ namespace Deutschland.UI
 
             var sb = new StringBuilder();
             if (gm.PlayerCharacter != null)
-                sb.AppendLine($"<b>{gm.PlayerCharacter.name}</b>  <color=#{gold}>{gm.Database.FactionName(gm.PlayerCharacter.faction)}</color>");
+                sb.AppendLine($"<b>{gm.PlayerCharacter.name}</b>  <color=#{gold}>{gm.Database.FactionName(gm.PlayerCharacter.faction)}</color>" + Uhrzeit());
             sb.AppendLine($"Kontostand: <b>{s.kontostand:N0} €</b>");
             var amt = gm.Ordnung;
             string rang = gm.Database.Ordnung.Rang(s.almanLevel);
@@ -173,9 +190,9 @@ namespace Deutschland.UI
                 {
                     qb.AppendLine(obj.count > 1 ? $"  › {obj.description} ({state.progress}/{obj.count})" : $"  › {obj.description}");
                     // Phase 5: Richtung zum Ziel, die Stadt ist groß.
-                    var from = World.WorldStreamer.FocusPosition();
-                    if (World.QuestLocator.TryFind(obj, from, out var target))
-                        qb.AppendLine($"    <color=#9AA4AE>{World.QuestLocator.Describe(from, target)}</color>");
+                    var fokus = World.WorldStreamer.FocusPosition();
+                    if (World.QuestLocator.TryFind(obj, fokus, out var target))
+                        qb.AppendLine($"    <color=#9AA4AE>{World.QuestLocator.Describe(fokus, target)}</color>");
                 }
             }
             if (count == 0) qb.AppendLine("Keine aktive Quest. Sprich mit Leuten.");

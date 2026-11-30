@@ -20,6 +20,8 @@ namespace Deutschland.Data
         public MapDatabase Map { get; private set; } = new MapDatabase();
         public ContentDatabase Content { get; private set; } = new ContentDatabase();
         public WirtschaftDatabase Wirtschaft { get; private set; } = new WirtschaftDatabase();
+        /// <summary>Tageszeit, Licht, Deko und Ersatzmodelle (optional, grafik.json).</summary>
+        public GrafikDatabase Grafik { get; private set; } = new GrafikDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -43,6 +45,7 @@ namespace Deutschland.Data
             db.Map = Load<MapDatabase>("map.json") ?? new MapDatabase();
             db.Content = Load<ContentDatabase>("content.json") ?? new ContentDatabase();
             db.Wirtschaft = Load<WirtschaftDatabase>("wirtschaft.json") ?? new WirtschaftDatabase();
+            db.Grafik = Load<GrafikDatabase>("grafik.json", optional: true) ?? new GrafikDatabase();
             db.BuildIndex();
             return db;
         }
@@ -63,12 +66,12 @@ namespace Deutschland.Data
             return db;
         }
 
-        static T Load<T>(string fileName) where T : class
+        static T Load<T>(string fileName, bool optional = false) where T : class
         {
             string path = Path.Combine(DataFolder, fileName);
             if (!File.Exists(path))
             {
-                Debug.LogError($"[GameDatabase] Datei fehlt: {path}");
+                if (!optional) Debug.LogError($"[GameDatabase] Datei fehlt: {path}");
                 return null;
             }
             return JsonUtility.FromJson<T>(File.ReadAllText(path));

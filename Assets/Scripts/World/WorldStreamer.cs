@@ -31,6 +31,10 @@ namespace Deutschland.World
             public GameObject details;
             public readonly List<Collider> colliders = new List<Collider>();
             public bool sceneLoaded;
+            /// <summary>Erzeugter Inhalt, damit Details beim Hochstufen nicht neu gewürfelt werden müssen.</summary>
+            public TileGenerator.TileContent content;
+            /// <summary>Zusammengefasste Detail-Meshes, werden beim Herabstufen zerstört.</summary>
+            public readonly List<Mesh> detailMeshes = new List<Mesh>();
         }
 
         MapDatabase _map;
@@ -73,7 +77,8 @@ namespace Deutschland.World
                 enabled = false;
                 return;
             }
-            _generator = new TileGenerator(_map, gm.Database.Traffic, gm.Database.Content, BesitzFlaechen(gm.Database.Wirtschaft));
+            _generator = new TileGenerator(_map, gm.Database.Traffic, gm.Database.Content, BesitzFlaechen(gm.Database.Wirtschaft), gm.Database.Grafik);
+            AssetPacks.Init(gm.Database.Grafik);
             _root = new GameObject("Stadt (gestreamt)").transform;
 
             // Sehr große Wahrzeichen (Gleise, Rheinpromenade, Hafenbecken) stehen immer,
@@ -206,48 +211,15 @@ namespace Deutschland.World
             tile.root.transform.SetParent(_root, false);
             var content = _generator.Generate(coord);
 
-            // Häuser pro Farbe zu einem Mesh zusammenfassen: wenige Draw Calls, auch bei hunderten Häusern.
-            var groups = new Dictionary<Color, List<CombineInstance>>();
-            var cube = WorldMaterials.CubeMesh;
-            var colliderRoot = new GameObject("Hauswände").transform;
-            colliderRoot.SetParent(tile.root.transform, false);
-            foreach (var b in content.buildings)
-            {
-                var color = StyleColor(b.styleId, b.colorIndex);
-                if (!groups.TryGetValue(color, out var list)) groups[color] = list = new List<CombineInstance>();
-                var c = b.center + Vector3.up * (b.size.y * 0.5f);
-                list.Add(new CombineInstance { mesh = cube, transform = Matrix4x4.TRS(c, Quaternion.identity, b.size) });
-
-                // Collider gibt es nur in voll geladenen Kacheln.
-                var col = colliderRoot.gameObject.AddComponent<BoxCollider>();
-                col.center = c;
-                col.size = b.size;
-                col.enabled = false;
-                tile.colliders.Add(col);
-            }
-            foreach (var f in content.fields)
-            {
-                var color = StyleColor(f.styleId, f.colorIndex);
-                if (!groups.TryGetValue(color, out var list)) groups[color] = list = new List<CombineInstance>();
-                list.Add(new CombineInstance { mesh = cube, transform = Matrix4x4.TRS(f.position + Vector3.up * 0.005f, Quaternion.identity, new Vector3(f.size.x, 0.004f, f.size.z)) });
-            }
-            foreach (var kv in groups)
-            {
-                var go = new GameObject("Häuser " + ColorUtility.ToHtmlStringRGB(kv.Key));
-                go.transform.SetParent(tile.root.transform, false);
-                var mesh = new Mesh { name = go.name };
-                if (kv.Value.Count * 24 > 65000) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
-                mesh.CombineMeshes(kv.Value.ToArray(), true, true);
-                go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                go.AddComponent<MeshRenderer>().sharedMaterial = WorldMaterials.Get(kv.Key);
-            }
+            // Häuser mit Fassaden und Dächern, pro Material zu einem Mesh zusammengefasst: wenige Draw Calls, auch bei hunderten Häusern.
+            CityMesher.Buildings(content, _map, StyleColor, tile.root.transform, tile.colliders);
 
             // Wahrzeichen dieser Kachel. Ihre Collider sind ebenfalls nur voll geladen aktiv.
             if (_landmarksByTile.TryGetValue(coord, out var landmarks))
                 foreach (var l in landmarks) BuildLandmark(l, tile.root.transform, tile);
 
             // Details (Bäume, Container) werden beim Hochstufen erzeugt und hier zwischengespeichert.
-            tile.root.AddComponent<TileContentHolder>().content = content;
+            tile.content = content;
             return tile;
         }
 
@@ -256,25 +228,7 @@ namespace Deutschland.World
             foreach (var c in tile.colliders) if (c != null) c.enabled = true;
             foreach (var a in tile.root.GetComponentsInChildren<AreaTrigger>(true)) a.gameObject.SetActive(true);
 
-            var content = tile.root.GetComponent<TileContentHolder>().content;
-            tile.details = new GameObject("Details");
-            tile.details.transform.SetParent(tile.root.transform, false);
-            foreach (var p in content.details)
-            {
-                if (p.kind == "baum")
-                {
-                    var stamm = VehicleFactory.Prop(tile.details.transform, "Baumstamm", PrimitiveType.Cylinder, p.position + Vector3.up * (p.size.y * 0.25f), new Vector3(0.4f, p.size.y * 0.25f, 0.4f), Color.white, keepCollider: true);
-                    stamm.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(new Color(0.36f, 0.25f, 0.16f));
-                    var krone = VehicleFactory.Prop(tile.details.transform, "Baumkrone", PrimitiveType.Sphere, p.position + Vector3.up * (p.size.y * 0.7f), new Vector3(p.size.x, p.size.y * 0.6f, p.size.z), Color.white);
-                    krone.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(new Color(0.24f, 0.45f, 0.2f));
-                }
-                else if (p.kind == "container")
-                {
-                    var box = VehicleFactory.Prop(tile.details.transform, "Container", PrimitiveType.Cube, p.position + Vector3.up * (p.size.y * 0.5f), p.size, Color.white, keepCollider: true);
-                    box.transform.rotation = Quaternion.Euler(0f, p.rotY, 0f);
-                    box.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(StyleColor(p.styleId, p.colorIndex));
-                }
-            }
+            tile.details = CityMesher.Details(tile.content.details, StyleColor, tile.root.transform, tile.detailMeshes);
 
             string sceneName = $"Kachel_{tile.coord.x}_{tile.coord.y}";
             if (!tile.sceneLoaded && Application.CanStreamedLevelBeLoaded(sceneName))
@@ -289,17 +243,25 @@ namespace Deutschland.World
         {
             foreach (var c in tile.colliders) if (c != null) c.enabled = false;
             foreach (var a in tile.root.GetComponentsInChildren<AreaTrigger>(true)) a.gameObject.SetActive(false);
-            if (tile.details != null) Destroy(tile.details);
-            tile.details = null;
+            DestroyDetails(tile);
             UnloadScene(tile);
             tile.state = TileState.Lod;
+        }
+
+        static void DestroyDetails(Tile tile)
+        {
+            if (tile.details != null) Destroy(tile.details);
+            tile.details = null;
+            foreach (var m in tile.detailMeshes) if (m != null) Destroy(m);
+            tile.detailMeshes.Clear();
         }
 
         void Unload(Tile tile)
         {
             UnloadScene(tile);
+            DestroyDetails(tile);
             foreach (var mf in tile.root.GetComponentsInChildren<MeshFilter>(true))
-                if (mf.sharedMesh != null && mf.sharedMesh.name.StartsWith("Häuser")) Destroy(mf.sharedMesh);
+                if (mf.sharedMesh != null && mf.sharedMesh.name.StartsWith(CityMesher.BuildingMeshPrefix)) Destroy(mf.sharedMesh);
             Destroy(tile.root);
             _tiles.Remove(tile.coord);
         }
@@ -383,57 +345,6 @@ namespace Deutschland.World
             var style = _map.Style(styleId);
             if (style == null || style.colors.Length == 0) return Color.gray;
             return VehicleFactory.ParseColor(style.colors[Mathf.Abs(index) % style.colors.Length], Color.gray);
-        }
-    }
-
-    /// <summary>Hält den erzeugten Inhalt einer Kachel, damit Details beim Hochstufen nicht neu gewürfelt werden müssen.</summary>
-    public class TileContentHolder : MonoBehaviour
-    {
-        public TileGenerator.TileContent content;
-    }
-
-    /// <summary>Gemeinsame Materialien pro Farbe, damit nicht jedes Haus ein eigenes Material bekommt.</summary>
-    public static class WorldMaterials
-    {
-        static readonly Dictionary<Color, Material> _cache = new Dictionary<Color, Material>();
-        static Material _template;
-        static Mesh _cube;
-
-        public static Mesh CubeMesh
-        {
-            get
-            {
-                if (_cube == null)
-                {
-                    var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                    _cube = go.GetComponent<MeshFilter>().sharedMesh;
-                    Object.Destroy(go);
-                }
-                return _cube;
-            }
-        }
-
-        public static Material Get(Color color)
-        {
-            if (_cache.TryGetValue(color, out var m) && m != null) return m;
-            if (_template == null)
-            {
-                // Das Standardmaterial der Grundformen nutzt den Shader der aktiven Render-Pipeline.
-                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                _template = go.GetComponent<Renderer>().sharedMaterial;
-                Object.Destroy(go);
-            }
-            m = new Material(_template) { color = color, name = "Welt " + ColorUtility.ToHtmlStringRGB(color) };
-            _cache[color] = m;
-            return m;
-        }
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics()
-        {
-            _cache.Clear();
-            _template = null;
-            _cube = null;
         }
     }
 }

@@ -148,7 +148,7 @@ namespace Deutschland.Player
             var v = Current;
 
             var gm = GameManager.Instance;
-            bool blocked = gm == null || gm.InCharacterSelect || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput);
+            bool blocked = gm == null || gm.InCharacterSelect || gm.Paused || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput);
             bool forced = Time.time < _forcedStopUntil;
 
             if (blocked || forced)

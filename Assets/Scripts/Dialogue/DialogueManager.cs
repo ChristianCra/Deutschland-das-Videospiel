@@ -85,6 +85,7 @@ namespace Deutschland.Dialogue
         void Update()
         {
             if (!IsOpen || Time.frameCount == _openedFrame) return;
+            if (GameManager.Instance != null && GameManager.Instance.Paused) return;
 
             bool last = _lines.Count == 0;
             if (last && _choices != null && _choices.Count > 0)
@@ -112,6 +113,12 @@ namespace Deutschland.Dialogue
                     Next();
                 }
             }
+        }
+
+        /// <summary>Dialog ohne Auswahl beenden, z. B. beim Wechsel ins Hauptmenü.</summary>
+        public void Abort()
+        {
+            if (IsOpen) Close();
         }
 
         void Close()

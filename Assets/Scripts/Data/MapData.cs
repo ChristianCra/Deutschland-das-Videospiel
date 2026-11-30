@@ -135,6 +135,18 @@ namespace Deutschland.Data
         public string[] colors = new string[0];
         /// <summary>Deko auf leeren Parzellen: "baum", "container", "feld" oder leer.</summary>
         public string props = "";
+        /// <summary>
+        /// Fassade (Grafik): "altbau", "buero", "platte", "amt", "lager", "bauernhaus" oder leer (schlicht).
+        /// Bestimmt Fensterraster und Nachtbeleuchtung.
+        /// </summary>
+        public string fassade = "";
+        /// <summary>Dachform: "flach" oder "sattel". Satteldächer nur bis zu dachMaxHoehe Metern Gebäudehöhe.</summary>
+        public string dach = "flach";
+        public float dachMaxHoehe = 18f;
+        /// <summary>Dachfarben (Hex). Leer: dunkles Grau.</summary>
+        public string[] dachFarben = new string[0];
+        /// <summary>Anteil Nadelbäume bei Baum-Deko (0–1).</summary>
+        public float nadelbaeume = 0.2f;
 
         public bool HasBuildings => maxSize > 0f && maxHeight > 0f;
     }

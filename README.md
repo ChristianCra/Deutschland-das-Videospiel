@@ -22,7 +22,8 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | E | Sprechen, untersuchen, Dialog weiter |
 | 1, 2, … | Antwort im Dialog wählen |
 | P | Offene Bußgelder bezahlen |
-| F5 / F9 | Speichern / Laden |
+| F5 / F9 | Schnellspeichern / Schnellladen |
+| Esc | Pausenmenü, im Menü zurück |
 | E (am eigenen Auto) | Einsteigen, im Stand aussteigen |
 | W / S | Gas / Bremse, im Stand rückwärts |
 | A / D | Lenken |
@@ -32,7 +33,8 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | M | Stadtkarte |
 | F | Fraktionsübersicht |
 | B | Besitzübersicht (Immobilien, Unternehmen, Monatsabrechnung) |
-| Charakterauswahl | ← → blättern, 1–8 direkt wählen, Enter bestätigen |
+| Charakterauswahl | Maus oder Pfeile blättern, 1–8 direkt wählen, Enter bestätigen, Esc zurück |
+| Menüs | Maus, Pfeile/WASD und Enter, Gamepad Steuerkreuz/A/B |
 
 ## Was in Phase 1 drin ist
 
@@ -114,6 +116,28 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **Besitzübersicht** auf B mit Vermögen, geschätztem Monatsgewinn und der letzten Abrechnung.
 - Spielstand Version 4 mit Besitz. Ältere Spielstände starten ohne Besitz.
 
+## Menüs (vor Phase 7)
+
+- **Hauptmenü** beim Start, über der Stadt: Fortsetzen (letzter Spielstand), Neues Spiel, Spiel laden, Optionen, Credits, Beenden.
+- **Charakterauswahl** mit Maus und Tastatur, Porträtfläche in der Figurenfarbe, Zurück ins Hauptmenü.
+- **Pausenmenü** auf Esc: die Zeit steht. Weiterspielen, Speichern, Laden, Optionen, Hauptmenü, Beenden (die letzten beiden fragen nach).
+- **Speicherplätze**: Schnellspeicher (F5/F9, wie bisher `spielstand.json`), drei freie Plätze und ein automatischer Spielstand alle 5 Minuten Spielzeit (`GameManager.autosaveSeconds`). Die Liste zeigt Figur, Kontostand, Spielzeit und Datum.
+- **Optionen** (in den PlayerPrefs, unabhängig vom Spielstand): Lautstärken, Qualitätsstufe, Vollbild, Auflösung, VSync, Bildratenbegrenzung, Sichtweite, Schatten, Nachbearbeitung, Kameraabstand, Tastenhinweise im HUD, Tastenbelegung zum Nachlesen.
+- **Credits** laufen durch und kommen aus `StreamingAssets/Data/credits.txt` (`#` und `##` sind Überschriften).
+- Alte Szenen bekommen Menü und EventSystem beim Start automatisch. Neu bauen schadet trotzdem nicht.
+
+## Grafik (vor Phase 7)
+
+Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Update einmal **Deutschland → Prototyp-Szene bauen**, damit Gehwege, Wasser, Nachbearbeitung und die Material-Vorlagen in der Szene landen. Mehr in [Docs/Grafik.md](Docs/Grafik.md).
+
+- **Häuser mit Fassaden**: Fensterraster je Bezirk (Altbau, Büro-Glas, Platte, Amt, Lagerhalle, Bauernhaus), halb heruntergelassene Rollläden, Flachdächer mit Brüstung und Aufbauten, Satteldächer mit Schornstein in Altstadt und Dörfern. Steuerbar über `fassade`, `dach`, `dachFarben` in `map.json → styles`.
+- **Straßenraum**: Gehwege innerorts, Straßenlaternen, Bänke und Mülleimer, Leitpfosten an Landstraße und Autobahn.
+- **Bäume**: Laub- und Nadelbäume aus Low-Poly-Formen, Anteil Nadelbäume je Stil.
+- **Rhein** glänzt und fließt nach Norden.
+- **Tag und Nacht**: Ein Spieltag dauert 24 Minuten. Sonne, Mond, Himmel, Umgebungslicht und Nebel aus `grafik.json`. Nachts leuchten Fenster, Laternen, Scheinwerfer und Rücklichter. Uhrzeit im HUD.
+- **Nachbearbeitung**: Bloom, Farbkorrektur, Vignette (eingebaute Render-Pipeline), in den Optionen abschaltbar.
+- **Asset-Pakete (CC0)**: Modelle nach `Assets/Resources/Modelle/` legen und in `grafik.json → modelle` eintragen, dann ersetzen sie Bäume, Laternen, Bänke, Mülleimer, Leitpfosten, Container oder Fahrzeuge. Menü **Deutschland → Modelle aus Asset-Paketen prüfen** zeigt, was gefunden wird. Aktive Pakete erscheinen in den Credits.
+
 ## Projektstruktur
 
 ```
@@ -132,9 +156,11 @@ Assets/
     Dialogue/   DialogueManager
     Npcs/       NPC
     Player/     PlayerController, PlayerInteractor, PlayerDriver, TopDownCamera
-    World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker, ContentSpawner, CasinoWheel, QuestLocator
+    World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker, ContentSpawner, CasinoWheel, QuestLocator,
+                CityMesher, LowPoly, FacadeTextures, WorldMaterials, DayNightCycle, PostEffects, WaterSurface, AssetPacks (Grafik)
     Save/       SaveSystem
-    UI/         HUD, CharacterSelectScreen, MapScreen, FactionScreen, BesitzScreen, UIFactory
+    UI/         HUD, CharacterSelectScreen, MapScreen, FactionScreen, BesitzScreen, UIFactory, MenuSystem, MenuKit
+  Resources/Grafik/                 PostFX.shader, Material-Vorlagen (vom Szenen-Builder)
   StreamingAssets/Data/
     characters.json   Figuren (Questgeber, Meme-NPCs, Politik-Satire, historische Figuren)
     quests.json       34 Quests (31 aus Missions.md, 3 vom Knaller)
@@ -165,7 +191,9 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 
 - Benutzte Welt-Objekte (geöffneter Container, erfasste Falschparker) werden nicht im Spielstand gespeichert. Nach dem Laden sind sie wieder benutzbar, zählen aber nur, wenn die passende Quest aktiv ist.
 - `GameDatabase` liest Dateien mit `File.ReadAllText`. Für Android/WebGL muss das auf `UnityWebRequest` umgestellt werden.
-- Graybox-Grafik aus Würfeln und Kapseln.
+- Figuren sind noch Kapseln, Wahrzeichen und kaufbare Gebäude noch einfache Quader.
+- Musik und Soundeffekte fehlen noch, die Lautstärkeregler für Musik und Effekte sind schon da.
+- Tasten lassen sich noch nicht neu belegen.
 - Die KI überholt nicht und wendet in Sackgassen auf der Stelle. Hängt ein KI-Auto 40 Sekunden fest, wird es woanders neu eingesetzt.
 - Wer nach einem Unfall schuld ist, entscheidet grob die Geschwindigkeit.
 - Probezeit für Fahranfänger und Bewährungsauflagen gibt es noch nicht.
