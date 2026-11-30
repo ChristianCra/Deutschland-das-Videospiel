@@ -16,8 +16,11 @@ namespace Deutschland.UI
 
         public Canvas Canvas { get; private set; }
 
-        RectTransform _statsPanel, _questPanel, _dialoguePanel, _promptPanel, _toastPanel;
-        Text _statsText, _questText, _promptText, _toastText, _controlsText;
+        RectTransform _statsPanel, _questPanel, _dialoguePanel, _promptPanel, _toastPanel, _vehiclePanel;
+        Text _statsText, _questText, _promptText, _toastText, _controlsText, _vehicleText;
+
+        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · P Bußgelder zahlen · F5 speichern · F9 laden";
+        const string DriveControls = "W Gas · S Bremse/rückwärts · A/D lenken · Leertaste Handbremse · E aussteigen · T tanken · R Pannenhilfe · F5 speichern";
         Text _dialogueSpeaker, _dialogueBody, _dialogueFooter;
 
         readonly Queue<string> _toasts = new Queue<string>();
@@ -79,7 +82,11 @@ namespace Deutschland.UI
             crt.anchoredPosition = new Vector2(12, 8);
             crt.sizeDelta = new Vector2(1100, 44);
             _controlsText = UIFactory.Label(controls.transform, "ControlsText", 20, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.7f), 4);
-            _controlsText.text = "WASD bewegen · Shift rennen · E interagieren · P Bußgelder zahlen · F5 speichern · F9 laden";
+            _controlsText.text = WalkControls;
+
+            _vehiclePanel = UIFactory.Panel(root, "Fahrzeug", new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 60), new Vector2(420, 190), UIFactory.PanelColor);
+            _vehicleText = UIFactory.Label(_vehiclePanel, "FahrzeugText", 24, TextAnchor.UpperLeft, Color.white, 16);
+            _vehiclePanel.gameObject.SetActive(false);
 
             _dialoguePanel.gameObject.SetActive(false);
             _promptPanel.gameObject.SetActive(false);
@@ -93,6 +100,7 @@ namespace Deutschland.UI
             _statsPanel.gameObject.SetActive(visible);
             _questPanel.gameObject.SetActive(visible);
             _controlsText.gameObject.SetActive(visible);
+            if (!visible) _vehiclePanel.gameObject.SetActive(false);
             if (visible) Refresh();
         }
 
@@ -167,5 +175,17 @@ namespace Deutschland.UI
         }
 
         public void HideDialogue() => _dialoguePanel.gameObject.SetActive(false);
+
+        /// <summary>Tacho-Anzeige unten rechts. null blendet sie aus und stellt die Lauf-Steuerung wieder her.</summary>
+        public void SetVehicleInfo(string text)
+        {
+            bool show = !string.IsNullOrEmpty(text);
+            if (_vehiclePanel.gameObject.activeSelf != show)
+            {
+                _vehiclePanel.gameObject.SetActive(show);
+                _controlsText.text = show ? DriveControls : WalkControls;
+            }
+            if (show) _vehicleText.text = text;
+        }
     }
 }

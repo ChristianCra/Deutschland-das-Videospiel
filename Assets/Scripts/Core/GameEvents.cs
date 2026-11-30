@@ -17,6 +17,8 @@ namespace Deutschland.Core
         public static event Action<string> Toast;
         public static event Action StatsChanged;
         public static event Action QuestsChanged;
+        /// <summary>Verkehrsverstoß des Spielers (ID, Bußgeld in €). Phase 3 hängt hier Flensburg-Punkte an.</summary>
+        public static event Action<string, int> TrafficViolation;
 
         public static void RaiseAreaEntered(string areaId) => AreaEntered?.Invoke(areaId);
         public static void RaiseInteracted(string eventId) => Interacted?.Invoke(eventId);
@@ -26,6 +28,7 @@ namespace Deutschland.Core
         public static void RaiseToast(string message) => Toast?.Invoke(message);
         public static void RaiseStatsChanged() => StatsChanged?.Invoke();
         public static void RaiseQuestsChanged() => QuestsChanged?.Invoke();
+        public static void RaiseTrafficViolation(string violationId, int euro) => TrafficViolation?.Invoke(violationId, euro);
 
         // Statische Events überleben sonst einen Play-Mode-Start ohne Domain Reload.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -39,6 +42,7 @@ namespace Deutschland.Core
             Toast = null;
             StatsChanged = null;
             QuestsChanged = null;
+            TrafficViolation = null;
         }
     }
 }

@@ -73,11 +73,11 @@
     { "id": "autohof", "name": "Autohof Zur Ewigen Baustelle", "x": 120, "z": 4, "rotY": 0, "priceOffset": 0.20, "slogan": "Autobahnzuschlag. Dafür gibt es die Toilette für nur 1 €." }
   ],
   "parkedVehicles": [
-    { "id": "verkauf_limousine", "vehicleId": "limousine", "x": 38, "z": 16, "rotY": 180, "mode": "for_sale" },
-    { "id": "verkauf_lieferwagen", "vehicleId": "lieferwagen", "x": 45, "z": 16, "rotY": 180, "mode": "for_sale" },
-    { "id": "verkauf_suv", "vehicleId": "suv", "x": 52, "z": 16, "rotY": 180, "mode": "for_sale" },
-    { "id": "verkauf_kleinwagen", "vehicleId": "kleinwagen", "x": 59, "z": 16, "rotY": 180, "mode": "for_sale" },
-    { "id": "verkauf_lkw", "vehicleId": "lkw", "x": 66, "z": 14, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_limousine", "vehicleId": "limousine", "x": 38, "z": 20, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_lieferwagen", "vehicleId": "lieferwagen", "x": 45, "z": 20, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_suv", "vehicleId": "suv", "x": 52, "z": 20, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_kleinwagen", "vehicleId": "kleinwagen", "x": 59, "z": 20, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_lkw", "vehicleId": "lkw", "x": 67, "z": 20, "rotY": 180, "mode": "for_sale" },
     { "id": "streife_hafen", "vehicleId": "polizei", "x": 30, "z": 12, "rotY": 0, "mode": "locked" },
     { "id": "taxi_stand", "vehicleId": "taxi", "x": 12, "z": -2, "rotY": 90, "mode": "locked" }
   ],

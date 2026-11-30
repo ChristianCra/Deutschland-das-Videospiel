@@ -4,6 +4,8 @@ using Deutschland.Player;
 using Deutschland.Quests;
 using Deutschland.Save;
 using Deutschland.Stats;
+using Deutschland.Traffic;
+using Deutschland.Vehicles;
 using UnityEngine;
 
 namespace Deutschland.Core
@@ -28,6 +30,8 @@ namespace Deutschland.Core
         public PlayerStats Stats { get; private set; }
         public Inventory Inventory { get; private set; }
         public QuestManager Quests { get; private set; }
+        /// <summary>Eigene Fahrzeuge, Versicherung und Wartung (Phase 2).</summary>
+        public Garage Garage { get; private set; }
         public PlayableCharacterData PlayerCharacter { get; private set; }
 
         /// <summary>True, solange die Charakterauswahl offen ist.</summary>
@@ -78,6 +82,7 @@ namespace Deutschland.Core
         void Update()
         {
             if (InCharacterSelect) return;
+            Garage?.Tick(Time.deltaTime, Database, Stats);
             if (InputReader.SavePressed) SaveGame();
             if (InputReader.LoadPressed) LoadGame();
             if (InputReader.PayFinesPressed)
@@ -91,9 +96,11 @@ namespace Deutschland.Core
         public void StartNewGame(PlayableCharacterData character)
         {
             PlayerCharacter = character;
+            ExitVehicleNow();
             Quests?.Unbind();
             Stats = PlayerStats.CreateNew(Database.World, character);
             Inventory = new Inventory();
+            Garage = Garage.CreateNew(Database);
             Quests = new QuestManager(Database, Stats, Inventory) { PrototypeOnly = prototypeQuestsOnly };
             Quests.Bind();
             _metCharacters.Clear();
@@ -116,19 +123,31 @@ namespace Deutschland.Core
             GameEvents.RaiseQuestsChanged();
         }
 
+        static void ExitVehicleNow()
+        {
+            var driver = PlayerDriver.Instance;
+            if (driver != null && driver.IsDriving) driver.Exit(force: true);
+        }
+
         public bool HasMet(string characterId) => _metCharacters.Contains(characterId);
         public void MarkMet(string characterId) => _metCharacters.Add(characterId);
 
         public void SaveGame()
         {
             if (Stats == null) return;
+            if (TrafficManager.Instance != null) TrafficManager.Instance.WriteBackOwned();
+            var driver = PlayerDriver.Instance;
+            Vector3 position = player != null ? player.transform.position : Vector3.zero;
+            // Im Auto gespeichert: nach dem Laden steht man neben dem Auto.
+            if (driver != null && driver.IsDriving) position = driver.ExitPosition();
             var data = new SaveData
             {
                 stats = Stats,
                 inventory = Inventory,
                 quests = Quests.ExportStates(),
-                playerPosition = player != null ? player.transform.position : Vector3.zero,
-                metCharacters = new List<string>(_metCharacters)
+                playerPosition = position,
+                metCharacters = new List<string>(_metCharacters),
+                garage = Garage
             };
             SaveSystem.Write(data);
             GameEvents.RaiseToast("Spielstand gespeichert.");
@@ -143,9 +162,12 @@ namespace Deutschland.Core
                 return false;
             }
 
+            ExitVehicleNow();
             Quests?.Unbind();
             Stats = data.stats;
             Inventory = data.inventory ?? new Inventory();
+            // Spielstände aus Phase 1 haben noch keine Garage.
+            Garage = data.version >= 2 && data.garage != null ? data.garage : Garage.CreateNew(Database);
             Quests = new QuestManager(Database, Stats, Inventory, data.quests) { PrototypeOnly = prototypeQuestsOnly };
             Quests.Bind();
             PlayerCharacter = Database.GetPlayable(Stats.playerCharacterId);

@@ -24,7 +24,7 @@ namespace Deutschland.Traffic
         bool _playerInside;
         float _lastFine = -99f;
 
-        readonly System.Collections.Generic.List<(Renderer lamp, bool xAxis)> _lamps = new System.Collections.Generic.List<(Renderer, bool)>();
+        readonly System.Collections.Generic.List<(Renderer lamp, bool xAxis)> _lamps = new System.Collections.Generic.List<(Renderer lamp, bool xAxis)>();
 
         static readonly Color Green = new Color(0.1f, 0.85f, 0.2f);
         static readonly Color Yellow = new Color(1f, 0.75f, 0.1f);
