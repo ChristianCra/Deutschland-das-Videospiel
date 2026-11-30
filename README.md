@@ -19,6 +19,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | --- | --- |
 | WASD / Pfeile | Laufen |
 | Shift | Rennen |
+| V | Zug von der Vape: 20 s schneller laufen, danach 30 s Pause (nur mit Vape im Inventar) |
 | E | Sprechen, untersuchen, Dialog weiter |
 | 1, 2, … | Antwort im Dialog wählen |
 | P | Offene Bußgelder bezahlen |
@@ -137,6 +138,13 @@ Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Upd
 - **Tag und Nacht**: Ein Spieltag dauert 24 Minuten. Sonne, Mond, Himmel, Umgebungslicht und Nebel aus `grafik.json`. Nachts leuchten Fenster, Laternen, Scheinwerfer und Rücklichter. Uhrzeit im HUD.
 - **Nachbearbeitung**: Bloom, Farbkorrektur, Vignette (eingebaute Render-Pipeline), in den Optionen abschaltbar.
 - **Asset-Pakete (CC0)**: Modelle nach `Assets/Resources/Modelle/` legen und in `grafik.json → modelle` eintragen, dann ersetzen sie Bäume, Laternen, Bänke, Mülleimer, Leitpfosten, Container oder Fahrzeuge. Menü **Deutschland → Modelle aus Asset-Paketen prüfen** zeigt, was gefunden wird. Aktive Pakete erscheinen in den Credits.
+
+## Mr. Geils Fjord Mastang und die Vape
+
+- **Story-Mission „Geklaut, aber geil“** bei Mr. Geil im Tech-Viertel (jetzt seine erste Quest): Sein Fjord Mastang (blau, weiße Rennstreifen) wurde geklaut. Im Hafen suchen, mit E sicherstellen, beim TÖV reparieren lassen, an der Tankstelle volltanken und zurück zu Mr. Geil. Bis zur Rückgabe steht das Auto als Leihgabe in deiner Garage, ohne Versicherung und Wartung. Danach parkt es vor dem Tech-Bunker.
+- Quest-Autos stehen in `traffic.json → parkedVehicles` mit `"mode": "quest"`. Sie melden `gefunden:<id>`, `repariert:<id>` (Plakette beim TÖV) und `vollgetankt:<id>`, die man in `quests.json` als `interact`-Ziele nutzt. Details in [Docs/Datenformat.md](Docs/Datenformat.md).
+- **Vape**: Gratisprobe am Vape-Automaten neben der Tankstelle am Rhein. Taste V gibt einen Zug: 20 Sekunden schneller laufen (Buff `vape_zug` in `world.json`), eine Dampfwolke und einen Spruch. Danach 30 Sekunden Pause.
+- Der Name ist erfunden, damit keine fremde Marke im Spiel steckt.
 
 ## Projektstruktur
 

@@ -75,11 +75,21 @@ Alle Positionen sind Weltkoordinaten in Metern (`x`, `z`), unabhängig von einer
 | `constructionSites` | Baustelle auf `edgeId`. `mode`: `closed` (gesperrt) oder `narrowed` (Tempolimit `speedLimit`) |
 | `fuelPrices`, `fuelFluctuation` | Grundpreis pro Kraftstoff, Schwankung (`amplitude` in €, `periodSeconds`) |
 | `gasStations` | Tankstellen mit `priceOffset` (Autohof teurer) und `slogan` |
-| `parkedVehicles` | Geparkte Autos: `mode` `for_sale` (kaufbar) oder `locked` (nur ansehen) |
+| `parkedVehicles` | Geparkte Autos: `mode` `for_sale` (kaufbar), `locked` (nur ansehen) oder `quest` (Quest-Auto, siehe unten) |
 | `aiMix` | Gewichtete Fahrzeugklassen für den KI-Verkehr |
 | `texts` | Meldungen. In `stau` steht `{0}` für den Straßennamen und `{1}` für den Grund |
 
 Neue Straße: Knoten in `nodes` anlegen, Kante in `edges` eintragen, dann **Deutschland → Prototyp-Szene bauen**. Der Asphalt kommt aus dem Graph, Ampeln, Blitzer und Co. baut der `TrafficManager` beim Start.
+
+### Quest-Autos
+
+Ein Eintrag mit `"mode": "quest"` gehört zu einer Quest (`questId`). Vorher steht er abgeschlossen am Fundort (`x`, `z`, `rotY`) mit `startZustand` (0–100) und `startFuel` (Liter). Ist das aktuelle Ziel `gefunden:<id>`, stellt man ihn mit E sicher. Dann kommt er als Leihgabe in die Garage, ohne Versicherung und Wartung. Die Plakette beim TÖV meldet `repariert:<id>`, ein voller Tank an der Tankstelle `vollgetankt:<id>`. Nach der Quest verschwindet die Leihgabe aus der Garage, und das Auto parkt bei `rueckgabeX`, `rueckgabeZ`, `rueckgabeRotY` mit dem Schild `rueckgabeLabel`.
+
+```json
+{ "id": "geil_mastang", "vehicleId": "mastang", "x": 652, "z": 384, "rotY": 75, "mode": "quest",
+  "questId": "geklaut_aber_geil", "startZustand": 25, "startFuel": 3,
+  "rueckgabeX": 316, "rueckgabeZ": 546, "rueckgabeRotY": 0, "rueckgabeLabel": "Mr. Geils Fjord Mastang" }
+```
 
 Bußgelder stehen seit Phase 3 im Bußgeldkatalog in `ordnung.json`.
 

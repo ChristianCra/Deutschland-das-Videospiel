@@ -250,6 +250,15 @@ namespace Deutschland.Data
                     if (!Map.Contains(p.x, p.y)) errors.Add($"Inhalt: Objekt '{o.id}' liegt außerhalb der Karte.");
             }
 
+            // Quest-Fahrzeuge aus traffic.json melden "gefunden:", "repariert:" und "vollgetankt:" plus ihre ID.
+            foreach (var p in Traffic.parkedVehicles)
+            {
+                if (p.mode != "quest") continue;
+                if (string.IsNullOrEmpty(p.questId) || GetQuest(p.questId) == null)
+                    errors.Add($"Geparktes Fahrzeug '{p.id}': Quest '{p.questId}' existiert nicht.");
+                foreach (var prefix in QuestVehicleEvents.Prefixes) events.Add(prefix + p.id);
+            }
+
             foreach (var q in Quests.quests)
             {
                 if (!q.prototype) continue;

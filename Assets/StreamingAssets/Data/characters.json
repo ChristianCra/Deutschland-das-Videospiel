@@ -22,7 +22,7 @@
       "greeting": ["Die Regierung überwacht uns.", "Die Konzerne überwachen uns.", "Sogar mein Kühlschrank überwacht mich."],
       "idleLines": ["Hast du dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch."],
       "abilities": [],
-      "questIds": ["datenleck", "glasfaser_endgegner"]
+      "questIds": ["geklaut_aber_geil", "datenleck", "glasfaser_endgegner"]
     },
     {
       "id": "monti",

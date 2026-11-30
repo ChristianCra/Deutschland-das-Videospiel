@@ -410,6 +410,7 @@ namespace Deutschland.UI
             { "Leertaste", "Dialog weiter, im Auto Handbremse" },
             { "T", "Tanken, beim TÖV Hauptuntersuchung" },
             { "R", "Pannenhilfe bei leerem Tank" },
+            { "V", "Zug von der Vape: kurz schneller laufen" },
             { "P", "Offene Bußgelder bezahlen" },
             { "M", "Stadtkarte" },
             { "F", "Fraktionen" },

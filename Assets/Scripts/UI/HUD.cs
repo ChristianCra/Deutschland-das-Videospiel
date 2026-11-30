@@ -19,7 +19,7 @@ namespace Deutschland.UI
         RectTransform _statsPanel, _questPanel, _dialoguePanel, _promptPanel, _toastPanel, _vehiclePanel;
         Text _statsText, _questText, _promptText, _toastText, _controlsText, _vehicleText;
 
-        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · P Bußgelder zahlen · F5 speichern · F9 laden · Esc Menü";
+        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · V Vape · P Bußgelder zahlen · F5 speichern · F9 laden · Esc Menü";
         const string DriveControls = "W Gas · S Bremse/rückwärts · A/D lenken · Leertaste Handbremse · E aussteigen · T tanken · R Pannenhilfe · F5 speichern · Esc Menü";
         Text _dialogueSpeaker, _dialogueBody, _dialogueFooter;
 

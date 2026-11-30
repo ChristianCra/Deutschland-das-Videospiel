@@ -38,6 +38,22 @@ namespace Deutschland.World
             }
         }
 
+        static Mesh _sphere;
+
+        public static Mesh SphereMesh
+        {
+            get
+            {
+                if (_sphere == null)
+                {
+                    var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    _sphere = go.GetComponent<MeshFilter>().sharedMesh;
+                    Object.Destroy(go);
+                }
+                return _sphere;
+            }
+        }
+
         static Material Template
         {
             get
@@ -152,6 +168,7 @@ namespace Deutschland.World
             _emissive.Clear();
             _template = null;
             _cube = null;
+            _sphere = null;
             _night = 0f;
         }
     }

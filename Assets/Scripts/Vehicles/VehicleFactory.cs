@@ -106,6 +106,15 @@ namespace Deutschland.Vehicles
                         var sign = Part(root, "Taxischild", new Vector3(0, H + 0.12f, -L * 0.05f), new Vector3(0.6f, 0.22f, 0.25f), new Color(1f, 0.85f, 0.1f));
                         sign.name = "TAXI";
                     }
+                    else if (d.id == "mastang")
+                    {
+                        // Zwei weiße Rennstreifen über Haube, Dach und Heck.
+                        foreach (float x in new[] { -0.18f, 0.18f })
+                        {
+                            Part(root, "Rennstreifen", new Vector3(x, 0.25f + chassisH + 0.01f, 0), new Vector3(0.16f, 0.02f, L * 0.98f), Color.white);
+                            Part(root, "Rennstreifen Dach", new Vector3(x, H + 0.01f, -L * 0.05f), new Vector3(0.16f, 0.02f, L * 0.5f), Color.white);
+                        }
+                    }
                     break;
             }
 

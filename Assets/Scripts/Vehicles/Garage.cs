@@ -25,6 +25,8 @@ namespace Deutschland.Vehicles
         public string boughtFromParkedId;
         /// <summary>Spielzeit (Bussgeldstelle.Jetzt), bis zu der die TÖV-Plakette gilt (Phase 3).</summary>
         public float toevBis;
+        /// <summary>Geliehen (Quest-Auto): keine Versicherung, keine Wartung, verschwindet nach der Quest.</summary>
+        public bool leihgabe;
     }
 
     /// <summary>
@@ -67,12 +69,16 @@ namespace Deutschland.Vehicles
 
         public bool BoughtFrom(string parkedId) => vehicles.Exists(v => v.boughtFromParkedId == parkedId);
 
+        /// <summary>Leihgabe zurückgeben (nach der Quest). True, wenn es eine gab.</summary>
+        public bool ReturnLoan(string parkedId) => vehicles.RemoveAll(v => v.leihgabe && v.boughtFromParkedId == parkedId) > 0;
+
         public int CostPerInterval(GameDatabase db, out int versicherung, out int wartung)
         {
             versicherung = 0;
             wartung = 0;
             foreach (var v in vehicles)
             {
+                if (v.leihgabe) continue;
                 var data = db.GetVehicle(v.vehicleId);
                 if (data == null) continue;
                 versicherung += data.versicherung;
@@ -87,7 +93,7 @@ namespace Deutschland.Vehicles
         public void Tick(float deltaTime, GameDatabase db, PlayerStats stats)
         {
             float interval = db.Traffic.settings.costIntervalSeconds;
-            if (interval <= 0 || vehicles.Count == 0) return;
+            if (interval <= 0 || !vehicles.Exists(v => !v.leihgabe)) return;
             costTimer += deltaTime;
             if (costTimer < interval) return;
             costTimer = 0f;
@@ -114,12 +120,12 @@ namespace Deutschland.Vehicles
             if (stats.kontostand >= wartung)
             {
                 stats.AddMoney(-wartung);
-                foreach (var v in vehicles) v.zustand = Mathf.Min(100f, v.zustand + 10f);
+                foreach (var v in vehicles) if (!v.leihgabe) v.zustand = Mathf.Min(100f, v.zustand + 10f);
                 GameEvents.RaiseToast($"Monatsabrechnung: Versicherung {versicherung} €, Wartung {wartung} €. Inspektion erledigt.");
             }
             else
             {
-                foreach (var v in vehicles) v.zustand = Mathf.Max(0f, v.zustand - 15f);
+                foreach (var v in vehicles) if (!v.leihgabe) v.zustand = Mathf.Max(0f, v.zustand - 15f);
                 GameEvents.RaiseToast($"Wartung ({wartung} €) ausgefallen. Irgendwas klappert jetzt.");
             }
         }

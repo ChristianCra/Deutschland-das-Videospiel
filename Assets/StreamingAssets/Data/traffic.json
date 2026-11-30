@@ -722,6 +722,21 @@
   ],
   "parkedVehicles": [
     {
+      "id": "geil_mastang",
+      "vehicleId": "mastang",
+      "x": 652,
+      "z": 384,
+      "rotY": 75,
+      "mode": "quest",
+      "questId": "geklaut_aber_geil",
+      "startZustand": 25,
+      "startFuel": 3,
+      "rueckgabeX": 316,
+      "rueckgabeZ": 546,
+      "rueckgabeRotY": 0,
+      "rueckgabeLabel": "Mr. Geils Fjord Mastang"
+    },
+    {
       "id": "verkauf_limousine",
       "vehicleId": "limousine",
       "x": 38,

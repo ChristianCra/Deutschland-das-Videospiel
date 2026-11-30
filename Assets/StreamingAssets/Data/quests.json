@@ -280,6 +280,95 @@
       }
     },
     {
+      "id": "geklaut_aber_geil",
+      "title": "Geklaut, aber geil",
+      "giverId": "mr_geil",
+      "faction": "internet_legenden",
+      "summary": "Mr. Geils Fjord Mastang wurde geklaut. Finde ihn in der Stadt, lass ihn beim TÖV reparieren, tank ihn voll und bring ihn zurück.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "mr_geil"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "hafen",
+          "description": "Im Hafen nach dem Fjord Mastang suchen",
+          "type": "reach_area",
+          "targetId": "industriehafen",
+          "count": 1
+        },
+        {
+          "id": "finden",
+          "description": "Den Fjord Mastang finden (blau, weiße Streifen)",
+          "type": "interact",
+          "targetId": "gefunden:geil_mastang",
+          "count": 1
+        },
+        {
+          "id": "reparieren",
+          "description": "Beim TÖV reparieren lassen ([T] im Auto)",
+          "type": "interact",
+          "targetId": "repariert:geil_mastang",
+          "count": 1
+        },
+        {
+          "id": "tanken",
+          "description": "An der Tankstelle volltanken ([T] im Auto)",
+          "type": "interact",
+          "targetId": "vollgetankt:geil_mastang",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Den Mastang zu Mr. Geil zurückbringen",
+          "type": "talk_to",
+          "targetId": "mr_geil",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 1500,
+        "almanLevel": 0,
+        "ruf": 5,
+        "factionRep": [
+          {
+            "faction": "tech",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1.",
+          "Geklaut. Direkt vor dem Bunker. An der einzigen Stelle ohne Kamera, weil ich die Kameras abgeklebt habe.",
+          "Mein Handy sagt, er war zuletzt im Hafen. Mein Handy sagt aber auch, ich hätte 9.000 ungelesene Mails.",
+          "Findest du ihn? Ich kann nicht raus. Draußen ist fremdes WLAN."
+        ],
+        "accept": [
+          "Geil. Wenn du ihn hast: Die Diebe haben bestimmt nicht getankt. Diebe tanken nie.",
+          "Und lass ihn beim TÖV durchchecken. Wer weiß, was die eingebaut haben. Einen Tracker. Oder einen Duftbaum."
+        ],
+        "decline": [
+          "Okay. Dann such ich ihn selbst. Mit Drohne. Nein, Drohnen überwachen einen. Ohne Drohne."
+        ],
+        "inProgress": [
+          "Blauer Wagen, weiße Streifen. Erst finden, dann TÖV, dann Tanke. In der Reihenfolge. Ich hab ein Flussdiagramm."
+        ],
+        "complete": [
+          "Da ist er! Und er riecht nach frischer Plakette.",
+          "Repariert und vollgetankt? Das ist... geil. Wirklich geil.",
+          "Hier, 1.500 Euro. Bar. Überweisungen werden überwacht."
+        ]
+      }
+    },
+    {
       "id": "der_sponsor",
       "title": "Der Sponsor",
       "giverId": "monti",
