@@ -7,7 +7,10 @@
     "laneOffset": 2.0,
     "stopLineDistance": 7.0,
     "autobahnRichtgeschwindigkeit": 130,
-    "aiCarCount": 8,
+    "aiCarCount": 14,
+    "aiSpawnRadius": 450,
+    "aiDespawnRadius": 800,
+    "aiMinSpawnDistance": 80,
     "starterVehicleId": "kleinwagen",
     "starterX": -16,
     "starterZ": -1,
@@ -81,9 +84,129 @@
     },
     {
       "id": "n_ab_ende",
-      "name": "A 0815 Ende (vorerst)",
+      "name": "A 0815 Ausfahrt Wohnviertel",
       "x": 270,
       "z": -10
+    },
+    {
+      "id": "n_west_aussen",
+      "name": "Westtor",
+      "x": -250,
+      "z": -10
+    },
+    {
+      "id": "n_altstadt",
+      "name": "Altstadtring / Domstraße",
+      "x": -520,
+      "z": -10
+    },
+    {
+      "id": "n_rheinufer",
+      "name": "Rheinufer",
+      "x": -880,
+      "z": -10
+    },
+    {
+      "id": "n_bruecke_west",
+      "name": "Rheinbrücke West",
+      "x": -1250,
+      "z": -10
+    },
+    {
+      "id": "n_schanzendorf",
+      "name": "Schanzendorf Ortsmitte",
+      "x": -1550,
+      "z": 1400
+    },
+    {
+      "id": "n_altstadt_nord",
+      "name": "Altstadtring Nord",
+      "x": -520,
+      "z": 400
+    },
+    {
+      "id": "n_altstadt_sued",
+      "name": "Altstadtring Süd",
+      "x": -520,
+      "z": -400
+    },
+    {
+      "id": "n_regierung",
+      "name": "Platz der Republikparodie",
+      "x": -700,
+      "z": 850
+    },
+    {
+      "id": "n_finanz",
+      "name": "Bankenkreuz",
+      "x": -66,
+      "z": 500
+    },
+    {
+      "id": "n_nordring_ost",
+      "name": "Nordring Ost",
+      "x": 400,
+      "z": 500
+    },
+    {
+      "id": "n_hafen_zubringer",
+      "name": "Hafenzubringer",
+      "x": 165,
+      "z": 400
+    },
+    {
+      "id": "n_hafen_gross",
+      "name": "Hafentor Groß",
+      "x": 700,
+      "z": 400
+    },
+    {
+      "id": "n_hafen_kai",
+      "name": "Kaistraße",
+      "x": 1250,
+      "z": 560
+    },
+    {
+      "id": "n_stahlwerk",
+      "name": "Stahlwerk Tor",
+      "x": 1250,
+      "z": 900
+    },
+    {
+      "id": "n_sued_west",
+      "name": "Südkreuz",
+      "x": -66,
+      "z": -400
+    },
+    {
+      "id": "n_bahnhof",
+      "name": "Bahnhofsvorplatz",
+      "x": 150,
+      "z": -600
+    },
+    {
+      "id": "n_wohn",
+      "name": "Wohnviertel Mitte",
+      "x": 900,
+      "z": -500
+    },
+    {
+      "id": "n_bayern",
+      "name": "Bayerndorf Ortseingang",
+      "x": 1400,
+      "z": -1430
+    },
+    {
+      "id": "n_ab_stadion",
+      "name": "A 0815 Ausfahrt Stadion",
+      "x": 1300,
+      "z": -10
+    },
+    {
+      "id": "n_stadion",
+      "name": "Stadionvorplatz",
+      "x": 1650,
+      "z": 200
     }
   ],
   "edges": [
@@ -185,6 +308,270 @@
       "oneWay": false,
       "width": 9,
       "district": ""
+    },
+    {
+      "id": "e_west1",
+      "name": "Weststraße",
+      "from": "n_west",
+      "to": "n_west_aussen",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_west2",
+      "name": "Domstraße",
+      "from": "n_west_aussen",
+      "to": "n_altstadt",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "altstadt"
+    },
+    {
+      "id": "e_rheinufer",
+      "name": "Rheinuferstraße",
+      "from": "n_altstadt",
+      "to": "n_rheinufer",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "altstadt"
+    },
+    {
+      "id": "e_rheinbruecke",
+      "name": "Rheinbrücke",
+      "from": "n_rheinufer",
+      "to": "n_bruecke_west",
+      "speedLimit": 70,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 9,
+      "district": ""
+    },
+    {
+      "id": "e_l_schanze",
+      "name": "Landstraße nach Schanzendorf",
+      "from": "n_bruecke_west",
+      "to": "n_schanzendorf",
+      "speedLimit": 100,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 8,
+      "district": ""
+    },
+    {
+      "id": "e_ring_nord",
+      "name": "Altstadtring",
+      "from": "n_altstadt",
+      "to": "n_altstadt_nord",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "altstadt"
+    },
+    {
+      "id": "e_ring_sued",
+      "name": "Altstadtring",
+      "from": "n_altstadt",
+      "to": "n_altstadt_sued",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "altstadt"
+    },
+    {
+      "id": "e_regierung",
+      "name": "Regierungsallee",
+      "from": "n_altstadt_nord",
+      "to": "n_regierung",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 10,
+      "district": "regierungsviertel"
+    },
+    {
+      "id": "e_nordallee",
+      "name": "Nordallee",
+      "from": "n_altstadt_nord",
+      "to": "n_finanz",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "finanzviertel"
+    },
+    {
+      "id": "e_bankenallee",
+      "name": "Bankenallee",
+      "from": "n_nordwest",
+      "to": "n_finanz",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 10,
+      "district": "finanzviertel"
+    },
+    {
+      "id": "e_nordring_ost",
+      "name": "Nordring",
+      "from": "n_finanz",
+      "to": "n_nordring_ost",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "finanzviertel"
+    },
+    {
+      "id": "e_hafen_nord",
+      "name": "Nordring",
+      "from": "n_nordring_ost",
+      "to": "n_hafen_gross",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "industriehafen"
+    },
+    {
+      "id": "e_zubringer1",
+      "name": "Hafenzubringer",
+      "from": "n_ab_mitte",
+      "to": "n_hafen_zubringer",
+      "speedLimit": 70,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 9,
+      "district": "finanzviertel"
+    },
+    {
+      "id": "e_zubringer2",
+      "name": "Hafenzubringer",
+      "from": "n_hafen_zubringer",
+      "to": "n_hafen_gross",
+      "speedLimit": 70,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 9,
+      "district": "industriehafen"
+    },
+    {
+      "id": "e_kai",
+      "name": "Kaistraße",
+      "from": "n_hafen_gross",
+      "to": "n_hafen_kai",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 10,
+      "district": "industriehafen"
+    },
+    {
+      "id": "e_stahlwerk",
+      "name": "Hochofenweg",
+      "from": "n_hafen_kai",
+      "to": "n_stahlwerk",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 10,
+      "district": "industriehafen"
+    },
+    {
+      "id": "e_sued1",
+      "name": "Südallee",
+      "from": "n_west",
+      "to": "n_sued_west",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_sued_ring",
+      "name": "Südring",
+      "from": "n_altstadt_sued",
+      "to": "n_sued_west",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "altstadt"
+    },
+    {
+      "id": "e_bahnhof",
+      "name": "Bahnhofstraße",
+      "from": "n_sued_west",
+      "to": "n_bahnhof",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "bahnhofsviertel"
+    },
+    {
+      "id": "e_wohn",
+      "name": "Wohnallee",
+      "from": "n_bahnhof",
+      "to": "n_wohn",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "wohnviertel"
+    },
+    {
+      "id": "e_wohn_ab",
+      "name": "Zubringer Wohnviertel",
+      "from": "n_wohn",
+      "to": "n_ab_ende",
+      "speedLimit": 70,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 8,
+      "district": "wohnviertel"
+    },
+    {
+      "id": "e_l_bayern",
+      "name": "Landstraße nach Bayerndorf",
+      "from": "n_wohn",
+      "to": "n_bayern",
+      "speedLimit": 100,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 8,
+      "district": ""
+    },
+    {
+      "id": "e_ab3",
+      "name": "A 0815",
+      "from": "n_ab_ende",
+      "to": "n_ab_stadion",
+      "speedLimit": 0,
+      "roadType": "autobahn",
+      "oneWay": false,
+      "width": 9,
+      "district": ""
+    },
+    {
+      "id": "e_stadion",
+      "name": "Stadionzufahrt",
+      "from": "n_ab_stadion",
+      "to": "n_stadion",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 9,
+      "district": ""
     }
   ],
   "trafficLights": [
@@ -199,6 +586,24 @@
       "greenSeconds": 6,
       "yellowSeconds": 2,
       "followPedestrianLight": true
+    },
+    {
+      "nodeId": "n_altstadt",
+      "greenSeconds": 10,
+      "yellowSeconds": 2,
+      "followPedestrianLight": false
+    },
+    {
+      "nodeId": "n_finanz",
+      "greenSeconds": 10,
+      "yellowSeconds": 2,
+      "followPedestrianLight": false
+    },
+    {
+      "nodeId": "n_bahnhof",
+      "greenSeconds": 8,
+      "yellowSeconds": 2,
+      "followPedestrianLight": false
     }
   ],
   "speedCameras": [
@@ -225,6 +630,22 @@
       "z": -10,
       "speedLimit": 0,
       "description": "Blitzeranhänger. Der einzige Gegenstand in der Baustelle, der arbeitet."
+    },
+    {
+      "id": "blitzer_bayern",
+      "edgeId": "e_l_bayern",
+      "x": 1150,
+      "z": -965,
+      "speedLimit": 0,
+      "description": "Hinter dem Maisfeld. Der Bauer bekommt Provision."
+    },
+    {
+      "id": "blitzer_rhein",
+      "edgeId": "e_rheinbruecke",
+      "x": -1050,
+      "z": -10,
+      "speedLimit": 0,
+      "description": "Mitten auf der Brücke. Wenden ist zwecklos."
     }
   ],
   "policeChecks": [
@@ -235,6 +656,14 @@
       "z": 10,
       "activeSeconds": 60,
       "pauseSeconds": 90
+    },
+    {
+      "id": "kontrolle_bahnhof",
+      "edgeId": "e_bahnhof",
+      "x": 42,
+      "z": -500,
+      "activeSeconds": 60,
+      "pauseSeconds": 120
     }
   ],
   "constructionSites": [

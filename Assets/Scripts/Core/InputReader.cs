@@ -181,6 +181,15 @@ namespace Deutschland.Core
 #endif
         );
 
+        /// <summary>M: Stadtkarte öffnen und schließen.</summary>
+        public static bool MapPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.M
+#else
+            KeyCode.M
+#endif
+        );
+
         /// <summary>Leertaste oder Gamepad-B: Handbremse.</summary>
         public static bool HandbrakeHeld
         {

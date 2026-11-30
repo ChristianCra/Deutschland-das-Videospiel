@@ -105,3 +105,27 @@ Flensburg, Bußgeld, Alman-Level, Führerschein und TÖV. Zeiten sind Spielsekun
 | `texte` | Meldungen. In `mahnung` stehen `{0}` (offen) und `{1}` (Gebühr), in `pfaendung` `{0}`, in `toevUeberzogen` `{0}` (Monate) |
 
 Jeder Verstoß löst `GameEvents.TrafficViolation(id, euro)` aus. Spätere Systeme wie Fraktionen und Quests können daran anknüpfen.
+
+## map.json (Phase 4)
+
+Die Karte. Koordinaten in Metern, die Prototyp-Kreuzung liegt bei (0, 0). `tileSize`, `mapOriginX` und `mapOriginZ` müssen zu `traffic.json → settings` passen.
+
+| Feld | Inhalt |
+| --- | --- |
+| `mapSize`, `mapOriginX`, `mapOriginZ`, `tileSize` | 4000 m Kantenlänge ab (-2000, -2000), Kacheln à 250 m (16 × 16) |
+| `seed` | Startwert für den Generator. Gleicher Seed = gleiche Stadt |
+| `streaming` | `loadRadius` (voll geladen), `lodRadius` (nur Häuser), `unloadExtra` (Puffer gegen Flackern), `tilesPerFrame` |
+| `handmade` | Rechtecke, in denen der Generator nichts baut (Prototyp-Ecke, Autobahnbaustelle) |
+| `river` | Rhein von `minX` bis `maxX` über die ganze Kartenhöhe, mit `color` und Höhe der Ufermauer `bankHeight`. Straßen, die ihn queren, werden zu Brücken |
+| `districts` | Bezirke als Rechteck (`minX`, `minZ`, `maxX`, `maxZ`) mit `style` und Bodenfarbe `ground`. Die `id` muss auch in `world.json → districts` stehen. Bei Überlappung gewinnt der erste Eintrag |
+| `styles` | Bau-Stile: Raster `step`, Hausgröße `minSize` bis `maxSize`, Höhe `minHeight` bis `maxHeight`, Dichte `fill` (0–1), `colors`, Deko `props` auf leeren Parzellen (`baum`, `container`, `feld` oder leer). `maxSize` darf nicht größer als `step` sein |
+| `landStyle` | Stil für alles außerhalb der Bezirke |
+| `landmarks` | Wahrzeichen: `x`, `z`, `rotY`, Schild (`label`, `labelHeight`), Quest-Zone (`areaId`, `areaSx`, `areaSz`) und `parts` |
+
+Ein Bauteil (`parts`) hat `shape` (`cube`, `cylinder`, `sphere`, `capsule`), Position `x`, `y`, `z` relativ zum Wahrzeichen (`y` = Mitte des Bauteils), Größe `sx`, `sy`, `sz` in Metern (bei Zylindern ist `sy` die echte Höhe), `rotY`, `color` und `collider`.
+
+Wahrzeichen, die größer als zwei Kacheln sind (Gleise, Rheinpromenade, Hafenbecken), stehen immer. Alle anderen gehören zur Kachel, in der ihre Mitte liegt. Ihre Collider und Zonen sind nur aktiv, wenn die Kachel voll geladen ist.
+
+Der Generator lässt Platz um Straßen (halbe Straßenbreite plus 5 m), um Wahrzeichen (15 m), am Rhein und in den `handmade`-Flächen. Für ein handgebautes Stück Stadt: Rechteck in `handmade` eintragen und eine Szene `Kachel_{x}_{z}` in die Build Settings legen, sie wird beim Betreten der Kachel additiv geladen.
+
+`traffic.json → settings` hat seit Phase 4 zusätzlich `aiSpawnRadius`, `aiDespawnRadius` und `aiMinSpawnDistance` für den KI-Verkehr um den Spieler.

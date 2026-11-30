@@ -29,6 +29,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | Leertaste | Handbremse |
 | T | An der Tankstelle volltanken, beim TÖV Hauptuntersuchung |
 | R | Pannenhilfe bei leerem Tank (80 €) |
+| M | Stadtkarte |
 | Charakterauswahl | ← → blättern, 1–8 direkt wählen, Enter bestätigen |
 
 ## Was in Phase 1 drin ist
@@ -75,6 +76,18 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - HUD zeigt Alman-Rang, Punktestufe und Führerschein, der Tacho zusätzlich TÖV und fehlende Fahrerlaubnis.
 - Spielstand Version 3 mit Fahrerakte. Ältere Spielstände bekommen Klasse B und eine leere Akte.
 
+## Was in Phase 4 dazukommt: Open-World-Bezirke
+
+- **Karte 4 × 4 km** in `map.json`: neun Bezirke (Innenstadt, Altstadt, Regierungsviertel, Finanzviertel, Industriehafen, Bahnhofsviertel, Wohnviertel, Bayerndorf, Schanzendorf), dazwischen Umland mit Feldern, im Westen der Rhein.
+- **Kachel-Streaming** (`WorldStreamer`): 16 × 16 Kacheln à 250 m. Um den Spieler sind 3 × 3 Kacheln voll geladen (Collider, Bäume, Container, Quest-Zonen), bis 3 Kacheln weit stehen die Häuser als zusammengefasstes Modell (LOD), dahinter wird entladen.
+- **Bezirks-Generator** (`TileGenerator`): Häuser je Bezirk nach Stil (Raster, Größe, Höhe, Farben, Dichte). Gleicher Seed = gleiche Stadt. Straßen, Wahrzeichen, Rhein und die handgebaute Prototyp-Ecke bleiben frei.
+- **24 Wahrzeichen** aus Grundformen, darunter Dom, Rheinpromenade und Karneval (Altstadt), Hafenbecken, Kräne, Stahlwerk und Logistikzentrum (Industriehafen), Hauptbahnhof mit Gleisen (Bahnhofsviertel), dazu Bundestag-Parodie, Fernsehturm, Bankenplatz, Stadion, Brauerei, Burg und Skisprungschanze. Viele haben Quest-Zonen (`hauptbahnhof`, `stadion`, `regionalbahnhof`, …).
+- **Straßennetz** erweitert: Altstadtring, Rheinbrücke, Regierungsallee, Bankenallee, Nordring, Hafenzubringer und Kaistraße, Bahnhofstraße, Wohnallee, A 0815 bis zum Stadion, Landstraßen nach Bayerndorf und Schanzendorf. Drei neue Ampeln, zwei neue Blitzer, eine neue Kontrolle am Bahnhof.
+- **Bezirkswechsel** zeigt eine Einblendung und meldet die Bezirks-ID an die Quests (`reach_area` auf `industriehafen`, `finanzviertel` usw. funktioniert jetzt).
+- **Stadtkarte** auf M mit Bezirken, Rhein, Straßen, Wahrzeichen und Spielerposition.
+- KI-Verkehr entsteht im Umkreis von 450 m um den Spieler und wird außer Sicht nachgezogen (14 Autos).
+- Handgebaute Kacheln: Eine Szene `Kachel_{x}_{z}` in den Build Settings wird beim vollen Laden der Kachel additiv geladen.
+
 ## Projektstruktur
 
 ```
@@ -91,15 +104,16 @@ Assets/
     Dialogue/   DialogueManager
     Npcs/       NPC
     Player/     PlayerController, PlayerInteractor, PlayerDriver, TopDownCamera
-    World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag
+    World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker
     Save/       SaveSystem
-    UI/         HUD, CharacterSelectScreen, UIFactory
+    UI/         HUD, CharacterSelectScreen, MapScreen, UIFactory
   StreamingAssets/Data/
     characters.json   Figuren (Questgeber, Meme-NPCs, Politik-Satire, historische Figuren)
     quests.json       31 Quests aus Missions.md
     world.json        Startwerte, spielbare Figuren, Fraktionen, Bezirke, Fahrzeuge, Items, Buffs
     traffic.json      Straßengraph, Ampeln, Blitzer, Kontrollen, Baustellen, Tankstellen, Spritpreise
     ordnung.json      Bußgeldkatalog, Flensburg, Führerschein, Theorie- und MPU-Fragen, Alman-Ränge, TÖV
+    map.json          Karte: Kacheln, Streaming, Bezirke, Bau-Stile, Rhein, Wahrzeichen
 Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ```
 
@@ -126,7 +140,9 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 - Wer nach einem Unfall schuld ist, entscheidet grob die Geschwindigkeit.
 - Probezeit für Fahranfänger und Bewährungsauflagen gibt es noch nicht.
 - Das Fahren ohne Führerschein fällt nur bei Blitzer, Kontrolle oder Unfall auf.
+- Die Stadt ist flach, Häuser sind Quader. Straßen sind gerade Abschnitte zwischen Knoten, Kreuzungen ohne eigene Fläche.
+- NPCs und Quest-Objekte stehen noch nur in der Prototyp-Ecke. Die Bezirke füllt Phase 5.
 
 ## Roadmap
 
-Phase 1: Charaktersteuerung, Speichern, NPCs, Dialoge. Phase 2: Fahrzeuge, Verkehr, Tankstellen. Phase 3: Flensburg, Bußgeld, Alman-Level, Führerschein (plus TÖV). Danach laut Design-Dokument: Open-World-Bezirke, Fraktionen, Wirtschaft, Steam Alpha.
+Phase 1: Charaktersteuerung, Speichern, NPCs, Dialoge. Phase 2: Fahrzeuge, Verkehr, Tankstellen. Phase 3: Flensburg, Bußgeld, Alman-Level, Führerschein (plus TÖV). Phase 4: Open-World-Bezirke mit Kachel-Streaming. Danach laut Design-Dokument: Charaktere, Missionen, Fraktionen, Wirtschaft, Steam Alpha.
