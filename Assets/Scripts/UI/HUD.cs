@@ -173,9 +173,9 @@ namespace Deutschland.UI
                 {
                     qb.AppendLine(obj.count > 1 ? $"  › {obj.description} ({state.progress}/{obj.count})" : $"  › {obj.description}");
                     // Phase 5: Richtung zum Ziel, die Stadt ist groß.
-                    var from = World.WorldStreamer.FocusPosition();
-                    if (World.QuestLocator.TryFind(obj, from, out var target))
-                        qb.AppendLine($"    <color=#9AA4AE>{World.QuestLocator.Describe(from, target)}</color>");
+                    var fokus = World.WorldStreamer.FocusPosition();
+                    if (World.QuestLocator.TryFind(obj, fokus, out var target))
+                        qb.AppendLine($"    <color=#9AA4AE>{World.QuestLocator.Describe(fokus, target)}</color>");
                 }
             }
             if (count == 0) qb.AppendLine("Keine aktive Quest. Sprich mit Leuten.");

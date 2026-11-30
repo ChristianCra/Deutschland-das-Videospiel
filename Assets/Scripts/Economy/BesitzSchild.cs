@@ -16,7 +16,7 @@ namespace Deutschland.Economy
     {
         public string besitzId;
         public bool istUnternehmen;
-        public NameTag tag;
+        public NameTag schildText;
 
         float _nextLabel;
 
@@ -44,12 +44,12 @@ namespace Deutschland.Economy
         void Update()
         {
             // Schild-Text alle zwei Sekunden auffrischen (Besitz kann sich ändern).
-            if (tag == null || Time.time < _nextLabel) return;
+            if (schildText == null || Time.time < _nextLabel) return;
             _nextLabel = Time.time + 2f;
             var d = Daten;
             var w = GameManager.Instance != null ? GameManager.Instance.Wirtschaft : null;
             if (d == null) return;
-            tag.SetText(w != null && w.Besitzt(besitzId) ? $"{d.name}\nDEIN EIGENTUM" : $"{d.name}\nZU VERKAUFEN: {d.kaufpreis:N0} €");
+            schildText.SetText(w != null && w.Besitzt(besitzId) ? $"{d.name}\nDEIN EIGENTUM" : $"{d.name}\nZU VERKAUFEN: {d.kaufpreis:N0} €");
         }
 
         public override void Interact(PlayerInteractor player)

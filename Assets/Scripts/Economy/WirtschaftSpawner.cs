@@ -55,7 +55,7 @@ namespace Deutschland.Economy
             var schild = pfosten.AddComponent<BesitzSchild>();
             schild.besitzId = d.id;
             schild.istUnternehmen = unternehmen;
-            schild.tag = tag;
+            schild.schildText = tag;
         }
     }
 }

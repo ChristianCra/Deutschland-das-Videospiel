@@ -76,7 +76,7 @@ namespace Deutschland.UI
             foreach (var d in _data.districts)
             {
                 var c = Vehicles.VehicleFactory.ParseColor(d.ground, Color.gray);
-                var r = Rect(_map, "Bezirk " + d.name, (d.minX + d.maxX) * 0.5f, (d.minZ + d.maxZ) * 0.5f, (d.maxX - d.minX) * Scale, (d.maxZ - d.minZ) * Scale, Color.Lerp(c, Color.white, 0.25f));
+                var r = Box(_map, "Bezirk " + d.name, (d.minX + d.maxX) * 0.5f, (d.minZ + d.maxZ) * 0.5f, (d.maxX - d.minX) * Scale, (d.maxZ - d.minZ) * Scale, Color.Lerp(c, Color.white, 0.25f));
                 var label = UIFactory.Label(r, "Name", 15, TextAnchor.UpperLeft, new Color(0.1f, 0.1f, 0.12f), 4f);
                 label.text = "<b>" + d.name + "</b>";
             }
@@ -84,7 +84,7 @@ namespace Deutschland.UI
             if (_data.river != null && _data.river.maxX > _data.river.minX)
             {
                 var c = Vehicles.VehicleFactory.ParseColor(_data.river.color, new Color(0.15f, 0.33f, 0.42f));
-                Rect(_map, _data.river.name, (_data.river.minX + _data.river.maxX) * 0.5f, _data.mapOriginZ + _data.mapSize * 0.5f, (_data.river.maxX - _data.river.minX) * Scale, MapPixels, c);
+                Box(_map, _data.river.name, (_data.river.minX + _data.river.maxX) * 0.5f, _data.mapOriginZ + _data.mapSize * 0.5f, (_data.river.maxX - _data.river.minX) * Scale, MapPixels, c);
             }
 
             var nodes = new Dictionary<string, Vector2>();
@@ -93,7 +93,7 @@ namespace Deutschland.UI
             {
                 if (!nodes.TryGetValue(e.from, out var a) || !nodes.TryGetValue(e.to, out var b)) continue;
                 bool autobahn = e.roadType == "autobahn";
-                var line = Rect(_map, e.name, (a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f, Vector2.Distance(a, b) * Scale, autobahn ? 5f : 3f,
+                var line = Box(_map, e.name, (a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f, Vector2.Distance(a, b) * Scale, autobahn ? 5f : 3f,
                     autobahn ? new Color(0.95f, 0.75f, 0.2f) : new Color(0.95f, 0.95f, 0.92f));
                 line.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(b.y - a.y, b.x - a.x) * Mathf.Rad2Deg);
             }
@@ -101,18 +101,18 @@ namespace Deutschland.UI
             foreach (var l in _data.landmarks)
             {
                 if (string.IsNullOrEmpty(l.label) || l.id == "gleise") continue;
-                var dot = Rect(_map, l.name, l.x, l.z, 7f, 7f, new Color(0.2f, 0.2f, 0.25f));
+                var dot = Box(_map, l.name, l.x, l.z, 7f, 7f, new Color(0.2f, 0.2f, 0.25f));
                 var holder = UIFactory.Panel(dot, "Text", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(6f, 0f), new Vector2(160f, 18f), new Color(0f, 0f, 0f, 0f));
                 var text = UIFactory.Label(holder, "Name", 12, TextAnchor.MiddleLeft, new Color(0.08f, 0.08f, 0.1f), 0f);
                 text.text = l.label;
             }
 
-            _player = Rect(_map, "Spieler", 0f, 0f, 12f, 16f, UIFactory.Red);
+            _player = Box(_map, "Spieler", 0f, 0f, 12f, 16f, UIFactory.Red);
             var nose = UIFactory.Panel(_player, "Spitze", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(4f, 6f), Color.white);
             nose.SetAsLastSibling();
         }
 
-        RectTransform Rect(Transform parent, string name, float worldX, float worldZ, float width, float height, Color color) =>
+        RectTransform Box(Transform parent, string name, float worldX, float worldZ, float width, float height, Color color) =>
             UIFactory.Panel(parent, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), ToMap(worldX, worldZ), new Vector2(width, height), color);
     }
 }

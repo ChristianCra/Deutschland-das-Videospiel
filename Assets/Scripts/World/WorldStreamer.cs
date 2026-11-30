@@ -31,6 +31,8 @@ namespace Deutschland.World
             public GameObject details;
             public readonly List<Collider> colliders = new List<Collider>();
             public bool sceneLoaded;
+            /// <summary>Erzeugter Inhalt, damit Details beim Hochstufen nicht neu gewürfelt werden müssen.</summary>
+            public TileGenerator.TileContent content;
         }
 
         MapDatabase _map;
@@ -247,7 +249,7 @@ namespace Deutschland.World
                 foreach (var l in landmarks) BuildLandmark(l, tile.root.transform, tile);
 
             // Details (Bäume, Container) werden beim Hochstufen erzeugt und hier zwischengespeichert.
-            tile.root.AddComponent<TileContentHolder>().content = content;
+            tile.content = content;
             return tile;
         }
 
@@ -256,7 +258,7 @@ namespace Deutschland.World
             foreach (var c in tile.colliders) if (c != null) c.enabled = true;
             foreach (var a in tile.root.GetComponentsInChildren<AreaTrigger>(true)) a.gameObject.SetActive(true);
 
-            var content = tile.root.GetComponent<TileContentHolder>().content;
+            var content = tile.content;
             tile.details = new GameObject("Details");
             tile.details.transform.SetParent(tile.root.transform, false);
             foreach (var p in content.details)
@@ -384,12 +386,6 @@ namespace Deutschland.World
             if (style == null || style.colors.Length == 0) return Color.gray;
             return VehicleFactory.ParseColor(style.colors[Mathf.Abs(index) % style.colors.Length], Color.gray);
         }
-    }
-
-    /// <summary>Hält den erzeugten Inhalt einer Kachel, damit Details beim Hochstufen nicht neu gewürfelt werden müssen.</summary>
-    public class TileContentHolder : MonoBehaviour
-    {
-        public TileGenerator.TileContent content;
     }
 
     /// <summary>Gemeinsame Materialien pro Farbe, damit nicht jedes Haus ein eigenes Material bekommt.</summary>
