@@ -1,0 +1,380 @@
+{
+  "startStats": {
+    "kontostand": 250,
+    "almanLevel": 10,
+    "flensburgPunkte": 0,
+    "ruf": 5,
+    "bussgelder": 0,
+    "level": 1
+  },
+  "startFactionRep": [
+    {
+      "faction": "polizei",
+      "amount": 11
+    }
+  ],
+  "factions": [
+    {
+      "id": "internet_legenden",
+      "name": "Internet-Legenden",
+      "endTitle": "Meme-Legende"
+    },
+    {
+      "id": "industrie",
+      "name": "Industrie",
+      "endTitle": "Wirtschaftsmagnat"
+    },
+    {
+      "id": "gastronomie",
+      "name": "Gastronomie",
+      "endTitle": "Sternekoch"
+    },
+    {
+      "id": "buerokratie",
+      "name": "Bürokratie",
+      "endTitle": "Oberalman"
+    },
+    {
+      "id": "polizei",
+      "name": "Polizei",
+      "endTitle": "Ehrenwachtmeister"
+    },
+    {
+      "id": "bahn",
+      "name": "Bahn",
+      "endTitle": "Ehrenlokführer"
+    },
+    {
+      "id": "fussball",
+      "name": "Fußball",
+      "endTitle": "Ultra-Legende"
+    },
+    {
+      "id": "politik",
+      "name": "Politik",
+      "endTitle": "Bürgermeister von Deutschstadt"
+    },
+    {
+      "id": "kaffee",
+      "name": "Kaffee-Kartell",
+      "endTitle": ""
+    },
+    {
+      "id": "tech",
+      "name": "Tech-Szene",
+      "endTitle": ""
+    },
+    {
+      "id": "casino",
+      "name": "Casino",
+      "endTitle": ""
+    },
+    {
+      "id": "streamer",
+      "name": "Streamer",
+      "endTitle": ""
+    },
+    {
+      "id": "community",
+      "name": "Community",
+      "endTitle": ""
+    }
+  ],
+  "districts": [
+    {
+      "id": "regierungsviertel",
+      "name": "Regierungsviertel",
+      "contents": [
+        "Bundestag-Parodie",
+        "Ministerien",
+        "Fernsehturm"
+      ]
+    },
+    {
+      "id": "altstadt",
+      "name": "Altstadt",
+      "contents": [
+        "Dom",
+        "Rheinpromenade",
+        "Karneval"
+      ]
+    },
+    {
+      "id": "industriehafen",
+      "name": "Industriehafen",
+      "contents": [
+        "Containerhafen",
+        "Stahlwerk",
+        "Logistikzentrum"
+      ]
+    },
+    {
+      "id": "finanzviertel",
+      "name": "Finanzviertel",
+      "contents": [
+        "Hochhäuser",
+        "Banken",
+        "Eierkopf Tower"
+      ]
+    },
+    {
+      "id": "bahnhofsviertel",
+      "name": "Bahnhofsviertel",
+      "contents": [
+        "Hauptbahnhof",
+        "Restaurants",
+        "Hotels"
+      ]
+    },
+    {
+      "id": "schanzendorf",
+      "name": "Schanzendorf",
+      "contents": [
+        "Dorf",
+        "Burg",
+        "Skisprungschanze"
+      ]
+    },
+    {
+      "id": "bayerndorf",
+      "name": "Bayerndorf",
+      "contents": [
+        "Brauerei",
+        "Festplatz",
+        "Landwirtschaft"
+      ]
+    },
+    {
+      "id": "innenstadt",
+      "name": "Innenstadt",
+      "contents": [
+        "Kaffeehaus",
+        "Fußgängerzone",
+        "Parkplätze mit Problemen"
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "kleinwagen",
+      "name": "Kleinwagen",
+      "versicherung": 40,
+      "wartung": 25
+    },
+    {
+      "id": "limousine",
+      "name": "Limousine",
+      "versicherung": 120,
+      "wartung": 100
+    },
+    {
+      "id": "suv",
+      "name": "SUV",
+      "versicherung": 150,
+      "wartung": 120
+    },
+    {
+      "id": "lieferwagen",
+      "name": "Lieferwagen",
+      "versicherung": 90,
+      "wartung": 75
+    },
+    {
+      "id": "lkw",
+      "name": "LKW",
+      "versicherung": 300,
+      "wartung": 300
+    },
+    {
+      "id": "polizei",
+      "name": "Polizei",
+      "versicherung": 0,
+      "wartung": 0
+    },
+    {
+      "id": "taxi",
+      "name": "Taxi",
+      "versicherung": 0,
+      "wartung": 0
+    },
+    {
+      "id": "traktor",
+      "name": "Traktor",
+      "versicherung": 0,
+      "wartung": 0
+    }
+  ],
+  "items": [
+    {
+      "id": "goldene_bohne",
+      "name": "Goldene Bohne",
+      "description": "Eine Kaffeebohne aus purem Gold. Riecht trotzdem nach Filterkaffee."
+    },
+    {
+      "id": "deutschlandticket",
+      "name": "Deutschlandticket",
+      "description": "Gilt überall. Wenn ein Zug fährt."
+    },
+    {
+      "id": "gewerbeschein",
+      "name": "Gewerbeschein",
+      "description": "Genehmigt. Gestempelt. Gerahmt."
+    },
+    {
+      "id": "firmenanteile",
+      "name": "Firmenanteile",
+      "description": "Ein kleines Stück vom Eierkopf-Imperium."
+    }
+  ],
+  "buffs": [
+    {
+      "id": "espresso",
+      "name": "Espresso-Buff",
+      "description": "Du läufst schneller. Dein Puls auch.",
+      "speedMultiplier": 1.5,
+      "duration": 60
+    },
+    {
+      "id": "tja",
+      "name": "Tja.",
+      "description": "Egal was passiert. Tja. Weitermachen.",
+      "speedMultiplier": 1.0,
+      "duration": 120
+    }
+  ],
+  "jobs": [
+    "Beamter",
+    "Streamer",
+    "Politiker",
+    "Dönerverkäufer",
+    "Logistiker",
+    "Taxi-Fahrer",
+    "Busfahrer",
+    "Lokführer",
+    "Kleinanzeigen-Händler",
+    "Ultra"
+  ],
+  "tickets": [
+    "Einzelfahrt",
+    "Tageskarte",
+    "Deutschlandticket"
+  ],
+  "railEvents": [
+    "Signalstörung",
+    "Stellwerkschaden",
+    "Notarzteinsatz",
+    "Streik",
+    "Personen im Gleis",
+    "Zugausfall"
+  ],
+  "ratings": [
+    "Nicht schlecht",
+    "Kann man nicht meckern"
+  ],
+  "playableCharacters": [
+    {
+      "id": "kevin_kleinanzeigen",
+      "name": "Kevin Kleinanzeigen",
+      "faction": "internet_legenden",
+      "job": "Kleinanzeigen-Händler",
+      "description": "Verkauft alles. Auch Dinge, die ihm nicht gehören. \"Was letzte Preis?\"",
+      "kontostandBonus": 150,
+      "almanLevelBonus": -3,
+      "rufBonus": 2,
+      "startFactionRep": 15,
+      "color": "#3BA3FF",
+      "perk": "Feilschen: bessere Preise bei Händlern"
+    },
+    {
+      "id": "brigitte_buergeramt",
+      "name": "Brigitte Bürgeramt",
+      "faction": "buerokratie",
+      "job": "Beamtin",
+      "description": "Hat für jede Lebenslage ein Formular. Und einen Stempel.",
+      "kontostandBonus": 0,
+      "almanLevelBonus": 15,
+      "rufBonus": 0,
+      "startFactionRep": 15,
+      "color": "#9B7BD8",
+      "perk": "Stempelkunde: Behördenquests gehen schneller"
+    },
+    {
+      "id": "imbiss_ingo",
+      "name": "Imbiss-Ingo",
+      "faction": "gastronomie",
+      "job": "Dönerverkäufer",
+      "description": "Seit 20 Jahren am Spieß. Kennt jeden im Viertel.",
+      "kontostandBonus": 100,
+      "almanLevelBonus": 0,
+      "rufBonus": 3,
+      "startFactionRep": 15,
+      "color": "#FF8A3B",
+      "perk": "Stammkunden: Gastronomie-NPCs geben Rabatt"
+    },
+    {
+      "id": "logistik_lars",
+      "name": "Logistik-Lars",
+      "faction": "industrie",
+      "job": "Logistiker",
+      "description": "Fährt LKW, denkt in Paletten, träumt von Containern.",
+      "kontostandBonus": 200,
+      "almanLevelBonus": 2,
+      "rufBonus": 0,
+      "startFactionRep": 15,
+      "color": "#7A8B99",
+      "perk": "Schwerlast: kann mehr tragen"
+    },
+    {
+      "id": "politesse_petra",
+      "name": "Politesse Petra",
+      "faction": "polizei",
+      "job": "Ordnungsamt",
+      "description": "Hat einen Block, einen Stift und keine Gnade.",
+      "kontostandBonus": 50,
+      "almanLevelBonus": 8,
+      "rufBonus": 0,
+      "startFactionRep": 15,
+      "color": "#2E8B57",
+      "perk": "Adlerauge: Falschparker werden auf der Karte markiert"
+    },
+    {
+      "id": "schaffnerin_sabine",
+      "name": "Schaffnerin Sabine",
+      "faction": "bahn",
+      "job": "Zugbegleiterin",
+      "description": "Hat schon jede Verspätung erlebt. Bleibt trotzdem freundlich.",
+      "kontostandBonus": 50,
+      "almanLevelBonus": 5,
+      "rufBonus": 1,
+      "startFactionRep": 15,
+      "color": "#D7263D",
+      "perk": "Insiderwissen: Bahn-Events treffen dich seltener"
+    },
+    {
+      "id": "kurven_kalle",
+      "name": "Kurven-Kalle",
+      "faction": "fussball",
+      "job": "Ultra",
+      "description": "Lebt für den Verein. Arbeit ist das, was zwischen zwei Spieltagen passiert.",
+      "kontostandBonus": 0,
+      "almanLevelBonus": -5,
+      "rufBonus": 5,
+      "startFactionRep": 15,
+      "color": "#F2C14E",
+      "perk": "Gesänge: Fan-NPCs helfen dir in Schlägereien"
+    },
+    {
+      "id": "jungpolitiker_jonas",
+      "name": "Jungpolitiker Jonas",
+      "faction": "politik",
+      "job": "Politiker",
+      "description": "Hat ein Parteibuch, ein Sakko und große Pläne für den Ortsverein.",
+      "kontostandBonus": 100,
+      "almanLevelBonus": 6,
+      "rufBonus": 1,
+      "startFactionRep": 15,
+      "color": "#1F3A93",
+      "perk": "Talkshow: kann Konflikte im Dialog auflösen"
+    }
+  ]
+}

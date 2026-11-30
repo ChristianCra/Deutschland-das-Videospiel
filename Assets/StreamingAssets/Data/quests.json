@@ -1,0 +1,1739 @@
+{
+  "quests": [
+    {
+      "id": "die_goldene_bohne",
+      "title": "Die goldene Bohne",
+      "giverId": "tassenbaron",
+      "faction": "internet_legenden",
+      "summary": "Der Tassenbaron vermisst eine sehr wertvolle Kaffeebohne. Sie steckt irgendwo in einem Container im Hafen.",
+      "prototype": true,
+      "trigger": {
+        "type": "enter_area",
+        "target": "kaffeehaus"
+      },
+      "requirements": [
+        {
+          "stat": "ruf",
+          "op": ">=",
+          "value": 5
+        },
+        {
+          "stat": "bussgelder",
+          "op": "<=",
+          "value": 5000
+        }
+      ],
+      "objectives": [
+        {
+          "id": "hafen",
+          "description": "Hafen besuchen",
+          "type": "reach_area",
+          "targetId": "industriehafen",
+          "count": 1
+        },
+        {
+          "id": "container",
+          "description": "Container 17 finden",
+          "type": "interact",
+          "targetId": "container_17",
+          "count": 1
+        },
+        {
+          "id": "bohne",
+          "description": "Goldene Bohne sichern",
+          "type": "collect_item",
+          "targetId": "goldene_bohne",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Bohne zum Tassenbaron zurückbringen",
+          "type": "talk_to",
+          "targetId": "tassenbaron",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 500,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "kaffee",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [
+          "espresso"
+        ],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "kaffeekrieg",
+      "dialogue": {
+        "offer": [
+          "Im Hafen steht Container 17.",
+          "Darin liegt die Goldene Bohne. Einzelstück. Unbezahlbar.",
+          "Holst du sie mir? Diskret. Ohne Quittung."
+        ],
+        "accept": [
+          "Sehr gut. Und kein Wort zum Zoll."
+        ],
+        "decline": [
+          "Dann eben nicht. Der Filterkaffee wartet auf dich."
+        ],
+        "inProgress": [
+          "Container 17. Im Hafen. Das ist nicht kompliziert."
+        ],
+        "complete": [
+          "Da ist sie ja. Sie glänzt sogar ohne Milchschaum.",
+          "Hier, 500 Euro. Und ein Espresso aufs Haus."
+        ]
+      }
+    },
+    {
+      "id": "kaffeekrieg",
+      "title": "Kaffeekrieg",
+      "giverId": "tassenbaron",
+      "faction": "internet_legenden",
+      "summary": "Die Konkurrenz verkauft Coffee to go für 1,20 €. Das kann nicht so bleiben.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "die_goldene_bohne"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "identifizieren",
+          "description": "Konkurrenzcafés identifizieren",
+          "type": "interact",
+          "targetId": "konkurrenzcafe",
+          "count": 3
+        },
+        {
+          "id": "sabotieren",
+          "description": "Preise sabotieren",
+          "type": "interact",
+          "targetId": "preisschild",
+          "count": 3
+        },
+        {
+          "id": "kunden",
+          "description": "Kunden gewinnen",
+          "type": "talk_to",
+          "targetId": "kunde",
+          "count": 5
+        }
+      ],
+      "reward": {
+        "money": 1500,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": [
+          "kaffee_kartell"
+        ]
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Drei Cafés in der Innenstadt machen mir die Preise kaputt.",
+          "Finde sie. Ändere ihre Preisschilder. Hol mir ihre Kunden."
+        ],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "datenleck",
+      "title": "Datenleck",
+      "giverId": "mr_geil",
+      "faction": "internet_legenden",
+      "summary": "Mr. Geil will Dateien aus einem Rechenzentrum.",
+      "prototype": false,
+      "trigger": {
+        "type": "enter_area",
+        "target": "tech_viertel"
+      },
+      "requirements": [
+        {
+          "stat": "level",
+          "op": ">=",
+          "value": 5
+        }
+      ],
+      "objectives": [
+        {
+          "id": "karte",
+          "description": "Zugangskarte finden",
+          "type": "collect_item",
+          "targetId": "zugangskarte",
+          "count": 1
+        },
+        {
+          "id": "infiltrieren",
+          "description": "Rechenzentrum infiltrieren",
+          "type": "reach_area",
+          "targetId": "rechenzentrum",
+          "count": 1
+        },
+        {
+          "id": "kopieren",
+          "description": "Dateien kopieren",
+          "type": "interact",
+          "targetId": "server_rack",
+          "count": 1
+        },
+        {
+          "id": "entkommen",
+          "description": "Entkommen",
+          "type": "reach_area",
+          "targetId": "tech_bunker",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 1200,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": [
+          "polizeifunk"
+        ]
+      },
+      "nextQuestId": "glasfaser_endgegner",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "glasfaser_endgegner",
+      "title": "Glasfaser-Endgegner",
+      "giverId": "mr_geil",
+      "faction": "internet_legenden",
+      "summary": "Jemand will den einzigen Glasfaser-Verteiler der Stadt sabotieren.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "datenleck"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kasten",
+          "description": "Verteilerkasten finden",
+          "type": "reach_area",
+          "targetId": "verteilerkasten",
+          "count": 1
+        },
+        {
+          "id": "sabotage",
+          "description": "Sabotage verhindern",
+          "type": "interact",
+          "targetId": "saboteur",
+          "count": 1
+        },
+        {
+          "id": "internet",
+          "description": "Internet wiederherstellen",
+          "type": "interact",
+          "targetId": "verteilerkasten",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "tech",
+            "amount": 20
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "der_sponsor",
+      "title": "Der Sponsor",
+      "giverId": "monti",
+      "faction": "internet_legenden",
+      "summary": "Monti braucht einen Sponsor für sein Casino.",
+      "prototype": false,
+      "trigger": {
+        "type": "enter_area",
+        "target": "casino"
+      },
+      "requirements": [
+        {
+          "stat": "kontostand",
+          "op": ">",
+          "value": 1000
+        }
+      ],
+      "objectives": [
+        {
+          "id": "treffen",
+          "description": "Sponsor treffen",
+          "type": "talk_to",
+          "targetId": "sponsor",
+          "count": 1
+        },
+        {
+          "id": "vertrag",
+          "description": "Vertrag sichern",
+          "type": "collect_item",
+          "targetId": "sponsorvertrag",
+          "count": 1
+        },
+        {
+          "id": "konkurrenz",
+          "description": "Konkurrenz ausstechen",
+          "type": "interact",
+          "targetId": "konkurrenz_angebot",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 800,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "casino",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "das_turnier",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "das_turnier",
+      "title": "Das Turnier",
+      "giverId": "monti",
+      "faction": "internet_legenden",
+      "summary": "Monti veranstaltet ein Turnier. Was soll schon schiefgehen.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "der_sponsor"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "vorbereiten",
+          "description": "Veranstaltung vorbereiten",
+          "type": "interact",
+          "targetId": "turnier_aufbau",
+          "count": 3
+        },
+        {
+          "id": "sicherheit",
+          "description": "Sicherheit organisieren",
+          "type": "talk_to",
+          "targetId": "security",
+          "count": 1
+        },
+        {
+          "id": "abschliessen",
+          "description": "Turnier abschließen",
+          "type": "interact",
+          "targetId": "turnier_finale",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 2500,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": [
+          "casino_vip"
+        ]
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "technikproblem",
+      "title": "Technikproblem",
+      "giverId": "schradinus",
+      "faction": "internet_legenden",
+      "summary": "Schradinus' Stream-PC ist kaputt. Schon wieder.",
+      "prototype": false,
+      "trigger": {
+        "type": "enter_area",
+        "target": "innenstadt"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "teile",
+          "description": "Ersatzteile kaufen",
+          "type": "collect_item",
+          "targetId": "pc_ersatzteile",
+          "count": 1
+        },
+        {
+          "id": "reparieren",
+          "description": "PC reparieren",
+          "type": "interact",
+          "targetId": "stream_pc",
+          "count": 1
+        },
+        {
+          "id": "stream",
+          "description": "Stream starten",
+          "type": "interact",
+          "targetId": "stream_button",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 300,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "streamer",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "vierundzwanzig_stunden_chaos",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "vierundzwanzig_stunden_chaos",
+      "title": "24 Stunden Chaos",
+      "giverId": "schradinus",
+      "faction": "internet_legenden",
+      "summary": "Ein 24-Stunden-Stream. Mit Stromausfällen und Trollen.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "technikproblem"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "schuetzen",
+          "description": "Stream schützen",
+          "type": "interact",
+          "targetId": "router",
+          "count": 1
+        },
+        {
+          "id": "strom",
+          "description": "Stromausfälle lösen",
+          "type": "interact",
+          "targetId": "sicherungskasten",
+          "count": 3
+        },
+        {
+          "id": "trolls",
+          "description": "Trolls abwehren",
+          "type": "interact",
+          "targetId": "troll",
+          "count": 5
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "community",
+            "amount": 15
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "die_lebende_currywurst",
+      "title": "Die lebende Currywurst",
+      "giverId": "rene_reboot",
+      "faction": "gastronomie",
+      "summary": "In René Reboots Küche ist eine Currywurst entkommen.",
+      "prototype": false,
+      "trigger": {
+        "type": "enter_area",
+        "target": "chez_reboot"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kueche",
+          "description": "Küche durchsuchen",
+          "type": "interact",
+          "targetId": "kueche",
+          "count": 1
+        },
+        {
+          "id": "kuehlhaus",
+          "description": "Kühlhaus untersuchen",
+          "type": "reach_area",
+          "targetId": "kuehlhaus",
+          "count": 1
+        },
+        {
+          "id": "wurst",
+          "description": "Currywurst finden",
+          "type": "collect_item",
+          "targetId": "lebende_currywurst",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 250,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "gastronomie",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "fuenfhundert_liter_knoblauchsosse",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "fuenfhundert_liter_knoblauchsosse",
+      "title": "500 Liter Knoblauchsoße",
+      "giverId": "rene_reboot",
+      "faction": "gastronomie",
+      "summary": "Eine Großbestellung Knoblauchsoße muss raus.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "die_lebende_currywurst"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "wagen",
+          "description": "Lieferwagen holen",
+          "type": "interact",
+          "targetId": "lieferwagen",
+          "count": 1
+        },
+        {
+          "id": "ausfahren",
+          "description": "Soße ausfahren",
+          "type": "reach_area",
+          "targetId": "lieferzone",
+          "count": 1
+        },
+        {
+          "id": "kunden",
+          "description": "Kunden beliefern",
+          "type": "interact",
+          "targetId": "kunde_sosse",
+          "count": 4
+        }
+      ],
+      "reward": {
+        "money": 750,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "doenerkrieg",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "doenerkrieg",
+      "title": "Dönerkrieg",
+      "giverId": "rene_reboot",
+      "faction": "gastronomie",
+      "summary": "Döner-Sultan und Döner-Kaiser streiten sich um den Bahnhofsvorplatz.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "fuenfhundert_liter_knoblauchsosse"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "sultan",
+          "description": "Sultan treffen",
+          "type": "talk_to",
+          "targetId": "doener_sultan",
+          "count": 1
+        },
+        {
+          "id": "kaiser",
+          "description": "Kaiser treffen",
+          "type": "talk_to",
+          "targetId": "doener_kaiser",
+          "count": 1
+        },
+        {
+          "id": "loesen",
+          "description": "Konflikt lösen",
+          "type": "interact",
+          "targetId": "friedensdoener",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 1000,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "kuecheninferno",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "kuecheninferno",
+      "title": "Kücheninferno",
+      "giverId": "rene_reboot",
+      "faction": "gastronomie",
+      "summary": "Das Chez Reboot brennt. Diesmal wirklich.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "doenerkrieg"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "retten",
+          "description": "Restaurant retten",
+          "type": "reach_area",
+          "targetId": "chez_reboot",
+          "count": 1
+        },
+        {
+          "id": "feuer",
+          "description": "Feuer löschen",
+          "type": "interact",
+          "targetId": "feuer",
+          "count": 4
+        },
+        {
+          "id": "bestellungen",
+          "description": "Bestellungen fertigstellen",
+          "type": "interact",
+          "targetId": "bestellung",
+          "count": 3
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "gastronomie",
+            "amount": 25
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "das_alman_menue",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "das_alman_menue",
+      "title": "Das Alman-Menü",
+      "giverId": "rene_reboot",
+      "faction": "gastronomie",
+      "summary": "Das ultimative deutsche Menü. Für den Stern.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "kuecheninferno"
+      },
+      "requirements": [
+        {
+          "stat": "almanLevel",
+          "op": ">=",
+          "value": 50
+        },
+        {
+          "stat": "rep:gastronomie",
+          "op": ">=",
+          "value": 20
+        }
+      ],
+      "objectives": [
+        {
+          "id": "kartoffelsalat",
+          "description": "Kartoffelsalat",
+          "type": "collect_item",
+          "targetId": "kartoffelsalat",
+          "count": 1
+        },
+        {
+          "id": "currywurst",
+          "description": "Currywurst",
+          "type": "collect_item",
+          "targetId": "currywurst",
+          "count": 1
+        },
+        {
+          "id": "doener",
+          "description": "Döner",
+          "type": "collect_item",
+          "targetId": "doener",
+          "count": 1
+        },
+        {
+          "id": "fischbroetchen",
+          "description": "Fischbrötchen",
+          "type": "collect_item",
+          "targetId": "fischbroetchen",
+          "count": 1
+        },
+        {
+          "id": "praesentation",
+          "description": "Präsentation",
+          "type": "talk_to",
+          "targetId": "rene_reboot",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "Sternekoch"
+        ],
+        "unlocks": [
+          "eigenes_restaurant"
+        ]
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "der_praktikant",
+      "title": "Der Praktikant",
+      "giverId": "herr_von_eierkopf",
+      "faction": "industrie",
+      "summary": "Herr von Eierkopf braucht einen unbezahlten Praktikanten.",
+      "prototype": false,
+      "trigger": {
+        "type": "enter_area",
+        "target": "finanzviertel"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kaffee",
+          "description": "Kaffee holen",
+          "type": "collect_item",
+          "targetId": "kaffee_to_go",
+          "count": 1
+        },
+        {
+          "id": "bericht",
+          "description": "Bericht abgeben",
+          "type": "interact",
+          "targetId": "bericht_ablage",
+          "count": 1
+        },
+        {
+          "id": "sitzung",
+          "description": "Sitzung vorbereiten",
+          "type": "interact",
+          "targetId": "konferenzraum",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 500,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "industrie",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "containerkrise",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "containerkrise",
+      "title": "Containerkrise",
+      "giverId": "herr_von_eierkopf",
+      "faction": "industrie",
+      "summary": "Ein Container mit sehr wichtiger Ware ist im Hafen verschwunden.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "der_praktikant"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "lokalisieren",
+          "description": "Container lokalisieren",
+          "type": "reach_area",
+          "targetId": "industriehafen",
+          "count": 1
+        },
+        {
+          "id": "sichern",
+          "description": "Ware sichern",
+          "type": "interact",
+          "targetId": "eierkopf_container",
+          "count": 1
+        },
+        {
+          "id": "verlassen",
+          "description": "Hafen verlassen",
+          "type": "reach_area",
+          "targetId": "finanzviertel",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 1500,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "der_streik",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "der_streik",
+      "title": "Der Streik",
+      "giverId": "herr_von_eierkopf",
+      "faction": "industrie",
+      "summary": "Im Stahlwerk wird gestreikt.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "containerkrise"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "befragen",
+          "description": "Arbeiter befragen",
+          "type": "talk_to",
+          "targetId": "arbeiter",
+          "count": 3
+        },
+        {
+          "id": "loesung",
+          "description": "Lösung finden",
+          "type": "interact",
+          "targetId": "tarifvertrag",
+          "count": 1
+        },
+        {
+          "id": "produktion",
+          "description": "Produktion starten",
+          "type": "interact",
+          "targetId": "hochofen",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "industrie",
+            "amount": 25
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "die_uebernahme",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "die_uebernahme",
+      "title": "Die Übernahme",
+      "giverId": "herr_von_eierkopf",
+      "faction": "industrie",
+      "summary": "Zeit, selbst Aktionär zu werden.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "der_streik"
+      },
+      "requirements": [
+        {
+          "stat": "rep:industrie",
+          "op": ">=",
+          "value": 50
+        }
+      ],
+      "objectives": [
+        {
+          "id": "aktien",
+          "description": "Aktienpaket kaufen",
+          "type": "interact",
+          "targetId": "boersenterminal",
+          "count": 1
+        },
+        {
+          "id": "vorstand",
+          "description": "Vorstand überzeugen",
+          "type": "talk_to",
+          "targetId": "herr_von_eierkopf",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [
+          "firmenanteile"
+        ],
+        "buffs": [],
+        "titles": [],
+        "unlocks": [
+          "passives_einkommen"
+        ]
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "formular_a",
+      "title": "Formular A",
+      "giverId": "oberamtsrat_mueller",
+      "faction": "buerokratie",
+      "summary": "Für den Gewerbeschein brauchst du Formular A. Dafür brauchst du Formular B.",
+      "prototype": false,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "oberamtsrat_mueller"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "nummer",
+          "description": "Wartenummer ziehen",
+          "type": "interact",
+          "targetId": "nummernautomat",
+          "count": 1
+        },
+        {
+          "id": "formular",
+          "description": "Formular A ausfüllen",
+          "type": "interact",
+          "targetId": "formular_a",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 2,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "formular_b",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "formular_b",
+      "title": "Formular B",
+      "giverId": "oberamtsrat_mueller",
+      "faction": "buerokratie",
+      "summary": "Formular B. Nur mit Formular A. Das du ohne B nicht bekommst.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "formular_a"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "formular",
+          "description": "Formular B abstempeln lassen",
+          "type": "interact",
+          "targetId": "stempel",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 2,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "formular_c",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "formular_c",
+      "title": "Formular C",
+      "giverId": "oberamtsrat_mueller",
+      "faction": "buerokratie",
+      "summary": "Formular C ist neu. Seit 1987.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "formular_b"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "formular",
+          "description": "Formular C in dreifacher Ausfertigung",
+          "type": "interact",
+          "targetId": "kopierer",
+          "count": 3
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 2,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "das_verlorene_dokument",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "das_verlorene_dokument",
+      "title": "Das verlorene Dokument",
+      "giverId": "oberamtsrat_mueller",
+      "faction": "buerokratie",
+      "summary": "Ihr Antrag ist leider nicht mehr auffindbar.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "formular_c"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "archiv",
+          "description": "Im Archiv suchen",
+          "type": "reach_area",
+          "targetId": "archiv",
+          "count": 1
+        },
+        {
+          "id": "dokument",
+          "description": "Dokument finden",
+          "type": "collect_item",
+          "targetId": "antrag",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 4,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "antrag_genehmigt",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "antrag_genehmigt",
+      "title": "Antrag genehmigt",
+      "giverId": "oberamtsrat_mueller",
+      "faction": "buerokratie",
+      "summary": "Es geschehen noch Zeichen und Wunder.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "das_verlorene_dokument"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "abholen",
+          "description": "Gewerbeschein abholen",
+          "type": "talk_to",
+          "targetId": "oberamtsrat_mueller",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 10,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [
+          "gewerbeschein"
+        ],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "falschparker",
+      "title": "Falschparker",
+      "giverId": "oberwachtmeister_zollstock",
+      "faction": "polizei",
+      "summary": "Oberwachtmeister Zollstock braucht Unterstützung. In der Innenstadt stehen Autos zu weit vom Bordstein entfernt.",
+      "prototype": true,
+      "trigger": {
+        "type": "none",
+        "target": ""
+      },
+      "requirements": [
+        {
+          "stat": "rep:polizei",
+          "op": ">",
+          "value": 10
+        }
+      ],
+      "objectives": [
+        {
+          "id": "erfassen",
+          "description": "Falschparker erfassen",
+          "type": "interact",
+          "targetId": "falschparker",
+          "count": 5
+        },
+        {
+          "id": "melden",
+          "description": "Bei Oberwachtmeister Zollstock melden",
+          "type": "talk_to",
+          "targetId": "oberwachtmeister_zollstock",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 200,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "polizei",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "blitzerwoche",
+      "dialogue": {
+        "offer": [
+          "Bürger! Sie haben ein ordnungsliebendes Gesicht.",
+          "In dieser Straße parken fünf Fahrzeuge vorschriftswidrig.",
+          "Erfassen Sie sie. Mit Foto. Und Zentimeterangabe."
+        ],
+        "accept": [
+          "Hervorragend. Ich hätte es nicht besser machen können. Außer ich."
+        ],
+        "decline": [
+          "Das notiere ich mir."
+        ],
+        "inProgress": [
+          "Fünf Falschparker. Nicht vier. Fünf."
+        ],
+        "complete": [
+          "Fünf Anzeigen. Ich bin gerührt.",
+          "Hier sind 200 Euro aus der Kaffeekasse. Ordnungsgemäß quittiert."
+        ]
+      }
+    },
+    {
+      "id": "blitzerwoche",
+      "title": "Blitzerwoche",
+      "giverId": "oberwachtmeister_zollstock",
+      "faction": "polizei",
+      "summary": "Bundesweite Blitzerwoche. Zollstock ist im Ausnahmezustand.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "falschparker"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "blitzer",
+          "description": "Blitzer aufstellen",
+          "type": "interact",
+          "targetId": "blitzer_standort",
+          "count": 3
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "polizei",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "grosskontrolle",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "grosskontrolle",
+      "title": "Großkontrolle",
+      "giverId": "oberwachtmeister_zollstock",
+      "faction": "polizei",
+      "summary": "Die große Verkehrskontrolle am Autobahnzubringer.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "blitzerwoche"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kontrolle",
+          "description": "Fahrzeuge kontrollieren",
+          "type": "interact",
+          "targetId": "kontrollfahrzeug",
+          "count": 8
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "polizei",
+            "amount": 20
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "signalstoerung",
+      "title": "Signalstörung",
+      "giverId": "lokfuehrer_klaus",
+      "faction": "bahn",
+      "summary": "Ein Signal ist gestört. Der ganze Fahrplan wackelt.",
+      "prototype": false,
+      "trigger": {
+        "type": "enter_area",
+        "target": "hauptbahnhof"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "signal",
+          "description": "Gestörtes Signal finden",
+          "type": "reach_area",
+          "targetId": "stellwerk",
+          "count": 1
+        },
+        {
+          "id": "reparieren",
+          "description": "Signal reparieren",
+          "type": "interact",
+          "targetId": "signal",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [
+          "deutschlandticket"
+        ],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "ersatzverkehr",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "ersatzverkehr",
+      "title": "Ersatzverkehr",
+      "giverId": "lokfuehrer_klaus",
+      "faction": "bahn",
+      "summary": "Schienenersatzverkehr. Du fährst den Bus.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "signalstoerung"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "bus",
+          "description": "Ersatzbus holen",
+          "type": "interact",
+          "targetId": "ersatzbus",
+          "count": 1
+        },
+        {
+          "id": "fahrgaeste",
+          "description": "Fahrgäste einsammeln",
+          "type": "interact",
+          "targetId": "fahrgast",
+          "count": 6
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "bahn",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "der_puenktliche_ice",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "der_puenktliche_ice",
+      "title": "Der pünktliche ICE",
+      "giverId": "lokfuehrer_klaus",
+      "faction": "bahn",
+      "summary": "Ein ICE, der pünktlich ankommt. Die Legende sagt, es sei möglich.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "ersatzverkehr"
+      },
+      "requirements": [
+        {
+          "stat": "rep:bahn",
+          "op": ">=",
+          "value": 100
+        }
+      ],
+      "objectives": [
+        {
+          "id": "ankunft",
+          "description": "Pünktlich ankommen",
+          "type": "reach_area",
+          "targetId": "zielbahnhof",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "UNMÖGLICH"
+        ],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "choreografie",
+      "title": "Choreografie",
+      "giverId": "ultra_uwe",
+      "faction": "fussball",
+      "summary": "Die Südkurve braucht eine neue Choreo.",
+      "prototype": false,
+      "trigger": {
+        "type": "enter_area",
+        "target": "stadion"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "material",
+          "description": "Fahnen und Papptafeln besorgen",
+          "type": "collect_item",
+          "targetId": "choreo_material",
+          "count": 1
+        },
+        {
+          "id": "aufbauen",
+          "description": "Choreo aufbauen",
+          "type": "interact",
+          "targetId": "tribuene",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "fussball",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "auswaertsfahrt",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "auswaertsfahrt",
+      "title": "Auswärtsfahrt",
+      "giverId": "ultra_uwe",
+      "faction": "fussball",
+      "summary": "Auswärtsfahrt mit dem Regionalexpress. Was soll schon schiefgehen.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "choreografie"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "zug",
+          "description": "Zug erwischen",
+          "type": "reach_area",
+          "targetId": "regionalbahnhof",
+          "count": 1
+        },
+        {
+          "id": "ankommen",
+          "description": "Im Gästeblock ankommen",
+          "type": "reach_area",
+          "targetId": "gaesteblock",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "fussball",
+            "amount": 20
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "derbytag",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    },
+    {
+      "id": "derbytag",
+      "title": "Derbytag",
+      "giverId": "ultra_uwe",
+      "faction": "fussball",
+      "summary": "Heute ist Derby. Die Produktivität liegt bei Null.",
+      "prototype": false,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "auswaertsfahrt"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "stimmung",
+          "description": "Stimmung machen",
+          "type": "interact",
+          "targetId": "megafon",
+          "count": 1
+        },
+        {
+          "id": "spiel",
+          "description": "Spiel überstehen",
+          "type": "reach_area",
+          "targetId": "stadion",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "Ultra-Legende"
+        ],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [],
+        "accept": [],
+        "decline": [],
+        "inProgress": [],
+        "complete": []
+      }
+    }
+  ]
+}

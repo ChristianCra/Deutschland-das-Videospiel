@@ -1,0 +1,175 @@
+using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+namespace Deutschland.Core
+{
+    /// <summary>
+    /// Kleine Eingabe-Schicht. Nutzt das neue Input System, wenn es aktiv ist,
+    /// sonst den alten Input Manager. So läuft das Projekt mit beiden Einstellungen.
+    /// Tastatur: WASD/Pfeile, Shift, E, Leertaste, 1-8, Enter, F5, F9, P.
+    /// </summary>
+    public static class InputReader
+    {
+        public static Vector2 Move
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                Vector2 v = Vector2.zero;
+                var k = Keyboard.current;
+                if (k != null)
+                {
+                    if (k.aKey.isPressed || k.leftArrowKey.isPressed) v.x -= 1;
+                    if (k.dKey.isPressed || k.rightArrowKey.isPressed) v.x += 1;
+                    if (k.sKey.isPressed || k.downArrowKey.isPressed) v.y -= 1;
+                    if (k.wKey.isPressed || k.upArrowKey.isPressed) v.y += 1;
+                }
+                var g = Gamepad.current;
+                if (g != null) v += g.leftStick.ReadValue();
+                return Vector2.ClampMagnitude(v, 1f);
+#else
+                return Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
+#endif
+            }
+        }
+
+        public static bool SprintHeld
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                return (k != null && k.leftShiftKey.isPressed) || (g != null && g.leftStickButton.isPressed);
+#else
+                return Input.GetKey(KeyCode.LeftShift);
+#endif
+            }
+        }
+
+        /// <summary>E oder Gamepad-A: interagieren.</summary>
+        public static bool InteractPressed
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                return (k != null && k.eKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame);
+#else
+                return Input.GetKeyDown(KeyCode.E);
+#endif
+            }
+        }
+
+        /// <summary>E, Leertaste, Enter oder Gamepad-A: Dialog weiter.</summary>
+        public static bool AdvancePressed
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                return (k != null && (k.eKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame))
+                       || (g != null && g.buttonSouth.wasPressedThisFrame);
+#else
+                return Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return);
+#endif
+            }
+        }
+
+        public static bool ConfirmPressed
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                return (k != null && (k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)) || (g != null && g.buttonSouth.wasPressedThisFrame);
+#else
+                return Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space);
+#endif
+            }
+        }
+
+        /// <summary>-1 links, +1 rechts, 0 nichts (für Auswahlmenüs).</summary>
+        public static int HorizontalStep
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                if ((k != null && (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame)) || (g != null && g.dpad.left.wasPressedThisFrame)) return -1;
+                if ((k != null && (k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame)) || (g != null && g.dpad.right.wasPressedThisFrame)) return 1;
+                return 0;
+#else
+                if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) return -1;
+                if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D)) return 1;
+                return 0;
+#endif
+            }
+        }
+
+        /// <summary>Zifferntaste 1-9, die in diesem Frame gedrückt wurde, sonst 0.</summary>
+        public static int NumberPressed
+        {
+            get
+            {
+                for (int i = 1; i <= 9; i++)
+                    if (DigitDown(i)) return i;
+                return 0;
+            }
+        }
+
+        static bool DigitDown(int digit)
+        {
+#if ENABLE_INPUT_SYSTEM
+            var k = Keyboard.current;
+            if (k == null) return false;
+            Key key = (Key)((int)Key.Digit1 + digit - 1);
+            Key numpad = (Key)((int)Key.Numpad1 + digit - 1);
+            return k[key].wasPressedThisFrame || k[numpad].wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.Alpha0 + digit) || Input.GetKeyDown(KeyCode.Keypad0 + digit);
+#endif
+        }
+
+        public static bool SavePressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.F5
+#else
+            KeyCode.F5
+#endif
+        );
+
+        public static bool LoadPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.F9
+#else
+            KeyCode.F9
+#endif
+        );
+
+        /// <summary>P: offene Bußgelder bezahlen.</summary>
+        public static bool PayFinesPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.P
+#else
+            KeyCode.P
+#endif
+        );
+
+#if ENABLE_INPUT_SYSTEM
+        static bool KeyDown(Key key)
+        {
+            var k = Keyboard.current;
+            return k != null && k[key].wasPressedThisFrame;
+        }
+#else
+        static bool KeyDown(KeyCode key) => Input.GetKeyDown(key);
+#endif
+    }
+}
