@@ -1,0 +1,171 @@
+using System.Collections.Generic;
+using System.Text;
+using Deutschland.Core;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Deutschland.UI
+{
+    /// <summary>
+    /// Bildschirmanzeige: Stats oben links, Quest-Tracker oben rechts,
+    /// Hinweise unten, Meldungen in der Mitte, Dialogfenster unten.
+    /// </summary>
+    public class HUD : MonoBehaviour
+    {
+        public static HUD Instance { get; private set; }
+
+        public Canvas Canvas { get; private set; }
+
+        RectTransform _statsPanel, _questPanel, _dialoguePanel, _promptPanel, _toastPanel;
+        Text _statsText, _questText, _promptText, _toastText, _controlsText;
+        Text _dialogueSpeaker, _dialogueBody, _dialogueFooter;
+
+        readonly Queue<string> _toasts = new Queue<string>();
+        float _toastUntil;
+
+        void Awake()
+        {
+            Instance = this;
+            Build();
+        }
+
+        void OnDestroy() { if (Instance == this) Instance = null; }
+
+        void OnEnable()
+        {
+            GameEvents.StatsChanged += Refresh;
+            GameEvents.QuestsChanged += Refresh;
+            GameEvents.Toast += EnqueueToast;
+        }
+
+        void OnDisable()
+        {
+            GameEvents.StatsChanged -= Refresh;
+            GameEvents.QuestsChanged -= Refresh;
+            GameEvents.Toast -= EnqueueToast;
+        }
+
+        void Build()
+        {
+            Canvas = UIFactory.CreateCanvas("HUD Canvas", 10);
+            Canvas.transform.SetParent(transform, false);
+            var root = Canvas.transform;
+
+            _statsPanel = UIFactory.Panel(root, "Stats", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -24), new Vector2(420, 260), UIFactory.PanelColor);
+            _statsText = UIFactory.Label(_statsPanel, "StatsText", 26, TextAnchor.UpperLeft, Color.white, 18);
+
+            _questPanel = UIFactory.Panel(root, "Quests", new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -24), new Vector2(520, 260), UIFactory.PanelColor);
+            _questText = UIFactory.Label(_questPanel, "QuestText", 24, TextAnchor.UpperLeft, Color.white, 18);
+
+            _promptPanel = UIFactory.Panel(root, "Prompt", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 90), new Vector2(640, 60), UIFactory.PanelColor);
+            _promptText = UIFactory.Label(_promptPanel, "PromptText", 26, TextAnchor.MiddleCenter, UIFactory.Gold, 8);
+
+            _toastPanel = UIFactory.Panel(root, "Toast", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(820, 70), new Color(0.55f, 0.08f, 0.08f, 0.9f));
+            _toastText = UIFactory.Label(_toastPanel, "ToastText", 26, TextAnchor.MiddleCenter, Color.white, 10);
+
+            _dialoguePanel = UIFactory.Panel(root, "Dialogue", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(1200, 260), new Color(0.04f, 0.04f, 0.05f, 0.94f));
+            var speakerBox = UIFactory.Panel(_dialoguePanel, "Speaker", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 0), new Vector2(24, -6), new Vector2(460, 54), UIFactory.Gold);
+            _dialogueSpeaker = UIFactory.Label(speakerBox, "SpeakerText", 28, TextAnchor.MiddleLeft, Color.black, 10);
+            _dialogueSpeaker.fontStyle = FontStyle.Bold;
+            _dialogueBody = UIFactory.Label(_dialoguePanel, "Body", 32, TextAnchor.UpperLeft, Color.white, 28);
+            _dialogueFooter = UIFactory.Label(_dialoguePanel, "Footer", 24, TextAnchor.LowerRight, UIFactory.Gold, 18);
+
+            var controls = new GameObject("Controls", typeof(RectTransform));
+            controls.transform.SetParent(root, false);
+            var crt = (RectTransform)controls.transform;
+            crt.anchorMin = new Vector2(0, 0);
+            crt.anchorMax = new Vector2(0, 0);
+            crt.pivot = new Vector2(0, 0);
+            crt.anchoredPosition = new Vector2(12, 8);
+            crt.sizeDelta = new Vector2(1100, 44);
+            _controlsText = UIFactory.Label(controls.transform, "ControlsText", 20, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.7f), 4);
+            _controlsText.text = "WASD bewegen · Shift rennen · E interagieren · P Bußgelder zahlen · F5 speichern · F9 laden";
+
+            _dialoguePanel.gameObject.SetActive(false);
+            _promptPanel.gameObject.SetActive(false);
+            _toastPanel.gameObject.SetActive(false);
+            SetGameplayVisible(false);
+        }
+
+        /// <summary>Stats und Quest-Tracker aus, solange die Charakterauswahl offen ist.</summary>
+        public void SetGameplayVisible(bool visible)
+        {
+            _statsPanel.gameObject.SetActive(visible);
+            _questPanel.gameObject.SetActive(visible);
+            _controlsText.gameObject.SetActive(visible);
+            if (visible) Refresh();
+        }
+
+        void Update()
+        {
+            if (_toastPanel.gameObject.activeSelf && Time.unscaledTime > _toastUntil)
+                _toastPanel.gameObject.SetActive(false);
+            if (!_toastPanel.gameObject.activeSelf && _toasts.Count > 0)
+            {
+                _toastText.text = _toasts.Dequeue();
+                _toastPanel.gameObject.SetActive(true);
+                _toastUntil = Time.unscaledTime + (_toasts.Count > 0 ? 1.8f : 3f);
+            }
+        }
+
+        void EnqueueToast(string message)
+        {
+            if (_toasts.Count > 6) _toasts.Dequeue();
+            _toasts.Enqueue(message);
+        }
+
+        public void Refresh()
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || gm.Stats == null) return;
+            var s = gm.Stats;
+            string gold = UIFactory.Hex(UIFactory.Gold);
+            string red = UIFactory.Hex(UIFactory.Red);
+
+            var sb = new StringBuilder();
+            if (gm.PlayerCharacter != null)
+                sb.AppendLine($"<b>{gm.PlayerCharacter.name}</b>  <color=#{gold}>{gm.Database.FactionName(gm.PlayerCharacter.faction)}</color>");
+            sb.AppendLine($"Kontostand: <b>{s.kontostand:N0} €</b>");
+            sb.AppendLine($"Alman-Level: <b>{s.almanLevel}</b>");
+            sb.AppendLine($"Flensburg-Punkte: <b>{s.flensburgPunkte}</b>");
+            sb.AppendLine(s.bussgelder > 0 ? $"Bußgelder: <color=#{red}><b>{s.bussgelder:N0} €</b></color>" : "Bußgelder: <b>0 €</b>");
+            sb.Append($"Ruf: <b>{s.ruf}</b>");
+            if (!string.IsNullOrEmpty(s.playerFaction))
+                sb.Append($"   Fraktionsruf: <b>{s.GetFactionRep(s.playerFaction)}</b>");
+            _statsText.text = sb.ToString();
+
+            var qb = new StringBuilder();
+            qb.AppendLine($"<color=#{gold}><b>QUESTS</b></color>");
+            int count = 0;
+            foreach (var q in gm.Quests.ActiveQuests)
+            {
+                count++;
+                var obj = gm.Quests.CurrentObjective(q);
+                var state = gm.Quests.GetState(q.id);
+                qb.AppendLine($"<b>{q.title}</b>");
+                if (obj != null)
+                    qb.AppendLine(obj.count > 1 ? $"  › {obj.description} ({state.progress}/{obj.count})" : $"  › {obj.description}");
+            }
+            if (count == 0) qb.AppendLine("Keine aktive Quest. Sprich mit Leuten.");
+            _questText.text = qb.ToString();
+        }
+
+        public void SetPrompt(string text)
+        {
+            bool show = !string.IsNullOrEmpty(text) && !_dialoguePanel.gameObject.activeSelf;
+            if (_promptPanel.gameObject.activeSelf != show) _promptPanel.gameObject.SetActive(show);
+            if (show) _promptText.text = text;
+        }
+
+        public void ShowDialogue(string speaker, string body, string footer)
+        {
+            _dialoguePanel.gameObject.SetActive(true);
+            _promptPanel.gameObject.SetActive(false);
+            _dialogueSpeaker.text = speaker;
+            _dialogueBody.text = body;
+            _dialogueFooter.text = footer;
+        }
+
+        public void HideDialogue() => _dialoguePanel.gameObject.SetActive(false);
+    }
+}

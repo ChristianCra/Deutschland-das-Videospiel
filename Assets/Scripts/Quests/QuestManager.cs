@@ -1,0 +1,247 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Deutschland.Core;
+using Deutschland.Data;
+using Deutschland.Stats;
+
+namespace Deutschland.Quests
+{
+    public enum QuestStatus { Locked, Active, Completed }
+
+    /// <summary>Laufzeit-Zustand einer Quest. Wird im Spielstand gespeichert.</summary>
+    [Serializable]
+    public class QuestRuntime
+    {
+        public string questId;
+        public QuestStatus status = QuestStatus.Locked;
+        /// <summary>Trigger aus der Questdatei erfüllt (z. B. Gebiet betreten)?</summary>
+        public bool triggered;
+        public int objectiveIndex;
+        public int progress;
+    }
+
+    /// <summary>
+    /// Datengetriebenes Quest-System. Liest QuestData aus quests.json,
+    /// hört auf GameEvents und schaltet Ziele der Reihe nach weiter.
+    /// Reines C# ohne MonoBehaviour, damit es sich leicht testen lässt.
+    /// </summary>
+    public class QuestManager
+    {
+        readonly GameDatabase _db;
+        readonly PlayerStats _stats;
+        readonly Inventory _inventory;
+        readonly Dictionary<string, QuestRuntime> _states = new Dictionary<string, QuestRuntime>();
+
+        /// <summary>Wenn true, werden nur Quests mit "prototype": true angeboten (die anderen haben noch keine Szene).</summary>
+        public bool PrototypeOnly { get; set; }
+
+        public event Action<QuestData> QuestStarted;
+        public event Action<QuestData> QuestCompleted;
+
+        public QuestManager(GameDatabase db, PlayerStats stats, Inventory inventory, List<QuestRuntime> saved = null)
+        {
+            _db = db;
+            _stats = stats;
+            _inventory = inventory;
+
+            foreach (var q in db.Quests.quests)
+            {
+                var state = new QuestRuntime { questId = q.id, triggered = q.trigger == null || q.trigger.type == "none" };
+                _states[q.id] = state;
+            }
+            if (saved != null)
+                foreach (var s in saved)
+                    if (_states.ContainsKey(s.questId)) _states[s.questId] = s;
+        }
+
+        public void Bind()
+        {
+            GameEvents.AreaEntered += OnAreaEntered;
+            GameEvents.Interacted += OnInteracted;
+            GameEvents.ItemCollected += OnItemCollected;
+            GameEvents.TalkedTo += OnTalkedTo;
+        }
+
+        public void Unbind()
+        {
+            GameEvents.AreaEntered -= OnAreaEntered;
+            GameEvents.Interacted -= OnInteracted;
+            GameEvents.ItemCollected -= OnItemCollected;
+            GameEvents.TalkedTo -= OnTalkedTo;
+        }
+
+        public List<QuestRuntime> ExportStates() => _states.Values.ToList();
+
+        public QuestRuntime GetState(string questId) => _states.TryGetValue(questId, out var s) ? s : null;
+
+        public IEnumerable<QuestData> ActiveQuests =>
+            _db.Quests.quests.Where(q => GetState(q.id)?.status == QuestStatus.Active);
+
+        public QuestObjective CurrentObjective(QuestData quest)
+        {
+            var s = GetState(quest.id);
+            if (s == null || s.status != QuestStatus.Active) return null;
+            return s.objectiveIndex < quest.objectives.Length ? quest.objectives[s.objectiveIndex] : null;
+        }
+
+        public bool RequirementsMet(QuestData quest)
+        {
+            if (quest.requirements == null) return true;
+            foreach (var c in quest.requirements)
+                if (!_stats.Meets(c)) return false;
+            return true;
+        }
+
+        /// <summary>Lesbarer Text für die erste nicht erfüllte Voraussetzung.</summary>
+        public string DescribeUnmet(QuestData quest)
+        {
+            if (quest.requirements == null) return null;
+            foreach (var c in quest.requirements)
+            {
+                if (_stats.Meets(c)) continue;
+                string label = c.stat != null && c.stat.StartsWith("rep:")
+                    ? "Ruf bei " + _db.FactionName(c.stat.Substring(4))
+                    : PlayerStats.StatLabel(c.stat);
+                return $"{label} {c.op} {c.value} (du hast {_stats.Get(c.stat)})";
+            }
+            return null;
+        }
+
+        /// <summary>Quest ist freigeschaltet, Voraussetzungen erfüllt und noch nicht begonnen.</summary>
+        public bool IsAvailable(QuestData quest)
+        {
+            var s = GetState(quest.id);
+            if (PrototypeOnly && !quest.prototype) return false;
+            return s != null && s.status == QuestStatus.Locked && s.triggered && RequirementsMet(quest);
+        }
+
+        /// <summary>Wird vom NPC aufgerufen, bevor er seine Quests anbietet.</summary>
+        public void NotifyTalkedToGiver(string characterId)
+        {
+            foreach (var q in _db.Quests.quests)
+                if (q.giverId == characterId && q.trigger != null && q.trigger.type == "talk_to_giver")
+                    GetState(q.id).triggered = true;
+        }
+
+        public bool Accept(string questId)
+        {
+            var quest = _db.GetQuest(questId);
+            if (quest == null || !IsAvailable(quest)) return false;
+            var s = GetState(questId);
+            s.status = QuestStatus.Active;
+            s.objectiveIndex = 0;
+            s.progress = 0;
+            QuestStarted?.Invoke(quest);
+            GameEvents.RaiseToast($"Neue Quest: {quest.title}");
+            GameEvents.RaiseQuestsChanged();
+            CheckObjectiveAlreadyDone(quest);
+            return true;
+        }
+
+        // Ein "collect_item"-Ziel ist sofort erfüllt, wenn man den Gegenstand schon hat.
+        void CheckObjectiveAlreadyDone(QuestData quest)
+        {
+            var obj = CurrentObjective(quest);
+            if (obj != null && obj.type == "collect_item" && _inventory.Has(obj.targetId))
+                Advance(quest, obj.count);
+        }
+
+        void OnAreaEntered(string areaId)
+        {
+            foreach (var q in _db.Quests.quests)
+            {
+                var s = GetState(q.id);
+                if (!s.triggered && q.trigger != null && q.trigger.type == "enter_area" && q.trigger.target == areaId)
+                {
+                    s.triggered = true;
+                    GameEvents.RaiseQuestsChanged();
+                }
+            }
+            Progress("reach_area", areaId);
+        }
+
+        void OnInteracted(string eventId) => Progress("interact", eventId);
+        void OnItemCollected(string itemId) => Progress("collect_item", itemId);
+        void OnTalkedTo(string characterId) => Progress("talk_to", characterId);
+
+        /// <summary>
+        /// True, wenn das Gespräch mit dieser Figur gerade ein Questziel erfüllt.
+        /// Der NPC nutzt das, um den Abschluss-Dialog zu zeigen.
+        /// </summary>
+        public QuestData QuestWaitingForTalk(string characterId)
+        {
+            foreach (var q in ActiveQuests)
+            {
+                var obj = CurrentObjective(q);
+                if (obj != null && obj.type == "talk_to" && obj.targetId == characterId) return q;
+            }
+            return null;
+        }
+
+        void Progress(string type, string targetId)
+        {
+            // ToList, weil Advance den Zustand ändern kann.
+            foreach (var q in ActiveQuests.ToList())
+            {
+                var obj = CurrentObjective(q);
+                if (obj != null && obj.type == type && obj.targetId == targetId)
+                    Advance(q, 1);
+            }
+        }
+
+        void Advance(QuestData quest, int amount)
+        {
+            var s = GetState(quest.id);
+            var obj = CurrentObjective(quest);
+            if (obj == null) return;
+
+            s.progress += amount;
+            if (s.progress < Math.Max(1, obj.count))
+            {
+                GameEvents.RaiseToast($"{obj.description}: {s.progress}/{obj.count}");
+                GameEvents.RaiseQuestsChanged();
+                return;
+            }
+
+            s.objectiveIndex++;
+            s.progress = 0;
+            if (s.objectiveIndex >= quest.objectives.Length)
+            {
+                Complete(quest);
+                return;
+            }
+            GameEvents.RaiseToast($"Ziel erledigt: {obj.description}");
+            GameEvents.RaiseQuestsChanged();
+            CheckObjectiveAlreadyDone(quest);
+        }
+
+        void Complete(QuestData quest)
+        {
+            var s = GetState(quest.id);
+            s.status = QuestStatus.Completed;
+            GrantReward(quest.reward);
+
+            foreach (var other in _db.Quests.quests)
+                if (other.trigger != null && other.trigger.type == "quest_completed" && other.trigger.target == quest.id)
+                    GetState(other.id).triggered = true;
+
+            GameEvents.RaiseToast($"Quest abgeschlossen: {quest.title}. Da kann man nicht meckern.");
+            QuestCompleted?.Invoke(quest);
+            GameEvents.RaiseQuestsChanged();
+        }
+
+        void GrantReward(QuestReward r)
+        {
+            if (r == null) return;
+            if (r.money != 0) _stats.AddMoney(r.money);
+            if (r.almanLevel != 0) _stats.AddAlman(r.almanLevel);
+            if (r.ruf != 0) _stats.AddRuf(r.ruf);
+            foreach (var rep in r.factionRep) _stats.AddFactionRep(rep.faction, rep.amount);
+            foreach (var t in r.titles) _stats.AddTitle(t);
+            foreach (var u in r.unlocks) _stats.AddUnlock(u);
+            foreach (var i in r.items) _inventory.Add(i);
+            foreach (var b in r.buffs) GameEvents.RaiseBuffGranted(b);
+        }
+    }
+}
