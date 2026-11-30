@@ -44,6 +44,17 @@ namespace Deutschland.Vehicles
 
         public bool IsPlayerDriven { get; private set; }
 
+        /// <summary>Fahrschulwagen für die Prüfungsfahrt (Phase 3). Gehört nicht in die Garage.</summary>
+        public bool IsExamVehicle { get; set; }
+
+        /// <summary>Eigener Schildtext statt "Dein ..." oder "Zu verkaufen".</summary>
+        public string LabelOverride
+        {
+            get => _labelOverride;
+            set { _labelOverride = value; UpdateTag(); }
+        }
+        string _labelOverride;
+
         /// <summary>Geschwindigkeit in m/s, positiv = vorwärts.</summary>
         public float SpeedMs { get; private set; }
         public float SpeedKmh => Mathf.Abs(SpeedMs) * 3.6f;
@@ -95,10 +106,11 @@ namespace Deutschland.Vehicles
         void UpdateTag()
         {
             string text = null;
-            if (Mode == VehicleMode.ForSale && Data != null) text = $"Zu verkaufen\n{Data.name}: {Data.kaufpreis:N0} €";
+            if (!string.IsNullOrEmpty(_labelOverride)) text = IsPlayerDriven ? "" : _labelOverride;
+            else if (Mode == VehicleMode.ForSale && Data != null) text = $"Zu verkaufen\n{Data.name}: {Data.kaufpreis:N0} €";
             else if (Mode == VehicleMode.Owned && Data != null && !IsPlayerDriven) text = $"Dein {Data.name}";
 
-            if (text == null)
+            if (string.IsNullOrEmpty(text))
             {
                 if (_tag != null) _tag.SetText("");
                 return;
@@ -181,7 +193,9 @@ namespace Deutschland.Vehicles
                 vehicleId = Data.id,
                 fuel = Record != null ? Record.fuel : Data.tankLiter * 0.25f,
                 zustand = Record != null ? Record.zustand : 100f,
-                boughtFromParkedId = ParkedId
+                boughtFromParkedId = ParkedId,
+                // Gebrauchtwagen vom Händler: frischer TÖV, sagt der Händler.
+                toevBis = (gm.Ordnung != null ? gm.Ordnung.Jetzt : 0f) + gm.Database.Ordnung.toev.intervallMonate * gm.Database.Ordnung.monatSekunden
             };
             gm.Garage.vehicles.Add(record);
             Record = record;

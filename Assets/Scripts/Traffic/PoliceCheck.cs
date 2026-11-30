@@ -73,8 +73,7 @@ namespace Deutschland.Traffic
             _checkedThisShift = true;
             if (car.SpeedKmh > 60f)
             {
-                int euro = tm.Data.fines.kontrolleDurchbrochen;
-                tm.Fine("kontrolle_durchbrochen", euro, $"Polizeikontrolle durchbrochen! Der Beamte notiert das Kennzeichen. {euro} € Bußgeld kommen per Post.");
+                tm.Amt?.Ahnden("kontrolle_durchbrochen", "Polizeikontrolle durchbrochen! Der Beamte notiert das Kennzeichen.");
                 return;
             }
             StartCoroutine(RunCheck(car, tm));
@@ -89,16 +88,44 @@ namespace Deutschland.Traffic
             yield return new WaitForSeconds(2.5f);
 
             var gm = GameManager.Instance;
+            var amt = tm.Amt;
+            var o = gm != null ? gm.Database.Ordnung : null;
             var findings = new List<string>();
-            if (gm != null && gm.Garage != null && !gm.Garage.insured)
+
+            // Phase 3: zuerst der Führerschein.
+            if (amt != null && car != null && !amt.DarfFahren(car.Data, out _))
             {
-                tm.Fine("ohne_versicherung", tm.Data.fines.ohneVersicherung, $"Keine gültige Versicherung! {tm.Data.fines.ohneVersicherung} € Bußgeld.");
+                amt.FahrerPruefen(car, o.texte.ohneFahrerlaubnisKontrolle);
+                findings.Add("Führerschein");
+            }
+            if (gm != null && gm.Garage != null && !gm.Garage.insured && car != null && !car.IsExamVehicle)
+            {
+                amt?.Ahnden("ohne_versicherung", "Keine gültige Versicherung!");
                 findings.Add("Versicherung");
             }
             if (car != null && car.Zustand < 30f)
             {
-                tm.Fine("maengel", tm.Data.fines.maengel, $"Mängelbericht: Bremsen quietschen, Auspuff hängt am Draht. {tm.Data.fines.maengel} € Bußgeld.");
+                if (gm != null && o != null && gm.Stats.almanLevel >= o.fahrschule.almanKulanzAb)
+                    GameEvents.RaiseToast($"Mängel am Auto. {o.texte.kulanz}");
+                else
+                    amt?.Ahnden("maengel", "Mängelbericht: Bremsen quietschen, Auspuff hängt am Draht.");
                 findings.Add("Mängel");
+            }
+            // TÖV-Plakette überzogen?
+            if (amt != null && car != null && car.Mode == VehicleMode.Owned && !car.IsExamVehicle)
+            {
+                float monate = Law.ToevStation.MonateUeberzogen(car.Record, amt);
+                string verstoss = o.toev.Verstoss(monate);
+                if (verstoss != null)
+                {
+                    string hinweis = string.IsNullOrEmpty(o.texte.toevUeberzogen) ? "TÖV-Plakette abgelaufen!" : string.Format(o.texte.toevUeberzogen, Mathf.FloorToInt(monate));
+                    amt.Ahnden(verstoss, hinweis);
+                    findings.Add("TÖV");
+                }
+                else if (monate > 0f)
+                {
+                    GameEvents.RaiseToast("Ihre TÖV-Plakette ist abgelaufen. Noch ist es nicht teuer. Noch.");
+                }
             }
             if (findings.Count == 0)
             {

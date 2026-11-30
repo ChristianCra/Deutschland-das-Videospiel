@@ -118,11 +118,10 @@ namespace Deutschland.Traffic
             if (inside && !_playerInside && car.SpeedKmh > 10f && Time.time - _lastFine > 3f)
             {
                 Vector3 dir = car.transform.forward * Mathf.Sign(car.SpeedMs);
-                if (SignalFor(dir) == Signal.Red)
+                if (SignalFor(dir) == Signal.Red && tm.Amt != null)
                 {
                     _lastFine = Time.time;
-                    tm.Fine("rotlicht", tm.Data.fines.rotlicht,
-                        $"{TrafficTexts.Pick(tm.Data.texts.rotlicht, "Über Rot gefahren!")} {tm.Data.fines.rotlicht} € Bußgeld.");
+                    tm.Amt.Ahnden("rotlicht", TrafficTexts.Pick(tm.Data.texts.rotlicht, "Über Rot gefahren!"));
                 }
             }
             _playerInside = inside;

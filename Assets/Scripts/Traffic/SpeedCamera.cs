@@ -1,3 +1,4 @@
+using Deutschland.Core;
 using Deutschland.Data;
 using Deutschland.Vehicles;
 using UnityEngine;
@@ -7,7 +8,7 @@ namespace Deutschland.Traffic
     /// <summary>
     /// Blitzer am Straßenrand. Misst das Spieler-Auto beim Vorbeifahren.
     /// Grenze: eigenes Limit aus traffic.json oder das Tempolimit der Straße (inkl. Baustelle).
-    /// Toleranz und Bußgeldstufen stehen in traffic.json → fines.
+    /// Toleranz und Bußgeldstufen (innerorts/außerorts) stehen in ordnung.json.
     /// </summary>
     public class SpeedCamera : MonoBehaviour
     {
@@ -60,19 +61,17 @@ namespace Deutschland.Traffic
             bool near = Vector3.Distance(p, _roadPoint) < edge.data.width * 0.5f + 2f;
             if (near && !_playerNear && Time.time - _lastShot > 4f)
             {
-                float limit = Limit;
-                float over = car.SpeedKmh - limit - tm.Data.fines.speedTolerance;
-                if (limit > 0 && over > 0)
+                var amt = tm.Amt;
+                string text = TrafficTexts.Pick(tm.Data.texts.blitzer, "Geblitzt!");
+                // Außerorts gilt der mildere Katalog (Landstraße, Autobahn).
+                bool innerorts = edge.data.roadType == "innerorts";
+                if (amt != null && amt.AhndenTempo(car.SpeedKmh, Limit, innerorts, text))
                 {
-                    int euro = tm.Data.fines.SpeedFine(over);
-                    if (euro > 0)
-                    {
-                        _lastShot = Time.time;
-                        _flash.enabled = true;
-                        _flashUntil = Time.time + 0.12f;
-                        string text = TrafficTexts.Pick(tm.Data.texts.blitzer, "Geblitzt!");
-                        tm.Fine("blitzer", euro, $"{text} {car.SpeedKmh:0} km/h bei erlaubten {limit:0}: {euro} € Bußgeld.");
-                    }
+                    _lastShot = Time.time;
+                    _flash.enabled = true;
+                    _flashUntil = Time.time + 0.12f;
+                    // Auf dem Foto sieht man auch, wer fährt.
+                    amt.FahrerPruefen(car, GameManager.Instance.Database.Ordnung.texte.ohneFahrerlaubnisBlitzer);
                 }
             }
             _playerNear = near;

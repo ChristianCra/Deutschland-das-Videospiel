@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Deutschland.Law;
 using Deutschland.Quests;
 using Deutschland.Stats;
 using Deutschland.Vehicles;
@@ -11,8 +12,11 @@ namespace Deutschland.Save
     [Serializable]
     public class SaveData
     {
-        /// <summary>2 = mit Garage (Phase 2). Alte Spielstände bekommen beim Laden das Startauto.</summary>
-        public int version = 2;
+        /// <summary>
+        /// 2 = mit Garage (Phase 2), 3 = mit Führerschein, Flensburg-Akte und TÖV (Phase 3).
+        /// Ältere Spielstände werden beim Laden ergänzt.
+        /// </summary>
+        public int version = 3;
         public string savedAt;
         public PlayerStats stats;
         public Inventory inventory;
@@ -20,6 +24,7 @@ namespace Deutschland.Save
         public Vector3 playerPosition;
         public List<string> metCharacters = new List<string>();
         public Garage garage;
+        public DriverRecord fahrer;
     }
 
     /// <summary>Speichert den Spielstand als JSON in Application.persistentDataPath.</summary>

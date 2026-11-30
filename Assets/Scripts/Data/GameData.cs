@@ -214,6 +214,8 @@ namespace Deutschland.Data
         public float masse = 1200f;
         public string farbe = "#AAAAAA";
         public string beschreibung;
+        /// <summary>Nötige Führerscheinklasse aus ordnung.json, z. B. "B", "C" oder "T" (Phase 3).</summary>
+        public string fuehrerscheinklasse = "B";
     }
 
     [Serializable]

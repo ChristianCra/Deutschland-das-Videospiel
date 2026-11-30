@@ -16,6 +16,7 @@ namespace Deutschland.Data
         public QuestDatabase Quests { get; private set; } = new QuestDatabase();
         public WorldDatabase World { get; private set; } = new WorldDatabase();
         public TrafficDatabase Traffic { get; private set; } = new TrafficDatabase();
+        public OrdnungDatabase Ordnung { get; private set; } = new OrdnungDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -35,18 +36,20 @@ namespace Deutschland.Data
             db.Quests = Load<QuestDatabase>("quests.json") ?? new QuestDatabase();
             db.World = Load<WorldDatabase>("world.json") ?? new WorldDatabase();
             db.Traffic = Load<TrafficDatabase>("traffic.json") ?? new TrafficDatabase();
+            db.Ordnung = Load<OrdnungDatabase>("ordnung.json") ?? new OrdnungDatabase();
             db.BuildIndex();
             return db;
         }
 
         /// <summary>Für Tests und Tools: Datenbank direkt aus JSON-Strings bauen.</summary>
-        public static GameDatabase FromJson(string charactersJson, string questsJson, string worldJson, string trafficJson = null)
+        public static GameDatabase FromJson(string charactersJson, string questsJson, string worldJson, string trafficJson = null, string ordnungJson = null)
         {
             var db = new GameDatabase();
             db.Characters = JsonUtility.FromJson<CharacterDatabase>(charactersJson) ?? new CharacterDatabase();
             db.Quests = JsonUtility.FromJson<QuestDatabase>(questsJson) ?? new QuestDatabase();
             db.World = JsonUtility.FromJson<WorldDatabase>(worldJson) ?? new WorldDatabase();
             db.Traffic = string.IsNullOrEmpty(trafficJson) ? new TrafficDatabase() : JsonUtility.FromJson<TrafficDatabase>(trafficJson) ?? new TrafficDatabase();
+            db.Ordnung = string.IsNullOrEmpty(ordnungJson) ? new OrdnungDatabase() : JsonUtility.FromJson<OrdnungDatabase>(ordnungJson) ?? new OrdnungDatabase();
             db.BuildIndex();
             return db;
         }
@@ -126,7 +129,34 @@ namespace Deutschland.Data
             foreach (var p in World.playableCharacters)
                 if (GetFaction(p.faction) == null) errors.Add($"Spielfigur '{p.id}': Fraktion '{p.faction}' existiert nicht.");
             ValidateTraffic(errors);
+            ValidateOrdnung(errors);
             return errors;
+        }
+
+        void ValidateOrdnung(List<string> errors)
+        {
+            var o = Ordnung;
+            var nodes = new HashSet<string>();
+            foreach (var n in Traffic.nodes) nodes.Add(n.id);
+            foreach (var v in World.vehicles)
+                if (o.Klasse(v.fuehrerscheinklasse) == null) errors.Add($"Fahrzeug '{v.id}': Führerscheinklasse '{v.fuehrerscheinklasse}' fehlt in ordnung.json.");
+            foreach (var k in o.fuehrerschein.klassen)
+                foreach (var nodeId in k.route)
+                    if (!nodes.Contains(nodeId)) errors.Add($"Führerscheinklasse '{k.id}': Prüfungsroute nutzt unbekannten Knoten '{nodeId}'.");
+            foreach (var k in o.fuehrerschein.startKlassen)
+                if (o.Klasse(k) == null) errors.Add($"Startklasse '{k}' fehlt in ordnung.json.");
+            if (!string.IsNullOrEmpty(o.fahrschule.startNode) && !nodes.Contains(o.fahrschule.startNode))
+                errors.Add($"Fahrschule: Startknoten '{o.fahrschule.startNode}' existiert nicht.");
+            foreach (var u in o.toev.ueberzogen)
+                if (o.Eintrag(u.violationId) == null) errors.Add($"TÖV: Verstoß '{u.violationId}' fehlt im Bußgeldkatalog.");
+            foreach (var id in new[] { "rot_gegangen", "rotlicht", "kontrolle_durchbrochen", "ohne_versicherung", "maengel", "unfall", "ohne_fahrerlaubnis", "fahrverbot_missachtet" })
+                if (o.Eintrag(id) == null) errors.Add($"Bußgeldkatalog: Eintrag '{id}' fehlt, der Code braucht ihn.");
+            foreach (var q in o.theorie)
+                if (q.richtig < 0 || q.richtig >= q.antworten.Length) errors.Add($"Theoriefrage '{q.frage}': richtige Antwort {q.richtig} gibt es nicht.");
+            foreach (var q in o.mpu)
+                if (q.richtig < 0 || q.richtig >= q.antworten.Length) errors.Add($"MPU-Frage '{q.frage}': richtige Antwort {q.richtig} gibt es nicht.");
+            if (o.theorie.Length < o.fuehrerschein.theorieFragen) errors.Add("Zu wenige Theoriefragen für eine Prüfung.");
+            if (o.mpu.Length < o.fuehrerschein.mpuFragen) errors.Add("Zu wenige MPU-Fragen.");
         }
 
         void ValidateTraffic(List<string> errors)

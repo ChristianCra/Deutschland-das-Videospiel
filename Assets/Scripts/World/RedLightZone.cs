@@ -52,6 +52,12 @@ namespace Deutschland.World
             if (!IsRed || !other.CompareTag("Player")) return;
             var gm = GameManager.Instance;
             if (gm == null || gm.Stats == null) return;
+            // Phase 3: Betrag kommt aus dem Bußgeldkatalog (ordnung.json → rot_gegangen).
+            if (gm.Ordnung != null)
+            {
+                gm.Ordnung.Ahnden("rot_gegangen", "Bei Rot gegangen! Ein Rentner schüttelt den Kopf.");
+                return;
+            }
             gm.Stats.AddBussgeld(fineEuro);
             gm.Stats.AddAlman(-almanPenalty);
             GameEvents.RaiseToast($"Bei Rot gegangen! {fineEuro} € Bußgeld, Alman-Level -{almanPenalty}. Ein Rentner schüttelt den Kopf.");
