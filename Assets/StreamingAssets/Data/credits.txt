@@ -1,0 +1,32 @@
+# Deutschland – Das Videospiel
+
+## Idee, Spieldesign und Welt
+Christian
+
+## Programmierung
+Christian
+mit Unterstützung von Claude Code
+
+## Engine
+Unity 6
+
+## Schrift
+LegacyRuntime (Unity)
+
+## Grafik
+Prozedurale Low-Poly-Stadt, im Code gebaut
+Asset-Pakete (CC0) werden hier aufgeführt, sobald sie im Spiel sind
+
+## Besonderer Dank
+an alle Almans, Falschparker-Melder,
+Ordnungsämter und Prüfstellen dieses Landes
+
+## Hinweis
+Dieses Spiel ist Satire.
+Alle Figuren, Firmen, Parteien und Behörden sind frei erfunden.
+Ähnlichkeiten mit echten Personen wären rein zufällig
+und ziemlich deutsch.
+
+
+
+Danke fürs Spielen.

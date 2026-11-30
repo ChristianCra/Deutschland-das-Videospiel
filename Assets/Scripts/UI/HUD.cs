@@ -19,9 +19,11 @@ namespace Deutschland.UI
         RectTransform _statsPanel, _questPanel, _dialoguePanel, _promptPanel, _toastPanel, _vehiclePanel;
         Text _statsText, _questText, _promptText, _toastText, _controlsText, _vehicleText;
 
-        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · P Bußgelder zahlen · F5 speichern · F9 laden";
-        const string DriveControls = "W Gas · S Bremse/rückwärts · A/D lenken · Leertaste Handbremse · E aussteigen · T tanken · R Pannenhilfe · F5 speichern";
+        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · P Bußgelder zahlen · F5 speichern · F9 laden · Esc Menü";
+        const string DriveControls = "W Gas · S Bremse/rückwärts · A/D lenken · Leertaste Handbremse · E aussteigen · T tanken · R Pannenhilfe · F5 speichern · Esc Menü";
         Text _dialogueSpeaker, _dialogueBody, _dialogueFooter;
+
+        bool _gameplayVisible;
 
         readonly Queue<string> _toasts = new Queue<string>();
         float _toastUntil;
@@ -40,6 +42,12 @@ namespace Deutschland.UI
             GameEvents.StatsChanged += Refresh;
             GameEvents.QuestsChanged += Refresh;
             GameEvents.Toast += EnqueueToast;
+            GameSettings.Changed += OnSettingsChanged;
+        }
+
+        void OnSettingsChanged()
+        {
+            if (_controlsText != null) _controlsText.gameObject.SetActive(_gameplayVisible && GameSettings.ShowControlHints);
         }
 
         void OnDisable()
@@ -47,6 +55,7 @@ namespace Deutschland.UI
             GameEvents.StatsChanged -= Refresh;
             GameEvents.QuestsChanged -= Refresh;
             GameEvents.Toast -= EnqueueToast;
+            GameSettings.Changed -= OnSettingsChanged;
         }
 
         void Build()
@@ -100,7 +109,8 @@ namespace Deutschland.UI
         {
             _statsPanel.gameObject.SetActive(visible);
             _questPanel.gameObject.SetActive(visible);
-            _controlsText.gameObject.SetActive(visible);
+            _gameplayVisible = visible;
+            _controlsText.gameObject.SetActive(visible && GameSettings.ShowControlHints);
             if (!visible) _vehiclePanel.gameObject.SetActive(false);
             if (visible) Refresh();
         }

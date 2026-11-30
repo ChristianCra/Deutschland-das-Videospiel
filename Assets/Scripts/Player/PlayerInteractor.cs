@@ -25,7 +25,7 @@ namespace Deutschland.Player
             }
 
             var gm = GameManager.Instance;
-            bool busy = gm == null || gm.InCharacterSelect || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput)
+            bool busy = gm == null || gm.InCharacterSelect || gm.Paused || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput)
                         || (driver != null && driver.ChangedThisFrame);
             _current = busy ? null : FindNearest();
 

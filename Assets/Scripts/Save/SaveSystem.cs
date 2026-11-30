@@ -27,40 +27,113 @@ namespace Deutschland.Save
         public Garage garage;
         public DriverRecord fahrer;
         public Economy.WirtschaftState wirtschaft;
+        /// <summary>Für die Speicherplatz-Liste: Name der Figur und Spielzeit in Sekunden (ab den Menüs).</summary>
+        public string figur;
+        public float spielzeit;
     }
 
-    /// <summary>Speichert den Spielstand als JSON in Application.persistentDataPath.</summary>
+    /// <summary>Was die Speicherplatz-Liste über einen Platz zeigt.</summary>
+    public struct SaveSlotInfo
+    {
+        public int slot;
+        public bool exists;
+        public string savedAt;
+        public string figur;
+        public int kontostand;
+        public float spielzeit;
+        public DateTime geschrieben;
+    }
+
+    /// <summary>
+    /// Speichert Spielstände als JSON in Application.persistentDataPath.
+    /// Platz 0 ist der Schnellspeicher (F5/F9, Datei spielstand.json wie vor den Menüs),
+    /// 1 bis 3 sind freie Plätze, 4 ist der automatische Spielstand.
+    /// </summary>
     public static class SaveSystem
     {
-        const string FileName = "spielstand.json";
+        public const int QuickSlot = 0;
+        public const int FirstManualSlot = 1;
+        public const int LastManualSlot = 3;
+        public const int AutoSlot = 4;
+        public const int SlotCount = 5;
 
-        public static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
+        public static string SlotName(int slot) =>
+            slot == QuickSlot ? "Schnellspeicher" : slot == AutoSlot ? "Automatisch" : $"Platz {slot}";
 
-        public static bool HasSave => File.Exists(SavePath);
+        public static string PathFor(int slot) =>
+            Path.Combine(Application.persistentDataPath, slot == QuickSlot ? "spielstand.json" : slot == AutoSlot ? "spielstand_auto.json" : $"spielstand_{slot}.json");
 
-        public static void Write(SaveData data)
+        /// <summary>Alter Name, zeigt auf den Schnellspeicher.</summary>
+        public static string SavePath => PathFor(QuickSlot);
+
+        public static bool Exists(int slot) => File.Exists(PathFor(slot));
+
+        public static bool HasSave => Exists(QuickSlot);
+
+        public static bool HasAnySave
         {
-            data.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
-            File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
+            get
+            {
+                for (int i = 0; i < SlotCount; i++)
+                    if (Exists(i)) return true;
+                return false;
+            }
         }
 
-        public static SaveData Read()
+        /// <summary>Zuletzt geschriebener Platz, -1 wenn keiner existiert.</summary>
+        public static int LatestSlot
         {
-            if (!HasSave) return null;
+            get
+            {
+                int best = -1;
+                DateTime bestTime = DateTime.MinValue;
+                for (int i = 0; i < SlotCount; i++)
+                {
+                    if (!Exists(i)) continue;
+                    var t = File.GetLastWriteTimeUtc(PathFor(i));
+                    if (t > bestTime) { bestTime = t; best = i; }
+                }
+                return best;
+            }
+        }
+
+        public static void Write(SaveData data, int slot = QuickSlot)
+        {
+            data.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+            File.WriteAllText(PathFor(slot), JsonUtility.ToJson(data, true));
+        }
+
+        public static SaveData Read(int slot = QuickSlot)
+        {
+            if (!Exists(slot)) return null;
             try
             {
-                return JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
+                return JsonUtility.FromJson<SaveData>(File.ReadAllText(PathFor(slot)));
             }
             catch (Exception e)
             {
-                Debug.LogError($"[SaveSystem] Spielstand konnte nicht gelesen werden: {e.Message}");
+                Debug.LogError($"[SaveSystem] {SlotName(slot)} konnte nicht gelesen werden: {e.Message}");
                 return null;
             }
         }
 
-        public static void Delete()
+        public static SaveSlotInfo Info(int slot)
         {
-            if (HasSave) File.Delete(SavePath);
+            var info = new SaveSlotInfo { slot = slot };
+            var data = Read(slot);
+            if (data == null || data.stats == null) return info;
+            info.exists = true;
+            info.savedAt = data.savedAt;
+            info.figur = !string.IsNullOrEmpty(data.figur) ? data.figur : data.stats.playerCharacterId;
+            info.kontostand = data.stats.kontostand;
+            info.spielzeit = data.spielzeit;
+            info.geschrieben = File.GetLastWriteTime(PathFor(slot));
+            return info;
+        }
+
+        public static void Delete(int slot = QuickSlot)
+        {
+            if (Exists(slot)) File.Delete(PathFor(slot));
         }
     }
 }

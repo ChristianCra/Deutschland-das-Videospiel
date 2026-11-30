@@ -30,7 +30,7 @@ namespace Deutschland.UI
                 if (_canvas != null && _canvas.gameObject.activeSelf) _canvas.gameObject.SetActive(false);
                 return;
             }
-            bool dialog = DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput;
+            bool dialog = gm.Paused || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput);
             if (InputReader.BesitzPressed && !dialog)
             {
                 _canvas.gameObject.SetActive(!_canvas.gameObject.activeSelf);

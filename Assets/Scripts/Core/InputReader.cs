@@ -8,7 +8,7 @@ namespace Deutschland.Core
     /// <summary>
     /// Kleine Eingabe-Schicht. Nutzt das neue Input System, wenn es aktiv ist,
     /// sonst den alten Input Manager. So läuft das Projekt mit beiden Einstellungen.
-    /// Tastatur: WASD/Pfeile, Shift, E, Leertaste, 1-8, Enter, F5, F9, P.
+    /// Tastatur: WASD/Pfeile, Shift, E, Leertaste, 1-8, Enter, Esc, F5, F9, P.
     /// Im Auto: WASD fahren, Leertaste Handbremse, E aussteigen, T tanken, R Pannenhilfe.
     /// </summary>
     public static class InputReader
@@ -114,6 +114,25 @@ namespace Deutschland.Core
             }
         }
 
+        /// <summary>-1 hoch, +1 runter, 0 nichts (für Listen).</summary>
+        public static int VerticalStep
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                if ((k != null && (k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame)) || (g != null && g.dpad.up.wasPressedThisFrame)) return -1;
+                if ((k != null && (k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame)) || (g != null && g.dpad.down.wasPressedThisFrame)) return 1;
+                return 0;
+#else
+                if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) return -1;
+                if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S)) return 1;
+                return 0;
+#endif
+            }
+        }
+
         /// <summary>Zifferntaste 1-9, die in diesem Frame gedrückt wurde, sonst 0.</summary>
         public static int NumberPressed
         {
@@ -207,6 +226,36 @@ namespace Deutschland.Core
             KeyCode.B
 #endif
         );
+
+        /// <summary>Esc oder Gamepad-Start: Pausenmenü.</summary>
+        public static bool PausePressed
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                return (k != null && k.escapeKey.wasPressedThisFrame) || (g != null && g.startButton.wasPressedThisFrame);
+#else
+                return Input.GetKeyDown(KeyCode.Escape);
+#endif
+            }
+        }
+
+        /// <summary>Esc, Rücktaste oder Gamepad-B: im Menü eine Ebene zurück.</summary>
+        public static bool BackPressed
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                return (k != null && (k.escapeKey.wasPressedThisFrame || k.backspaceKey.wasPressedThisFrame)) || (g != null && g.buttonEast.wasPressedThisFrame);
+#else
+                return Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace);
+#endif
+            }
+        }
 
         /// <summary>Leertaste oder Gamepad-B: Handbremse.</summary>
         public static bool HandbrakeHeld

@@ -249,6 +249,7 @@ namespace Deutschland.EditorTools
             systems.AddComponent<FactionScreen>();
             systems.AddComponent<Deutschland.Economy.WirtschaftSpawner>();
             systems.AddComponent<BesitzScreen>();
+            systems.AddComponent<MenuSystem>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -270,8 +271,8 @@ namespace Deutschland.EditorTools
         [MenuItem("Deutschland/Spielstand löschen", priority = 21)]
         public static void DeleteSave()
         {
-            Save.SaveSystem.Delete();
-            Debug.Log("[Deutschland] Spielstand gelöscht: " + Save.SaveSystem.SavePath);
+            for (int i = 0; i < Save.SaveSystem.SlotCount; i++) Save.SaveSystem.Delete(i);
+            Debug.Log("[Deutschland] Alle Spielstände gelöscht in " + Application.persistentDataPath);
         }
 
         // ---------- Straßen aus dem Graph ----------

@@ -22,7 +22,8 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | E | Sprechen, untersuchen, Dialog weiter |
 | 1, 2, … | Antwort im Dialog wählen |
 | P | Offene Bußgelder bezahlen |
-| F5 / F9 | Speichern / Laden |
+| F5 / F9 | Schnellspeichern / Schnellladen |
+| Esc | Pausenmenü, im Menü zurück |
 | E (am eigenen Auto) | Einsteigen, im Stand aussteigen |
 | W / S | Gas / Bremse, im Stand rückwärts |
 | A / D | Lenken |
@@ -32,7 +33,8 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | M | Stadtkarte |
 | F | Fraktionsübersicht |
 | B | Besitzübersicht (Immobilien, Unternehmen, Monatsabrechnung) |
-| Charakterauswahl | ← → blättern, 1–8 direkt wählen, Enter bestätigen |
+| Charakterauswahl | Maus oder Pfeile blättern, 1–8 direkt wählen, Enter bestätigen, Esc zurück |
+| Menüs | Maus, Pfeile/WASD und Enter, Gamepad Steuerkreuz/A/B |
 
 ## Was in Phase 1 drin ist
 
@@ -114,6 +116,16 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **Besitzübersicht** auf B mit Vermögen, geschätztem Monatsgewinn und der letzten Abrechnung.
 - Spielstand Version 4 mit Besitz. Ältere Spielstände starten ohne Besitz.
 
+## Menüs (vor Phase 7)
+
+- **Hauptmenü** beim Start, über der Stadt: Fortsetzen (letzter Spielstand), Neues Spiel, Spiel laden, Optionen, Credits, Beenden.
+- **Charakterauswahl** mit Maus und Tastatur, Porträtfläche in der Figurenfarbe, Zurück ins Hauptmenü.
+- **Pausenmenü** auf Esc: die Zeit steht. Weiterspielen, Speichern, Laden, Optionen, Hauptmenü, Beenden (die letzten beiden fragen nach).
+- **Speicherplätze**: Schnellspeicher (F5/F9, wie bisher `spielstand.json`), drei freie Plätze und ein automatischer Spielstand alle 5 Minuten Spielzeit (`GameManager.autosaveSeconds`). Die Liste zeigt Figur, Kontostand, Spielzeit und Datum.
+- **Optionen** (in den PlayerPrefs, unabhängig vom Spielstand): Lautstärken, Qualitätsstufe, Vollbild, Auflösung, VSync, Bildratenbegrenzung, Sichtweite, Schatten, Nachbearbeitung, Kameraabstand, Tastenhinweise im HUD, Tastenbelegung zum Nachlesen.
+- **Credits** laufen durch und kommen aus `StreamingAssets/Data/credits.txt` (`#` und `##` sind Überschriften).
+- Alte Szenen bekommen Menü und EventSystem beim Start automatisch. Neu bauen schadet trotzdem nicht.
+
 ## Projektstruktur
 
 ```
@@ -166,6 +178,8 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 - Benutzte Welt-Objekte (geöffneter Container, erfasste Falschparker) werden nicht im Spielstand gespeichert. Nach dem Laden sind sie wieder benutzbar, zählen aber nur, wenn die passende Quest aktiv ist.
 - `GameDatabase` liest Dateien mit `File.ReadAllText`. Für Android/WebGL muss das auf `UnityWebRequest` umgestellt werden.
 - Graybox-Grafik aus Würfeln und Kapseln.
+- Musik und Soundeffekte fehlen noch, die Lautstärkeregler für Musik und Effekte sind schon da.
+- Tasten lassen sich noch nicht neu belegen.
 - Die KI überholt nicht und wendet in Sackgassen auf der Stelle. Hängt ein KI-Auto 40 Sekunden fest, wird es woanders neu eingesetzt.
 - Wer nach einem Unfall schuld ist, entscheidet grob die Geschwindigkeit.
 - Probezeit für Fahranfänger und Bewährungsauflagen gibt es noch nicht.
