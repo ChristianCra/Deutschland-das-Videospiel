@@ -38,6 +38,12 @@ namespace Deutschland.Data
         public float stopLineDistance = 7f;
         public float autobahnRichtgeschwindigkeit = 130f;
         public int aiCarCount = 8;
+        /// <summary>KI-Autos entstehen in diesem Umkreis um den Spieler (Phase 4: die Karte ist 4 × 4 km groß).</summary>
+        public float aiSpawnRadius = 450f;
+        /// <summary>Weiter weg werden KI-Autos außer Sicht neu in der Nähe eingesetzt.</summary>
+        public float aiDespawnRadius = 800f;
+        /// <summary>So nah am Spieler taucht kein KI-Auto plötzlich auf.</summary>
+        public float aiMinSpawnDistance = 80f;
 
         public string starterVehicleId = "kleinwagen";
         public float starterX, starterZ, starterRotY;

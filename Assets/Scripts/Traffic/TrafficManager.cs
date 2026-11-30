@@ -199,19 +199,25 @@ namespace Deutschland.Traffic
             }
         }
 
-        /// <summary>Zufällige offene Kante mit Platz: 14 m Abstand zu allen Autos und zum Spieler.</summary>
-        bool FindFreeSpot(out RoadGraph.Edge edge, out float t)
+        /// <summary>
+        /// Zufällige offene Kante mit Platz: 14 m Abstand zu allen Autos, nicht direkt vor der Nase des Spielers,
+        /// aber im Umkreis aiSpawnRadius (sonst verteilt sich der Verkehr über 4 × 4 km und keiner sieht ihn).
+        /// </summary>
+        bool FindFreeSpot(out RoadGraph.Edge edge, out float t, float minDistance = 20f)
         {
             edge = null;
             t = 0f;
-            var player = GameManager.Instance != null && GameManager.Instance.player != null ? GameManager.Instance.player.transform.position : Vector3.one * 9999f;
-            for (int attempt = 0; attempt < 30; attempt++)
+            var player = WorldStreamer.FocusPosition();
+            float radius = Mathf.Max(minDistance + 50f, Data.settings.aiSpawnRadius);
+            var near = Graph.edges.FindAll(e => !e.Closed && e.length >= 20f && e.DistanceTo(player) < radius);
+            if (near.Count == 0) return false;
+            for (int attempt = 0; attempt < 40; attempt++)
             {
-                var e = Graph.edges[Random.Range(0, Graph.edges.Count)];
-                if (e.Closed || e.length < 20f) continue;
-                float tt = Random.Range(0.15f, 0.85f);
+                var e = near[Random.Range(0, near.Count)];
+                float tt = Random.Range(0.05f, 0.95f);
                 Vector3 p = e.LanePoint(tt, Data.settings.laneOffset);
-                if (Vector3.Distance(p, player) < 20f) continue;
+                float d = Vector3.Distance(p, player);
+                if (d < minDistance || d > radius) continue;
                 if (HasVehicleNear(p, 14f)) continue;
                 edge = e;
                 t = tt;
@@ -259,7 +265,9 @@ namespace Deutschland.Traffic
                 if (ai == null) continue;
                 bool fell = ai.transform.position.y < -5f;
                 bool stuck = ai.StuckSeconds > 40f && !ai.Crashed;
-                if ((fell || stuck) && FindFreeSpot(out var edge, out float t))
+                // Phase 4: Wer sich zu weit vom Spieler entfernt hat, wird außer Sicht wieder in die Nähe gesetzt.
+                bool far = !ai.Crashed && Vector3.Distance(ai.transform.position, WorldStreamer.FocusPosition()) > Data.settings.aiDespawnRadius;
+                if ((fell || stuck || far) && FindFreeSpot(out var edge, out float t, Data.settings.aiMinSpawnDistance))
                     ai.Respawn(edge, t);
             }
         }

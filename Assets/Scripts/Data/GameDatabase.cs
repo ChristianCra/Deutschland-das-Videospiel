@@ -17,6 +17,7 @@ namespace Deutschland.Data
         public WorldDatabase World { get; private set; } = new WorldDatabase();
         public TrafficDatabase Traffic { get; private set; } = new TrafficDatabase();
         public OrdnungDatabase Ordnung { get; private set; } = new OrdnungDatabase();
+        public MapDatabase Map { get; private set; } = new MapDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -37,12 +38,13 @@ namespace Deutschland.Data
             db.World = Load<WorldDatabase>("world.json") ?? new WorldDatabase();
             db.Traffic = Load<TrafficDatabase>("traffic.json") ?? new TrafficDatabase();
             db.Ordnung = Load<OrdnungDatabase>("ordnung.json") ?? new OrdnungDatabase();
+            db.Map = Load<MapDatabase>("map.json") ?? new MapDatabase();
             db.BuildIndex();
             return db;
         }
 
         /// <summary>Für Tests und Tools: Datenbank direkt aus JSON-Strings bauen.</summary>
-        public static GameDatabase FromJson(string charactersJson, string questsJson, string worldJson, string trafficJson = null, string ordnungJson = null)
+        public static GameDatabase FromJson(string charactersJson, string questsJson, string worldJson, string trafficJson = null, string ordnungJson = null, string mapJson = null)
         {
             var db = new GameDatabase();
             db.Characters = JsonUtility.FromJson<CharacterDatabase>(charactersJson) ?? new CharacterDatabase();
@@ -50,6 +52,7 @@ namespace Deutschland.Data
             db.World = JsonUtility.FromJson<WorldDatabase>(worldJson) ?? new WorldDatabase();
             db.Traffic = string.IsNullOrEmpty(trafficJson) ? new TrafficDatabase() : JsonUtility.FromJson<TrafficDatabase>(trafficJson) ?? new TrafficDatabase();
             db.Ordnung = string.IsNullOrEmpty(ordnungJson) ? new OrdnungDatabase() : JsonUtility.FromJson<OrdnungDatabase>(ordnungJson) ?? new OrdnungDatabase();
+            db.Map = string.IsNullOrEmpty(mapJson) ? new MapDatabase() : JsonUtility.FromJson<MapDatabase>(mapJson) ?? new MapDatabase();
             db.BuildIndex();
             return db;
         }
@@ -130,7 +133,52 @@ namespace Deutschland.Data
                 if (GetFaction(p.faction) == null) errors.Add($"Spielfigur '{p.id}': Fraktion '{p.faction}' existiert nicht.");
             ValidateTraffic(errors);
             ValidateOrdnung(errors);
+            ValidateMap(errors);
             return errors;
+        }
+
+        void ValidateMap(List<string> errors)
+        {
+            var m = Map;
+            if (m.tileSize <= 0f) { errors.Add("Karte: tileSize muss größer als 0 sein."); return; }
+            if (Mathf.Abs(m.mapSize / m.tileSize - Mathf.Round(m.mapSize / m.tileSize)) > 0.001f)
+                errors.Add("Karte: mapSize muss ein Vielfaches von tileSize sein.");
+            if (Mathf.Abs(m.tileSize - Traffic.settings.tileSize) > 0.01f || Mathf.Abs(m.mapOriginX - Traffic.settings.mapOriginX) > 0.01f || Mathf.Abs(m.mapOriginZ - Traffic.settings.mapOriginZ) > 0.01f)
+                errors.Add("Karte: tileSize und Ursprung in map.json und traffic.json (settings) müssen gleich sein.");
+            if (m.streaming.loadRadius < 0 || m.streaming.lodRadius < m.streaming.loadRadius)
+                errors.Add("Karte: streaming.lodRadius muss mindestens so groß wie loadRadius sein.");
+            if (m.Style(m.landStyle) == null) errors.Add($"Karte: landStyle '{m.landStyle}' fehlt in styles.");
+
+            var ids = new HashSet<string>();
+            foreach (var d in m.districts)
+            {
+                if (!ids.Add(d.id)) errors.Add($"Karte: Bezirk '{d.id}' ist doppelt.");
+                if (GetDistrict(d.id) == null) errors.Add($"Karte: Bezirk '{d.id}' fehlt in world.json (districts).");
+                if (m.Style(d.style) == null) errors.Add($"Karte: Bezirk '{d.id}' nutzt unbekannten Stil '{d.style}'.");
+                if (d.maxX <= d.minX || d.maxZ <= d.minZ) errors.Add($"Karte: Bezirk '{d.id}' hat keine Fläche.");
+                if (!m.Contains(d.minX, d.minZ) || !m.Contains(d.maxX, d.maxZ)) errors.Add($"Karte: Bezirk '{d.id}' ragt über den Kartenrand.");
+            }
+            foreach (var s in m.styles)
+            {
+                if (s.step <= 0f) errors.Add($"Karte: Stil '{s.id}' braucht step > 0.");
+                if (s.HasBuildings && s.maxSize > s.step) errors.Add($"Karte: Stil '{s.id}': maxSize ist größer als step, Häuser würden sich überlappen.");
+                if (s.colors.Length == 0) errors.Add($"Karte: Stil '{s.id}' hat keine Farben.");
+            }
+            ids.Clear();
+            foreach (var l in m.landmarks)
+            {
+                if (!ids.Add(l.id)) errors.Add($"Wahrzeichen '{l.id}' ist doppelt.");
+                if (!string.IsNullOrEmpty(l.district) && m.District(l.district) == null) errors.Add($"Wahrzeichen '{l.id}': Bezirk '{l.district}' fehlt in map.json.");
+                if (!m.Contains(l.x, l.z)) errors.Add($"Wahrzeichen '{l.id}' liegt außerhalb der Karte.");
+                if (l.parts.Length == 0) errors.Add($"Wahrzeichen '{l.id}' hat keine Bauteile.");
+                foreach (var p in l.parts)
+                    if (p.shape != "cube" && p.shape != "cylinder" && p.shape != "sphere" && p.shape != "capsule")
+                        errors.Add($"Wahrzeichen '{l.id}': Form '{p.shape}' ist unbekannt (cube, cylinder, sphere, capsule).");
+                if (!string.IsNullOrEmpty(l.areaId) && (l.areaSx <= 0f || l.areaSz <= 0f))
+                    errors.Add($"Wahrzeichen '{l.id}': Zone '{l.areaId}' braucht areaSx und areaSz.");
+            }
+            foreach (var n in Traffic.nodes)
+                if (!m.Contains(n.x, n.z)) errors.Add($"Straßenknoten '{n.id}' liegt außerhalb der Karte.");
         }
 
         void ValidateOrdnung(List<string> errors)

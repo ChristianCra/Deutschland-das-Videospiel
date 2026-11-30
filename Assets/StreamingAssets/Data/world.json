@@ -152,6 +152,15 @@
         "Fußgängerzone",
         "Parkplätze mit Problemen"
       ]
+    },
+    {
+      "id": "wohnviertel",
+      "name": "Wohnviertel",
+      "contents": [
+        "Reihenhäuser",
+        "Regionalbahnhof",
+        "Gartenzwerg-Grenzstreit"
+      ]
     }
   ],
   "vehicles": [

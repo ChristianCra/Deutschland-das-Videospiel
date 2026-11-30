@@ -21,6 +21,8 @@ namespace Deutschland.EditorTools
     /// 5 Falschparker, Fußgängerampel, Industriehafen mit Container 17, Eierkopf Tower.
     /// Phase 2: Straßen kommen aus dem Straßengraph in traffic.json. Ampeln, Blitzer, Baustellen,
     /// Tankstellen und Autos baut der TrafficManager beim Start aus denselben Daten.
+    /// Phase 4: Boden, Bezirksflächen und Rhein für die ganze 4 × 4 km Karte aus map.json.
+    /// Häuser und Wahrzeichen streamt der WorldStreamer zur Laufzeit pro Kachel.
     /// </summary>
     public static class PrototypeSceneBuilder
     {
@@ -50,12 +52,14 @@ namespace Deutschland.EditorTools
             var world = new GameObject("Welt").transform;
 
             // ---------- Boden & Straßen ----------
-            Box(world, "Boden", new Vector3(0, -0.5f, 10), new Vector3(150, 1, 140), Mat("Boden", new Color(0.42f, 0.5f, 0.38f)));
+            var db = GameDatabase.LoadFromStreamingAssets();
+            BuildGround(world, db.Map);
+            Flat(world, "Boden Prototyp", new Vector3(0, 0.0015f, 10), new Vector3(150, 0.001f, 140), Mat("Boden", new Color(0.42f, 0.5f, 0.38f)));
             var asphalt = Mat("Asphalt", new Color(0.18f, 0.18f, 0.2f));
             var gehweg = Mat("Gehweg", new Color(0.62f, 0.6f, 0.57f));
             var weiss = Mat("Markierung", new Color(0.92f, 0.92f, 0.9f));
-            var db = GameDatabase.LoadFromStreamingAssets();
             BuildRoads(world, db.Traffic, asphalt, weiss);
+            BuildRiver(world, db.Map, db.Traffic);
             // Parkstreifen südlich der Hauptstraße, damit die Falschparker nicht auf der Fahrspur stehen.
             Flat(world, "Parkstreifen", new Vector3(0, 0.012f, -15.25f), new Vector3(150, 0.02f, 2.5f), Mat("Parkstreifen", new Color(0.25f, 0.25f, 0.27f)));
             Flat(world, "Gehweg Nord", new Vector3(0, 0.02f, -4.5f), new Vector3(150, 0.04f, 3), gehweg);
@@ -223,6 +227,7 @@ namespace Deutschland.EditorTools
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.62f, 0.75f, 0.85f);
             cam.fieldOfView = 50;
+            cam.farClipPlane = 1500f; // Phase 4: entfernte Kacheln (LOD) sollen beim Rauszoomen sichtbar sein.
             camGo.AddComponent<AudioListener>();
             var follow = camGo.AddComponent<TopDownCamera>();
             follow.target = player.transform;
@@ -237,6 +242,9 @@ namespace Deutschland.EditorTools
             systems.AddComponent<HUD>();
             systems.AddComponent<CharacterSelectScreen>();
             systems.AddComponent<TrafficManager>();
+            systems.AddComponent<WorldStreamer>();
+            systems.AddComponent<DistrictTracker>();
+            systems.AddComponent<MapScreen>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -266,14 +274,12 @@ namespace Deutschland.EditorTools
 
         /// <summary>
         /// Zeichnet jede Straße aus traffic.json als Asphaltstreifen mit Mittellinie.
-        /// Liegt eine Straße außerhalb des Prototyp-Bodens (z. B. die A 0815), bekommt sie einen eigenen Boden mit Collider.
+        /// Der Boden darunter ist seit Phase 4 eine durchgehende Fläche über die ganze Karte.
         /// </summary>
         static void BuildRoads(Transform world, TrafficDatabase traffic, Material asphalt, Material marking)
         {
             var roads = new GameObject("Straßen").transform;
             roads.SetParent(world);
-            var groundBounds = new Bounds(new Vector3(0, 0, 10), new Vector3(150, 10, 140));
-            var gras = Mat("Boden", new Color(0.42f, 0.5f, 0.38f));
             var nodes = new System.Collections.Generic.Dictionary<string, Vector3>();
             foreach (var n in traffic.nodes) nodes[n.id] = new Vector3(n.x, 0, n.z);
 
@@ -284,12 +290,6 @@ namespace Deutschland.EditorTools
                 float length = Vector3.Distance(a, b);
                 Vector3 mid = (a + b) / 2f;
                 var rot = Quaternion.LookRotation(dir);
-
-                if (!groundBounds.Contains(a) || !groundBounds.Contains(b))
-                {
-                    var ground = Box(roads, "Boden " + e.name, mid + Vector3.down * 0.5f, new Vector3(e.width + 40f, 1f, length + 40f), gras);
-                    ground.transform.rotation = rot;
-                }
 
                 // Etwas länger als die Kante, damit Kreuzungen geschlossen sind.
                 var strip = Flat(roads, e.name, mid + Vector3.up * 0.01f, new Vector3(e.width, 0.02f, length + e.width), asphalt);
@@ -303,12 +303,112 @@ namespace Deutschland.EditorTools
                 }
                 else
                 {
-                    for (float d = e.width; d < length - e.width; d += 6f)
+                    // Lange Landstraßen bekommen weniger Striche, sonst werden es tausende Objekte.
+                    float spacing = length > 300f ? 18f : 6f;
+                    for (float d = e.width; d < length - e.width; d += spacing)
                     {
                         var dash = Flat(roads, "Mittellinie", a + dir * d + Vector3.up * 0.025f, new Vector3(0.15f, 0.02f, 2.5f), marking);
                         dash.transform.rotation = rot;
                     }
                 }
+            }
+        }
+
+        // ---------- Phase 4: Boden, Bezirke, Rhein ----------
+
+        /// <summary>Ein Boden mit Collider für die ganze Karte, darauf flache Farbflächen je Bezirk.</summary>
+        static void BuildGround(Transform world, MapDatabase map)
+        {
+            var ground = new GameObject("Karte").transform;
+            ground.SetParent(world);
+            var land = map.Style(map.landStyle);
+            var landColor = land != null && land.colors.Length > 0 ? Vehicles.VehicleFactory.ParseColor(land.colors[0], new Color(0.45f, 0.58f, 0.33f)) : new Color(0.45f, 0.58f, 0.33f);
+            float size = map.mapSize > 0 ? map.mapSize : 4000f;
+            var center = new Vector3(map.mapOriginX + size * 0.5f, -0.5f, map.mapOriginZ + size * 0.5f);
+            Box(ground, "Boden Umland", center, new Vector3(size, 1f, size), Mat("Boden Umland", Color.Lerp(landColor, Color.black, 0.15f)));
+
+            // Unsichtbare Wand am Kartenrand: Hinter Bayern ist Österreich, und das ist ein anderes Spiel.
+            var rand = Mat("Kartenrand", new Color(0.3f, 0.3f, 0.3f));
+            foreach (var (pos, scale) in new[]
+            {
+                (new Vector3(center.x, 5f, map.mapOriginZ - 1f), new Vector3(size + 4f, 10f, 2f)),
+                (new Vector3(center.x, 5f, map.mapOriginZ + size + 1f), new Vector3(size + 4f, 10f, 2f)),
+                (new Vector3(map.mapOriginX - 1f, 5f, center.z), new Vector3(2f, 10f, size + 4f)),
+                (new Vector3(map.mapOriginX + size + 1f, 5f, center.z), new Vector3(2f, 10f, size + 4f))
+            })
+            {
+                var wall = Box(ground, "Kartenrand", pos, scale, rand);
+                Object.DestroyImmediate(wall.GetComponent<Renderer>());
+            }
+
+            foreach (var d in map.districts)
+            {
+                var c = Vehicles.VehicleFactory.ParseColor(d.ground, Color.gray);
+                Flat(ground, "Bezirk " + d.name, new Vector3((d.minX + d.maxX) * 0.5f, 0.001f, (d.minZ + d.maxZ) * 0.5f), new Vector3(d.maxX - d.minX, 0.001f, d.maxZ - d.minZ), Mat("Bezirk " + d.id, c));
+            }
+        }
+
+        /// <summary>
+        /// Rhein als Wasserfläche mit Uferkante. Wo eine Straße den Fluss quert, hat die Kante eine Lücke
+        /// und die Straße bekommt ein Brückengeländer.
+        /// </summary>
+        static void BuildRiver(Transform world, MapDatabase map, TrafficDatabase traffic)
+        {
+            var r = map.river;
+            if (r == null || r.maxX <= r.minX) return;
+            var root = new GameObject(r.name).transform;
+            root.SetParent(world);
+            float size = map.mapSize;
+            float zMin = map.mapOriginZ, zMax = map.mapOriginZ + size;
+            Flat(root, "Wasser", new Vector3((r.minX + r.maxX) * 0.5f, 0.003f, zMin + size * 0.5f), new Vector3(r.maxX - r.minX, 0.002f, size), Mat("Wasser", Vehicles.VehicleFactory.ParseColor(r.color, new Color(0.15f, 0.33f, 0.42f))));
+
+            var nodes = new System.Collections.Generic.Dictionary<string, Vector3>();
+            foreach (var n in traffic.nodes) nodes[n.id] = new Vector3(n.x, 0, n.z);
+            var gaps = new System.Collections.Generic.List<(float bank, float z0, float z1)>();
+            var stein = Mat("Ufermauer", new Color(0.5f, 0.48f, 0.44f));
+            var gelaender = Mat("Brückengeländer", new Color(0.35f, 0.38f, 0.4f));
+
+            foreach (var e in traffic.edges)
+            {
+                if (!nodes.TryGetValue(e.from, out var a) || !nodes.TryGetValue(e.to, out var b)) continue;
+                if (Mathf.Approximately(a.x, b.x)) continue;
+                float lo = Mathf.Max(Mathf.Min(a.x, b.x), r.minX - 2f);
+                float hi = Mathf.Min(Mathf.Max(a.x, b.x), r.maxX + 2f);
+                if (hi <= lo) continue;
+
+                // Teilstück über dem Wasser.
+                Vector3 p0 = Vector3.Lerp(a, b, (lo - a.x) / (b.x - a.x));
+                Vector3 p1 = Vector3.Lerp(a, b, (hi - a.x) / (b.x - a.x));
+                Vector3 dir = (p1 - p0).normalized;
+                Vector3 side = Vector3.Cross(Vector3.up, dir);
+                float len = Vector3.Distance(p0, p1);
+                foreach (float s in new[] { -1f, 1f })
+                {
+                    var rail = Box(root, "Geländer " + e.name, (p0 + p1) * 0.5f + side * s * (e.width * 0.5f + 0.4f) + Vector3.up * 0.6f, new Vector3(0.3f, 1.2f, len), gelaender);
+                    rail.transform.rotation = Quaternion.LookRotation(dir);
+                }
+                // Lücken in den Ufermauern, schräge Straßen brauchen eine breitere Lücke.
+                float half = e.width * 0.5f / Mathf.Max(0.2f, Mathf.Abs(side.x)) + 1f;
+                foreach (float bank in new[] { r.minX, r.maxX })
+                {
+                    if (bank < Mathf.Min(a.x, b.x) || bank > Mathf.Max(a.x, b.x)) continue;
+                    float z = Mathf.Lerp(a.z, b.z, (bank - a.x) / (b.x - a.x));
+                    gaps.Add((bank, z - half, z + half));
+                }
+            }
+
+            float h = Mathf.Max(0.5f, r.bankHeight);
+            foreach (float bank in new[] { r.minX, r.maxX })
+            {
+                var mine = gaps.FindAll(g => Mathf.Approximately(g.bank, bank));
+                mine.Sort((x, y) => x.z0.CompareTo(y.z0));
+                float start = zMin;
+                foreach (var g in mine)
+                {
+                    if (g.z0 > start) Box(root, "Ufermauer", new Vector3(bank, h * 0.5f, (start + g.z0) * 0.5f), new Vector3(1.5f, h, g.z0 - start), stein);
+                    start = Mathf.Max(start, g.z1);
+                }
+                if (zMax > start) Box(root, "Ufermauer", new Vector3(bank, h * 0.5f, (start + zMax) * 0.5f), new Vector3(1.5f, h, zMax - start), stein);
             }
         }
 
