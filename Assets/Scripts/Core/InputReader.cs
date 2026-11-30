@@ -9,6 +9,7 @@ namespace Deutschland.Core
     /// Kleine Eingabe-Schicht. Nutzt das neue Input System, wenn es aktiv ist,
     /// sonst den alten Input Manager. So läuft das Projekt mit beiden Einstellungen.
     /// Tastatur: WASD/Pfeile, Shift, E, Leertaste, 1-8, Enter, F5, F9, P.
+    /// Im Auto: WASD fahren, Leertaste Handbremse, E aussteigen, T tanken, R Pannenhilfe.
     /// </summary>
     public static class InputReader
     {
@@ -161,6 +162,39 @@ namespace Deutschland.Core
             KeyCode.P
 #endif
         );
+
+        /// <summary>T: an der Tankstelle volltanken.</summary>
+        public static bool RefuelPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.T
+#else
+            KeyCode.T
+#endif
+        );
+
+        /// <summary>R: Pannenhilfe rufen, wenn der Tank leer ist.</summary>
+        public static bool BreakdownHelpPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.R
+#else
+            KeyCode.R
+#endif
+        );
+
+        /// <summary>Leertaste oder Gamepad-B: Handbremse.</summary>
+        public static bool HandbrakeHeld
+        {
+            get
+            {
+#if ENABLE_INPUT_SYSTEM
+                var k = Keyboard.current;
+                var g = Gamepad.current;
+                return (k != null && k.spaceKey.isPressed) || (g != null && g.buttonEast.isPressed);
+#else
+                return Input.GetKey(KeyCode.Space);
+#endif
+            }
+        }
 
 #if ENABLE_INPUT_SYSTEM
         static bool KeyDown(Key key)

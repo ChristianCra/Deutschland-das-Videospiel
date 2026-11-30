@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Deutschland.Quests;
 using Deutschland.Stats;
+using Deutschland.Vehicles;
 using UnityEngine;
 
 namespace Deutschland.Save
@@ -10,13 +11,15 @@ namespace Deutschland.Save
     [Serializable]
     public class SaveData
     {
-        public int version = 1;
+        /// <summary>2 = mit Garage (Phase 2). Alte Spielstände bekommen beim Laden das Startauto.</summary>
+        public int version = 2;
         public string savedAt;
         public PlayerStats stats;
         public Inventory inventory;
         public List<QuestRuntime> quests = new List<QuestRuntime>();
         public Vector3 playerPosition;
         public List<string> metCharacters = new List<string>();
+        public Garage garage;
     }
 
     /// <summary>Speichert den Spielstand als JSON in Application.persistentDataPath.</summary>

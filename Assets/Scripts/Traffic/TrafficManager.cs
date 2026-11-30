@@ -1,0 +1,411 @@
+using System.Collections.Generic;
+using Deutschland.Core;
+using Deutschland.Data;
+using Deutschland.Player;
+using Deutschland.Vehicles;
+using Deutschland.World;
+using UnityEngine;
+
+namespace Deutschland.Traffic
+{
+    /// <summary>
+    /// Baut den Verkehr aus traffic.json auf: Straßengraph, Ampeln, Blitzer, Polizeikontrollen,
+    /// Baustellen, Tankstellen, geparkte Autos, KI-Verkehr und die Autos des Spielers.
+    /// Kümmert sich außerdem um Unfälle, Staumeldungen (Verkehrsfunk) und Bußgelder.
+    /// Alles entsteht zur Laufzeit aus Daten, damit es später pro Kachel gestreamt werden kann (Phase 4).
+    /// </summary>
+    public class TrafficManager : MonoBehaviour
+    {
+        public static TrafficManager Instance { get; private set; }
+
+        public RoadGraph Graph { get; private set; }
+        public TrafficDatabase Data { get; private set; }
+
+        /// <summary>Das Auto, in dem der Spieler gerade sitzt, sonst null.</summary>
+        public Vehicle PlayerVehicle => PlayerDriver.Instance != null ? PlayerDriver.Instance.Current : null;
+
+        readonly List<TrafficCar> _ai = new List<TrafficCar>();
+        readonly List<Vehicle> _playerSide = new List<Vehicle>(); // eigene und geparkte Autos
+        readonly List<Accident> _accidents = new List<Accident>();
+        Transform _vehicleRoot, _propRoot;
+        float _lastJamAnnounce = -999f;
+        float _nextJamCheck, _nextHousekeeping;
+        bool _ready;
+
+        class Accident
+        {
+            public TrafficCar car;
+            public List<RoadGraph.Edge> edges;
+            public GameObject marker;
+            public GameObject label;
+            public float until;
+        }
+
+        void Awake()
+        {
+            Instance = this;
+        }
+
+        void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            var gm = GameManager.Instance;
+            if (gm != null) gm.GameStarted -= OnGameStarted;
+        }
+
+        void Start()
+        {
+            var gm = GameManager.Instance;
+            if (gm == null)
+            {
+                Debug.LogError("[Verkehr] Kein GameManager in der Szene.");
+                enabled = false;
+                return;
+            }
+            Data = gm.Database.Traffic;
+            Graph = RoadGraph.Build(Data);
+            _vehicleRoot = new GameObject("Fahrzeuge").transform;
+            _propRoot = new GameObject("Verkehr").transform;
+
+            foreach (var site in Data.constructionSites)
+                NewChild<ConstructionSite>(site.name ?? site.id).Init(site, Graph);
+
+            foreach (var l in Data.trafficLights)
+            {
+                var node = Graph.GetNode(l.nodeId);
+                if (node == null) continue;
+                NewChild<TrafficLight>("Ampel " + node.data.name).Init(Graph, l, node, l.followPedestrianLight ? FindPedestrianLight(node.position) : null, Data.settings.stopLineDistance);
+            }
+
+            foreach (var c in Data.speedCameras)
+            {
+                var edges = Graph.EdgesById(c.edgeId);
+                if (edges.Count > 0) NewChild<SpeedCamera>("Blitzer " + c.id).Init(c, edges[0]);
+            }
+
+            foreach (var c in Data.policeChecks)
+            {
+                var edges = Graph.EdgesById(c.edgeId);
+                if (edges.Count > 0) NewChild<PoliceCheck>("Polizeikontrolle " + c.id).Init(c, edges[0]);
+            }
+
+            foreach (var s in Data.gasStations)
+                NewChild<GasStation>(s.name).Init(s);
+
+            SpawnAiTraffic();
+
+            gm.GameStarted += OnGameStarted;
+            _ready = true;
+            // Ohne Charakterauswahl hat das Spiel schon vor diesem Start begonnen.
+            if (!gm.InCharacterSelect) OnGameStarted();
+        }
+
+        T NewChild<T>(string name) where T : Component
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(_propRoot, false);
+            return go.AddComponent<T>();
+        }
+
+        static RedLightZone FindPedestrianLight(Vector3 near)
+        {
+            RedLightZone best = null;
+            float bestDist = 12f;
+            foreach (var z in FindObjectsByType<RedLightZone>(FindObjectsSortMode.None))
+            {
+                Vector3 p = z.transform.position;
+                p.y = 0f;
+                float d = Vector3.Distance(p, near);
+                if (d < bestDist) { bestDist = d; best = z; }
+            }
+            return best;
+        }
+
+        // ---------- Spieler-Autos und geparkte Autos ----------
+
+        /// <summary>Neues Spiel oder Spielstand geladen: eigene und geparkte Autos neu aufbauen.</summary>
+        void OnGameStarted()
+        {
+            if (!_ready) return;
+            var gm = GameManager.Instance;
+            foreach (var v in _playerSide)
+                if (v != null) Destroy(v.gameObject);
+            _playerSide.Clear();
+
+            var garage = gm.Garage;
+            if (garage != null)
+            {
+                foreach (var rec in garage.vehicles)
+                {
+                    var data = gm.Database.GetVehicle(rec.vehicleId);
+                    if (data == null) continue;
+                    _playerSide.Add(VehicleFactory.Create(data, rec, VehicleMode.Owned, rec.position, rec.rotY, _vehicleRoot));
+                }
+            }
+
+            foreach (var p in Data.parkedVehicles)
+            {
+                if (garage != null && garage.BoughtFrom(p.id)) continue;
+                var data = gm.Database.GetVehicle(p.vehicleId);
+                if (data == null) continue;
+                var mode = p.mode == "for_sale" ? VehicleMode.ForSale : VehicleMode.Locked;
+                var rec = new OwnedVehicle { vehicleId = data.id, fuel = data.tankLiter * 0.25f, zustand = mode == VehicleMode.ForSale ? 90f : 100f };
+                _playerSide.Add(VehicleFactory.Create(data, rec, mode, new Vector3(p.x, 0.05f, p.z), p.rotY, _vehicleRoot, p.id));
+            }
+        }
+
+        public void RegisterOwned(Vehicle v)
+        {
+            if (!_playerSide.Contains(v)) _playerSide.Add(v);
+        }
+
+        /// <summary>Vor dem Speichern: Positionen der eigenen Autos in die Garage schreiben.</summary>
+        public void WriteBackOwned()
+        {
+            foreach (var v in _playerSide)
+                if (v != null && v.Mode == VehicleMode.Owned) v.WriteBack();
+        }
+
+        // ---------- KI-Verkehr ----------
+
+        void SpawnAiTraffic()
+        {
+            int total = 0;
+            foreach (var m in Data.aiMix) total += Mathf.Max(0, m.weight);
+            if (total == 0) return;
+
+            for (int i = 0; i < Data.settings.aiCarCount; i++)
+            {
+                int roll = Random.Range(0, total);
+                VehicleData data = null;
+                foreach (var m in Data.aiMix)
+                {
+                    roll -= Mathf.Max(0, m.weight);
+                    if (roll < 0) { data = GameManager.Instance.Database.GetVehicle(m.vehicleId); break; }
+                }
+                if (data == null) continue;
+                if (!FindFreeSpot(out var edge, out float t)) continue;
+
+                var v = VehicleFactory.Create(data, null, VehicleMode.Ai, edge.LanePoint(t, Data.settings.laneOffset), Quaternion.LookRotation(edge.direction).eulerAngles.y, _vehicleRoot);
+                v.Fuel = data.tankLiter; // Die KI tankt nie. Wie Taxifahrer.
+                var ai = v.gameObject.AddComponent<TrafficCar>();
+                ai.Init(Graph, edge);
+                _ai.Add(ai);
+            }
+        }
+
+        /// <summary>Zufällige offene Kante mit Platz: 14 m Abstand zu allen Autos und zum Spieler.</summary>
+        bool FindFreeSpot(out RoadGraph.Edge edge, out float t)
+        {
+            edge = null;
+            t = 0f;
+            var player = GameManager.Instance != null && GameManager.Instance.player != null ? GameManager.Instance.player.transform.position : Vector3.one * 9999f;
+            for (int attempt = 0; attempt < 30; attempt++)
+            {
+                var e = Graph.edges[Random.Range(0, Graph.edges.Count)];
+                if (e.Closed || e.length < 20f) continue;
+                float tt = Random.Range(0.15f, 0.85f);
+                Vector3 p = e.LanePoint(tt, Data.settings.laneOffset);
+                if (Vector3.Distance(p, player) < 20f) continue;
+                if (HasVehicleNear(p, 14f)) continue;
+                edge = e;
+                t = tt;
+                return true;
+            }
+            return false;
+        }
+
+        bool HasVehicleNear(Vector3 p, float radius)
+        {
+            foreach (var a in _ai)
+                if (a != null && Vector3.Distance(a.transform.position, p) < radius) return true;
+            foreach (var v in _playerSide)
+                if (v != null && Vector3.Distance(v.transform.position, p) < radius) return true;
+            return false;
+        }
+
+        void Update()
+        {
+            if (!_ready) return;
+            var gm = GameManager.Instance;
+            if (gm == null || gm.InCharacterSelect) return;
+
+            UpdateAccidents();
+
+            if (Time.time >= _nextJamCheck)
+            {
+                _nextJamCheck = Time.time + 2f;
+                CheckJams();
+            }
+
+            if (Time.time >= _nextHousekeeping)
+            {
+                _nextHousekeeping = Time.time + 1f;
+                Housekeeping();
+                RollRandomAccident();
+            }
+        }
+
+        /// <summary>Hängengebliebene oder runtergefallene KI-Autos woanders neu einsetzen.</summary>
+        void Housekeeping()
+        {
+            foreach (var ai in _ai)
+            {
+                if (ai == null) continue;
+                bool fell = ai.transform.position.y < -5f;
+                bool stuck = ai.StuckSeconds > 40f && !ai.Crashed;
+                if ((fell || stuck) && FindFreeSpot(out var edge, out float t))
+                    ai.Respawn(edge, t);
+            }
+        }
+
+        // ---------- Unfälle ----------
+
+        void RollRandomAccident()
+        {
+            float chancePerSecond = Data.settings.accidentChancePerMinute / 60f;
+            if (_accidents.Count > 0 || Random.value > chancePerSecond) return;
+            var candidates = _ai.FindAll(a => a != null && !a.Crashed && a.Edge != null && a.GetComponent<Vehicle>().SpeedMs > 5f);
+            if (candidates.Count == 0) return;
+            CreateAccident(candidates[Random.Range(0, candidates.Count)], announce: true);
+        }
+
+        void CreateAccident(TrafficCar car, bool announce)
+        {
+            var edges = Graph.EdgesById(car.Edge.Id);
+            float duration = Data.settings.accidentDurationSeconds;
+            car.Crash(duration);
+            foreach (var e in edges) e.blockingAccidents++;
+
+            // Warndreieck 12 m hinter dem Unfallauto.
+            Vector3 behind = car.transform.position - car.transform.forward * 12f;
+            behind.y = 0.4f;
+            var marker = VehicleFactory.Prop(_propRoot, "Warndreieck", PrimitiveType.Cube, behind, new Vector3(0.6f, 0.6f, 0.1f), new Color(0.95f, 0.15f, 0.1f));
+            marker.transform.rotation = car.transform.rotation;
+            // Text an einem eigenen Objekt, damit ihn die Skalierung des Dreiecks nicht verzerrt.
+            var label = new GameObject("Unfall Schild");
+            label.transform.SetParent(_propRoot, false);
+            label.transform.position = behind;
+            VehicleFactory.Label(label, "UNFALL", 1.8f, new Color(1f, 0.5f, 0.3f));
+
+            _accidents.Add(new Accident { car = car, edges = edges, marker = marker, label = label, until = Time.time + duration });
+            if (announce)
+                GameEvents.RaiseToast($"Verkehrsfunk: Unfall auf der {car.Edge.data.name}. {TrafficTexts.Pick(Data.texts.unfall, "")}");
+        }
+
+        void UpdateAccidents()
+        {
+            for (int i = _accidents.Count - 1; i >= 0; i--)
+            {
+                var a = _accidents[i];
+                if (Time.time < a.until && a.car != null) continue;
+                foreach (var e in a.edges) e.blockingAccidents = Mathf.Max(0, e.blockingAccidents - 1);
+                if (a.marker != null) Destroy(a.marker);
+                if (a.label != null) Destroy(a.label);
+                _accidents.RemoveAt(i);
+            }
+        }
+
+        /// <summary>Spieler-Auto ist mit etwas zusammengestoßen (aufgerufen von Vehicle).</summary>
+        public void ReportPlayerCollision(Vehicle playerCar, Collision collision)
+        {
+            float impactKmh = collision.relativeVelocity.magnitude * 3.6f;
+            if (impactKmh < Data.settings.accidentMinImpactKmh) return;
+
+            playerCar.Zustand -= impactKmh * 0.5f;
+            var other = collision.collider.GetComponentInParent<Vehicle>();
+            var gm = GameManager.Instance;
+
+            if (other == null)
+            {
+                if (impactKmh > 25f) GameEvents.RaiseToast($"Rums. Zustand: {playerCar.Zustand:0} %. Der Laternenpfahl hat gewonnen.");
+                return;
+            }
+
+            var ai = other.GetComponent<TrafficCar>();
+            if (ai != null && !ai.Crashed) CreateAccident(ai, announce: false);
+            other.Zustand -= impactKmh * 0.5f;
+
+            // Schuld hat, wer schneller war. Grob, aber deutsch genug.
+            bool playerAtFault = Mathf.Abs(playerCar.SpeedMs) >= Mathf.Abs(other.SpeedMs);
+            string text = TrafficTexts.Pick(Data.texts.unfall, "Unfall!");
+            if (!playerAtFault || gm == null || gm.Stats == null)
+            {
+                GameEvents.RaiseToast($"{text} Die Schuld liegt beim anderen. Glück gehabt.");
+                return;
+            }
+            bool insured = gm.Garage != null && gm.Garage.insured && playerCar.Mode == VehicleMode.Owned;
+            int cost = insured ? Data.settings.selbstbeteiligung : Data.settings.schadenOhneVersicherung;
+            gm.Stats.AddMoney(-cost);
+            GameEvents.RaiseToast(insured
+                ? $"{text} Du warst schuld. Selbstbeteiligung: {cost} €."
+                : $"{text} Du warst schuld und bist nicht versichert. Schaden: {cost} €. Autsch.");
+        }
+
+        // ---------- Staus ----------
+
+        void CheckJams()
+        {
+            if (Time.time - _lastJamAnnounce < Data.settings.jamAnnounceCooldown) return;
+            var counted = new HashSet<string>();
+            foreach (var e in Graph.edges)
+            {
+                if (counted.Contains(e.Id)) continue;
+                counted.Add(e.Id);
+
+                int slow = 0;
+                bool tractor = false;
+                var both = Graph.EdgesById(e.Id);
+                foreach (var dirEdge in both)
+                {
+                    foreach (var v in dirEdge.occupants)
+                    {
+                        if (v == null) continue;
+                        // Wer an der roten Ampel wartet, steht nicht im Stau. Offiziell.
+                        var ai = v.GetComponent<TrafficCar>();
+                        if (ai != null && ai.WaitingAtLight) continue;
+                        if (v.SpeedKmh < Data.settings.jamSpeedKmh) slow++;
+                        if (v.Data != null && v.Data.id == "traktor") tractor = true;
+                    }
+                }
+                if (slow < Data.settings.jamMinCars) continue;
+
+                string reason;
+                if (e.blockingAccidents > 0) reason = "eines Unfalls";
+                else if (e.constructionLimit > 0) reason = "einer Baustelle";
+                else if (tractor) reason = "Traktor auf der Fahrbahn";
+                else reason = TrafficTexts.Pick(Data.texts.stauGruende, "erhöhtem Verkehrsaufkommen");
+
+                string template = TrafficTexts.Pick(Data.texts.stau, "Verkehrsfunk: Stau auf der {0} wegen {1}.");
+                GameEvents.RaiseToast(string.Format(template, e.data.name, reason));
+                _lastJamAnnounce = Time.time;
+                return;
+            }
+        }
+
+        // ---------- Bußgelder ----------
+
+        /// <summary>
+        /// Verkehrsverstoß des Spielers: Bußgeld buchen, Meldung zeigen, Event für spätere Systeme auslösen.
+        /// Flensburg-Punkte hängt Phase 3 an GameEvents.TrafficViolation.
+        /// </summary>
+        public void Fine(string violationId, int euro, string message)
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || gm.Stats == null || euro <= 0) return;
+            gm.Stats.AddBussgeld(euro);
+            GameEvents.RaiseToast(message);
+            GameEvents.RaiseTrafficViolation(violationId, euro);
+        }
+
+        /// <summary>Tempolimit an der Position des Spieler-Autos (für die Tacho-Anzeige).</summary>
+        public float SpeedLimitAt(Vector3 position, Vector3 direction) => Graph != null ? Graph.SpeedLimitAt(position, direction) : -1f;
+
+        /// <summary>Straßenname an einer Position, leer abseits der Straßen.</summary>
+        public string RoadNameAt(Vector3 position)
+        {
+            var e = Graph != null ? Graph.NearestEdge(position) : null;
+            return e != null && e.DistanceTo(position) <= e.data.width ? e.data.name : "";
+        }
+    }
+}

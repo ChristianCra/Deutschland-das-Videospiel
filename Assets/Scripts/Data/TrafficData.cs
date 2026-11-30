@@ -1,0 +1,232 @@
+using System;
+
+// Datenklassen für Assets/StreamingAssets/Data/traffic.json (Phase 2: Fahrzeuge, Verkehr, Tankstellen).
+// Alle Positionen sind Weltkoordinaten in Metern (x/z). Sie hängen nicht an einer Szene,
+// damit die Daten später beim Kachel-Streaming der 4 × 4 km Karte (Phase 4) weiter passen.
+namespace Deutschland.Data
+{
+    [Serializable]
+    public class TrafficDatabase
+    {
+        public TrafficSettings settings = new TrafficSettings();
+        public RoadNodeData[] nodes = new RoadNodeData[0];
+        public RoadEdgeData[] edges = new RoadEdgeData[0];
+        public TrafficLightData[] trafficLights = new TrafficLightData[0];
+        public SpeedCameraData[] speedCameras = new SpeedCameraData[0];
+        public PoliceCheckData[] policeChecks = new PoliceCheckData[0];
+        public ConstructionSiteData[] constructionSites = new ConstructionSiteData[0];
+        public FuelPriceData[] fuelPrices = new FuelPriceData[0];
+        public FuelFluctuation fuelFluctuation = new FuelFluctuation();
+        public GasStationData[] gasStations = new GasStationData[0];
+        public ParkedVehicleData[] parkedVehicles = new ParkedVehicleData[0];
+        public WeightedVehicle[] aiMix = new WeightedVehicle[0];
+        public FineTable fines = new FineTable();
+        public TrafficTexts texts = new TrafficTexts();
+    }
+
+    [Serializable]
+    public class TrafficSettings
+    {
+        /// <summary>Kantenlänge einer Streaming-Kachel (Phase 4).</summary>
+        public float tileSize = 250f;
+        public float mapSize = 4000f;
+        public float mapOriginX = -2000f;
+        public float mapOriginZ = -2000f;
+
+        /// <summary>Abstand der Fahrspur-Mitte zur Straßenmitte (Rechtsverkehr).</summary>
+        public float laneOffset = 2f;
+        /// <summary>Abstand der Haltelinie vor einer Ampel-Kreuzung.</summary>
+        public float stopLineDistance = 7f;
+        public float autobahnRichtgeschwindigkeit = 130f;
+        public int aiCarCount = 8;
+
+        public string starterVehicleId = "kleinwagen";
+        public float starterX, starterZ, starterRotY;
+
+        /// <summary>So oft werden Versicherung und Wartung fällig ("ein Spielmonat").</summary>
+        public float costIntervalSeconds = 600f;
+        public int selbstbeteiligung = 150;
+        public int schadenOhneVersicherung = 1500;
+        public float accidentMinImpactKmh = 15f;
+        public int pannenhilfeKosten = 80;
+        public float pannenhilfeLiter = 5f;
+
+        public float accidentChancePerMinute = 0.25f;
+        public float accidentDurationSeconds = 45f;
+        public float jamSpeedKmh = 8f;
+        public int jamMinCars = 3;
+        public float jamAnnounceCooldown = 60f;
+    }
+
+    /// <summary>Knoten im Straßengraph: Kreuzung, Kurve oder Sackgasse.</summary>
+    [Serializable]
+    public class RoadNodeData
+    {
+        public string id;
+        public string name;
+        public float x;
+        public float z;
+    }
+
+    /// <summary>
+    /// Straßenabschnitt zwischen zwei Knoten.
+    /// speedLimit in km/h, 0 = unbegrenzt (Autobahn, Richtgeschwindigkeit gilt für die KI).
+    /// roadType: "innerorts", "landstrasse", "autobahn".
+    /// </summary>
+    [Serializable]
+    public class RoadEdgeData
+    {
+        public string id;
+        public string name;
+        public string from;
+        public string to;
+        public float speedLimit = 50f;
+        public string roadType = "innerorts";
+        public bool oneWay;
+        public float width = 8f;
+        public string district;
+    }
+
+    /// <summary>
+    /// Ampel an einem Knoten. Zwei Phasen: Zufahrten entlang der X-Achse, dann entlang der Z-Achse.
+    /// followPedestrianLight: Autos haben Grün, solange die Fußgängerampel (RedLightZone) Rot zeigt.
+    /// </summary>
+    [Serializable]
+    public class TrafficLightData
+    {
+        public string nodeId;
+        public float greenSeconds = 8f;
+        public float yellowSeconds = 2f;
+        public bool followPedestrianLight;
+    }
+
+    /// <summary>Blitzer. speedLimit 0 = Tempolimit der Kante (inkl. Baustelle).</summary>
+    [Serializable]
+    public class SpeedCameraData
+    {
+        public string id;
+        public string edgeId;
+        public float x;
+        public float z;
+        public float speedLimit;
+        public string description;
+    }
+
+    [Serializable]
+    public class PoliceCheckData
+    {
+        public string id;
+        public string edgeId;
+        public float x;
+        public float z;
+        public float activeSeconds = 60f;
+        public float pauseSeconds = 90f;
+    }
+
+    /// <summary>mode: "closed" (Kante gesperrt) oder "narrowed" (Tempolimit speedLimit).</summary>
+    [Serializable]
+    public class ConstructionSiteData
+    {
+        public string id;
+        public string edgeId;
+        public string mode = "narrowed";
+        public float speedLimit = 30f;
+        public string name;
+        public string sign;
+    }
+
+    [Serializable]
+    public class FuelPriceData
+    {
+        public string kraftstoff;
+        public string name;
+        public float basePrice;
+    }
+
+    [Serializable]
+    public class FuelFluctuation
+    {
+        public float amplitude = 0.1f;
+        public float periodSeconds = 240f;
+    }
+
+    [Serializable]
+    public class GasStationData
+    {
+        public string id;
+        public string name;
+        public float x;
+        public float z;
+        public float rotY;
+        public float priceOffset;
+        public string slogan;
+    }
+
+    /// <summary>mode: "for_sale" (kaufbar), "locked" (nur ansehen).</summary>
+    [Serializable]
+    public class ParkedVehicleData
+    {
+        public string id;
+        public string vehicleId;
+        public float x;
+        public float z;
+        public float rotY;
+        public string mode = "locked";
+    }
+
+    [Serializable]
+    public class WeightedVehicle
+    {
+        public string vehicleId;
+        public int weight = 1;
+    }
+
+    [Serializable]
+    public class SpeedFineTier
+    {
+        public int overKmh;
+        public int euro;
+    }
+
+    /// <summary>
+    /// Bußgelder in Euro. Flensburg-Punkte und Führerscheinentzug kommen laut Roadmap erst in Phase 3.
+    /// </summary>
+    [Serializable]
+    public class FineTable
+    {
+        public int rotlicht = 90;
+        public float speedTolerance = 3f;
+        public SpeedFineTier[] speedTiers = new SpeedFineTier[0];
+        public int maengel = 90;
+        public int ohneVersicherung = 500;
+        public int kontrolleDurchbrochen = 250;
+
+        /// <summary>Bußgeld für eine Überschreitung um overKmh (nach Toleranzabzug). 0 = keins.</summary>
+        public int SpeedFine(float overKmh)
+        {
+            int euro = 0;
+            foreach (var t in speedTiers)
+                if (overKmh >= t.overKmh) euro = t.euro;
+            return euro;
+        }
+    }
+
+    [Serializable]
+    public class TrafficTexts
+    {
+        public string[] blitzer = new string[0];
+        public string[] rotlicht = new string[0];
+        public string[] kontrolleStart = new string[0];
+        public string[] kontrolleOk = new string[0];
+        public string[] unfall = new string[0];
+        public string[] stau = new string[0];
+        public string[] stauGruende = new string[0];
+        public string[] liegengeblieben = new string[0];
+
+        public static string Pick(string[] pool, string fallback)
+        {
+            if (pool == null || pool.Length == 0) return fallback;
+            return pool[UnityEngine.Random.Range(0, pool.Length)];
+        }
+    }
+}

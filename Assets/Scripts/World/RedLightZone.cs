@@ -18,6 +18,9 @@ namespace Deutschland.World
         public bool IsRed { get; private set; } = true;
         float _timer;
 
+        /// <summary>Sekunden bis zum nächsten Wechsel. Die Autoampel (Phase 2) schaltet danach.</summary>
+        public float SecondsUntilSwitch => Mathf.Max(0f, (IsRed ? redSeconds : greenSeconds) - _timer);
+
         void Reset()
         {
             // Braucht einen Collider mit "Is Trigger", z. B. einen BoxCollider.

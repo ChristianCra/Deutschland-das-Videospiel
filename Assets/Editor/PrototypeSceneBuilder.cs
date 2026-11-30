@@ -4,6 +4,7 @@ using Deutschland.Data;
 using Deutschland.Dialogue;
 using Deutschland.Npcs;
 using Deutschland.Player;
+using Deutschland.Traffic;
 using Deutschland.UI;
 using Deutschland.World;
 using UnityEditor;
@@ -18,6 +19,8 @@ namespace Deutschland.EditorTools
     /// Baut die Graybox-Szene für Phase 1 per Menü "Deutschland → Prototyp-Szene bauen".
     /// Enthält: Innenstadt mit Straße, Kaffeehaus mit Tassenbaron, Oberwachtmeister Zollstock,
     /// 5 Falschparker, Fußgängerampel, Industriehafen mit Container 17, Eierkopf Tower.
+    /// Phase 2: Straßen kommen aus dem Straßengraph in traffic.json. Ampeln, Blitzer, Baustellen,
+    /// Tankstellen und Autos baut der TrafficManager beim Start aus denselben Daten.
     /// </summary>
     public static class PrototypeSceneBuilder
     {
@@ -50,13 +53,15 @@ namespace Deutschland.EditorTools
             Box(world, "Boden", new Vector3(0, -0.5f, 10), new Vector3(150, 1, 140), Mat("Boden", new Color(0.42f, 0.5f, 0.38f)));
             var asphalt = Mat("Asphalt", new Color(0.18f, 0.18f, 0.2f));
             var gehweg = Mat("Gehweg", new Color(0.62f, 0.6f, 0.57f));
-            Flat(world, "Hauptstraße", new Vector3(0, 0.01f, -10), new Vector3(150, 0.02f, 8), asphalt);
+            var weiss = Mat("Markierung", new Color(0.92f, 0.92f, 0.9f));
+            var db = GameDatabase.LoadFromStreamingAssets();
+            BuildRoads(world, db.Traffic, asphalt, weiss);
+            // Parkstreifen südlich der Hauptstraße, damit die Falschparker nicht auf der Fahrspur stehen.
+            Flat(world, "Parkstreifen", new Vector3(0, 0.012f, -15.25f), new Vector3(150, 0.02f, 2.5f), Mat("Parkstreifen", new Color(0.25f, 0.25f, 0.27f)));
             Flat(world, "Gehweg Nord", new Vector3(0, 0.02f, -4.5f), new Vector3(150, 0.04f, 3), gehweg);
-            Flat(world, "Gehweg Süd", new Vector3(0, 0.02f, -15.5f), new Vector3(150, 0.04f, 3), gehweg);
-            Flat(world, "Hafenstraße", new Vector3(24, 0.01f, 12), new Vector3(8, 0.02f, 36), asphalt);
+            Flat(world, "Gehweg Süd", new Vector3(0, 0.02f, -18f), new Vector3(150, 0.04f, 3), gehweg);
 
             // Zebrastreifen + Fußgängerampel (Rote-Ampel-Gesetz)
-            var weiss = Mat("Markierung", new Color(0.92f, 0.92f, 0.9f));
             for (int i = 0; i < 7; i++)
                 Flat(world, "Zebrastreifen", new Vector3(0, 0.03f, -13.2f + i * 1.07f), new Vector3(3, 0.02f, 0.5f), weiss);
             var ampelZone = new GameObject("Fußgängerampel Zone");
@@ -134,7 +139,7 @@ namespace Deutschland.EditorTools
                 var car = new GameObject(falsch[i] ? "Falschparker" : "Auto (korrekt geparkt)");
                 car.transform.SetParent(world);
                 // Falschparker stehen schief und weiter vom Bordstein weg.
-                car.transform.position = new Vector3(autoX[i], 0, falsch[i] ? -11.6f : -12.8f);
+                car.transform.position = new Vector3(autoX[i], 0, falsch[i] ? -15.0f : -15.6f);
                 car.transform.rotation = Quaternion.Euler(0, falsch[i] ? 8 + i * 3 : 0, 0);
                 var body = Box(car.transform, "Karosserie", Vector3.zero, new Vector3(4.2f, 1.1f, 1.9f), lack[i % lack.Length], local: true);
                 body.transform.localPosition = new Vector3(0, 0.65f, 0);
@@ -210,6 +215,7 @@ namespace Deutschland.EditorTools
             var controller = player.AddComponent<PlayerController>();
             controller.bodyRenderer = player.GetComponent<Renderer>();
             player.AddComponent<PlayerInteractor>();
+            player.AddComponent<PlayerDriver>();
 
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
@@ -230,6 +236,7 @@ namespace Deutschland.EditorTools
             systems.AddComponent<DialogueManager>();
             systems.AddComponent<HUD>();
             systems.AddComponent<CharacterSelectScreen>();
+            systems.AddComponent<TrafficManager>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -244,7 +251,8 @@ namespace Deutschland.EditorTools
             var errors = db.Validate();
             foreach (var e in errors) Debug.LogError("[Daten] " + e);
             Debug.Log($"[Daten] {db.Characters.characters.Count} Figuren, {db.Quests.quests.Count} Quests, " +
-                      $"{db.World.playableCharacters.Length} spielbare Figuren geprüft. Fehler: {errors.Count}");
+                      $"{db.World.playableCharacters.Length} spielbare Figuren, {db.World.vehicles.Length} Fahrzeugklassen, " +
+                      $"{db.Traffic.nodes.Length} Knoten und {db.Traffic.edges.Length} Straßen geprüft. Fehler: {errors.Count}");
         }
 
         [MenuItem("Deutschland/Spielstand löschen", priority = 21)]
@@ -252,6 +260,56 @@ namespace Deutschland.EditorTools
         {
             Save.SaveSystem.Delete();
             Debug.Log("[Deutschland] Spielstand gelöscht: " + Save.SaveSystem.SavePath);
+        }
+
+        // ---------- Straßen aus dem Graph ----------
+
+        /// <summary>
+        /// Zeichnet jede Straße aus traffic.json als Asphaltstreifen mit Mittellinie.
+        /// Liegt eine Straße außerhalb des Prototyp-Bodens (z. B. die A 0815), bekommt sie einen eigenen Boden mit Collider.
+        /// </summary>
+        static void BuildRoads(Transform world, TrafficDatabase traffic, Material asphalt, Material marking)
+        {
+            var roads = new GameObject("Straßen").transform;
+            roads.SetParent(world);
+            var groundBounds = new Bounds(new Vector3(0, 0, 10), new Vector3(150, 10, 140));
+            var gras = Mat("Boden", new Color(0.42f, 0.5f, 0.38f));
+            var nodes = new System.Collections.Generic.Dictionary<string, Vector3>();
+            foreach (var n in traffic.nodes) nodes[n.id] = new Vector3(n.x, 0, n.z);
+
+            foreach (var e in traffic.edges)
+            {
+                if (!nodes.TryGetValue(e.from, out var a) || !nodes.TryGetValue(e.to, out var b)) continue;
+                Vector3 dir = (b - a).normalized;
+                float length = Vector3.Distance(a, b);
+                Vector3 mid = (a + b) / 2f;
+                var rot = Quaternion.LookRotation(dir);
+
+                if (!groundBounds.Contains(a) || !groundBounds.Contains(b))
+                {
+                    var ground = Box(roads, "Boden " + e.name, mid + Vector3.down * 0.5f, new Vector3(e.width + 40f, 1f, length + 40f), gras);
+                    ground.transform.rotation = rot;
+                }
+
+                // Etwas länger als die Kante, damit Kreuzungen geschlossen sind.
+                var strip = Flat(roads, e.name, mid + Vector3.up * 0.01f, new Vector3(e.width, 0.02f, length + e.width), asphalt);
+                strip.transform.rotation = rot;
+
+                // Gestrichelte Mittellinie, auf der Autobahn durchgezogen.
+                if (e.roadType == "autobahn")
+                {
+                    var line = Flat(roads, "Mittellinie", mid + Vector3.up * 0.025f, new Vector3(0.2f, 0.02f, length), marking);
+                    line.transform.rotation = rot;
+                }
+                else
+                {
+                    for (float d = e.width; d < length - e.width; d += 6f)
+                    {
+                        var dash = Flat(roads, "Mittellinie", a + dir * d + Vector3.up * 0.025f, new Vector3(0.15f, 0.02f, 2.5f), marking);
+                        dash.transform.rotation = rot;
+                    }
+                }
+            }
         }
 
         // ---------- Hilfsfunktionen ----------

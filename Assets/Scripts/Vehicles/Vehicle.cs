@@ -1,0 +1,277 @@
+using Deutschland.Core;
+using Deutschland.Data;
+using Deutschland.Player;
+using Deutschland.Traffic;
+using Deutschland.World;
+using UnityEngine;
+
+namespace Deutschland.Vehicles
+{
+    public enum VehicleMode
+    {
+        /// <summary>Gehört dem Spieler, Einsteigen mit E.</summary>
+        Owned,
+        /// <summary>Steht beim Händler, Kaufen mit E.</summary>
+        ForSale,
+        /// <summary>Fremdes Auto, nur ansehen. Deutschland vor GTA: Autos klauen gibt es nicht.</summary>
+        Locked,
+        /// <summary>Wird von der Verkehrs-KI gefahren.</summary>
+        Ai
+    }
+
+    /// <summary>
+    /// Ein Fahrzeug in der Welt. Arcade-Fahrphysik mit Rigidbody: Gas, Bremse/Rückwärts, Lenken, Handbremse.
+    /// Wer fährt (Spieler oder KI), setzt nur Throttle, Brake, Steer und Handbrake.
+    /// Verbraucht Sprit nach Strecke und wird bei Unfällen schlechter (Zustand).
+    /// </summary>
+    [RequireComponent(typeof(Rigidbody))]
+    public class Vehicle : Interactable
+    {
+        public VehicleData Data { get; private set; }
+        public OwnedVehicle Record { get; private set; }
+        public VehicleMode Mode { get; private set; }
+        public string ParkedId { get; private set; }
+
+        // ---------- Eingaben (vom Fahrer gesetzt) ----------
+        [Range(0, 1)] public float Throttle;
+        [Range(0, 1)] public float Brake;
+        [Range(-1, 1)] public float Steer;
+        public bool Handbrake;
+        /// <summary>Bremse im Stand legt den Rückwärtsgang ein. Für die KI aus.</summary>
+        public bool AllowReverse = true;
+        /// <summary>Zusätzliche Drehung im Stand, z. B. beim Wenden der KI in Sackgassen.</summary>
+        public float ExtraYawPerSecond;
+
+        public bool IsPlayerDriven { get; private set; }
+
+        /// <summary>Geschwindigkeit in m/s, positiv = vorwärts.</summary>
+        public float SpeedMs { get; private set; }
+        public float SpeedKmh => Mathf.Abs(SpeedMs) * 3.6f;
+
+        public float Fuel
+        {
+            get => Record != null ? Record.fuel : 0f;
+            set { if (Record != null) Record.fuel = Mathf.Clamp(value, 0f, Data != null ? Data.tankLiter : value); }
+        }
+
+        public float Zustand
+        {
+            get => Record != null ? Record.zustand : 100f;
+            set { if (Record != null) Record.zustand = Mathf.Clamp(value, 0f, 100f); }
+        }
+
+        public bool OutOfFuel => Fuel <= 0.001f;
+
+        /// <summary>Höchstgeschwindigkeit in m/s. Ein schlechter Zustand kostet bis zur Hälfte.</summary>
+        public float MaxSpeedMs => Data == null ? 0f : Data.maxSpeedKmh / 3.6f * (0.5f + 0.5f * Zustand / 100f);
+
+        public float Length => Data != null ? Data.laenge : 4f;
+        public float Width => Data != null ? Data.breite : 1.8f;
+
+        Rigidbody _rb;
+        NameTag _tag;
+        const float MaxReverseMs = 5f;
+
+        void Awake()
+        {
+            _rb = GetComponent<Rigidbody>();
+        }
+
+        public void Setup(VehicleData data, OwnedVehicle record, VehicleMode mode, string parkedId = null)
+        {
+            Data = data;
+            Record = record;
+            ParkedId = parkedId;
+            SetMode(mode);
+        }
+
+        public void SetMode(VehicleMode mode)
+        {
+            Mode = mode;
+            AllowReverse = mode != VehicleMode.Ai;
+            UpdateTag();
+        }
+
+        void UpdateTag()
+        {
+            string text = null;
+            if (Mode == VehicleMode.ForSale && Data != null) text = $"Zu verkaufen\n{Data.name}: {Data.kaufpreis:N0} €";
+            else if (Mode == VehicleMode.Owned && Data != null && !IsPlayerDriven) text = $"Dein {Data.name}";
+
+            if (text == null)
+            {
+                if (_tag != null) _tag.SetText("");
+                return;
+            }
+            if (_tag == null)
+            {
+                _tag = gameObject.AddComponent<NameTag>();
+                _tag.height = (Data != null ? Data.hoehe : 1.5f) + 1.2f;
+                _tag.color = Mode == VehicleMode.ForSale ? new Color(1f, 0.85f, 0.3f) : Color.white;
+            }
+            _tag.color = Mode == VehicleMode.ForSale ? new Color(1f, 0.85f, 0.3f) : Color.white;
+            _tag.SetText(text);
+        }
+
+        public void SetPlayerDriven(bool driven)
+        {
+            IsPlayerDriven = driven;
+            if (!driven)
+            {
+                Throttle = 0;
+                Brake = 0;
+                Steer = 0;
+                Handbrake = true;
+            }
+            else Handbrake = false;
+            UpdateTag();
+        }
+
+        // ---------- Interaktion ----------
+
+        public override bool CanInteract => base.CanInteract && Mode != VehicleMode.Ai && !IsPlayerDriven;
+
+        public override string Prompt
+        {
+            get
+            {
+                if (Data == null) return "Fahrzeug";
+                switch (Mode)
+                {
+                    case VehicleMode.Owned: return $"Einsteigen ({Data.name})";
+                    case VehicleMode.ForSale: return $"{Data.name} kaufen für {Data.kaufpreis:N0} €";
+                    default: return $"{Data.name} ansehen";
+                }
+            }
+        }
+
+        public override void Interact(PlayerInteractor player)
+        {
+            if (Data == null) return;
+            switch (Mode)
+            {
+                case VehicleMode.Owned:
+                    var driver = player.GetComponent<PlayerDriver>();
+                    if (driver != null) driver.Enter(this);
+                    break;
+                case VehicleMode.ForSale:
+                    TryBuy();
+                    break;
+                default:
+                    string hint = Data.id == "polizei" ? "Polizeiauto. Finger weg, das gibt nur Ärger." :
+                                  Data.id == "taxi" ? "Taxi. Der Fahrer macht gerade Pause. Seit 2017." : Data.beschreibung;
+                    GameEvents.RaiseToast($"{Data.name}: {hint}");
+                    break;
+            }
+        }
+
+        void TryBuy()
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || gm.Stats == null || gm.Garage == null) return;
+            if (gm.Stats.kontostand < Data.kaufpreis)
+            {
+                GameEvents.RaiseToast($"Zu teuer. Dir fehlen {Data.kaufpreis - gm.Stats.kontostand:N0} €. Vielleicht erst mal Kleinanzeigen?");
+                return;
+            }
+            gm.Stats.AddMoney(-Data.kaufpreis);
+            var record = new OwnedVehicle
+            {
+                instanceId = Garage.NewId(),
+                vehicleId = Data.id,
+                fuel = Record != null ? Record.fuel : Data.tankLiter * 0.25f,
+                zustand = Record != null ? Record.zustand : 100f,
+                boughtFromParkedId = ParkedId
+            };
+            gm.Garage.vehicles.Add(record);
+            Record = record;
+            SetMode(VehicleMode.Owned);
+            GameEvents.RaiseToast($"Gekauft: {Data.name}! Laufende Kosten: Versicherung {Data.versicherung} €, Wartung {Data.wartung} € pro Monat.");
+            if (TrafficManager.Instance != null) TrafficManager.Instance.RegisterOwned(this);
+        }
+
+        // ---------- Physik ----------
+
+        void FixedUpdate()
+        {
+            if (Data == null) return;
+            float dt = Time.fixedDeltaTime;
+            Vector3 forward = transform.forward;
+            Vector3 velocity = _rb.linearVelocity;
+            float speed = Vector3.Dot(velocity, forward);
+            bool engine = !OutOfFuel;
+            float maxSpeed = MaxSpeedMs;
+
+            float accel = 0f;
+            float brakeDecel = 0f;
+
+            if (engine && Throttle > 0.01f)
+            {
+                if (speed < -0.3f) brakeDecel = 9f * Throttle; // erst bremsen, dann vorwärts
+                else accel = Throttle * Data.beschleunigung * Mathf.Clamp01(1f - speed / Mathf.Max(0.1f, maxSpeed));
+            }
+            if (Brake > 0.01f)
+            {
+                if (speed > 0.5f) brakeDecel = Mathf.Max(brakeDecel, 9f * Brake);
+                else if (AllowReverse && engine) accel -= Brake * Data.beschleunigung * 0.6f * Mathf.Clamp01(1f + speed / MaxReverseMs);
+                else brakeDecel = Mathf.Max(brakeDecel, 9f);
+            }
+            if (Handbrake)
+            {
+                brakeDecel = Mathf.Max(brakeDecel, 12f);
+                accel = 0f;
+            }
+
+            speed += accel * dt;
+            // Rollwiderstand, wenn niemand Gas gibt, plus Bremse.
+            float drop = (brakeDecel + (Mathf.Abs(accel) < 0.001f ? 0.8f : 0f)) * dt;
+            if (drop > 0f) speed = Mathf.Abs(speed) <= drop ? 0f : speed - Mathf.Sign(speed) * drop;
+            speed = Mathf.Clamp(speed, -MaxReverseMs, Mathf.Max(maxSpeed, 0.1f));
+
+            // Lenken: langsam wendig, schnell träge. Im Stand dreht nichts (außer beim KI-Wenden).
+            float speedFactor = Mathf.Clamp01(Mathf.Abs(speed) / 4f);
+            float steerDegPerSecond = Mathf.Lerp(95f, 35f, Mathf.Clamp01(Mathf.Abs(speed) / 30f));
+            float yaw = Steer * steerDegPerSecond * speedFactor * Mathf.Sign(speed) + ExtraYawPerSecond;
+            if (Mathf.Abs(yaw) > 0.01f)
+                _rb.MoveRotation(_rb.rotation * Quaternion.Euler(0f, yaw * dt, 0f));
+
+            // Arcade: kein seitliches Rutschen, Schwerkraft bleibt.
+            _rb.linearVelocity = forward * speed + Vector3.up * Mathf.Min(velocity.y, 0.5f);
+            SpeedMs = speed;
+
+            if (engine && Mathf.Abs(speed) > 0.1f)
+            {
+                bool wasEmpty = OutOfFuel;
+                Fuel -= Mathf.Abs(speed) * dt * Data.verbrauchL100km / 100000f;
+                if (!wasEmpty && OutOfFuel && IsPlayerDriven)
+                    GameEvents.RaiseToast(TrafficTexts.Pick(GameManager.Instance != null ? GameManager.Instance.Database.Traffic.texts.liegengeblieben : null,
+                        "Tank leer. [R] Pannenhilfe rufen."));
+            }
+        }
+
+        void OnCollisionEnter(Collision collision)
+        {
+            if (!IsPlayerDriven || TrafficManager.Instance == null) return;
+            TrafficManager.Instance.ReportPlayerCollision(this, collision);
+        }
+
+        /// <summary>Sofort versetzen, z. B. beim Spawnen oder Respawnen.</summary>
+        public void Teleport(Vector3 position, Quaternion rotation)
+        {
+            _rb.linearVelocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+            _rb.position = position;
+            _rb.rotation = rotation;
+            transform.SetPositionAndRotation(position, rotation);
+            SpeedMs = 0f;
+        }
+
+        /// <summary>Position und Drehung zurück in den Datensatz schreiben (vor dem Speichern).</summary>
+        public void WriteBack()
+        {
+            if (Record == null) return;
+            Record.position = transform.position;
+            Record.rotY = transform.eulerAngles.y;
+        }
+    }
+}

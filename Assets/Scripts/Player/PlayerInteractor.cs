@@ -16,8 +16,17 @@ namespace Deutschland.Player
 
         void Update()
         {
+            // Im Auto setzt PlayerDriver den Hinweis selbst.
+            var driver = PlayerDriver.Instance;
+            if (driver != null && driver.IsDriving)
+            {
+                _current = null;
+                return;
+            }
+
             var gm = GameManager.Instance;
-            bool busy = gm == null || gm.InCharacterSelect || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput);
+            bool busy = gm == null || gm.InCharacterSelect || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput)
+                        || (driver != null && driver.ChangedThisFrame);
             _current = busy ? null : FindNearest();
 
             if (HUD.Instance != null)
