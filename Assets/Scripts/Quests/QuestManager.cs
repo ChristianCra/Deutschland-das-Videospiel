@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Deutschland.Core;
 using Deutschland.Data;
+using Deutschland.Factions;
 using Deutschland.Stats;
+using UnityEngine;
 
 namespace Deutschland.Quests
 {
@@ -220,7 +222,7 @@ namespace Deutschland.Quests
         {
             var s = GetState(quest.id);
             s.status = QuestStatus.Completed;
-            GrantReward(quest.reward);
+            GrantReward(quest);
 
             foreach (var other in _db.Quests.quests)
                 if (other.trigger != null && other.trigger.type == "quest_completed" && other.trigger.target == quest.id)
@@ -231,13 +233,18 @@ namespace Deutschland.Quests
             GameEvents.RaiseQuestsChanged();
         }
 
-        void GrantReward(QuestReward r)
+        void GrantReward(QuestData quest)
         {
+            var r = quest.reward;
             if (r == null) return;
-            if (r.money != 0) _stats.AddMoney(r.money);
+            // Phase 5: Höherer Rang bei der Fraktion der Quest = mehr Geld, Internet-Ruhm = mehr Ruf.
+            int money = r.money > 0 ? Mathf.RoundToInt(r.money * FactionSystem.QuestMoneyMultiplier(_db, _stats, quest.faction)) : r.money;
+            if (money != 0) _stats.AddMoney(money);
+            if (money > r.money) GameEvents.RaiseToast($"Fraktionsbonus: +{money - r.money} €");
             if (r.almanLevel != 0) _stats.AddAlman(r.almanLevel);
-            if (r.ruf != 0) _stats.AddRuf(r.ruf);
-            foreach (var rep in r.factionRep) _stats.AddFactionRep(rep.faction, rep.amount);
+            int ruf = r.ruf + Mathf.RoundToInt(FactionSystem.Perk(_db, _stats, "ruf_bonus"));
+            if (ruf != 0) _stats.AddRuf(ruf);
+            foreach (var rep in r.factionRep) FactionSystem.GiveRep(_db, _stats, rep.faction, rep.amount);
             foreach (var t in r.titles) _stats.AddTitle(t);
             foreach (var u in r.unlocks) _stats.AddUnlock(u);
             foreach (var i in r.items) _inventory.Add(i);

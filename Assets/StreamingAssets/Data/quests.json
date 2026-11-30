@@ -98,7 +98,7 @@
       "giverId": "tassenbaron",
       "faction": "internet_legenden",
       "summary": "Die Konkurrenz verkauft Coffee to go für 1,20 €. Das kann nicht so bleiben.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "die_goldene_bohne"
@@ -157,7 +157,7 @@
       "giverId": "mr_geil",
       "faction": "internet_legenden",
       "summary": "Mr. Geil will Dateien aus einem Rechenzentrum.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "enter_area",
         "target": "tech_viertel"
@@ -226,7 +226,7 @@
       "giverId": "mr_geil",
       "faction": "internet_legenden",
       "summary": "Jemand will den einzigen Glasfaser-Verteiler der Stadt sabotieren.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "datenleck"
@@ -285,7 +285,7 @@
       "giverId": "monti",
       "faction": "internet_legenden",
       "summary": "Monti braucht einen Sponsor für sein Casino.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "enter_area",
         "target": "casino"
@@ -350,7 +350,7 @@
       "giverId": "monti",
       "faction": "internet_legenden",
       "summary": "Monti veranstaltet ein Turnier. Was soll schon schiefgehen.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "der_sponsor"
@@ -406,7 +406,7 @@
       "giverId": "schradinus",
       "faction": "internet_legenden",
       "summary": "Schradinus' Stream-PC ist kaputt. Schon wieder.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "enter_area",
         "target": "innenstadt"
@@ -465,7 +465,7 @@
       "giverId": "schradinus",
       "faction": "internet_legenden",
       "summary": "Ein 24-Stunden-Stream. Mit Stromausfällen und Trollen.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "technikproblem"
@@ -524,7 +524,7 @@
       "giverId": "rene_reboot",
       "faction": "gastronomie",
       "summary": "In René Reboots Küche ist eine Currywurst entkommen.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "enter_area",
         "target": "chez_reboot"
@@ -583,7 +583,7 @@
       "giverId": "rene_reboot",
       "faction": "gastronomie",
       "summary": "Eine Großbestellung Knoblauchsoße muss raus.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "die_lebende_currywurst"
@@ -637,7 +637,7 @@
       "giverId": "rene_reboot",
       "faction": "gastronomie",
       "summary": "Döner-Sultan und Döner-Kaiser streiten sich um den Bahnhofsvorplatz.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "fuenfhundert_liter_knoblauchsosse"
@@ -691,7 +691,7 @@
       "giverId": "rene_reboot",
       "faction": "gastronomie",
       "summary": "Das Chez Reboot brennt. Diesmal wirklich.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "doenerkrieg"
@@ -750,7 +750,7 @@
       "giverId": "rene_reboot",
       "faction": "gastronomie",
       "summary": "Das ultimative deutsche Menü. Für den Stern.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "kuecheninferno"
@@ -833,7 +833,7 @@
       "giverId": "herr_von_eierkopf",
       "faction": "industrie",
       "summary": "Herr von Eierkopf braucht einen unbezahlten Praktikanten.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "enter_area",
         "target": "finanzviertel"
@@ -892,7 +892,7 @@
       "giverId": "herr_von_eierkopf",
       "faction": "industrie",
       "summary": "Ein Container mit sehr wichtiger Ware ist im Hafen verschwunden.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "der_praktikant"
@@ -946,7 +946,7 @@
       "giverId": "herr_von_eierkopf",
       "faction": "industrie",
       "summary": "Im Stahlwerk wird gestreikt.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "containerkrise"
@@ -1005,7 +1005,7 @@
       "giverId": "herr_von_eierkopf",
       "faction": "industrie",
       "summary": "Zeit, selbst Aktionär zu werden.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "der_streik"
@@ -1062,7 +1062,7 @@
       "giverId": "oberamtsrat_mueller",
       "faction": "buerokratie",
       "summary": "Für den Gewerbeschein brauchst du Formular A. Dafür brauchst du Formular B.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "talk_to_giver",
         "target": "oberamtsrat_mueller"
@@ -1109,7 +1109,7 @@
       "giverId": "oberamtsrat_mueller",
       "faction": "buerokratie",
       "summary": "Formular B. Nur mit Formular A. Das du ohne B nicht bekommst.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "formular_a"
@@ -1149,7 +1149,7 @@
       "giverId": "oberamtsrat_mueller",
       "faction": "buerokratie",
       "summary": "Formular C ist neu. Seit 1987.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "formular_b"
@@ -1189,7 +1189,7 @@
       "giverId": "oberamtsrat_mueller",
       "faction": "buerokratie",
       "summary": "Ihr Antrag ist leider nicht mehr auffindbar.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "formular_c"
@@ -1236,7 +1236,7 @@
       "giverId": "oberamtsrat_mueller",
       "faction": "buerokratie",
       "summary": "Es geschehen noch Zeichen und Wunder.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "das_verlorene_dokument"
@@ -1349,7 +1349,7 @@
       "giverId": "oberwachtmeister_zollstock",
       "faction": "polizei",
       "summary": "Bundesweite Blitzerwoche. Zollstock ist im Ausnahmezustand.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "falschparker"
@@ -1394,7 +1394,7 @@
       "giverId": "oberwachtmeister_zollstock",
       "faction": "polizei",
       "summary": "Die große Verkehrskontrolle am Autobahnzubringer.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "blitzerwoche"
@@ -1439,7 +1439,7 @@
       "giverId": "lokfuehrer_klaus",
       "faction": "bahn",
       "summary": "Ein Signal ist gestört. Der ganze Fahrplan wackelt.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "enter_area",
         "target": "hauptbahnhof"
@@ -1488,7 +1488,7 @@
       "giverId": "lokfuehrer_klaus",
       "faction": "bahn",
       "summary": "Schienenersatzverkehr. Du fährst den Bus.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "signalstoerung"
@@ -1540,7 +1540,7 @@
       "giverId": "lokfuehrer_klaus",
       "faction": "bahn",
       "summary": "Ein ICE, der pünktlich ankommt. Die Legende sagt, es sei möglich.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "ersatzverkehr"
@@ -1588,7 +1588,7 @@
       "giverId": "ultra_uwe",
       "faction": "fussball",
       "summary": "Die Südkurve braucht eine neue Choreo.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "enter_area",
         "target": "stadion"
@@ -1640,7 +1640,7 @@
       "giverId": "ultra_uwe",
       "faction": "fussball",
       "summary": "Auswärtsfahrt mit dem Regionalexpress. Was soll schon schiefgehen.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "choreografie"
@@ -1692,7 +1692,7 @@
       "giverId": "ultra_uwe",
       "faction": "fussball",
       "summary": "Heute ist Derby. Die Produktivität liegt bei Null.",
-      "prototype": false,
+      "prototype": true,
       "trigger": {
         "type": "quest_completed",
         "target": "auswaertsfahrt"
@@ -1733,6 +1733,257 @@
         "decline": [],
         "inProgress": [],
         "complete": []
+      }
+    },
+    {
+      "id": "knaller_show",
+      "title": "Die Knaller-Show",
+      "giverId": "der_knaller",
+      "faction": "casino",
+      "summary": "Der Knaller moderiert heute live aus dem Casino. Ihm fehlen Kandidaten, Licht und ein funktionierendes Glücksrad.",
+      "prototype": true,
+      "trigger": {
+        "type": "enter_area",
+        "target": "casino"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kandidaten",
+          "description": "Drei Kandidaten für die Show finden",
+          "type": "talk_to",
+          "targetId": "casino_gast",
+          "count": 3
+        },
+        {
+          "id": "licht",
+          "description": "Scheinwerfer einschalten",
+          "type": "interact",
+          "targetId": "scheinwerfer",
+          "count": 1
+        },
+        {
+          "id": "rad",
+          "description": "Glücksrad für die Show testen",
+          "type": "interact",
+          "targetId": "gluecksrad",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Zurück zum Knaller",
+          "type": "talk_to",
+          "targetId": "der_knaller",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 400,
+        "almanLevel": 0,
+        "ruf": 5,
+        "factionRep": [
+          {
+            "faction": "casino",
+            "amount": 10
+          },
+          {
+            "faction": "streamer",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "knaller_stromausfall",
+      "dialogue": {
+        "offer": [
+          "Heute Abend: die Knaller-Show! Live! Aus dem Casino!",
+          "Mir fehlen nur Kandidaten, Licht und ein Glücksrad, das sich dreht.",
+          "Also eigentlich alles. Hilfst du mir?"
+        ],
+        "accept": [
+          "JAAA! Ich wusste es! Du bist ein Knaller!"
+        ],
+        "decline": [
+          "Schade. Dann moderiere ich wieder für die Topfpflanze. Die klatscht nie."
+        ],
+        "inProgress": [
+          "Drei Kandidaten, Licht an, Rad drehen. Showbusiness ist ganz einfach."
+        ],
+        "complete": [
+          "Was für eine Show! Der Chat ist komplett eskaliert!",
+          "Hier, deine Gage. Bar auf die Hand. Wie früher."
+        ]
+      }
+    },
+    {
+      "id": "knaller_stromausfall",
+      "title": "Stromausfall im Casino",
+      "giverId": "der_knaller",
+      "faction": "casino",
+      "summary": "Mitten im Stream ist der Strom weg. Die Sicherung sitzt im Keller, Ersatzkabel gibt es im Hafen.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "knaller_show"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "keller",
+          "description": "In den Casino-Keller gehen",
+          "type": "reach_area",
+          "targetId": "casino_keller",
+          "count": 1
+        },
+        {
+          "id": "sicherung",
+          "description": "Hauptsicherung prüfen",
+          "type": "interact",
+          "targetId": "sicherung_casino",
+          "count": 1
+        },
+        {
+          "id": "kabel",
+          "description": "Kabeltrommel im Industriehafen holen",
+          "type": "collect_item",
+          "targetId": "kabeltrommel",
+          "count": 1
+        },
+        {
+          "id": "notstrom",
+          "description": "Notstrom anschließen",
+          "type": "interact",
+          "targetId": "notstrom",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Knaller Bescheid geben",
+          "type": "talk_to",
+          "targetId": "der_knaller",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 600,
+        "almanLevel": 0,
+        "ruf": 5,
+        "factionRep": [
+          {
+            "faction": "casino",
+            "amount": 10
+          },
+          {
+            "faction": "industrie",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "knaller_charity",
+      "dialogue": {
+        "offer": [
+          "Mitten im Stream: zack, dunkel. 80.000 Leute sehen nur noch mein Gesicht im Handylicht.",
+          "Die Sicherung ist im Keller, und im Hafen gibt es Kabeltrommeln.",
+          "Bitte. Ich hab ein bisschen Angst im Dunkeln. Nur ein bisschen."
+        ],
+        "accept": [
+          "Du bist mein Elektriker des Herzens!"
+        ],
+        "decline": [
+          "Dann streame ich halt mit Kerzen. Romantisch. Und brandgefährlich."
+        ],
+        "inProgress": [
+          "Keller, Sicherung, Hafen, Kabel. Und bitte nicht auf die Kabeltrommel treten."
+        ],
+        "complete": [
+          "Es werde Licht! Der Chat schreibt: bester Moment des Jahres.",
+          "Das hier ist für dich. Und ein Pausenbrot. Nein, das Pausenbrot behalte ich."
+        ]
+      }
+    },
+    {
+      "id": "knaller_charity",
+      "title": "Das Charity-Turnier",
+      "giverId": "der_knaller",
+      "faction": "casino",
+      "summary": "Der Knaller sammelt für das Kinderheim am Rhein. In der Stadt stehen Spendendosen, die zurück ins Casino müssen.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "knaller_stromausfall"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "dosen",
+          "description": "Spendendosen in der Stadt einsammeln",
+          "type": "interact",
+          "targetId": "spendendose",
+          "count": 5
+        },
+        {
+          "id": "casino",
+          "description": "Mit den Spenden zum Casino",
+          "type": "reach_area",
+          "targetId": "casino",
+          "count": 1
+        },
+        {
+          "id": "uebergabe",
+          "description": "Spenden an den Knaller übergeben",
+          "type": "talk_to",
+          "targetId": "der_knaller",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 0,
+        "almanLevel": 5,
+        "ruf": 15,
+        "factionRep": [
+          {
+            "faction": "casino",
+            "amount": 15
+          },
+          {
+            "faction": "community",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "Ehrenknaller"
+        ],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Jetzt mal ernst. Also, so ernst wie ich kann.",
+          "Heute geht jeder Cent ans Kinderheim am Rhein. In der Stadt stehen fünf Spendendosen.",
+          "Bring sie her, und wir machen den Rekord!"
+        ],
+        "accept": [
+          "Mein Herz! Es macht Purzelbäume!"
+        ],
+        "decline": [
+          "Okay. Ich spende dann halt doppelt. Aus Trotz."
+        ],
+        "inProgress": [
+          "Fünf Dosen. Innenstadt, Altstadt, die Allee. Folg einfach dem Klimpern."
+        ],
+        "complete": [
+          "Spendenrekord! Ich muss kurz weinen. Nicht gucken.",
+          "Ab heute bist du offiziell Ehrenknaller. Das steht so in keinem Gesetz, aber in meinem Herzen."
+        ]
       }
     }
   ]

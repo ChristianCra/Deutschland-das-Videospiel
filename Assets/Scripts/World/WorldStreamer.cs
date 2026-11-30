@@ -73,7 +73,7 @@ namespace Deutschland.World
                 enabled = false;
                 return;
             }
-            _generator = new TileGenerator(_map, gm.Database.Traffic);
+            _generator = new TileGenerator(_map, gm.Database.Traffic, gm.Database.Content);
             _root = new GameObject("Stadt (gestreamt)").transform;
 
             // Sehr große Wahrzeichen (Gleise, Rheinpromenade, Hafenbecken) stehen immer,

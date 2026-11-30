@@ -148,6 +148,10 @@ namespace Deutschland.Law
         {
             if (PruefungAbfangen != null && PruefungAbfangen(name)) return;
 
+            // Phase 5: Kollegenrabatt bei hohem Ruf bei der Polizei.
+            float rabatt = Factions.FactionSystem.Perk(_db, _stats, "bussgeld_rabatt");
+            if (rabatt > 0f && euro > 0) euro = Mathf.Max(1, Mathf.RoundToInt(euro * (1f - Mathf.Clamp01(rabatt))));
+
             if (euro > 0) _stats.AddBussgeld(euro);
             if (almanMalus > 0) _stats.AddAlman(-almanMalus);
             Record.vorbildlichTimer = 0f;

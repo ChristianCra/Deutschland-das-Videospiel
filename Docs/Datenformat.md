@@ -129,3 +129,28 @@ Wahrzeichen, die größer als zwei Kacheln sind (Gleise, Rheinpromenade, Hafenbe
 Der Generator lässt Platz um Straßen (halbe Straßenbreite plus 5 m), um Wahrzeichen (15 m), am Rhein und in den `handmade`-Flächen. Für ein handgebautes Stück Stadt: Rechteck in `handmade` eintragen und eine Szene `Kachel_{x}_{z}` in die Build Settings legen, sie wird beim Betreten der Kachel additiv geladen.
 
 `traffic.json → settings` hat seit Phase 4 zusätzlich `aiSpawnRadius`, `aiDespawnRadius` und `aiMinSpawnDistance` für den KI-Verkehr um den Spieler.
+
+## content.json (Phase 5)
+
+Was in der offenen Welt steht. Der `ContentSpawner` baut alles beim Start, der Bezirks-Generator lässt 15 m Platz drumherum.
+
+| Bereich | Inhalt |
+| --- | --- |
+| `szene` | IDs, die die handgebaute Prototyp-Szene mitbringt (`areas`, `events`, `items`, `npcs`). Nur für die Datenprüfung |
+| `npcs` | Figur aus `characters.json` (`characterId`) mit `x`, `z`, `rotY` und Farbe `color` |
+| `areas` | Quest-Zone (`areaId`) mit Mitte `x`, `z` und Größe `sx`, `sz`. `name` wird beim Betreten eingeblendet |
+| `objects` | Quest-Objekte, siehe unten |
+
+Ein Objekt hat `id`, `kind` (`objekt` oder `gluecksrad`), `eventId` (für `interact`), `grantItemId` (für `collect_item`), `prompt` (Text nach [E]), `message`, `label` (Schild darüber), `shape`, `color`, Position `x`, `z`, Größe `sx`, `sy`, `sz` (bei Zylindern ist `sy` die echte Höhe), `rotY` und `questId` (nur benutzbar, solange diese Quest aktiv ist). Mehrere gleiche Objekte: `copies` Stück im Kreis mit Radius `spread` oder genau an `positions` (`[{"x":…,"z":…}]`). `repeat` = beliebig oft benutzbar, `hideAfterUse` = verschwindet nach Benutzung.
+
+Die Datenprüfung kontrolliert für jede Quest mit `"prototype": true`, dass Questgeber, Startzone, Zonen, Objekte (auch die Anzahl), Gegenstände und Gesprächspartner wirklich in der Welt stehen. Zonen dürfen auch Wahrzeichen-Zonen aus `map.json` und Bezirks-IDs sein, die meldet der `DistrictTracker` beim Betreten.
+
+## Fraktionen (world.json, Phase 5)
+
+| Feld | Inhalt |
+| --- | --- |
+| `factionRanks` | Ränge für alle Fraktionen: `ab` Ruf, `titel`. Der höchste Rang zeigt den `endTitle` der Fraktion, falls gesetzt. Unter 0 Ruf heißt es „Unerwünscht“ |
+| `factions[].perks` | Vorteile ab `ab` Ruf mit `id`, `wert` und `text`. Bekannte IDs: `bussgeld_rabatt` (Anteil, 0.2 = 20 %), `kontrolle_kulanz`, `toev_rabatt` (Anteil), `tanken_rabatt` (€ pro Liter), `casino_glueck` (zusätzliche Gewinnchance), `ruf_bonus` (Ruf pro Quest). Gibt es denselben Vorteil mehrfach, zählt der höchste freigeschaltete Wert |
+| `factions[].rivalen` | Wer bei dieser Fraktion Ruf gewinnt, verliert die Hälfte davon bei jedem Rivalen |
+
+Quest-Belohnungen in Euro steigen um 10 % pro Rang bei der Fraktion der Quest (`quests.json → faction`).

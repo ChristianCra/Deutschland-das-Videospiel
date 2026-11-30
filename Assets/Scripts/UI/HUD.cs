@@ -157,7 +157,7 @@ namespace Deutschland.UI
             sb.AppendLine(s.bussgelder > 0 ? $"Bußgelder: <color=#{red}><b>{s.bussgelder:N0} €</b></color>" : "Bußgelder: <b>0 €</b>");
             sb.Append($"Ruf: <b>{s.ruf}</b>");
             if (!string.IsNullOrEmpty(s.playerFaction))
-                sb.Append($"   Fraktionsruf: <b>{s.GetFactionRep(s.playerFaction)}</b>");
+                sb.Append($"   Fraktionsruf: <b>{s.GetFactionRep(s.playerFaction)}</b>{(gm.Factions != null ? $" ({gm.Factions.RankTitle(s.playerFaction)})" : "")}");
             _statsText.text = sb.ToString();
 
             var qb = new StringBuilder();
@@ -170,7 +170,13 @@ namespace Deutschland.UI
                 var state = gm.Quests.GetState(q.id);
                 qb.AppendLine($"<b>{q.title}</b>");
                 if (obj != null)
+                {
                     qb.AppendLine(obj.count > 1 ? $"  › {obj.description} ({state.progress}/{obj.count})" : $"  › {obj.description}");
+                    // Phase 5: Richtung zum Ziel, die Stadt ist groß.
+                    var from = World.WorldStreamer.FocusPosition();
+                    if (World.QuestLocator.TryFind(obj, from, out var target))
+                        qb.AppendLine($"    <color=#9AA4AE>{World.QuestLocator.Describe(from, target)}</color>");
+                }
             }
             if (count == 0) qb.AppendLine("Keine aktive Quest. Sprich mit Leuten.");
             _questText.text = qb.ToString();

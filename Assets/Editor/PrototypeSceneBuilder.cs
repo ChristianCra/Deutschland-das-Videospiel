@@ -245,6 +245,8 @@ namespace Deutschland.EditorTools
             systems.AddComponent<WorldStreamer>();
             systems.AddComponent<DistrictTracker>();
             systems.AddComponent<MapScreen>();
+            systems.AddComponent<ContentSpawner>();
+            systems.AddComponent<FactionScreen>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

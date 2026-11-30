@@ -131,6 +131,8 @@ namespace Deutschland.Data
         public StartStats startStats = new StartStats();
         public FactionAmount[] startFactionRep = new FactionAmount[0];
         public FactionData[] factions = new FactionData[0];
+        /// <summary>Ränge, die für jede Fraktion gelten (Phase 5). Der letzte Rang trägt den endTitle der Fraktion, falls gesetzt.</summary>
+        public FactionRank[] factionRanks = new FactionRank[0];
         public DistrictData[] districts = new DistrictData[0];
         public VehicleData[] vehicles = new VehicleData[0];
         public ItemData[] items = new ItemData[0];
@@ -178,6 +180,30 @@ namespace Deutschland.Data
         public string id;
         public string name;
         public string endTitle;
+        /// <summary>Vorteile ab einem bestimmten Ruf bei dieser Fraktion (Phase 5).</summary>
+        public FactionPerk[] perks = new FactionPerk[0];
+        /// <summary>Wer bei dieser Fraktion Ruf gewinnt, verliert die Hälfte davon bei den Rivalen.</summary>
+        public string[] rivalen = new string[0];
+    }
+
+    [Serializable]
+    public class FactionRank
+    {
+        public int ab;
+        public string titel;
+    }
+
+    /// <summary>
+    /// Fraktionsvorteil. Der Code kennt: bussgeld_rabatt (Anteil), kontrolle_kulanz, toev_rabatt (Anteil),
+    /// tanken_rabatt (€ pro Liter), casino_glueck (zusätzliche Gewinnchance), ruf_bonus (Ruf pro Quest).
+    /// </summary>
+    [Serializable]
+    public class FactionPerk
+    {
+        public int ab;
+        public string id;
+        public float wert;
+        public string text;
     }
 
     [Serializable]
