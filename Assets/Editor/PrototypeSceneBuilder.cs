@@ -247,6 +247,8 @@ namespace Deutschland.EditorTools
             systems.AddComponent<MapScreen>();
             systems.AddComponent<ContentSpawner>();
             systems.AddComponent<FactionScreen>();
+            systems.AddComponent<Deutschland.Economy.WirtschaftSpawner>();
+            systems.AddComponent<BesitzScreen>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

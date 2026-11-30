@@ -53,7 +53,7 @@ namespace Deutschland.World
         /// <summary>Abstand zu Wahrzeichen, damit Plätze frei bleiben.</summary>
         const float LandmarkMargin = 15f;
 
-        public TileGenerator(MapDatabase map, TrafficDatabase traffic, ContentDatabase content = null)
+        public TileGenerator(MapDatabase map, TrafficDatabase traffic, ContentDatabase content = null, IEnumerable<Rect> reserved = null)
         {
             _map = map;
             var nodes = new Dictionary<string, Vector2>();
@@ -68,6 +68,8 @@ namespace Deutschland.World
             // Phase 5: Figuren, Quest-Zonen und Quest-Objekte brauchen Platz (mit demselben Rand wie Wahrzeichen).
             if (content != null)
                 foreach (var r in content.Footprints(0f)) _landmarkFootprints.Add(r);
+            // Phase 6: kaufbare Gebäude.
+            if (reserved != null) _landmarkFootprints.AddRange(reserved);
         }
 
         public TileContent Generate(Vector2Int tile)

@@ -19,6 +19,7 @@ namespace Deutschland.Data
         public OrdnungDatabase Ordnung { get; private set; } = new OrdnungDatabase();
         public MapDatabase Map { get; private set; } = new MapDatabase();
         public ContentDatabase Content { get; private set; } = new ContentDatabase();
+        public WirtschaftDatabase Wirtschaft { get; private set; } = new WirtschaftDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -41,12 +42,13 @@ namespace Deutschland.Data
             db.Ordnung = Load<OrdnungDatabase>("ordnung.json") ?? new OrdnungDatabase();
             db.Map = Load<MapDatabase>("map.json") ?? new MapDatabase();
             db.Content = Load<ContentDatabase>("content.json") ?? new ContentDatabase();
+            db.Wirtschaft = Load<WirtschaftDatabase>("wirtschaft.json") ?? new WirtschaftDatabase();
             db.BuildIndex();
             return db;
         }
 
         /// <summary>Für Tests und Tools: Datenbank direkt aus JSON-Strings bauen.</summary>
-        public static GameDatabase FromJson(string charactersJson, string questsJson, string worldJson, string trafficJson = null, string ordnungJson = null, string mapJson = null, string contentJson = null)
+        public static GameDatabase FromJson(string charactersJson, string questsJson, string worldJson, string trafficJson = null, string ordnungJson = null, string mapJson = null, string contentJson = null, string wirtschaftJson = null)
         {
             var db = new GameDatabase();
             db.Characters = JsonUtility.FromJson<CharacterDatabase>(charactersJson) ?? new CharacterDatabase();
@@ -56,6 +58,7 @@ namespace Deutschland.Data
             db.Ordnung = string.IsNullOrEmpty(ordnungJson) ? new OrdnungDatabase() : JsonUtility.FromJson<OrdnungDatabase>(ordnungJson) ?? new OrdnungDatabase();
             db.Map = string.IsNullOrEmpty(mapJson) ? new MapDatabase() : JsonUtility.FromJson<MapDatabase>(mapJson) ?? new MapDatabase();
             db.Content = string.IsNullOrEmpty(contentJson) ? new ContentDatabase() : JsonUtility.FromJson<ContentDatabase>(contentJson) ?? new ContentDatabase();
+            db.Wirtschaft = string.IsNullOrEmpty(wirtschaftJson) ? new WirtschaftDatabase() : JsonUtility.FromJson<WirtschaftDatabase>(wirtschaftJson) ?? new WirtschaftDatabase();
             db.BuildIndex();
             return db;
         }
@@ -139,7 +142,43 @@ namespace Deutschland.Data
             ValidateMap(errors);
             ValidateFactions(errors);
             ValidateContent(errors);
+            ValidateWirtschaft(errors);
             return errors;
+        }
+
+        void ValidateWirtschaft(List<string> errors)
+        {
+            var w = Wirtschaft;
+            var ids = new HashSet<string>();
+            var unlocks = new HashSet<string>();
+            foreach (var q in Quests.quests) foreach (var u in q.reward.unlocks) unlocks.Add(u);
+            void Besitz(BesitzData d, string art)
+            {
+                if (!ids.Add(d.id)) errors.Add($"Wirtschaft: ID '{d.id}' ist doppelt.");
+                if (d.kaufpreis <= 0) errors.Add($"{art} '{d.id}': kaufpreis fehlt.");
+                if (!Map.Contains(d.x, d.z)) errors.Add($"{art} '{d.id}' liegt außerhalb der Karte.");
+                if (!string.IsNullOrEmpty(d.district) && Map.District(d.district) == null) errors.Add($"{art} '{d.id}': Bezirk '{d.district}' fehlt in map.json.");
+                if (!string.IsNullOrEmpty(d.brauchtItem) && GetItem(d.brauchtItem) == null) errors.Add($"{art} '{d.id}': Gegenstand '{d.brauchtItem}' fehlt in world.json.");
+                if (!string.IsNullOrEmpty(d.brauchtUnlock) && !unlocks.Contains(d.brauchtUnlock)) errors.Add($"{art} '{d.id}': Freischaltung '{d.brauchtUnlock}' gibt keine Quest.");
+                if (!string.IsNullOrEmpty(d.brauchtFraktion) && GetFaction(d.brauchtFraktion) == null) errors.Add($"{art} '{d.id}': Fraktion '{d.brauchtFraktion}' existiert nicht.");
+            }
+            foreach (var i in w.immobilien) Besitz(i, "Immobilie");
+            foreach (var u in w.unternehmen)
+            {
+                Besitz(u, "Unternehmen");
+                if (u.umsatzMax < u.umsatzMin) errors.Add($"Unternehmen '{u.id}': umsatzMax ist kleiner als umsatzMin.");
+                if (!string.IsNullOrEmpty(u.fraktion) && GetFaction(u.fraktion) == null) errors.Add($"Unternehmen '{u.id}': Fraktion '{u.fraktion}' existiert nicht.");
+                foreach (var a in u.ausbauten)
+                    if (w.Ausbau(a) == null) errors.Add($"Unternehmen '{u.id}': Ausbau '{a}' fehlt in ausbauten.");
+            }
+            foreach (var d in w.dividenden)
+                if (GetItem(d.itemId) == null) errors.Add($"Dividende: Gegenstand '{d.itemId}' fehlt in world.json.");
+            if (w.zinsen != null && !string.IsNullOrEmpty(w.zinsen.brauchtUnlock) && !unlocks.Contains(w.zinsen.brauchtUnlock))
+                errors.Add($"Zinsen: Freischaltung '{w.zinsen.brauchtUnlock}' gibt keine Quest.");
+            if (!string.IsNullOrEmpty(w.gewerbeamt.itemId) && GetItem(w.gewerbeamt.itemId) == null)
+                errors.Add($"Gewerbeamt: Gegenstand '{w.gewerbeamt.itemId}' fehlt in world.json.");
+            foreach (var e in w.ereignisse)
+                if (e.chance < 0f || e.chance > 1f) errors.Add($"Wirtschaftsereignis '{e.id}': chance muss zwischen 0 und 1 liegen.");
         }
 
         void ValidateFactions(List<string> errors)

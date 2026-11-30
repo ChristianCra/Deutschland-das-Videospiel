@@ -73,7 +73,7 @@ namespace Deutschland.World
                 enabled = false;
                 return;
             }
-            _generator = new TileGenerator(_map, gm.Database.Traffic, gm.Database.Content);
+            _generator = new TileGenerator(_map, gm.Database.Traffic, gm.Database.Content, BesitzFlaechen(gm.Database.Wirtschaft));
             _root = new GameObject("Stadt (gestreamt)").transform;
 
             // Sehr große Wahrzeichen (Gleise, Rheinpromenade, Hafenbecken) stehen immer,
@@ -92,6 +92,22 @@ namespace Deutschland.World
                 if (!_landmarksByTile.TryGetValue(t, out var list)) _landmarksByTile[t] = list = new List<LandmarkData>();
                 list.Add(l);
             }
+        }
+
+        /// <summary>Grundflächen der kaufbaren Gebäude samt Schild (Phase 6), damit dort keine generierten Häuser stehen.</summary>
+        static List<Rect> BesitzFlaechen(WirtschaftDatabase w)
+        {
+            var list = new List<Rect>();
+            if (w == null) return list;
+            void Add(BesitzData d)
+            {
+                float r = Mathf.Max(d.sx, d.sz) * 0.75f + 4f;
+                list.Add(new Rect(d.x - r, d.z - r, r * 2f, r * 2f));
+            }
+            foreach (var i in w.immobilien) Add(i);
+            foreach (var u in w.unternehmen) Add(u);
+            if (w.gewerbeamt != null) list.Add(new Rect(w.gewerbeamt.x - 2f, w.gewerbeamt.z - 2f, 4f, 4f));
+            return list;
         }
 
         /// <summary>Position, um die gestreamt wird: das Auto, wenn der Spieler fährt.</summary>
