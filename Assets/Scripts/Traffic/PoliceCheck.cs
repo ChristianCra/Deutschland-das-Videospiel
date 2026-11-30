@@ -105,7 +105,8 @@ namespace Deutschland.Traffic
             }
             if (car != null && car.Zustand < 30f)
             {
-                if (gm != null && o != null && gm.Stats.almanLevel >= o.fahrschule.almanKulanzAb)
+                // Kulanz ab hohem Alman-Level oder als Vertrauter der Polizei (Phase 5).
+                if (gm != null && o != null && (gm.Stats.almanLevel >= o.fahrschule.almanKulanzAb || Factions.FactionSystem.HasPerk("kontrolle_kulanz")))
                     GameEvents.RaiseToast($"Mängel am Auto. {o.texte.kulanz}");
                 else
                     amt?.Ahnden("maengel", "Mängelbericht: Bremsen quietschen, Auspuff hängt am Draht.");

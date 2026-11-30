@@ -30,6 +30,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | T | An der Tankstelle volltanken, beim TÖV Hauptuntersuchung |
 | R | Pannenhilfe bei leerem Tank (80 €) |
 | M | Stadtkarte |
+| F | Fraktionsübersicht |
 | Charakterauswahl | ← → blättern, 1–8 direkt wählen, Enter bestätigen |
 
 ## Was in Phase 1 drin ist
@@ -88,6 +89,19 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - KI-Verkehr entsteht im Umkreis von 450 m um den Spieler und wird außer Sicht nachgezogen (14 Autos).
 - Handgebaute Kacheln: Eine Szene `Kachel_{x}_{z}` in den Build Settings wird beim vollen Laden der Kachel additiv geladen.
 
+## Was in Phase 5 dazukommt: Charaktere, Missionen, Fraktionen
+
+- **`content.json`**: wo Figuren, Quest-Zonen und Quest-Objekte in der offenen Welt stehen. Der `ContentSpawner` baut sie beim Start, der Bezirks-Generator lässt dort Platz.
+- **Alle 34 Quests sind spielbar**, verteilt über die Bezirke: Kaffeekrieg an der Weststraße, Tech-Viertel und Rechenzentrum im Finanzviertel, Chez Reboot in der Altstadt, Bürgeramt und Archiv im Regierungsviertel, Stahlwerk und Kai im Hafen, Hauptbahnhof und Stellwerk, Stadion und Sportplatz Bayerndorf.
+- **Der Knaller**, Casino-Entertainer und Streamer, im neuen **Casino Goldene Kugel** (Bahnhofsviertel) mit drei Quests: Die Knaller-Show, Stromausfall im Casino, Das Charity-Turnier (Titel „Ehrenknaller“).
+- **Glücksrad** im Casino: 20 € Einsatz, Spielgeld, mit Jackpot und Pausenbrot als Trostpreis.
+- **35 Figuren in der Welt**, auch die Politik-Satire im Regierungsviertel, König Maggus in Bayerndorf, Bruder Martin am Dom und Statisten (Kundschaft, Casino-Gäste, Stahlarbeiter).
+- **Fraktionsränge** (Unbekannt, Bekanntes Gesicht, Stammgast, Vertrauter, Ehrenmitglied bzw. der Endtitel der Fraktion). Pro Rang gibt es 10 % mehr Geld für Quests dieser Fraktion.
+- **Fraktionsvorteile**: Polizei (Bußgeldrabatt, Kulanz bei Kontrollen), Bürokratie (TÖV billiger), Industrie (Werksrabatt beim Tanken), Internet-Legenden und Fußball (mehr Ruf pro Quest), Casino (bessere Chancen am Glücksrad).
+- **Rivalen**: Ruf bei der Polizei kostet Ruf beim Fußball und umgekehrt, ebenso Bürokratie und Internet-Legenden.
+- **Quest-Tracker zeigt die Richtung** zum aktuellen Ziel („420 m Nordost“).
+- **Fraktionsübersicht** auf F mit Ruf, Rang, Vorteilen und Rivalen.
+
 ## Projektstruktur
 
 ```
@@ -98,22 +112,24 @@ Assets/
     Data/       Datenklassen + GameDatabase (lädt die JSON-Dateien)
     Stats/      PlayerStats, Inventory
     Quests/     QuestManager (reines C#, ohne MonoBehaviour)
+    Factions/   FactionSystem (Ränge, Vorteile, Rivalen)
     Law/        Bussgeldstelle (Katalog, Punkte, Führerschein, Mahnungen), DriverRecord, Fahrschule, Pruefungsfahrt, Quiz, ToevStation
     Traffic/    RoadGraph, TrafficManager, TrafficCar (KI), TrafficLight, SpeedCamera, PoliceCheck, ConstructionSite, GasStation
     Vehicles/   Vehicle (Fahrphysik), VehicleFactory, Garage
     Dialogue/   DialogueManager
     Npcs/       NPC
     Player/     PlayerController, PlayerInteractor, PlayerDriver, TopDownCamera
-    World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker
+    World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker, ContentSpawner, CasinoWheel, QuestLocator
     Save/       SaveSystem
-    UI/         HUD, CharacterSelectScreen, MapScreen, UIFactory
+    UI/         HUD, CharacterSelectScreen, MapScreen, FactionScreen, UIFactory
   StreamingAssets/Data/
     characters.json   Figuren (Questgeber, Meme-NPCs, Politik-Satire, historische Figuren)
-    quests.json       31 Quests aus Missions.md
+    quests.json       34 Quests (31 aus Missions.md, 3 vom Knaller)
     world.json        Startwerte, spielbare Figuren, Fraktionen, Bezirke, Fahrzeuge, Items, Buffs
     traffic.json      Straßengraph, Ampeln, Blitzer, Kontrollen, Baustellen, Tankstellen, Spritpreise
     ordnung.json      Bußgeldkatalog, Flensburg, Führerschein, Theorie- und MPU-Fragen, Alman-Ränge, TÖV
     map.json          Karte: Kacheln, Streaming, Bezirke, Bau-Stile, Rhein, Wahrzeichen
+    content.json      Figuren, Quest-Zonen und Quest-Objekte in der Welt
 Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ```
 
@@ -121,8 +137,8 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 
 1. Quest in `quests.json` eintragen (Format siehe `Docs/Datenformat.md`).
 2. Quest-ID beim Questgeber in `characters.json` unter `questIds` ergänzen.
-3. In der Szene die passenden Objekte setzen: `AreaTrigger` mit `areaId` für `reach_area`, `WorldInteractable` mit `eventId` für `interact` oder `grantItemId` für `collect_item`, `NPC` mit `characterId` für `talk_to`.
-4. `"prototype": true` setzen, damit sie angeboten wird.
+3. In `content.json` Questgeber (`npcs`), Zonen (`areas`) und Objekte (`objects`) platzieren. Objekte bekommen `questId`, damit sie nur während der Quest benutzbar sind.
+4. `"prototype": true` setzen, damit sie angeboten wird. **Deutschland → Daten prüfen** meldet, wenn ein Ziel nirgends in der Welt steht.
 
 ## Inhaltliche Leitplanken
 
@@ -141,8 +157,9 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 - Probezeit für Fahranfänger und Bewährungsauflagen gibt es noch nicht.
 - Das Fahren ohne Führerschein fällt nur bei Blitzer, Kontrolle oder Unfall auf.
 - Die Stadt ist flach, Häuser sind Quader. Straßen sind gerade Abschnitte zwischen Knoten, Kreuzungen ohne eigene Fläche.
-- NPCs und Quest-Objekte stehen noch nur in der Prototyp-Ecke. Die Bezirke füllt Phase 5.
+- Quest-Objekte merken sich nicht im Spielstand, dass sie benutzt wurden. Nach dem Laden sind sie wieder da (zählen aber nur bei aktiver Quest).
+- Figuren stehen fest an ihrem Platz und haben keinen Tagesablauf.
 
 ## Roadmap
 
-Phase 1: Charaktersteuerung, Speichern, NPCs, Dialoge. Phase 2: Fahrzeuge, Verkehr, Tankstellen. Phase 3: Flensburg, Bußgeld, Alman-Level, Führerschein (plus TÖV). Phase 4: Open-World-Bezirke mit Kachel-Streaming. Danach laut Design-Dokument: Charaktere, Missionen, Fraktionen, Wirtschaft, Steam Alpha.
+Phase 1: Charaktersteuerung, Speichern, NPCs, Dialoge. Phase 2: Fahrzeuge, Verkehr, Tankstellen. Phase 3: Flensburg, Bußgeld, Alman-Level, Führerschein (plus TÖV). Phase 4: Open-World-Bezirke mit Kachel-Streaming. Phase 5: Charaktere, Missionen, Fraktionen (plus Der Knaller). Danach laut Design-Dokument: Wirtschaft, Unternehmen, Immobilien, Steam Alpha.

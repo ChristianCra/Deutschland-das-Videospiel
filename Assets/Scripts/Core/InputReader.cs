@@ -190,6 +190,15 @@ namespace Deutschland.Core
 #endif
         );
 
+        /// <summary>F: Fraktionsübersicht.</summary>
+        public static bool FactionsPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.F
+#else
+            KeyCode.F
+#endif
+        );
+
         /// <summary>Leertaste oder Gamepad-B: Handbremse.</summary>
         public static bool HandbrakeHeld
         {

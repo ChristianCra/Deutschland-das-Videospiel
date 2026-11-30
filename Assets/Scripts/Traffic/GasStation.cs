@@ -61,7 +61,10 @@ namespace Deutschland.Traffic
         public float PriceFor(string kraftstoff)
         {
             var gm = GameManager.Instance;
-            return gm != null ? gm.Database.FuelPrice(kraftstoff, data.priceOffset, Time.time) : 1.8f;
+            if (gm == null) return 1.8f;
+            // Phase 5: Industrie-Ruf drückt den Literpreis (Werksrabatt).
+            float preis = gm.Database.FuelPrice(kraftstoff, data.priceOffset, Time.time) - Factions.FactionSystem.Perk("tanken_rabatt");
+            return Mathf.Max(0.5f, preis);
         }
 
         void Update()

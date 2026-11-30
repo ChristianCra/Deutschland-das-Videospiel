@@ -18,6 +18,7 @@ namespace Deutschland.Data
         public TrafficDatabase Traffic { get; private set; } = new TrafficDatabase();
         public OrdnungDatabase Ordnung { get; private set; } = new OrdnungDatabase();
         public MapDatabase Map { get; private set; } = new MapDatabase();
+        public ContentDatabase Content { get; private set; } = new ContentDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -39,12 +40,13 @@ namespace Deutschland.Data
             db.Traffic = Load<TrafficDatabase>("traffic.json") ?? new TrafficDatabase();
             db.Ordnung = Load<OrdnungDatabase>("ordnung.json") ?? new OrdnungDatabase();
             db.Map = Load<MapDatabase>("map.json") ?? new MapDatabase();
+            db.Content = Load<ContentDatabase>("content.json") ?? new ContentDatabase();
             db.BuildIndex();
             return db;
         }
 
         /// <summary>Für Tests und Tools: Datenbank direkt aus JSON-Strings bauen.</summary>
-        public static GameDatabase FromJson(string charactersJson, string questsJson, string worldJson, string trafficJson = null, string ordnungJson = null, string mapJson = null)
+        public static GameDatabase FromJson(string charactersJson, string questsJson, string worldJson, string trafficJson = null, string ordnungJson = null, string mapJson = null, string contentJson = null)
         {
             var db = new GameDatabase();
             db.Characters = JsonUtility.FromJson<CharacterDatabase>(charactersJson) ?? new CharacterDatabase();
@@ -53,6 +55,7 @@ namespace Deutschland.Data
             db.Traffic = string.IsNullOrEmpty(trafficJson) ? new TrafficDatabase() : JsonUtility.FromJson<TrafficDatabase>(trafficJson) ?? new TrafficDatabase();
             db.Ordnung = string.IsNullOrEmpty(ordnungJson) ? new OrdnungDatabase() : JsonUtility.FromJson<OrdnungDatabase>(ordnungJson) ?? new OrdnungDatabase();
             db.Map = string.IsNullOrEmpty(mapJson) ? new MapDatabase() : JsonUtility.FromJson<MapDatabase>(mapJson) ?? new MapDatabase();
+            db.Content = string.IsNullOrEmpty(contentJson) ? new ContentDatabase() : JsonUtility.FromJson<ContentDatabase>(contentJson) ?? new ContentDatabase();
             db.BuildIndex();
             return db;
         }
@@ -134,7 +137,108 @@ namespace Deutschland.Data
             ValidateTraffic(errors);
             ValidateOrdnung(errors);
             ValidateMap(errors);
+            ValidateFactions(errors);
+            ValidateContent(errors);
             return errors;
+        }
+
+        void ValidateFactions(List<string> errors)
+        {
+            var known = new HashSet<string> { "bussgeld_rabatt", "kontrolle_kulanz", "toev_rabatt", "tanken_rabatt", "casino_glueck", "ruf_bonus" };
+            for (int i = 1; i < World.factionRanks.Length; i++)
+                if (World.factionRanks[i].ab <= World.factionRanks[i - 1].ab) errors.Add("Fraktionsränge müssen nach 'ab' aufsteigend sortiert sein.");
+            foreach (var f in World.factions)
+            {
+                foreach (var p in f.perks)
+                    if (!known.Contains(p.id)) errors.Add($"Fraktion '{f.id}': Vorteil '{p.id}' kennt der Code nicht.");
+                foreach (var r in f.rivalen)
+                    if (GetFaction(r) == null) errors.Add($"Fraktion '{f.id}': Rivale '{r}' existiert nicht.");
+            }
+            foreach (var c in Characters.characters)
+                if (!string.IsNullOrEmpty(c.faction) && GetFaction(c.faction) == null) errors.Add($"Charakter '{c.id}': Fraktion '{c.faction}' existiert nicht.");
+            foreach (var q in Quests.quests)
+                if (!string.IsNullOrEmpty(q.faction) && GetFaction(q.faction) == null) errors.Add($"Quest '{q.id}': Fraktion '{q.faction}' existiert nicht.");
+        }
+
+        /// <summary>
+        /// Prüft content.json und ob jede spielbare Quest (prototype = true) alles in der Welt findet:
+        /// Questgeber, Zonen, Objekte, Gegenstände und Gesprächspartner.
+        /// </summary>
+        void ValidateContent(List<string> errors)
+        {
+            var c = Content;
+            var npcs = new HashSet<string>(c.szene.npcs);
+            var areas = new HashSet<string>(c.szene.areas) { "umland" };
+            var events = new HashSet<string>(c.szene.events);
+            var granted = new HashSet<string>(c.szene.items);
+            var repeatable = new HashSet<string>();
+            var eventCount = new Dictionary<string, int>();
+
+            foreach (var n in c.npcs)
+            {
+                if (GetCharacter(n.characterId) == null) errors.Add($"Inhalt: Figur '{n.characterId}' fehlt in characters.json.");
+                npcs.Add(n.characterId);
+            }
+            foreach (var a in c.areas)
+            {
+                if (string.IsNullOrEmpty(a.areaId)) errors.Add("Inhalt: Zone ohne areaId.");
+                areas.Add(a.areaId);
+            }
+            foreach (var l in Map.landmarks) if (!string.IsNullOrEmpty(l.areaId)) areas.Add(l.areaId);
+            foreach (var d in Map.districts) areas.Add(d.id);
+            var ids = new HashSet<string>();
+            foreach (var o in c.objects)
+            {
+                if (!ids.Add(o.id)) errors.Add($"Inhalt: Objekt '{o.id}' ist doppelt.");
+                if (o.kind != "objekt" && o.kind != "gluecksrad") errors.Add($"Inhalt: Objekt '{o.id}' hat unbekannte Art '{o.kind}' (objekt, gluecksrad).");
+                if (o.shape != "cube" && o.shape != "cylinder" && o.shape != "sphere" && o.shape != "capsule") errors.Add($"Inhalt: Objekt '{o.id}' hat unbekannte Form '{o.shape}'.");
+                if (!string.IsNullOrEmpty(o.grantItemId))
+                {
+                    if (GetItem(o.grantItemId) == null) errors.Add($"Inhalt: Objekt '{o.id}' gibt unbekannten Gegenstand '{o.grantItemId}'.");
+                    granted.Add(o.grantItemId);
+                }
+                if (!string.IsNullOrEmpty(o.questId) && GetQuest(o.questId) == null) errors.Add($"Inhalt: Objekt '{o.id}' gehört zu unbekannter Quest '{o.questId}'.");
+                string ev = o.kind == "gluecksrad" ? "gluecksrad" : o.eventId;
+                if (string.IsNullOrEmpty(ev)) continue;
+                events.Add(ev);
+                if (o.repeat || o.kind == "gluecksrad") repeatable.Add(ev);
+                eventCount.TryGetValue(ev, out int count);
+                eventCount[ev] = count + o.Count;
+                foreach (var p in o.Positions())
+                    if (!Map.Contains(p.x, p.y)) errors.Add($"Inhalt: Objekt '{o.id}' liegt außerhalb der Karte.");
+            }
+
+            foreach (var q in Quests.quests)
+            {
+                if (!q.prototype) continue;
+                if (!npcs.Contains(q.giverId)) errors.Add($"Quest '{q.id}': Questgeber '{q.giverId}' steht nirgends in der Welt.");
+                if (q.trigger != null && q.trigger.type == "enter_area" && !areas.Contains(q.trigger.target))
+                    errors.Add($"Quest '{q.id}': Startzone '{q.trigger.target}' gibt es nicht.");
+                foreach (var o in q.objectives)
+                {
+                    switch (o.type)
+                    {
+                        case "reach_area":
+                            if (!areas.Contains(o.targetId)) errors.Add($"Quest '{q.id}': Zone '{o.targetId}' gibt es nicht.");
+                            break;
+                        case "talk_to":
+                            if (!npcs.Contains(o.targetId)) errors.Add($"Quest '{q.id}': Gesprächspartner '{o.targetId}' steht nirgends.");
+                            break;
+                        case "collect_item":
+                            if (GetItem(o.targetId) == null) errors.Add($"Quest '{q.id}': Gegenstand '{o.targetId}' fehlt in world.json.");
+                            else if (!granted.Contains(o.targetId)) errors.Add($"Quest '{q.id}': Gegenstand '{o.targetId}' liegt nirgends.");
+                            break;
+                        case "interact":
+                            if (!events.Contains(o.targetId)) errors.Add($"Quest '{q.id}': Objekt '{o.targetId}' gibt es nicht.");
+                            else if (!repeatable.Contains(o.targetId) && eventCount.TryGetValue(o.targetId, out int have) && have < o.count)
+                                errors.Add($"Quest '{q.id}': braucht {o.count}× '{o.targetId}', es gibt aber nur {have}.");
+                            break;
+                        default:
+                            errors.Add($"Quest '{q.id}': Zieltyp '{o.type}' ist unbekannt.");
+                            break;
+                    }
+                }
+            }
         }
 
         void ValidateMap(List<string> errors)

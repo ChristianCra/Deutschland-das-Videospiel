@@ -1951,6 +1951,81 @@
      "collider": true
     }
    ]
+  },
+  {
+   "id": "casino",
+   "name": "Casino Goldene Kugel",
+   "district": "bahnhofsviertel",
+   "x": 420,
+   "z": -430,
+   "rotY": 0,
+   "label": "Casino Goldene Kugel\nDie Bank gewinnt. Die Show auch.",
+   "labelHeight": 24.0,
+   "areaId": "",
+   "areaSx": 0,
+   "areaSz": 0,
+   "parts": [
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 7,
+     "z": 0,
+     "sx": 50,
+     "sy": 14,
+     "sz": 30,
+     "rotY": 0,
+     "color": "#7A1F2B",
+     "collider": true
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 15,
+     "z": -14,
+     "sx": 40,
+     "sy": 2,
+     "sz": 2,
+     "rotY": 0,
+     "color": "#E8C040",
+     "collider": false
+    },
+    {
+     "shape": "sphere",
+     "x": 0,
+     "y": 19,
+     "z": 0,
+     "sx": 8,
+     "sy": 8,
+     "sz": 8,
+     "rotY": 0,
+     "color": "#F2C94C",
+     "collider": false
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 4,
+     "z": -18,
+     "sx": 16,
+     "sy": 0.4,
+     "sz": 6,
+     "rotY": 0,
+     "color": "#E8C040",
+     "collider": false
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 0.05,
+     "z": -35,
+     "sx": 70,
+     "sy": 0.1,
+     "sz": 40,
+     "rotY": 0,
+     "color": "#3A3A40",
+     "collider": false
+    }
+   ]
   }
  ],
  "landStyle": "land"

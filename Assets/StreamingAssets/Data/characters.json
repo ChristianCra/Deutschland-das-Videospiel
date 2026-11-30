@@ -323,6 +323,78 @@
       "idleLines": [],
       "abilities": ["Schaltet die Sozialversicherungs-Rüstung frei"],
       "questIds": []
+    },
+    {
+      "id": "der_knaller",
+      "name": "Der Knaller",
+      "faction": "casino",
+      "category": "questgeber",
+      "role": "Casino-Entertainer und Streamer",
+      "location": "casino",
+      "greeting": ["JAAAA! Da ist ja mein Lieblingsmensch!", "Ich bin der Knaller. Laut, herzlich und immer auf Sendung."],
+      "idleLines": ["Im Chat sind 80.000 Leute. Und alle schreiben: Knaller, iss was.", "Das Glücksrad ist ehrlich. Ehrlicher als mein Steuerberater.", "Wenn ich lache, hört man das bis Bayerndorf.", "Pausenbrot ist kein Snack. Pausenbrot ist eine Lebenseinstellung.", "Ich hab heute schon dreimal gewonnen. Gegen mich selbst. Im Armdrücken."],
+      "abilities": [],
+      "questIds": ["knaller_show", "knaller_stromausfall", "knaller_charity"]
+    },
+    {
+      "id": "kunde",
+      "name": "Laufkundschaft",
+      "faction": "",
+      "category": "statist",
+      "role": "Kunde",
+      "location": "innenstadt",
+      "greeting": ["Ich will nur gucken.", "Haben Sie das auch mit Hafermilch?"],
+      "idleLines": ["Früher war der Kaffee billiger. Und besser. Und heißer.", "Ich komm wieder. Vielleicht."],
+      "abilities": [],
+      "questIds": []
+    },
+    {
+      "id": "sponsor",
+      "name": "Sponsor-Sascha",
+      "faction": "streamer",
+      "category": "statist",
+      "role": "Energydrink-Vertreter",
+      "location": "casino",
+      "greeting": ["Wir suchen Gesichter. Authentisch. Aber mit Logo."],
+      "idleLines": ["Unser Drink hat 400 mg Koffein. Pro Schluck.", "Reichweite ist die neue Währung. Euro nehmen wir trotzdem."],
+      "abilities": [],
+      "questIds": []
+    },
+    {
+      "id": "security",
+      "name": "Security-Sven",
+      "faction": "casino",
+      "category": "statist",
+      "role": "Türsteher",
+      "location": "casino",
+      "greeting": ["Du kommst hier nicht rein.", "...ach, du stehst auf der Liste. Trotzdem nicht."],
+      "idleLines": ["Ich hab heute schon drei Leute abgewiesen. Einer davon war ich, im Spiegel."],
+      "abilities": [],
+      "questIds": []
+    },
+    {
+      "id": "arbeiter",
+      "name": "Stahlarbeiter",
+      "faction": "industrie",
+      "category": "statist",
+      "role": "Hochofen-Schicht",
+      "location": "industriehafen",
+      "greeting": ["Seit sechs Uhr am Hochofen. Und du so?", "Ohne Tarifvertrag kein Feierabendbier."],
+      "idleLines": ["Der Chef wohnt im Tower. Wir wohnen im Schichtplan."],
+      "abilities": [],
+      "questIds": []
+    },
+    {
+      "id": "casino_gast",
+      "name": "Casino-Gast",
+      "faction": "casino",
+      "category": "statist",
+      "role": "Stammgast",
+      "location": "casino",
+      "greeting": ["Ich hab ein System. Das System heißt Hoffnung."],
+      "idleLines": ["Rot. Immer Rot. Außer wenn Schwarz kommt.", "Ich bin nur wegen dem Knaller hier. Und wegen dem Buffet."],
+      "abilities": [],
+      "questIds": []
     }
   ]
 }

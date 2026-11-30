@@ -28,6 +28,8 @@ namespace Deutschland.Core
         public bool prototypeQuestsOnly = true;
 
         public GameDatabase Database { get; private set; }
+        /// <summary>Ränge, Vorteile und Rivalen der Fraktionen (Phase 5).</summary>
+        public Deutschland.Factions.FactionSystem Factions { get; private set; }
         public PlayerStats Stats { get; private set; }
         public Inventory Inventory { get; private set; }
         public QuestManager Quests { get; private set; }
@@ -79,6 +81,7 @@ namespace Deutschland.Core
             {
                 Quests?.Unbind();
                 Ordnung?.Unbind();
+                Factions?.Unbind();
                 Instance = null;
             }
         }
@@ -115,6 +118,7 @@ namespace Deutschland.Core
             SetOrdnung(DriverRecord.CreateNew(Database.Ordnung, Stats.almanLevel));
             Quests = new QuestManager(Database, Stats, Inventory) { PrototypeOnly = prototypeQuestsOnly };
             Quests.Bind();
+            SetFactions();
             _metCharacters.Clear();
             BeginPlay();
             if (character != null)
@@ -133,6 +137,13 @@ namespace Deutschland.Core
             GameStarted?.Invoke();
             GameEvents.RaiseStatsChanged();
             GameEvents.RaiseQuestsChanged();
+        }
+
+        void SetFactions()
+        {
+            Factions?.Unbind();
+            Factions = new Deutschland.Factions.FactionSystem(Database, Stats);
+            Factions.Bind();
         }
 
         void SetOrdnung(DriverRecord record)
@@ -196,6 +207,7 @@ namespace Deutschland.Core
                     v.toevBis = Ordnung.Jetzt + Database.Ordnung.toev.startRestMonate * Database.Ordnung.monatSekunden;
             Quests = new QuestManager(Database, Stats, Inventory, data.quests) { PrototypeOnly = prototypeQuestsOnly };
             Quests.Bind();
+            SetFactions();
             PlayerCharacter = Database.GetPlayable(Stats.playerCharacterId);
             _metCharacters.Clear();
             foreach (var id in data.metCharacters) _metCharacters.Add(id);

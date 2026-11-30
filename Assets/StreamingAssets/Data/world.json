@@ -17,67 +17,155 @@
     {
       "id": "internet_legenden",
       "name": "Internet-Legenden",
-      "endTitle": "Meme-Legende"
+      "endTitle": "Meme-Legende",
+      "perks": [
+        {
+          "ab": 25,
+          "id": "ruf_bonus",
+          "wert": 3,
+          "text": "+3 Ruf pro abgeschlossener Quest (Reichweite)"
+        }
+      ],
+      "rivalen": [
+        "buerokratie"
+      ]
     },
     {
       "id": "industrie",
       "name": "Industrie",
-      "endTitle": "Wirtschaftsmagnat"
+      "endTitle": "Wirtschaftsmagnat",
+      "perks": [
+        {
+          "ab": 25,
+          "id": "tanken_rabatt",
+          "wert": 0.1,
+          "text": "Tanken 10 Cent pro Liter billiger (Werksrabatt)"
+        }
+      ],
+      "rivalen": []
     },
     {
       "id": "gastronomie",
       "name": "Gastronomie",
-      "endTitle": "Sternekoch"
+      "endTitle": "Sternekoch",
+      "perks": [],
+      "rivalen": []
     },
     {
       "id": "buerokratie",
       "name": "Bürokratie",
-      "endTitle": "Oberalman"
+      "endTitle": "Oberalman",
+      "perks": [
+        {
+          "ab": 25,
+          "id": "toev_rabatt",
+          "wert": 0.25,
+          "text": "TÖV 25 % günstiger (Stempel-Connection)"
+        }
+      ],
+      "rivalen": [
+        "internet_legenden"
+      ]
     },
     {
       "id": "polizei",
       "name": "Polizei",
-      "endTitle": "Ehrenwachtmeister"
+      "endTitle": "Ehrenwachtmeister",
+      "perks": [
+        {
+          "ab": 25,
+          "id": "bussgeld_rabatt",
+          "wert": 0.2,
+          "text": "20 % Kollegenrabatt auf Bußgelder"
+        },
+        {
+          "ab": 50,
+          "id": "kontrolle_kulanz",
+          "wert": 1,
+          "text": "Polizeikontrollen lassen Mängel am Auto durchgehen"
+        }
+      ],
+      "rivalen": [
+        "fussball"
+      ]
     },
     {
       "id": "bahn",
       "name": "Bahn",
-      "endTitle": "Ehrenlokführer"
+      "endTitle": "Ehrenlokführer",
+      "perks": [],
+      "rivalen": []
     },
     {
       "id": "fussball",
       "name": "Fußball",
-      "endTitle": "Ultra-Legende"
+      "endTitle": "Ultra-Legende",
+      "perks": [
+        {
+          "ab": 25,
+          "id": "ruf_bonus",
+          "wert": 2,
+          "text": "+2 Ruf pro abgeschlossener Quest (Fangesänge)"
+        }
+      ],
+      "rivalen": [
+        "polizei"
+      ]
     },
     {
       "id": "politik",
       "name": "Politik",
-      "endTitle": "Bürgermeister von Deutschstadt"
+      "endTitle": "Bürgermeister von Deutschstadt",
+      "perks": [],
+      "rivalen": []
     },
     {
       "id": "kaffee",
       "name": "Kaffee-Kartell",
-      "endTitle": ""
+      "endTitle": "",
+      "perks": [],
+      "rivalen": []
     },
     {
       "id": "tech",
       "name": "Tech-Szene",
-      "endTitle": ""
+      "endTitle": "",
+      "perks": [],
+      "rivalen": []
     },
     {
       "id": "casino",
       "name": "Casino",
-      "endTitle": ""
+      "endTitle": "",
+      "perks": [
+        {
+          "ab": 10,
+          "id": "casino_glueck",
+          "wert": 0.05,
+          "text": "Glücksrad: 5 % bessere Chancen"
+        },
+        {
+          "ab": 50,
+          "id": "casino_glueck",
+          "wert": 0.12,
+          "text": "Glücksrad: 12 % bessere Chancen"
+        }
+      ],
+      "rivalen": []
     },
     {
       "id": "streamer",
       "name": "Streamer",
-      "endTitle": ""
+      "endTitle": "",
+      "perks": [],
+      "rivalen": []
     },
     {
       "id": "community",
       "name": "Community",
-      "endTitle": ""
+      "endTitle": "",
+      "perks": [],
+      "rivalen": []
     }
   ],
   "districts": [
@@ -337,6 +425,66 @@
       "id": "firmenanteile",
       "name": "Firmenanteile",
       "description": "Ein kleines Stück vom Eierkopf-Imperium."
+    },
+    {
+      "id": "zugangskarte",
+      "name": "Zugangskarte",
+      "description": "Gehört eigentlich dem Hausmeister. Der Hausmeister hat alle Karten."
+    },
+    {
+      "id": "sponsorvertrag",
+      "name": "Sponsorvertrag",
+      "description": "Seite 47, Absatz 3: Die Dose immer mit Logo nach vorne halten."
+    },
+    {
+      "id": "pc_ersatzteile",
+      "name": "PC-Ersatzteile",
+      "description": "Eine Grafikkarte, drei Kabel und eine Schraube, die übrig bleiben wird."
+    },
+    {
+      "id": "lebende_currywurst",
+      "name": "Lebende Currywurst",
+      "description": "Sie zuckt. Niemand fragt, warum."
+    },
+    {
+      "id": "kartoffelsalat",
+      "name": "Kartoffelsalat",
+      "description": "Mit Mayo. Die Diskussion ist damit beendet."
+    },
+    {
+      "id": "currywurst",
+      "name": "Currywurst",
+      "description": "Mit Darm, ohne Darm, mit Pommes. Ein Kulturgut."
+    },
+    {
+      "id": "doener",
+      "name": "Döner",
+      "description": "Mit allem und scharf. Frisch vom Friedensgipfel."
+    },
+    {
+      "id": "fischbroetchen",
+      "name": "Fischbrötchen",
+      "description": "Backfisch, Remoulade. Eine Möwe hat schon reingebissen."
+    },
+    {
+      "id": "kaffee_to_go",
+      "name": "Kaffee to go",
+      "description": "Hafermilch, extra Shot, falsch geschriebener Name auf dem Becher."
+    },
+    {
+      "id": "antrag",
+      "name": "Antrag 27b/6",
+      "description": "Der Antrag, mit dem man einen Antrag stellen darf."
+    },
+    {
+      "id": "choreo_material",
+      "name": "Choreo-Material",
+      "description": "3.000 Papptafeln. 2.999 davon richtig herum."
+    },
+    {
+      "id": "kabeltrommel",
+      "name": "Kabeltrommel",
+      "description": "50 Meter Kabel. Davon 49 Meter Knoten."
     }
   ],
   "buffs": [
@@ -488,6 +636,28 @@
       "startFactionRep": 15,
       "color": "#1F3A93",
       "perk": "Talkshow: kann Konflikte im Dialog auflösen"
+    }
+  ],
+  "factionRanks": [
+    {
+      "ab": 0,
+      "titel": "Unbekannt"
+    },
+    {
+      "ab": 10,
+      "titel": "Bekanntes Gesicht"
+    },
+    {
+      "ab": 25,
+      "titel": "Stammgast"
+    },
+    {
+      "ab": 50,
+      "titel": "Vertrauter"
+    },
+    {
+      "ab": 100,
+      "titel": "Ehrenmitglied"
     }
   ]
 }

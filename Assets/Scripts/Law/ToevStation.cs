@@ -65,12 +65,15 @@ namespace Deutschland.Law
                 GameEvents.RaiseToast($"{_data.pruefer}: Das ist nicht Ihr Auto. Hier wird nur geprüft, was Ihnen gehört.");
                 return;
             }
-            if (gm.Stats.kontostand < _data.kosten)
+            // Phase 5: Stempel-Connection bei der Bürokratie.
+            int kosten = Mathf.RoundToInt(_data.kosten * (1f - Mathf.Clamp01(Factions.FactionSystem.Perk("toev_rabatt"))));
+            if (gm.Stats.kontostand < kosten)
             {
-                dm.Show(new[] { new DialogueLine(_data.pruefer, $"Die Hauptuntersuchung kostet {_data.kosten} €. Vorkasse. Wir sind hier nicht beim Bäcker.") });
+                dm.Show(new[] { new DialogueLine(_data.pruefer, $"Die Hauptuntersuchung kostet {kosten} €. Vorkasse. Wir sind hier nicht beim Bäcker.") });
                 return;
             }
-            gm.Stats.AddMoney(-_data.kosten);
+            gm.Stats.AddMoney(-kosten);
+            if (kosten < _data.kosten) GameEvents.RaiseToast($"Bürokratie-Rabatt: {_data.kosten - kosten} € gespart. Man kennt sich.");
 
             var amt = gm.Ordnung;
             bool warUeberzogen = car.Record.toevBis < amt.Jetzt;
