@@ -10,7 +10,14 @@ namespace Deutschland.Dialogue
     {
         public string speaker;
         public string text;
-        public DialogueLine(string speaker, string text) { this.speaker = speaker; this.text = text; }
+        /// <summary>
+        /// Sprachdatei ohne Endung, relativ zu StreamingAssets/Stimmen, z. B. "mr_geil/greeting_1".
+        /// Leer = automatisch aus Sprecher und Text (siehe <see cref="VoicePlayer.AutoKey"/>).
+        /// "-" = stumm (Hinweise, Questtitel).
+        /// </summary>
+        public string voice;
+        public DialogueLine(string speaker, string text) { this.speaker = speaker; this.text = text; voice = null; }
+        public DialogueLine(string speaker, string text, string voice) { this.speaker = speaker; this.text = text; this.voice = voice; }
     }
 
     public class DialogueChoice
@@ -21,7 +28,9 @@ namespace Deutschland.Dialogue
     }
 
     /// <summary>
-    /// Zeigt eine Folge von Dialogzeilen, optional mit Auswahl am Ende (Taste 1, 2, ...).
+    /// Zeigt eine Folge von Dialogzeilen, optional mit Auswahl am Ende.
+    /// Antworten sind klickbare Felder (oder Taste 1, 2, ...), weiter geht es mit Klick, E, Leertaste oder Enter.
+    /// NPC-Zeilen werden vorgelesen, wenn es eine MP3 dazu gibt. Die Spielfigur spricht nicht.
     /// Die Spielfigur ist währenddessen gesperrt.
     /// </summary>
     public class DialogueManager : MonoBehaviour
@@ -42,7 +51,13 @@ namespace Deutschland.Dialogue
         DialogueLine _current;
         int _openedFrame;
 
-        void Awake() => Instance = this;
+        VoicePlayer _voice;
+
+        void Awake()
+        {
+            Instance = this;
+            _voice = gameObject.AddComponent<VoicePlayer>();
+        }
         void OnDestroy() { if (Instance == this) Instance = null; }
 
         /// <param name="choices">Auswahl nach der letzten Zeile, oder null.</param>
@@ -68,18 +83,48 @@ namespace Deutschland.Dialogue
         {
             _current = _lines.Dequeue();
             bool last = _lines.Count == 0;
+            List<string> labels = null;
             string footer;
             if (last && _choices != null && _choices.Count > 0)
             {
-                var parts = new List<string>();
-                for (int i = 0; i < _choices.Count; i++) parts.Add($"[{i + 1}] {_choices[i].label}");
-                footer = string.Join("     ", parts);
+                labels = new List<string>();
+                for (int i = 0; i < _choices.Count; i++) labels.Add($"{i + 1}  {_choices[i].label}");
+                footer = "Antwort anklicken oder Zahl drücken";
             }
             else
             {
-                footer = "[E] Weiter";
+                footer = "Klick oder [E]  Weiter";
             }
-            if (HUD.Instance != null) HUD.Instance.ShowDialogue(_current.speaker, _current.text, footer);
+            if (HUD.Instance != null) HUD.Instance.ShowDialogue(_current.speaker, _current.text, footer, labels, Choose, Advance);
+            _voice.Play(_current);
+        }
+
+        /// <summary>Antwort i (ab 0) wählen, per Klick oder Zahlentaste.</summary>
+        public void Choose(int index)
+        {
+            if (!IsOpen || _lines.Count > 0 || _choices == null || index < 0 || index >= _choices.Count) return;
+            var choice = _choices[index];
+            Close();
+            choice.onChosen?.Invoke();
+        }
+
+        /// <summary>Nächste Zeile oder Ende. Bei offener Auswahl passiert nichts, dort muss man antworten.</summary>
+        public void Advance()
+        {
+            if (!IsOpen || Time.frameCount == _openedFrame) return;
+            if (GameManager.Instance != null && GameManager.Instance.Paused) return;
+            bool last = _lines.Count == 0;
+            if (last && _choices != null && _choices.Count > 0) return;
+            if (last)
+            {
+                var done = _onFinished;
+                Close();
+                done?.Invoke();
+            }
+            else
+            {
+                Next();
+            }
         }
 
         void Update()
@@ -91,28 +136,11 @@ namespace Deutschland.Dialogue
             if (last && _choices != null && _choices.Count > 0)
             {
                 int n = InputReader.NumberPressed;
-                if (n >= 1 && n <= _choices.Count)
-                {
-                    var choice = _choices[n - 1];
-                    Close();
-                    choice.onChosen?.Invoke();
-                }
+                if (n >= 1 && n <= _choices.Count) Choose(n - 1);
                 return;
             }
 
-            if (InputReader.AdvancePressed)
-            {
-                if (last)
-                {
-                    var done = _onFinished;
-                    Close();
-                    done?.Invoke();
-                }
-                else
-                {
-                    Next();
-                }
-            }
+            if (InputReader.AdvancePressed) Advance();
         }
 
         /// <summary>Dialog ohne Auswahl beenden, z. B. beim Wechsel ins Hauptmenü.</summary>
@@ -127,6 +155,7 @@ namespace Deutschland.Dialogue
             LastClosedFrame = Time.frameCount;
             _choices = null;
             _onFinished = null;
+            _voice.Stop();
             if (HUD.Instance != null) HUD.Instance.HideDialogue();
             SetPlayerLocked(false);
         }

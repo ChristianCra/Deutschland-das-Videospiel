@@ -17,10 +17,12 @@ namespace Deutschland.Core
         public static int MasterVolume { get => Get("audio.master", 80); set => Set("audio.master", Mathf.Clamp(value, 0, 100)); }
         public static int MusicVolume { get => Get("audio.musik", 70); set => Set("audio.musik", Mathf.Clamp(value, 0, 100)); }
         public static int EffectsVolume { get => Get("audio.effekte", 80); set => Set("audio.effekte", Mathf.Clamp(value, 0, 100)); }
+        public static int VoiceVolume { get => Get("audio.stimmen", 90); set => Set("audio.stimmen", Mathf.Clamp(value, 0, 100)); }
 
         /// <summary>Lautstärke für Musikquellen, schon mit Master verrechnet ist sie über AudioListener.</summary>
         public static float Music01 => MusicVolume / 100f;
         public static float Effects01 => EffectsVolume / 100f;
+        public static float Voice01 => VoiceVolume / 100f;
 
         // ---------- Grafik ----------
         public static int QualityLevel { get => Get("grafik.qualitaet", -1); set => Set("grafik.qualitaet", value); }

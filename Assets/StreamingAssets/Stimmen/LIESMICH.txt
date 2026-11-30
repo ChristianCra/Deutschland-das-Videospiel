@@ -1,0 +1,2 @@
+Hier liegen die Sprachaufnahmen der Figuren als MP3, ein Ordner pro Figur (ID aus characters.json).
+Welche Dateien es gibt, steht in Docs/Sprachzeilen.md. Fehlende Dateien werden einfach übersprungen.

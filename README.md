@@ -146,6 +146,13 @@ Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Upd
 - **Vape**: Gratisprobe am Vape-Automaten neben der Tankstelle am Rhein. Taste V gibt einen Zug: 20 Sekunden schneller laufen (Buff `vape_zug` in `world.json`), eine Dampfwolke und einen Spruch. Danach 30 Sekunden Pause.
 - Der Name ist erfunden, damit keine fremde Marke im Spiel steckt.
 
+## Dialoge und Stimmen
+
+- Antworten im Dialog sind **klickbare Felder** über dem Dialogfenster. Zahlentasten gehen weiter. Ein Klick ins Fenster blättert weiter, genau wie E, Leertaste oder Enter.
+- **Stimmen**: Jede NPC-Zeile sucht eine MP3 unter `Assets/StreamingAssets/Stimmen/<figur>/<zeile>.mp3`, z. B. `mr_geil/greeting_1.mp3`. Fehlt die Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht.
+- Die Liste aller Zeilen mit Dateinamen steht in [Docs/Sprachzeilen.md](Docs/Sprachzeilen.md) (auch als `.csv` für Excel). Nach Textänderungen neu erzeugen: **Deutschland → Sprachzeilen-Liste erzeugen** oder `python Tools/sprachzeilen.py`. Schon vorhandene MP3s bekommen dort einen Haken.
+- Lautstärke der Stimmen: **Optionen → Stimmen**.
+
 ## Projektstruktur
 
 ```
