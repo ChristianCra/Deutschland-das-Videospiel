@@ -31,8 +31,11 @@ for c in chars:
             add(c, d.get("decline"), q["id"] + "_decline", q["title"] + ": abgelehnt")
             add(c, d.get("inProgress"), q["id"] + "_inProgress", q["title"] + ": läuft noch")
         objs = q.get("objectives") or []
-        if objs and objs[-1]["type"] == "talk_to" and objs[-1]["targetId"] == c["id"]:
+        talk = bool(objs) and objs[-1]["type"] == "talk_to"
+        if talk and objs[-1]["targetId"] == c["id"]:
             add(c, d.get("complete"), q["id"] + "_complete", q["title"] + ": Abschluss")
+        elif not talk and q["giverId"] == c["id"]:
+            add(c, d.get("complete"), q["id"] + "_complete", q["title"] + ": Abschluss (Anruf)")
 
 md = ["# Sprachzeilen", "",
       "Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). "

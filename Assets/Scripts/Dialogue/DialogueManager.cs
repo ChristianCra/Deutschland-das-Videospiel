@@ -58,6 +58,39 @@ namespace Deutschland.Dialogue
             Instance = this;
             _voice = gameObject.AddComponent<VoicePlayer>();
         }
+
+        void OnEnable() => GameEvents.QuestFinished += OnQuestFinished;
+        void OnDisable() => GameEvents.QuestFinished -= OnQuestFinished;
+
+        /// <summary>
+        /// Endet eine Quest nicht mit einem Gespräch, meldet sich der Questgeber per Telefon
+        /// mit den Abschluss-Zeilen (Sprachdatei &lt;questgeber&gt;/&lt;quest&gt;_complete_N).
+        /// </summary>
+        void OnQuestFinished(string questId)
+        {
+            var gm = GameManager.Instance;
+            var q = gm != null && gm.Database != null ? gm.Database.GetQuest(questId) : null;
+            if (q == null || q.dialogue == null || q.dialogue.complete.Length == 0) return;
+            var last = q.objectives.Length > 0 ? q.objectives[q.objectives.Length - 1] : null;
+            if (last != null && last.type == "talk_to") return; // Das zeigt schon der NPC.
+            var giver = gm.Database.GetCharacter(q.giverId);
+            string speaker = (giver != null ? giver.name : q.giverId) + " (am Telefon)";
+            var lines = new List<DialogueLine>();
+            for (int i = 0; i < q.dialogue.complete.Length; i++)
+                lines.Add(new DialogueLine(speaker, q.dialogue.complete[i], $"{q.giverId}/{q.id}_complete_{i + 1}"));
+            // Erst im nächsten Frame und erst, wenn kein anderes Gespräch mehr offen ist.
+            _pendingCalls.Enqueue(lines);
+            ScheduleCall();
+        }
+
+        void ScheduleCall()
+        {
+            if (_pendingCalls.Count == 0 || _callScheduled || !isActiveAndEnabled) return;
+            _callScheduled = true;
+            StartCoroutine(NextCall());
+        }
+
+        readonly Queue<List<DialogueLine>> _pendingCalls = new Queue<List<DialogueLine>>();
         void OnDestroy() { if (Instance == this) Instance = null; }
 
         /// <param name="choices">Auswahl nach der letzten Zeile, oder null.</param>
@@ -146,6 +179,7 @@ namespace Deutschland.Dialogue
         /// <summary>Dialog ohne Auswahl beenden, z. B. beim Wechsel ins Hauptmenü.</summary>
         public void Abort()
         {
+            _pendingCalls.Clear();
             if (IsOpen) Close();
         }
 
@@ -158,6 +192,18 @@ namespace Deutschland.Dialogue
             _voice.Stop();
             if (HUD.Instance != null) HUD.Instance.HideDialogue();
             SetPlayerLocked(false);
+            ScheduleCall();
+        }
+
+        bool _callScheduled;
+
+        // Einen Frame warten, damit das Ende des vorigen Dialogs (Callbacks, Auswahl) erst durchläuft.
+        System.Collections.IEnumerator NextCall()
+        {
+            yield return null;
+            _callScheduled = false;
+            if (IsOpen || _pendingCalls.Count == 0) yield break;
+            Show(_pendingCalls.Dequeue());
         }
 
         static void SetPlayerLocked(bool locked)

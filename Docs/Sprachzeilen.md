@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-205 Zeilen von 33 Figuren.
+253 Zeilen von 33 Figuren.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -106,6 +106,38 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `herr_von_eierkopf/idle_1.mp3` | Smalltalk | Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet. |
 | `herr_von_eierkopf/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `herr_von_eierkopf/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `herr_von_eierkopf/der_praktikant_offer_1.mp3` | Der Praktikant: Angebot | Sie suchen Arbeit? Sehr gut. Ich suche jemanden, der Arbeit sucht. |
+| `herr_von_eierkopf/der_praktikant_offer_2.mp3` | Der Praktikant: Angebot | Praktikum in der Vorstandsetage. Unbezahlt, aber mit Blick auf meinen Privatjet. |
+| `herr_von_eierkopf/der_praktikant_offer_3.mp3` | Der Praktikant: Angebot | Kaffee holen, Bericht ablegen, Sitzung vorbereiten. Mehr arbeiten, weniger Work-Life-Balance. So wurde dieses Land groß. |
+| `herr_von_eierkopf/der_praktikant_accept_1.mp3` | Der Praktikant: angenommen | Hervorragend. Ihr Gehalt ist die Erfahrung. Die ist steuerfrei. |
+| `herr_von_eierkopf/der_praktikant_decline_1.mp3` | Der Praktikant: abgelehnt | Typisch. Lieber Teilzeit und Lastenrad. So wird das nichts mit dem Standort Deutschland. |
+| `herr_von_eierkopf/der_praktikant_inProgress_1.mp3` | Der Praktikant: läuft noch | Der Kaffee ist noch nicht da. In der Zeit hätte ich schon zwei Firmen übernommen. |
+| `herr_von_eierkopf/der_praktikant_complete_1.mp3` | Der Praktikant: Abschluss (Anruf) | Kaffee, Bericht, Sitzung. Nicht schlecht für die Mittelschicht. |
+| `herr_von_eierkopf/der_praktikant_complete_2.mp3` | Der Praktikant: Abschluss (Anruf) | Hier sind 500 Euro. Ausnahmsweise. Erzählen Sie es nicht dem Betriebsrat. |
+| `herr_von_eierkopf/containerkrise_offer_1.mp3` | Containerkrise: Angebot | Ein Container ist weg. Mein Container. Mit sehr wichtiger Ware. |
+| `herr_von_eierkopf/containerkrise_offer_2.mp3` | Containerkrise: Angebot | Was drin ist? Sagen wir: Dinge, die auf keinen Bierdeckel passen. |
+| `herr_von_eierkopf/containerkrise_offer_3.mp3` | Containerkrise: Angebot | Fahren Sie in den Hafen und holen Sie ihn zurück. Schnell und diskret, so wie ich Interviews gebe. |
+| `herr_von_eierkopf/containerkrise_accept_1.mp3` | Containerkrise: angenommen | Gut. Ich würde selbst fahren, aber mein Privatjet passt nicht in den Hafen. |
+| `herr_von_eierkopf/containerkrise_decline_1.mp3` | Containerkrise: abgelehnt | Dann rufe ich meinen Vermögensverwalter an. Der regelt so was. Der regelt alles. |
+| `herr_von_eierkopf/containerkrise_inProgress_1.mp3` | Containerkrise: läuft noch | Der Container ist im Hafen. Das ist das große Wasser mit den Kränen. Keine Sorge, das findet sogar die Mittelschicht. |
+| `herr_von_eierkopf/containerkrise_complete_1.mp3` | Containerkrise: Abschluss (Anruf) | Die Ware ist sicher. Fragen Sie nicht, was es war. Es waren Aktien. In Kisten. |
+| `herr_von_eierkopf/containerkrise_complete_2.mp3` | Containerkrise: Abschluss (Anruf) | 1.500 Euro für Sie. Betrachten Sie es als Trickle-down. Es tröpfelt. |
+| `herr_von_eierkopf/der_streik_offer_1.mp3` | Der Streik: Angebot | Im Stahlwerk wird gestreikt. Gestreikt! Wegen Lohn. Und Pausen. |
+| `herr_von_eierkopf/der_streik_offer_2.mp3` | Der Streik: Angebot | Früher haben die Leute 60 Stunden gearbeitet und sich bedankt. Heute wollen sie Obstkörbe. |
+| `herr_von_eierkopf/der_streik_offer_3.mp3` | Der Streik: Angebot | Reden Sie mit den Arbeitern, finden Sie eine Lösung und bringen Sie den Hochofen wieder zum Laufen. Billig, bitte. |
+| `herr_von_eierkopf/der_streik_accept_1.mp3` | Der Streik: angenommen | Sehr gut. Und versprechen Sie nichts, was Geld kostet. |
+| `herr_von_eierkopf/der_streik_decline_1.mp3` | Der Streik: abgelehnt | Dann streike ich eben auch. Ab sofort arbeite ich nur noch 18 Stunden am Tag. |
+| `herr_von_eierkopf/der_streik_inProgress_1.mp3` | Der Streik: läuft noch | Der Hochofen ist kalt. Mein Herz auch, aber das war schon vorher so. |
+| `herr_von_eierkopf/der_streik_complete_1.mp3` | Der Streik: Abschluss (Anruf) | Der Hochofen glüht wieder. Wie viel hat der Tarifvertrag gekostet? Nein, sagen Sie es nicht. Mir wird schlecht. |
+| `herr_von_eierkopf/der_streik_complete_2.mp3` | Der Streik: Abschluss (Anruf) | Sie haben sich Respekt in der Industrie verdient. Geld gibt es dafür nicht, Respekt ist ja unbezahlbar. |
+| `herr_von_eierkopf/die_uebernahme_offer_1.mp3` | Die Übernahme: Angebot | Sie haben mich beeindruckt. Das schaffen sonst nur Quartalszahlen. |
+| `herr_von_eierkopf/die_uebernahme_offer_2.mp3` | Die Übernahme: Angebot | Werden Sie Aktionär. Kaufen Sie am Börsenterminal ein Aktienpaket und überzeugen Sie dann den Vorstand. |
+| `herr_von_eierkopf/die_uebernahme_offer_3.mp3` | Die Übernahme: Angebot | Der Vorstand bin übrigens ich. Seien Sie also überzeugend. |
+| `herr_von_eierkopf/die_uebernahme_accept_1.mp3` | Die Übernahme: angenommen | Willkommen in der gehobenen Mittelschicht. Der Privatjet kommt später. |
+| `herr_von_eierkopf/die_uebernahme_decline_1.mp3` | Die Übernahme: abgelehnt | Auch gut. Dann bleiben Sie eben Arbeitnehmer. Jemand muss es ja machen. |
+| `herr_von_eierkopf/die_uebernahme_inProgress_1.mp3` | Die Übernahme: läuft noch | Das Börsenterminal steht im Finanzviertel. Die Kurse warten nicht. Ich auch nicht. |
+| `herr_von_eierkopf/die_uebernahme_complete_1.mp3` | Die Übernahme: Abschluss | Sie besitzen jetzt Firmenanteile. Ab sofort verdient Ihr Geld Geld, während Sie schlafen. |
+| `herr_von_eierkopf/die_uebernahme_complete_2.mp3` | Die Übernahme: Abschluss | So funktioniert Leistung. Leistung von anderen. |
 
 ## Oberamtsrat Müller (`oberamtsrat_mueller`)
 
@@ -133,6 +165,22 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `oberwachtmeister_zollstock/falschparker_inProgress_1.mp3` | Falschparker: läuft noch | Fünf Falschparker. Nicht vier. Fünf. |
 | `oberwachtmeister_zollstock/falschparker_complete_1.mp3` | Falschparker: Abschluss | Fünf Anzeigen. Ich bin gerührt. |
 | `oberwachtmeister_zollstock/falschparker_complete_2.mp3` | Falschparker: Abschluss | Hier sind 200 Euro aus der Kaffeekasse. Ordnungsgemäß quittiert. |
+| `oberwachtmeister_zollstock/blitzerwoche_offer_1.mp3` | Blitzerwoche: Angebot | Achtung! Bundesweite Blitzerwoche. Für mich ist das wie Weihnachten, nur mit Messprotokoll. |
+| `oberwachtmeister_zollstock/blitzerwoche_offer_2.mp3` | Blitzerwoche: Angebot | Ich brauche Hilfe beim Aufstellen. Mein Damenfahrrad hat leider keinen Anhänger. |
+| `oberwachtmeister_zollstock/blitzerwoche_offer_3.mp3` | Blitzerwoche: Angebot | Gemessen wird übrigens auf den Zentimeter. Ich habe den Zollstock dabei. Ich habe ihn immer dabei. |
+| `oberwachtmeister_zollstock/blitzerwoche_accept_1.mp3` | Blitzerwoche: angenommen | Vorbildlich. Ich notiere mir das. Positiv, ausnahmsweise. |
+| `oberwachtmeister_zollstock/blitzerwoche_decline_1.mp3` | Blitzerwoche: abgelehnt | Verweigerung der Mithilfe. Das ist zwar keine Ordnungswidrigkeit, aber ich schreibe es trotzdem auf. |
+| `oberwachtmeister_zollstock/blitzerwoche_inProgress_1.mp3` | Blitzerwoche: läuft noch | Der Blitzer steht noch nicht. Jede Sekunde ohne Messung ist eine verlorene Anzeige. |
+| `oberwachtmeister_zollstock/blitzerwoche_complete_1.mp3` | Blitzerwoche: Abschluss (Anruf) | Erster Blitz nach 14 Sekunden! Ein Kombi, 3 km/h zu schnell. Die Anzeige ist raus. |
+| `oberwachtmeister_zollstock/blitzerwoche_complete_2.mp3` | Blitzerwoche: Abschluss (Anruf) | Sie haben das Herz eines Ordnungshüters. Und meinen Respekt. Auf den Zentimeter genau. |
+| `oberwachtmeister_zollstock/grosskontrolle_offer_1.mp3` | Großkontrolle: Angebot | Großkontrolle am Autobahnzubringer. Ich habe 400 Anzeigenformulare vorgedruckt. |
+| `oberwachtmeister_zollstock/grosskontrolle_offer_2.mp3` | Großkontrolle: Angebot | Wir prüfen alles: Warndreieck, Verbandskasten, Profiltiefe, Abstand zum Bordstein. |
+| `oberwachtmeister_zollstock/grosskontrolle_offer_3.mp3` | Großkontrolle: Angebot | Wer mit 1,59 Millimeter Profil fährt, lebt gefährlich. Und zahlt. |
+| `oberwachtmeister_zollstock/grosskontrolle_accept_1.mp3` | Großkontrolle: angenommen | Sehr gut. Kurbeln Sie die Fenster runter und machen Sie Ihr strengstes Gesicht. |
+| `oberwachtmeister_zollstock/grosskontrolle_decline_1.mp3` | Großkontrolle: abgelehnt | Schade. Dann kontrolliere ich eben alleine. Ich habe ja Zeit. Ich habe immer Zeit. |
+| `oberwachtmeister_zollstock/grosskontrolle_inProgress_1.mp3` | Großkontrolle: läuft noch | Da kommt schon wieder einer! Warndreieck? Nicht griffbereit? Die Anzeige ist raus! |
+| `oberwachtmeister_zollstock/grosskontrolle_complete_1.mp3` | Großkontrolle: Abschluss (Anruf) | 147 Mängel an einem Vormittag. Das ist ein neuer persönlicher Rekord. |
+| `oberwachtmeister_zollstock/grosskontrolle_complete_2.mp3` | Großkontrolle: Abschluss (Anruf) | Die Ordnung in diesem Land ist gerettet. Bis morgen früh um sechs. |
 
 ## Lokführer Klaus (`lokfuehrer_klaus`)
 

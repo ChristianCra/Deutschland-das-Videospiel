@@ -78,10 +78,12 @@ namespace Deutschland.EditorTools
                         Add(list, c, q.dialogue.decline, q.id + "_decline", $"{q.title}: abgelehnt");
                         Add(list, c, q.dialogue.inProgress, q.id + "_inProgress", $"{q.title}: läuft noch");
                     }
-                    // Der Abschluss kommt von der Figur, mit der man am Ende spricht.
+                    // Der Abschluss kommt von der Figur, mit der man am Ende spricht,
+                    // sonst ruft der Questgeber an.
                     var last = q.objectives.Length > 0 ? q.objectives[q.objectives.Length - 1] : null;
-                    if (last != null && last.type == "talk_to" && last.targetId == c.id)
-                        Add(list, c, q.dialogue.complete, q.id + "_complete", $"{q.title}: Abschluss");
+                    bool talk = last != null && last.type == "talk_to";
+                    if ((talk && last.targetId == c.id) || (!talk && q.giverId == c.id))
+                        Add(list, c, q.dialogue.complete, q.id + "_complete", $"{q.title}: Abschluss{(talk ? "" : " (Anruf)")}");
                 }
             }
             return list;

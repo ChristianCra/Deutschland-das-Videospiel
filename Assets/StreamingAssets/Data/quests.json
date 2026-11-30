@@ -968,11 +968,24 @@
       },
       "nextQuestId": "containerkrise",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Sie suchen Arbeit? Sehr gut. Ich suche jemanden, der Arbeit sucht.",
+          "Praktikum in der Vorstandsetage. Unbezahlt, aber mit Blick auf meinen Privatjet.",
+          "Kaffee holen, Bericht ablegen, Sitzung vorbereiten. Mehr arbeiten, weniger Work-Life-Balance. So wurde dieses Land groß."
+        ],
+        "accept": [
+          "Hervorragend. Ihr Gehalt ist die Erfahrung. Die ist steuerfrei."
+        ],
+        "decline": [
+          "Typisch. Lieber Teilzeit und Lastenrad. So wird das nichts mit dem Standort Deutschland."
+        ],
+        "inProgress": [
+          "Der Kaffee ist noch nicht da. In der Zeit hätte ich schon zwei Firmen übernommen."
+        ],
+        "complete": [
+          "Kaffee, Bericht, Sitzung. Nicht schlecht für die Mittelschicht.",
+          "Hier sind 500 Euro. Ausnahmsweise. Erzählen Sie es nicht dem Betriebsrat."
+        ]
       }
     },
     {
@@ -1022,11 +1035,24 @@
       },
       "nextQuestId": "der_streik",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Ein Container ist weg. Mein Container. Mit sehr wichtiger Ware.",
+          "Was drin ist? Sagen wir: Dinge, die auf keinen Bierdeckel passen.",
+          "Fahren Sie in den Hafen und holen Sie ihn zurück. Schnell und diskret, so wie ich Interviews gebe."
+        ],
+        "accept": [
+          "Gut. Ich würde selbst fahren, aber mein Privatjet passt nicht in den Hafen."
+        ],
+        "decline": [
+          "Dann rufe ich meinen Vermögensverwalter an. Der regelt so was. Der regelt alles."
+        ],
+        "inProgress": [
+          "Der Container ist im Hafen. Das ist das große Wasser mit den Kränen. Keine Sorge, das findet sogar die Mittelschicht."
+        ],
+        "complete": [
+          "Die Ware ist sicher. Fragen Sie nicht, was es war. Es waren Aktien. In Kisten.",
+          "1.500 Euro für Sie. Betrachten Sie es als Trickle-down. Es tröpfelt."
+        ]
       }
     },
     {
@@ -1081,11 +1107,24 @@
       },
       "nextQuestId": "die_uebernahme",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Im Stahlwerk wird gestreikt. Gestreikt! Wegen Lohn. Und Pausen.",
+          "Früher haben die Leute 60 Stunden gearbeitet und sich bedankt. Heute wollen sie Obstkörbe.",
+          "Reden Sie mit den Arbeitern, finden Sie eine Lösung und bringen Sie den Hochofen wieder zum Laufen. Billig, bitte."
+        ],
+        "accept": [
+          "Sehr gut. Und versprechen Sie nichts, was Geld kostet."
+        ],
+        "decline": [
+          "Dann streike ich eben auch. Ab sofort arbeite ich nur noch 18 Stunden am Tag."
+        ],
+        "inProgress": [
+          "Der Hochofen ist kalt. Mein Herz auch, aber das war schon vorher so."
+        ],
+        "complete": [
+          "Der Hochofen glüht wieder. Wie viel hat der Tarifvertrag gekostet? Nein, sagen Sie es nicht. Mir wird schlecht.",
+          "Sie haben sich Respekt in der Industrie verdient. Geld gibt es dafür nicht, Respekt ist ja unbezahlbar."
+        ]
       }
     },
     {
@@ -1138,11 +1177,24 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Sie haben mich beeindruckt. Das schaffen sonst nur Quartalszahlen.",
+          "Werden Sie Aktionär. Kaufen Sie am Börsenterminal ein Aktienpaket und überzeugen Sie dann den Vorstand.",
+          "Der Vorstand bin übrigens ich. Seien Sie also überzeugend."
+        ],
+        "accept": [
+          "Willkommen in der gehobenen Mittelschicht. Der Privatjet kommt später."
+        ],
+        "decline": [
+          "Auch gut. Dann bleiben Sie eben Arbeitnehmer. Jemand muss es ja machen."
+        ],
+        "inProgress": [
+          "Das Börsenterminal steht im Finanzviertel. Die Kurse warten nicht. Ich auch nicht."
+        ],
+        "complete": [
+          "Sie besitzen jetzt Firmenanteile. Ab sofort verdient Ihr Geld Geld, während Sie schlafen.",
+          "So funktioniert Leistung. Leistung von anderen."
+        ]
       }
     },
     {
@@ -1470,11 +1522,24 @@
       },
       "nextQuestId": "grosskontrolle",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Achtung! Bundesweite Blitzerwoche. Für mich ist das wie Weihnachten, nur mit Messprotokoll.",
+          "Ich brauche Hilfe beim Aufstellen. Mein Damenfahrrad hat leider keinen Anhänger.",
+          "Gemessen wird übrigens auf den Zentimeter. Ich habe den Zollstock dabei. Ich habe ihn immer dabei."
+        ],
+        "accept": [
+          "Vorbildlich. Ich notiere mir das. Positiv, ausnahmsweise."
+        ],
+        "decline": [
+          "Verweigerung der Mithilfe. Das ist zwar keine Ordnungswidrigkeit, aber ich schreibe es trotzdem auf."
+        ],
+        "inProgress": [
+          "Der Blitzer steht noch nicht. Jede Sekunde ohne Messung ist eine verlorene Anzeige."
+        ],
+        "complete": [
+          "Erster Blitz nach 14 Sekunden! Ein Kombi, 3 km/h zu schnell. Die Anzeige ist raus.",
+          "Sie haben das Herz eines Ordnungshüters. Und meinen Respekt. Auf den Zentimeter genau."
+        ]
       }
     },
     {
@@ -1515,11 +1580,24 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Großkontrolle am Autobahnzubringer. Ich habe 400 Anzeigenformulare vorgedruckt.",
+          "Wir prüfen alles: Warndreieck, Verbandskasten, Profiltiefe, Abstand zum Bordstein.",
+          "Wer mit 1,59 Millimeter Profil fährt, lebt gefährlich. Und zahlt."
+        ],
+        "accept": [
+          "Sehr gut. Kurbeln Sie die Fenster runter und machen Sie Ihr strengstes Gesicht."
+        ],
+        "decline": [
+          "Schade. Dann kontrolliere ich eben alleine. Ich habe ja Zeit. Ich habe immer Zeit."
+        ],
+        "inProgress": [
+          "Da kommt schon wieder einer! Warndreieck? Nicht griffbereit? Die Anzeige ist raus!"
+        ],
+        "complete": [
+          "147 Mängel an einem Vormittag. Das ist ein neuer persönlicher Rekord.",
+          "Die Ordnung in diesem Land ist gerettet. Bis morgen früh um sechs."
+        ]
       }
     },
     {
