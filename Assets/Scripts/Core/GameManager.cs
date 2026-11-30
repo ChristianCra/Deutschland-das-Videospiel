@@ -30,6 +30,8 @@ namespace Deutschland.Core
         public GameDatabase Database { get; private set; }
         /// <summary>Ränge, Vorteile und Rivalen der Fraktionen (Phase 5).</summary>
         public Deutschland.Factions.FactionSystem Factions { get; private set; }
+        /// <summary>Immobilien, Unternehmen und Monatsabrechnung (Phase 6).</summary>
+        public Deutschland.Economy.Wirtschaft Wirtschaft { get; private set; }
         public PlayerStats Stats { get; private set; }
         public Inventory Inventory { get; private set; }
         public QuestManager Quests { get; private set; }
@@ -90,6 +92,7 @@ namespace Deutschland.Core
         {
             if (InCharacterSelect) return;
             Garage?.Tick(Time.deltaTime, Database, Stats);
+            Wirtschaft?.Tick(Time.deltaTime);
             if (Ordnung != null)
             {
                 var driver = PlayerDriver.Instance;
@@ -119,6 +122,7 @@ namespace Deutschland.Core
             Quests = new QuestManager(Database, Stats, Inventory) { PrototypeOnly = prototypeQuestsOnly };
             Quests.Bind();
             SetFactions();
+            Wirtschaft = new Deutschland.Economy.Wirtschaft(Database, Stats, Inventory);
             _metCharacters.Clear();
             BeginPlay();
             if (character != null)
@@ -178,7 +182,8 @@ namespace Deutschland.Core
                 playerPosition = position,
                 metCharacters = new List<string>(_metCharacters),
                 garage = Garage,
-                fahrer = Ordnung != null ? Ordnung.Record : null
+                fahrer = Ordnung != null ? Ordnung.Record : null,
+                wirtschaft = Wirtschaft != null ? Wirtschaft.State : null
             };
             SaveSystem.Write(data);
             GameEvents.RaiseToast("Spielstand gespeichert.");
@@ -208,6 +213,8 @@ namespace Deutschland.Core
             Quests = new QuestManager(Database, Stats, Inventory, data.quests) { PrototypeOnly = prototypeQuestsOnly };
             Quests.Bind();
             SetFactions();
+            // Spielstände vor Phase 6 haben noch keinen Besitz.
+            Wirtschaft = new Deutschland.Economy.Wirtschaft(Database, Stats, Inventory, data.version >= 4 ? data.wirtschaft : null);
             PlayerCharacter = Database.GetPlayable(Stats.playerCharacterId);
             _metCharacters.Clear();
             foreach (var id in data.metCharacters) _metCharacters.Add(id);

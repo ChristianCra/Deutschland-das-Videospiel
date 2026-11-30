@@ -154,3 +154,24 @@ Die Datenprüfung kontrolliert für jede Quest mit `"prototype": true`, dass Que
 | `factions[].rivalen` | Wer bei dieser Fraktion Ruf gewinnt, verliert die Hälfte davon bei jedem Rivalen |
 
 Quest-Belohnungen in Euro steigen um 10 % pro Rang bei der Fraktion der Quest (`quests.json → faction`).
+
+## wirtschaft.json (Phase 6)
+
+Abgerechnet wird einmal pro Spielmonat (`monatSekunden`, 0 = wie `ordnung.json`, also 600 s).
+
+| Feld | Inhalt |
+| --- | --- |
+| `steuersatz` | Anteil des Finanzamts an positiven Gewinnen (Miete und Unternehmen) |
+| `rundfunkbeitrag` | Pauschale pro Monat, sobald man etwas besitzt |
+| `maklerProvision` | Anteil, der beim Verkauf einer Immobilie abgeht |
+| `unternehmenRueckkauf` | Unternehmen werden zu diesem Anteil von Kaufpreis plus Ausbauten zurückgekauft |
+| `gewerbeamt` | Schalter für den Gewerbeschein: `x`, `z`, `kosten`, `itemId`, `name` |
+| `immobilien` | siehe unten, zusätzlich `typ`, `miete`, `nebenkosten`, `wertsteigerung` (Anteil pro Monat), `ausfallChance` |
+| `unternehmen` | siehe unten, zusätzlich `typ`, `umsatzMin`, `umsatzMax`, `kosten`, `fraktion` und `rufProMonat` (Ruf pro Monat Besitz), `ausbauten` (IDs in Kaufreihenfolge) |
+| `ausbauten` | `id`, `name`, `kosten`, `umsatzBonus` (Anteil), `kostenProMonat`, `text` |
+| `ereignisse` | Pro Unternehmen und Monat höchstens eins: `typen` (leer = alle), `chance`, `faktor` auf den Umsatz, einmalige `gebuehr`, `text` |
+| `dividenden` | Feste Einnahme pro Monat, solange `itemId` im Inventar liegt |
+| `zinsen` | Ab Freischaltung `brauchtUnlock`: `satz` auf den Kontostand, höchstens `maximum` |
+| `texte` | Bezeichnungen und `maklerSprueche` |
+
+Gemeinsame Felder für Immobilien und Unternehmen: `id`, `name`, `district`, `beschreibung`, Gebäudemitte `x`, `z`, Größe `sx`, `sy`, `sz`, `rotY`, `schildRichtung` (Seite des Makler-Schilds in Grad, 180 = Süden), `color`, `kaufpreis` und Voraussetzungen `brauchtItem`, `brauchtUnlock` (aus `quests.json → reward.unlocks`), `brauchtFraktion` mit `brauchtRuf`.

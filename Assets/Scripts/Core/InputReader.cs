@@ -199,6 +199,15 @@ namespace Deutschland.Core
 #endif
         );
 
+        /// <summary>B: Besitzübersicht (Immobilien, Unternehmen).</summary>
+        public static bool BesitzPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.B
+#else
+            KeyCode.B
+#endif
+        );
+
         /// <summary>Leertaste oder Gamepad-B: Handbremse.</summary>
         public static bool HandbrakeHeld
         {

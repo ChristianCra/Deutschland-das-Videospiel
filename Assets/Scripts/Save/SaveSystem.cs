@@ -13,10 +13,11 @@ namespace Deutschland.Save
     public class SaveData
     {
         /// <summary>
-        /// 2 = mit Garage (Phase 2), 3 = mit Führerschein, Flensburg-Akte und TÖV (Phase 3).
+        /// 2 = mit Garage (Phase 2), 3 = mit Führerschein, Flensburg-Akte und TÖV (Phase 3),
+        /// 4 = mit Immobilien und Unternehmen (Phase 6).
         /// Ältere Spielstände werden beim Laden ergänzt.
         /// </summary>
-        public int version = 3;
+        public int version = 4;
         public string savedAt;
         public PlayerStats stats;
         public Inventory inventory;
@@ -25,6 +26,7 @@ namespace Deutschland.Save
         public List<string> metCharacters = new List<string>();
         public Garage garage;
         public DriverRecord fahrer;
+        public Economy.WirtschaftState wirtschaft;
     }
 
     /// <summary>Speichert den Spielstand als JSON in Application.persistentDataPath.</summary>

@@ -31,6 +31,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | R | Pannenhilfe bei leerem Tank (80 €) |
 | M | Stadtkarte |
 | F | Fraktionsübersicht |
+| B | Besitzübersicht (Immobilien, Unternehmen, Monatsabrechnung) |
 | Charakterauswahl | ← → blättern, 1–8 direkt wählen, Enter bestätigen |
 
 ## Was in Phase 1 drin ist
@@ -102,6 +103,17 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **Quest-Tracker zeigt die Richtung** zum aktuellen Ziel („420 m Nordost“).
 - **Fraktionsübersicht** auf F mit Ruf, Rang, Vorteilen und Rivalen.
 
+## Was in Phase 6 dazukommt: Wirtschaft, Unternehmen, Immobilien, passive Einnahmen
+
+- **`wirtschaft.json`**: 8 Immobilien und 9 Unternehmen in der ganzen Stadt, jeweils als Gebäude mit Makler-Schild (blau = Immobilie, gelb = Unternehmen). [E] am Schild zeigt Preis und Ertrag und bietet Kaufen, Verkaufen und Ausbauen an.
+- **Immobilien**: von der Einzimmerwohnung am Bahnhof (8.000 €) bis zum Penthouse im Finanzviertel (150.000 €, ab 25 Ruf bei der Industrie). Miete minus Nebenkosten jeden Monat, der Marktwert steigt langsam. Manchmal fällt die Miete aus (Mietnomaden). Verkauf zum Marktwert minus 10 % Maklerprovision.
+- **Unternehmen**: Döner-Imbiss, Späti, Waschanlage an der A 0815, Taxi-Zentrale, Biergarten, Kleinanzeigen-Lager. Dazu drei, die Quests freischalten: Kaffee-Kartell-Filiale (Kaffeekrieg), Restaurant Zur goldenen Currywurst (Das Alman-Menü), Casino-VIP-Lounge (Das Turnier). Alle brauchen einen **Gewerbeschein**: aus der Quest „Antrag genehmigt“ oder für 300 € am Gewerbeamt-Schalter im Bürgeramt.
+- **Ausbauten** wie Leuchtreklame, Lieferdienst-App, Siebträger, Sternekoch oder monatlicher Knaller-Auftritt: mehr Umsatz, etwas mehr laufende Kosten.
+- **Monatsabrechnung** jeden Spielmonat (10 Minuten): Miete, Umsatz mit zufälligen Ereignissen (Influencer-Hype, Baustelle vor der Tür, Grillwetter, Bahnstreik, Hygienekontrolle, Betriebsprüfung ...), 25 % an das Finanzamt, 18 € Rundfunkbeitrag. Unternehmen bringen jeden Monat etwas Fraktionsruf.
+- **Passive Einnahmen**: Dividende für die Firmenanteile aus „Die Übernahme“, Zinsen auf den Kontostand nach der Freischaltung „passives_einkommen“.
+- **Besitzübersicht** auf B mit Vermögen, geschätztem Monatsgewinn und der letzten Abrechnung.
+- Spielstand Version 4 mit Besitz. Ältere Spielstände starten ohne Besitz.
+
 ## Projektstruktur
 
 ```
@@ -113,6 +125,7 @@ Assets/
     Stats/      PlayerStats, Inventory
     Quests/     QuestManager (reines C#, ohne MonoBehaviour)
     Factions/   FactionSystem (Ränge, Vorteile, Rivalen)
+    Economy/    Wirtschaft (Kauf, Verkauf, Monatsabrechnung), BesitzSchild, GewerbeamtSchalter, WirtschaftSpawner
     Law/        Bussgeldstelle (Katalog, Punkte, Führerschein, Mahnungen), DriverRecord, Fahrschule, Pruefungsfahrt, Quiz, ToevStation
     Traffic/    RoadGraph, TrafficManager, TrafficCar (KI), TrafficLight, SpeedCamera, PoliceCheck, ConstructionSite, GasStation
     Vehicles/   Vehicle (Fahrphysik), VehicleFactory, Garage
@@ -121,7 +134,7 @@ Assets/
     Player/     PlayerController, PlayerInteractor, PlayerDriver, TopDownCamera
     World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker, ContentSpawner, CasinoWheel, QuestLocator
     Save/       SaveSystem
-    UI/         HUD, CharacterSelectScreen, MapScreen, FactionScreen, UIFactory
+    UI/         HUD, CharacterSelectScreen, MapScreen, FactionScreen, BesitzScreen, UIFactory
   StreamingAssets/Data/
     characters.json   Figuren (Questgeber, Meme-NPCs, Politik-Satire, historische Figuren)
     quests.json       34 Quests (31 aus Missions.md, 3 vom Knaller)
@@ -130,6 +143,7 @@ Assets/
     ordnung.json      Bußgeldkatalog, Flensburg, Führerschein, Theorie- und MPU-Fragen, Alman-Ränge, TÖV
     map.json          Karte: Kacheln, Streaming, Bezirke, Bau-Stile, Rhein, Wahrzeichen
     content.json      Figuren, Quest-Zonen und Quest-Objekte in der Welt
+    wirtschaft.json   Immobilien, Unternehmen, Ausbauten, Ereignisse, Steuern, Dividenden, Zinsen
 Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ```
 
@@ -159,7 +173,8 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 - Die Stadt ist flach, Häuser sind Quader. Straßen sind gerade Abschnitte zwischen Knoten, Kreuzungen ohne eigene Fläche.
 - Quest-Objekte merken sich nicht im Spielstand, dass sie benutzt wurden. Nach dem Laden sind sie wieder da (zählen aber nur bei aktiver Quest).
 - Figuren stehen fest an ihrem Platz und haben keinen Tagesablauf.
+- Unternehmen laufen von selbst. Personal, Öffnungszeiten und Preise kann man noch nicht einstellen.
 
 ## Roadmap
 
-Phase 1: Charaktersteuerung, Speichern, NPCs, Dialoge. Phase 2: Fahrzeuge, Verkehr, Tankstellen. Phase 3: Flensburg, Bußgeld, Alman-Level, Führerschein (plus TÖV). Phase 4: Open-World-Bezirke mit Kachel-Streaming. Phase 5: Charaktere, Missionen, Fraktionen (plus Der Knaller). Danach laut Design-Dokument: Wirtschaft, Unternehmen, Immobilien, Steam Alpha.
+Phase 1: Charaktersteuerung, Speichern, NPCs, Dialoge. Phase 2: Fahrzeuge, Verkehr, Tankstellen. Phase 3: Flensburg, Bußgeld, Alman-Level, Führerschein (plus TÖV). Phase 4: Open-World-Bezirke mit Kachel-Streaming. Phase 5: Charaktere, Missionen, Fraktionen (plus Der Knaller). Phase 6: Wirtschaft, Unternehmen, Immobilien, passive Einnahmen. Danach laut Design-Dokument: Phase 7, Steam Alpha.
