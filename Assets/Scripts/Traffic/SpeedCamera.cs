@@ -1,0 +1,81 @@
+using Deutschland.Data;
+using Deutschland.Vehicles;
+using UnityEngine;
+
+namespace Deutschland.Traffic
+{
+    /// <summary>
+    /// Blitzer am Straßenrand. Misst das Spieler-Auto beim Vorbeifahren.
+    /// Grenze: eigenes Limit aus traffic.json oder das Tempolimit der Straße (inkl. Baustelle).
+    /// Toleranz und Bußgeldstufen stehen in traffic.json → fines.
+    /// </summary>
+    public class SpeedCamera : MonoBehaviour
+    {
+        public SpeedCameraData data;
+        public RoadGraph.Edge edge;
+
+        Light _flash;
+        float _flashUntil;
+        bool _playerNear;
+        float _lastShot = -99f;
+        Vector3 _roadPoint;
+
+        public void Init(SpeedCameraData cameraData, RoadGraph.Edge roadEdge)
+        {
+            data = cameraData;
+            edge = roadEdge;
+            _roadPoint = new Vector3(data.x, 0f, data.z);
+
+            Vector3 right = Vector3.Cross(Vector3.up, edge.direction);
+            Vector3 pos = _roadPoint + right * (edge.data.width * 0.5f + 1.2f);
+            transform.position = pos;
+
+            VehicleFactory.Prop(transform, "Blitzer Säule", PrimitiveType.Cube, pos + Vector3.up * 0.9f, new Vector3(0.5f, 1.8f, 0.5f), new Color(0.75f, 0.75f, 0.72f));
+            VehicleFactory.Prop(transform, "Blitzer Linse", PrimitiveType.Cube, pos + Vector3.up * 1.5f - right * 0.26f, new Vector3(0.05f, 0.3f, 0.3f), new Color(0.05f, 0.05f, 0.05f));
+            VehicleFactory.Label(gameObject, "BLITZER", 2.4f, new Color(1f, 0.4f, 0.3f));
+
+            var flashGo = new GameObject("Blitz");
+            flashGo.transform.SetParent(transform, false);
+            flashGo.transform.position = pos + Vector3.up * 1.5f - right * 1f;
+            _flash = flashGo.AddComponent<Light>();
+            _flash.type = LightType.Point;
+            _flash.range = 18f;
+            _flash.intensity = 8f;
+            _flash.color = new Color(1f, 0.95f, 0.9f);
+            _flash.enabled = false;
+        }
+
+        float Limit => data.speedLimit > 0 ? data.speedLimit : edge.SpeedLimit;
+
+        void Update()
+        {
+            if (_flash.enabled && Time.time > _flashUntil) _flash.enabled = false;
+
+            var tm = TrafficManager.Instance;
+            var car = tm != null ? tm.PlayerVehicle : null;
+            if (car == null) { _playerNear = false; return; }
+
+            Vector3 p = car.transform.position;
+            p.y = 0f;
+            bool near = Vector3.Distance(p, _roadPoint) < edge.data.width * 0.5f + 2f;
+            if (near && !_playerNear && Time.time - _lastShot > 4f)
+            {
+                float limit = Limit;
+                float over = car.SpeedKmh - limit - tm.Data.fines.speedTolerance;
+                if (limit > 0 && over > 0)
+                {
+                    int euro = tm.Data.fines.SpeedFine(over);
+                    if (euro > 0)
+                    {
+                        _lastShot = Time.time;
+                        _flash.enabled = true;
+                        _flashUntil = Time.time + 0.12f;
+                        string text = TrafficTexts.Pick(tm.Data.texts.blitzer, "Geblitzt!");
+                        tm.Fine("blitzer", euro, $"{text} {car.SpeedKmh:0} km/h bei erlaubten {limit:0}: {euro} € Bußgeld.");
+                    }
+                }
+            }
+            _playerNear = near;
+        }
+    }
+}

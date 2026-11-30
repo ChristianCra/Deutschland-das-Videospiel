@@ -1,0 +1,150 @@
+{
+  "settings": {
+    "tileSize": 250,
+    "mapSize": 4000,
+    "mapOriginX": -2000,
+    "mapOriginZ": -2000,
+    "laneOffset": 2.0,
+    "stopLineDistance": 7.0,
+    "autobahnRichtgeschwindigkeit": 130,
+    "aiCarCount": 8,
+    "starterVehicleId": "kleinwagen",
+    "starterX": -16,
+    "starterZ": -1,
+    "starterRotY": 90,
+    "costIntervalSeconds": 600,
+    "selbstbeteiligung": 150,
+    "schadenOhneVersicherung": 1500,
+    "accidentMinImpactKmh": 15,
+    "pannenhilfeKosten": 80,
+    "pannenhilfeLiter": 5,
+    "accidentChancePerMinute": 0.25,
+    "accidentDurationSeconds": 45,
+    "jamSpeedKmh": 8,
+    "jamMinCars": 3,
+    "jamAnnounceCooldown": 60
+  },
+  "nodes": [
+    { "id": "n_west", "name": "Ecke Westallee", "x": -66, "z": -10 },
+    { "id": "n_zebra", "name": "Zebrastreifen", "x": 0, "z": -10 },
+    { "id": "n_hafenkreuzung", "name": "Hafenkreuzung", "x": 24, "z": -10 },
+    { "id": "n_ost", "name": "Auffahrt A 0815", "x": 70, "z": -10 },
+    { "id": "n_hafen", "name": "Hafentor", "x": 24, "z": 24 },
+    { "id": "n_nordwest", "name": "Ecke Nordring", "x": -66, "z": 44 },
+    { "id": "n_nord_mitte", "name": "Nordring Mitte", "x": -20, "z": 44 },
+    { "id": "n_nord", "name": "Nordring Ende", "x": 12, "z": 44 },
+    { "id": "n_ab_mitte", "name": "A 0815 Baustellenbeginn", "x": 165, "z": -10 },
+    { "id": "n_ab_ende", "name": "A 0815 Ende (vorerst)", "x": 270, "z": -10 }
+  ],
+  "edges": [
+    { "id": "e_haupt_west", "name": "Hauptstraße (Tempo-30-Zone)", "from": "n_west", "to": "n_zebra", "speedLimit": 30, "roadType": "innerorts", "oneWay": false, "width": 8, "district": "innenstadt" },
+    { "id": "e_haupt_mitte", "name": "Hauptstraße", "from": "n_zebra", "to": "n_hafenkreuzung", "speedLimit": 50, "roadType": "innerorts", "oneWay": false, "width": 8, "district": "innenstadt" },
+    { "id": "e_haupt_ost", "name": "Hauptstraße", "from": "n_hafenkreuzung", "to": "n_ost", "speedLimit": 50, "roadType": "innerorts", "oneWay": false, "width": 8, "district": "innenstadt" },
+    { "id": "e_hafen", "name": "Hafenstraße", "from": "n_hafenkreuzung", "to": "n_hafen", "speedLimit": 30, "roadType": "innerorts", "oneWay": false, "width": 8, "district": "industriehafen" },
+    { "id": "e_allee", "name": "Westallee", "from": "n_west", "to": "n_nordwest", "speedLimit": 50, "roadType": "innerorts", "oneWay": false, "width": 8, "district": "finanzviertel" },
+    { "id": "e_nord1", "name": "Nordring", "from": "n_nordwest", "to": "n_nord_mitte", "speedLimit": 30, "roadType": "innerorts", "oneWay": false, "width": 8, "district": "finanzviertel" },
+    { "id": "e_nord2", "name": "Nordring", "from": "n_nord_mitte", "to": "n_nord", "speedLimit": 30, "roadType": "innerorts", "oneWay": false, "width": 8, "district": "finanzviertel" },
+    { "id": "e_ab1", "name": "A 0815", "from": "n_ost", "to": "n_ab_mitte", "speedLimit": 0, "roadType": "autobahn", "oneWay": false, "width": 9, "district": "" },
+    { "id": "e_ab2", "name": "A 0815", "from": "n_ab_mitte", "to": "n_ab_ende", "speedLimit": 120, "roadType": "autobahn", "oneWay": false, "width": 9, "district": "" }
+  ],
+  "trafficLights": [
+    { "nodeId": "n_hafenkreuzung", "greenSeconds": 8, "yellowSeconds": 2, "followPedestrianLight": false },
+    { "nodeId": "n_zebra", "greenSeconds": 6, "yellowSeconds": 2, "followPedestrianLight": true }
+  ],
+  "speedCameras": [
+    { "id": "blitzer_busch", "edgeId": "e_haupt_ost", "x": 48, "z": -10, "speedLimit": 0, "description": "Der Klassiker hinter dem Busch." },
+    { "id": "blitzer_kita", "edgeId": "e_haupt_west", "x": -40, "z": -10, "speedLimit": 0, "description": "Tempo 30 vor der Kita. Die Kita ist seit 2019 geschlossen." },
+    { "id": "blitzer_baustelle", "edgeId": "e_ab2", "x": 215, "z": -10, "speedLimit": 0, "description": "Blitzeranhänger. Der einzige Gegenstand in der Baustelle, der arbeitet." }
+  ],
+  "policeChecks": [
+    { "id": "kontrolle_hafen", "edgeId": "e_hafen", "x": 24, "z": 10, "activeSeconds": 60, "pauseSeconds": 90 }
+  ],
+  "constructionSites": [
+    { "id": "baustelle_nordring", "edgeId": "e_nord2", "mode": "closed", "speedLimit": 0, "name": "Baustelle Nordring", "sign": "Baustelle seit 2011. Fertigstellung: geplant." },
+    { "id": "baustelle_autobahn", "edgeId": "e_ab2", "mode": "narrowed", "speedLimit": 60, "name": "Baustelle A 0815", "sign": "Hier entsteht für Sie: eine weitere Baustelle." }
+  ],
+  "fuelPrices": [
+    { "kraftstoff": "benzin", "name": "Super E10", "basePrice": 1.79 },
+    { "kraftstoff": "diesel", "name": "Diesel", "basePrice": 1.69 }
+  ],
+  "fuelFluctuation": { "amplitude": 0.10, "periodSeconds": 240 },
+  "gasStations": [
+    { "id": "tanke_rhein", "name": "Tanke am Rhein", "x": 46, "z": 4, "rotY": 0, "priceOffset": 0.0, "slogan": "Preise ändern sich alle vier Minuten. Wie im echten Leben." },
+    { "id": "autohof", "name": "Autohof Zur Ewigen Baustelle", "x": 120, "z": 4, "rotY": 0, "priceOffset": 0.20, "slogan": "Autobahnzuschlag. Dafür gibt es die Toilette für nur 1 €." }
+  ],
+  "parkedVehicles": [
+    { "id": "verkauf_limousine", "vehicleId": "limousine", "x": 38, "z": 16, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_lieferwagen", "vehicleId": "lieferwagen", "x": 45, "z": 16, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_suv", "vehicleId": "suv", "x": 52, "z": 16, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_kleinwagen", "vehicleId": "kleinwagen", "x": 59, "z": 16, "rotY": 180, "mode": "for_sale" },
+    { "id": "verkauf_lkw", "vehicleId": "lkw", "x": 66, "z": 14, "rotY": 180, "mode": "for_sale" },
+    { "id": "streife_hafen", "vehicleId": "polizei", "x": 30, "z": 12, "rotY": 0, "mode": "locked" },
+    { "id": "taxi_stand", "vehicleId": "taxi", "x": 12, "z": -2, "rotY": 90, "mode": "locked" }
+  ],
+  "aiMix": [
+    { "vehicleId": "kleinwagen", "weight": 3 },
+    { "vehicleId": "limousine", "weight": 2 },
+    { "vehicleId": "suv", "weight": 2 },
+    { "vehicleId": "lieferwagen", "weight": 2 },
+    { "vehicleId": "lkw", "weight": 1 },
+    { "vehicleId": "taxi", "weight": 1 },
+    { "vehicleId": "traktor", "weight": 1 },
+    { "vehicleId": "polizei", "weight": 1 }
+  ],
+  "fines": {
+    "rotlicht": 90,
+    "speedTolerance": 3,
+    "speedTiers": [
+      { "overKmh": 1, "euro": 30 },
+      { "overKmh": 11, "euro": 50 },
+      { "overKmh": 16, "euro": 70 },
+      { "overKmh": 21, "euro": 115 },
+      { "overKmh": 26, "euro": 180 },
+      { "overKmh": 31, "euro": 260 },
+      { "overKmh": 41, "euro": 400 },
+      { "overKmh": 51, "euro": 560 },
+      { "overKmh": 61, "euro": 700 },
+      { "overKmh": 71, "euro": 800 }
+    ],
+    "maengel": 90,
+    "ohneVersicherung": 500,
+    "kontrolleDurchbrochen": 250
+  },
+  "texts": {
+    "blitzer": [
+      "Geblitzt! Schönes Foto. Leider im falschen Album.",
+      "Blitz! Das Bild kommt per Post. In sechs bis acht Wochen. Mit Rechnung.",
+      "Geblitzt. Ein Rentner auf dem Gehweg nickt zufrieden."
+    ],
+    "rotlicht": [
+      "Über Rot gefahren! Drei Anwohner notieren sich dein Kennzeichen.",
+      "Rot heißt Stopp. Das steht sogar im Grundgesetz. Fast."
+    ],
+    "kontrolleStart": [
+      "Allgemeine Verkehrskontrolle. Motor aus, Fenster runter.",
+      "Guten Tag, Verkehrskontrolle. Wissen Sie, warum ich Sie angehalten habe? Ich auch nicht, es ist Routine."
+    ],
+    "kontrolleOk": [
+      "Alles in Ordnung. Gute Fahrt. Und blinken Sie mal wieder.",
+      "Warndreieck, Verbandskasten, Warnweste: vorbildlich. Sie dürfen weiter."
+    ],
+    "unfall": [
+      "Unfall! Alle steigen aus und fotografieren erst mal die Kratzer.",
+      "Blechschaden. Zwei Männer diskutieren, wer Vorfahrt hatte. Seit zehn Minuten."
+    ],
+    "stau": [
+      "Verkehrsfunk: Stau auf der {0}. Grund: {1}. Wir wünschen trotzdem gute Fahrt.",
+      "Achtung, {0}: stockender Verkehr wegen {1}. Bilden Sie bitte eine Rettungsgasse."
+    ],
+    "stauGruende": [
+      "Traktor auf der Fahrbahn",
+      "Gaffer",
+      "Ampel mit Verbesserungsbedarf",
+      "einem Lieferwagen in zweiter Reihe",
+      "erhöhtem Verkehrsaufkommen"
+    ],
+    "liegengeblieben": [
+      "Tank leer. Du stehst. Die anderen hupen. [R] Pannenhilfe rufen."
+    ]
+  }
+}

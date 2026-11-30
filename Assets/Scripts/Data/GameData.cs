@@ -188,6 +188,11 @@ namespace Deutschland.Data
         public string[] contents = new string[0];
     }
 
+    /// <summary>
+    /// Fahrzeugklasse. Versicherung und Wartung werden pro Abrechnungszeitraum fällig
+    /// (traffic.json → settings.costIntervalSeconds). kaufpreis 0 = nicht käuflich.
+    /// Maße in Metern, Fahrzeug-Vorderseite zeigt in +Z.
+    /// </summary>
     [Serializable]
     public class VehicleData
     {
@@ -195,6 +200,20 @@ namespace Deutschland.Data
         public string name;
         public int versicherung;
         public int wartung;
+        public int kaufpreis;
+        public float maxSpeedKmh = 150f;
+        /// <summary>Beschleunigung in m/s².</summary>
+        public float beschleunigung = 6f;
+        public float tankLiter = 50f;
+        public float verbrauchL100km = 7f;
+        /// <summary>"benzin" oder "diesel", passend zu traffic.json → fuelPrices.</summary>
+        public string kraftstoff = "benzin";
+        public float laenge = 4.2f;
+        public float breite = 1.8f;
+        public float hoehe = 1.5f;
+        public float masse = 1200f;
+        public string farbe = "#AAAAAA";
+        public string beschreibung;
     }
 
     [Serializable]
