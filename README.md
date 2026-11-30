@@ -27,7 +27,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | W / S | Gas / Bremse, im Stand rückwärts |
 | A / D | Lenken |
 | Leertaste | Handbremse |
-| T | An der Tankstelle volltanken |
+| T | An der Tankstelle volltanken, beim TÖV Hauptuntersuchung |
 | R | Pannenhilfe bei leerem Tank (80 €) |
 | Charakterauswahl | ← → blättern, 1–8 direkt wählen, Enter bestätigen |
 
@@ -62,6 +62,19 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **A 0815** östlich der Stadt, mit unbegrenztem Abschnitt.
 - Der Spielstand speichert jetzt auch die Garage (Version 2). Spielstände aus Phase 1 bekommen beim Laden das Startauto.
 
+## Was in Phase 3 dazukommt: Flensburg, Bußgeld, Alman-Level, Führerschein, TÖV
+
+- **Bußgeldkatalog** in `ordnung.json`: jeder Verstoß kostet Euro, ggf. Flensburg-Punkte, Fahrverbot und Alman-Level. Tempo nach Stufen, innerorts strenger als außerorts.
+- **Flensburg**: Punkte werden nach Ablauf getilgt (1 Punkt nach 30 Minuten Spielzeit). Ab 4 Punkten kommt eine Ermahnung, ab 6 eine Verwarnung, bei 8 ist der Führerschein weg.
+- **Führerschein**: Jede Figur startet mit Klasse B. Klasse C (LKW) und T (Traktor) gibt es bei der **Fahrschule Bremsweg** am Nordring: Theorieprüfung (5 Fragen, 1 Fehler erlaubt), dann Prüfungsfahrt im Fahrschulwagen. Ein Verstoß bei der Prüfung heißt durchgefallen.
+- **Fahrverbot und Entzug**: Fahren geht technisch immer. Erwischt werden (Blitzer, Kontrolle, Unfall) kostet 1.500 € und 3 Punkte. Nach dem Entzug: Sperrfrist, MPU („Idiotentest“), dann Klasse B neu machen.
+- **Fahreignungsseminar** bei der Fahrschule: 1 Punkt weniger, bis 5 Punkte.
+- **Mahnungen**: Offene Bußgelder werden alle 5 Minuten angemahnt, nach der dritten Mahnung pfändet der Gerichtsvollzieher.
+- **Alman-Level** mit Rängen (Lebenskünstler bis Oberalman). Hoch durch vorbildliches Fahren, pünktliches Zahlen, bestandene Prüfungen und TÖV. Runter durch Verstöße und Mahnungen. Ab Level 50 drückt die Polizei bei Mängeln ein Auge zu.
+- **TÖV** (Prüfstelle West an der Westallee): mit dem eigenen Auto auf den Hof, [T] drücken. Hauptuntersuchung 140 €, Plakette für 24 Monate. Zu schlechter Zustand heißt Mängel, Reparatur vor Ort möglich. Das Startauto muss nach 2 Monaten hin. Überzogene Plaketten kosten bei der Polizeikontrolle (ab 2 Monaten 15 €, ab 8 Monaten 60 € und 1 Punkt).
+- HUD zeigt Alman-Rang, Punktestufe und Führerschein, der Tacho zusätzlich TÖV und fehlende Fahrerlaubnis.
+- Spielstand Version 3 mit Fahrerakte. Ältere Spielstände bekommen Klasse B und eine leere Akte.
+
 ## Projektstruktur
 
 ```
@@ -72,6 +85,7 @@ Assets/
     Data/       Datenklassen + GameDatabase (lädt die JSON-Dateien)
     Stats/      PlayerStats, Inventory
     Quests/     QuestManager (reines C#, ohne MonoBehaviour)
+    Law/        Bussgeldstelle (Katalog, Punkte, Führerschein, Mahnungen), DriverRecord, Fahrschule, Pruefungsfahrt, Quiz, ToevStation
     Traffic/    RoadGraph, TrafficManager, TrafficCar (KI), TrafficLight, SpeedCamera, PoliceCheck, ConstructionSite, GasStation
     Vehicles/   Vehicle (Fahrphysik), VehicleFactory, Garage
     Dialogue/   DialogueManager
@@ -84,7 +98,8 @@ Assets/
     characters.json   Figuren (Questgeber, Meme-NPCs, Politik-Satire, historische Figuren)
     quests.json       31 Quests aus Missions.md
     world.json        Startwerte, spielbare Figuren, Fraktionen, Bezirke, Fahrzeuge, Items, Buffs
-    traffic.json      Straßengraph, Ampeln, Blitzer, Kontrollen, Baustellen, Tankstellen, Spritpreise, Bußgelder
+    traffic.json      Straßengraph, Ampeln, Blitzer, Kontrollen, Baustellen, Tankstellen, Spritpreise
+    ordnung.json      Bußgeldkatalog, Flensburg, Führerschein, Theorie- und MPU-Fragen, Alman-Ränge, TÖV
 Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ```
 
@@ -109,8 +124,9 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 - Graybox-Grafik aus Würfeln und Kapseln.
 - Die KI überholt nicht und wendet in Sackgassen auf der Stelle. Hängt ein KI-Auto 40 Sekunden fest, wird es woanders neu eingesetzt.
 - Wer nach einem Unfall schuld ist, entscheidet grob die Geschwindigkeit.
-- Flensburg-Punkte und Führerschein fehlen bewusst, sie gehören zu Phase 3.
+- Probezeit für Fahranfänger und Bewährungsauflagen gibt es noch nicht.
+- Das Fahren ohne Führerschein fällt nur bei Blitzer, Kontrolle oder Unfall auf.
 
 ## Roadmap
 
-Phase 1: Charaktersteuerung, Speichern, NPCs, Dialoge. Phase 2: Fahrzeuge, Verkehr, Tankstellen. Danach laut Design-Dokument: Flensburg/Bußgeld/Führerschein, Open-World-Bezirke, Fraktionen, Wirtschaft, Steam Alpha.
+Phase 1: Charaktersteuerung, Speichern, NPCs, Dialoge. Phase 2: Fahrzeuge, Verkehr, Tankstellen. Phase 3: Flensburg, Bußgeld, Alman-Level, Führerschein (plus TÖV). Danach laut Design-Dokument: Open-World-Bezirke, Fraktionen, Wirtschaft, Steam Alpha.

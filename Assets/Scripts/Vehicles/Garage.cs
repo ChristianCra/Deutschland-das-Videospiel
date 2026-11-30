@@ -23,6 +23,8 @@ namespace Deutschland.Vehicles
         public float rotY;
         /// <summary>ID aus traffic.json → parkedVehicles, wenn das Auto beim Händler gekauft wurde.</summary>
         public string boughtFromParkedId;
+        /// <summary>Spielzeit (Bussgeldstelle.Jetzt), bis zu der die TÖV-Plakette gilt (Phase 3).</summary>
+        public float toevBis;
     }
 
     /// <summary>
@@ -51,7 +53,9 @@ namespace Deutschland.Vehicles
                     fuel = starter.tankLiter * 0.5f,
                     zustand = 80f,
                     position = new Vector3(s.starterX, 0.05f, s.starterZ),
-                    rotY = s.starterRotY
+                    rotY = s.starterRotY,
+                    // Omas Kleinwagen: TÖV ist bald fällig.
+                    toevBis = db.Ordnung.toev.startRestMonate * db.Ordnung.monatSekunden
                 });
             }
             return garage;

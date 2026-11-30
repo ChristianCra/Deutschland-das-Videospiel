@@ -171,7 +171,8 @@
       "hoehe": 1.45,
       "masse": 1000,
       "farbe": "#B23A3A",
-      "beschreibung": "Klein, sparsam, passt in jede Parklücke. Theoretisch."
+      "beschreibung": "Klein, sparsam, passt in jede Parklücke. Theoretisch.",
+      "fuehrerscheinklasse": "B"
     },
     {
       "id": "limousine",
@@ -189,7 +190,8 @@
       "hoehe": 1.45,
       "masse": 1600,
       "farbe": "#1C1C22",
-      "beschreibung": "Die Wahl von Abteilungsleitern und Leuten, die links blinken, bevor sie überholen."
+      "beschreibung": "Die Wahl von Abteilungsleitern und Leuten, die links blinken, bevor sie überholen.",
+      "fuehrerscheinklasse": "B"
     },
     {
       "id": "suv",
@@ -207,7 +209,8 @@
       "hoehe": 1.75,
       "masse": 2100,
       "farbe": "#8E9399",
-      "beschreibung": "Für den Schotterweg zur Kita. Zwei Parkplätze inklusive."
+      "beschreibung": "Für den Schotterweg zur Kita. Zwei Parkplätze inklusive.",
+      "fuehrerscheinklasse": "B"
     },
     {
       "id": "lieferwagen",
@@ -225,7 +228,8 @@
       "hoehe": 2.4,
       "masse": 2300,
       "farbe": "#E8E8E8",
-      "beschreibung": "Hält in zweiter Reihe. Immer. Mit Warnblinker, also ist es erlaubt."
+      "beschreibung": "Hält in zweiter Reihe. Immer. Mit Warnblinker, also ist es erlaubt.",
+      "fuehrerscheinklasse": "B"
     },
     {
       "id": "lkw",
@@ -243,7 +247,8 @@
       "hoehe": 3.6,
       "masse": 12000,
       "farbe": "#2F5D8C",
-      "beschreibung": "Elefantenrennen auf der Autobahn: 90,0 gegen 90,1 km/h."
+      "beschreibung": "Elefantenrennen auf der Autobahn: 90,0 gegen 90,1 km/h.",
+      "fuehrerscheinklasse": "C"
     },
     {
       "id": "polizei",
@@ -261,7 +266,8 @@
       "hoehe": 1.5,
       "masse": 1700,
       "farbe": "#E6E6E6",
-      "beschreibung": "Blau-silber. Nicht käuflich, auch nicht mit Kaffee."
+      "beschreibung": "Blau-silber. Nicht käuflich, auch nicht mit Kaffee.",
+      "fuehrerscheinklasse": "B"
     },
     {
       "id": "taxi",
@@ -279,7 +285,8 @@
       "hoehe": 1.45,
       "masse": 1600,
       "farbe": "#F2E9C9",
-      "beschreibung": "Hellelfenbein, wie es die Verordnung will."
+      "beschreibung": "Hellelfenbein, wie es die Verordnung will.",
+      "fuehrerscheinklasse": "B"
     },
     {
       "id": "traktor",
@@ -297,7 +304,8 @@
       "hoehe": 2.8,
       "masse": 5000,
       "farbe": "#3E7D32",
-      "beschreibung": "25 km/h. Auf der einzigen Straße ohne Überholmöglichkeit."
+      "beschreibung": "25 km/h. Auf der einzigen Straße ohne Überholmöglichkeit.",
+      "fuehrerscheinklasse": "T"
     }
   ],
   "items": [

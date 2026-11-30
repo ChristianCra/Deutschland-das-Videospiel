@@ -92,6 +92,11 @@ namespace Deutschland.Traffic
             foreach (var s in Data.gasStations)
                 NewChild<GasStation>(s.name).Init(s);
 
+            // Phase 3: Fahrschule und TÖV aus ordnung.json.
+            var ordnung = gm.Database.Ordnung;
+            NewChild<Law.Fahrschule>(ordnung.fahrschule.name).Init(ordnung.fahrschule);
+            NewChild<Law.ToevStation>(ordnung.toev.name).Init(ordnung.toev);
+
             SpawnAiTraffic();
 
             gm.GameStarted += OnGameStarted;
@@ -340,6 +345,13 @@ namespace Deutschland.Traffic
             GameEvents.RaiseToast(insured
                 ? $"{text} Du warst schuld. Selbstbeteiligung: {cost} €."
                 : $"{text} Du warst schuld und bist nicht versichert. Schaden: {cost} €. Autsch.");
+            // Die Polizei nimmt den Unfall auf: Bußgeld, Punkt und ein Blick auf den Führerschein.
+            var amt = Amt;
+            if (amt != null)
+            {
+                amt.Ahnden("unfall", "Die Polizei nimmt den Unfall auf.");
+                amt.FahrerPruefen(playerCar, gm.Database.Ordnung.texte.ohneFahrerlaubnisKontrolle);
+            }
         }
 
         // ---------- Staus ----------
@@ -385,18 +397,8 @@ namespace Deutschland.Traffic
 
         // ---------- Bußgelder ----------
 
-        /// <summary>
-        /// Verkehrsverstoß des Spielers: Bußgeld buchen, Meldung zeigen, Event für spätere Systeme auslösen.
-        /// Flensburg-Punkte hängt Phase 3 an GameEvents.TrafficViolation.
-        /// </summary>
-        public void Fine(string violationId, int euro, string message)
-        {
-            var gm = GameManager.Instance;
-            if (gm == null || gm.Stats == null || euro <= 0) return;
-            gm.Stats.AddBussgeld(euro);
-            GameEvents.RaiseToast(message);
-            GameEvents.RaiseTrafficViolation(violationId, euro);
-        }
+        /// <summary>Bußgeldstelle (Phase 3): Katalog, Flensburg-Punkte, Führerschein. Null vor Spielstart.</summary>
+        public Law.Bussgeldstelle Amt => GameManager.Instance != null ? GameManager.Instance.Ordnung : null;
 
         /// <summary>Tempolimit an der Position des Spieler-Autos (für die Tacho-Anzeige).</summary>
         public float SpeedLimitAt(Vector3 position, Vector3 direction) => Graph != null ? Graph.SpeedLimitAt(position, direction) : -1f;

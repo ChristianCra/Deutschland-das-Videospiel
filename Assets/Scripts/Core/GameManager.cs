@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Deutschland.Data;
+using Deutschland.Law;
 using Deutschland.Player;
 using Deutschland.Quests;
 using Deutschland.Save;
@@ -32,6 +33,8 @@ namespace Deutschland.Core
         public QuestManager Quests { get; private set; }
         /// <summary>Eigene Fahrzeuge, Versicherung und Wartung (Phase 2).</summary>
         public Garage Garage { get; private set; }
+        /// <summary>Bußgeldstelle, Flensburg und Führerschein (Phase 3).</summary>
+        public Bussgeldstelle Ordnung { get; private set; }
         public PlayableCharacterData PlayerCharacter { get; private set; }
 
         /// <summary>True, solange die Charakterauswahl offen ist.</summary>
@@ -75,6 +78,7 @@ namespace Deutschland.Core
             if (Instance == this)
             {
                 Quests?.Unbind();
+                Ordnung?.Unbind();
                 Instance = null;
             }
         }
@@ -83,11 +87,18 @@ namespace Deutschland.Core
         {
             if (InCharacterSelect) return;
             Garage?.Tick(Time.deltaTime, Database, Stats);
+            if (Ordnung != null)
+            {
+                var driver = PlayerDriver.Instance;
+                bool unterwegs = driver != null && driver.IsDriving && driver.Current.SpeedKmh > 15f;
+                Ordnung.Tick(Time.deltaTime, unterwegs);
+            }
             if (InputReader.SavePressed) SaveGame();
             if (InputReader.LoadPressed) LoadGame();
             if (InputReader.PayFinesPressed)
             {
                 int paid = Stats.PayFines();
+                Ordnung?.OnFinesPaid(paid);
                 GameEvents.RaiseToast(paid > 0 ? $"{paid} € Bußgeld bezahlt. Ordnung muss sein." : "Keine offenen Bußgelder. Oder kein Geld.");
             }
         }
@@ -101,6 +112,7 @@ namespace Deutschland.Core
             Stats = PlayerStats.CreateNew(Database.World, character);
             Inventory = new Inventory();
             Garage = Garage.CreateNew(Database);
+            SetOrdnung(DriverRecord.CreateNew(Database.Ordnung, Stats.almanLevel));
             Quests = new QuestManager(Database, Stats, Inventory) { PrototypeOnly = prototypeQuestsOnly };
             Quests.Bind();
             _metCharacters.Clear();
@@ -121,6 +133,13 @@ namespace Deutschland.Core
             GameStarted?.Invoke();
             GameEvents.RaiseStatsChanged();
             GameEvents.RaiseQuestsChanged();
+        }
+
+        void SetOrdnung(DriverRecord record)
+        {
+            Ordnung?.Unbind();
+            Ordnung = new Bussgeldstelle(Database, Stats, record);
+            Ordnung.Bind();
         }
 
         static void ExitVehicleNow()
@@ -147,7 +166,8 @@ namespace Deutschland.Core
                 quests = Quests.ExportStates(),
                 playerPosition = position,
                 metCharacters = new List<string>(_metCharacters),
-                garage = Garage
+                garage = Garage,
+                fahrer = Ordnung != null ? Ordnung.Record : null
             };
             SaveSystem.Write(data);
             GameEvents.RaiseToast("Spielstand gespeichert.");
@@ -168,6 +188,12 @@ namespace Deutschland.Core
             Inventory = data.inventory ?? new Inventory();
             // Spielstände aus Phase 1 haben noch keine Garage.
             Garage = data.version >= 2 && data.garage != null ? data.garage : Garage.CreateNew(Database);
+            // Spielstände vor Phase 3: Führerschein Klasse B, leere Akte, TÖV bald fällig.
+            bool hatAkte = data.version >= 3 && data.fahrer != null && data.fahrer.klassen != null;
+            SetOrdnung(hatAkte ? data.fahrer : DriverRecord.CreateNew(Database.Ordnung, Stats.almanLevel));
+            if (data.version < 3)
+                foreach (var v in Garage.vehicles)
+                    v.toevBis = Ordnung.Jetzt + Database.Ordnung.toev.startRestMonate * Database.Ordnung.monatSekunden;
             Quests = new QuestManager(Database, Stats, Inventory, data.quests) { PrototypeOnly = prototypeQuestsOnly };
             Quests.Bind();
             PlayerCharacter = Database.GetPlayable(Stats.playerCharacterId);

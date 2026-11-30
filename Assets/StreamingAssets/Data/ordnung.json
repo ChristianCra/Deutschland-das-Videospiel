@@ -1,0 +1,576 @@
+{
+  "monatSekunden": 600,
+  "tempoToleranz": 3,
+  "punkte": {
+    "entzugAb": 8,
+    "stufen": [
+      {
+        "ab": 1,
+        "name": "Vormerkung",
+        "brief": ""
+      },
+      {
+        "ab": 4,
+        "name": "Ermahnung",
+        "brief": "Post vom Kraftfahrt-Bundesamt: Ermahnung. Ein freiwilliges Fahreignungsseminar bei der Fahrschule bringt einen Punkt Abzug."
+      },
+      {
+        "ab": 6,
+        "name": "Verwarnung",
+        "brief": "Post vom Kraftfahrt-Bundesamt: Verwarnung. Noch zwei Punkte, dann ist der Lappen weg."
+      },
+      {
+        "ab": 8,
+        "name": "Entzug",
+        "brief": "Post vom Kraftfahrt-Bundesamt: Die Fahrerlaubnis ist entzogen. Bitte den Führerschein abgeben. Nein, den Bibliotheksausweis wollen wir nicht."
+      }
+    ],
+    "tilgung": [
+      {
+        "punkte": 1,
+        "sekunden": 1800,
+        "anzeige": "2½ Jahre"
+      },
+      {
+        "punkte": 2,
+        "sekunden": 3600,
+        "anzeige": "5 Jahre"
+      },
+      {
+        "punkte": 3,
+        "sekunden": 7200,
+        "anzeige": "10 Jahre"
+      }
+    ],
+    "seminar": {
+      "kosten": 400,
+      "abzug": 1,
+      "maxPunkte": 5,
+      "sperreSekunden": 3000
+    }
+  },
+  "katalog": [
+    {
+      "id": "rot_gegangen",
+      "name": "Bei Rot über die Fußgängerampel",
+      "euro": 5,
+      "punkte": 0,
+      "fahrverbotMonate": 0,
+      "almanMalus": 1
+    },
+    {
+      "id": "rotlicht",
+      "name": "Rotlichtverstoß",
+      "euro": 90,
+      "punkte": 1,
+      "fahrverbotMonate": 0,
+      "almanMalus": 2
+    },
+    {
+      "id": "kontrolle_durchbrochen",
+      "name": "Polizeikontrolle durchbrochen",
+      "euro": 250,
+      "punkte": 2,
+      "fahrverbotMonate": 1,
+      "almanMalus": 5
+    },
+    {
+      "id": "ohne_versicherung",
+      "name": "Fahren ohne Versicherungsschutz",
+      "euro": 500,
+      "punkte": 3,
+      "fahrverbotMonate": 0,
+      "almanMalus": 5
+    },
+    {
+      "id": "maengel",
+      "name": "Erhebliche Mängel am Fahrzeug",
+      "euro": 90,
+      "punkte": 1,
+      "fahrverbotMonate": 0,
+      "almanMalus": 2
+    },
+    {
+      "id": "unfall",
+      "name": "Unfall verursacht",
+      "euro": 145,
+      "punkte": 1,
+      "fahrverbotMonate": 0,
+      "almanMalus": 3
+    },
+    {
+      "id": "ohne_fahrerlaubnis",
+      "name": "Fahren ohne Fahrerlaubnis",
+      "euro": 1500,
+      "punkte": 3,
+      "fahrverbotMonate": 0,
+      "almanMalus": 10
+    },
+    {
+      "id": "fahrverbot_missachtet",
+      "name": "Fahren trotz Fahrverbot",
+      "euro": 1500,
+      "punkte": 3,
+      "fahrverbotMonate": 0,
+      "almanMalus": 10
+    },
+    {
+      "id": "toev_2",
+      "name": "TÖV-Plakette mehr als 2 Monate überzogen",
+      "euro": 15,
+      "punkte": 0,
+      "fahrverbotMonate": 0,
+      "almanMalus": 1
+    },
+    {
+      "id": "toev_4",
+      "name": "TÖV-Plakette mehr als 4 Monate überzogen",
+      "euro": 25,
+      "punkte": 0,
+      "fahrverbotMonate": 0,
+      "almanMalus": 2
+    },
+    {
+      "id": "toev_8",
+      "name": "TÖV-Plakette mehr als 8 Monate überzogen",
+      "euro": 60,
+      "punkte": 1,
+      "fahrverbotMonate": 0,
+      "almanMalus": 3
+    }
+  ],
+  "tempoInnerorts": [
+    {
+      "ueber": 1,
+      "euro": 30,
+      "punkte": 0,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 11,
+      "euro": 50,
+      "punkte": 0,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 16,
+      "euro": 70,
+      "punkte": 0,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 21,
+      "euro": 115,
+      "punkte": 1,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 26,
+      "euro": 180,
+      "punkte": 1,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 31,
+      "euro": 260,
+      "punkte": 2,
+      "fahrverbotMonate": 1
+    },
+    {
+      "ueber": 41,
+      "euro": 400,
+      "punkte": 2,
+      "fahrverbotMonate": 1
+    },
+    {
+      "ueber": 51,
+      "euro": 560,
+      "punkte": 2,
+      "fahrverbotMonate": 2
+    },
+    {
+      "ueber": 61,
+      "euro": 700,
+      "punkte": 2,
+      "fahrverbotMonate": 3
+    },
+    {
+      "ueber": 71,
+      "euro": 800,
+      "punkte": 2,
+      "fahrverbotMonate": 3
+    }
+  ],
+  "tempoAusserorts": [
+    {
+      "ueber": 1,
+      "euro": 20,
+      "punkte": 0,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 11,
+      "euro": 40,
+      "punkte": 0,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 16,
+      "euro": 60,
+      "punkte": 0,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 21,
+      "euro": 100,
+      "punkte": 1,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 26,
+      "euro": 150,
+      "punkte": 1,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 31,
+      "euro": 200,
+      "punkte": 1,
+      "fahrverbotMonate": 0
+    },
+    {
+      "ueber": 41,
+      "euro": 320,
+      "punkte": 2,
+      "fahrverbotMonate": 1
+    },
+    {
+      "ueber": 51,
+      "euro": 480,
+      "punkte": 2,
+      "fahrverbotMonate": 1
+    },
+    {
+      "ueber": 61,
+      "euro": 600,
+      "punkte": 2,
+      "fahrverbotMonate": 2
+    },
+    {
+      "ueber": 71,
+      "euro": 700,
+      "punkte": 2,
+      "fahrverbotMonate": 3
+    }
+  ],
+  "mahnung": {
+    "fristSekunden": 300,
+    "gebuehr": 25,
+    "almanMalus": 2,
+    "pfaendungAbMahnungen": 3,
+    "puenktlichBonus": 1
+  },
+  "fuehrerschein": {
+    "startKlassen": [
+      "B"
+    ],
+    "klassen": [
+      {
+        "id": "B",
+        "name": "Klasse B (Pkw)",
+        "kosten": 1500,
+        "route": [
+          "n_nordwest",
+          "n_west",
+          "n_zebra",
+          "n_hafenkreuzung",
+          "n_ost"
+        ],
+        "zeitlimitSekunden": 180
+      },
+      {
+        "id": "C",
+        "name": "Klasse C (Lkw)",
+        "kosten": 2500,
+        "route": [
+          "n_nordwest",
+          "n_west",
+          "n_zebra",
+          "n_hafenkreuzung",
+          "n_hafen"
+        ],
+        "zeitlimitSekunden": 240
+      },
+      {
+        "id": "T",
+        "name": "Klasse T (Traktor)",
+        "kosten": 600,
+        "route": [
+          "n_nordwest",
+          "n_west",
+          "n_zebra"
+        ],
+        "zeitlimitSekunden": 300
+      }
+    ],
+    "theorieFragen": 5,
+    "theorieMaxFehler": 1,
+    "sperrfristSekunden": 1200,
+    "mpuKosten": 800,
+    "mpuFragen": 4,
+    "mpuMaxFehler": 1,
+    "ohneFahrerlaubnisSperreSekunden": 600,
+    "almanPruefungBonus": 5,
+    "almanVorbildlichSekunden": 300
+  },
+  "fahrschule": {
+    "name": "Fahrschule Bremsweg",
+    "x": -30,
+    "z": 30,
+    "rotY": 0,
+    "pruefer": "Prüfer Herr Spiegelblick",
+    "startNode": "n_nord_mitte",
+    "almanKulanzAb": 50
+  },
+  "theorie": [
+    {
+      "frage": "Sie nähern sich einem Zebrastreifen. Ein Fußgänger wartet. Was tun Sie?",
+      "antworten": [
+        "Anhalten und ihn gehen lassen",
+        "Hupen, damit er weiß, dass Sie kommen",
+        "Beschleunigen, um schneller vorbei zu sein"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Was bedeutet ein gelbes Ampellicht?",
+      "antworten": [
+        "Noch schnell rüber",
+        "Anhalten, wenn es gefahrlos möglich ist",
+        "Die Ampel ist kaputt, freie Fahrt"
+      ],
+      "richtig": 1
+    },
+    {
+      "frage": "Wie hoch ist die Richtgeschwindigkeit auf der Autobahn?",
+      "antworten": [
+        "130 km/h",
+        "Was der Wagen hergibt",
+        "80 km/h, aus Prinzip"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Auf der Autobahn bildet sich ein Stau. Was müssen Sie tun?",
+      "antworten": [
+        "Eine Rettungsgasse bilden",
+        "Den Standstreifen nutzen",
+        "Aussteigen und ein Picknick machen"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Wo darf innerorts geparkt werden?",
+      "antworten": [
+        "Auf dem Gehweg, mit Warnblinker",
+        "In der zweiten Reihe, nur kurz",
+        "Auf ausgewiesenen Parkflächen"
+      ],
+      "richtig": 2
+    },
+    {
+      "frage": "Was gehört laut Pflicht ins Auto?",
+      "antworten": [
+        "Warndreieck, Verbandskasten, Warnweste",
+        "Wunderbaum und Wackeldackel",
+        "Ein Klappstuhl für den Stau"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Ein Traktor fährt vor Ihnen mit 25 km/h. Die Straße ist unübersichtlich. Was tun Sie?",
+      "antworten": [
+        "Sofort überholen, das Leben ist kurz",
+        "Dahinter bleiben und sich innerlich beschweren",
+        "Lichthupe, bis er Platz macht"
+      ],
+      "richtig": 1
+    },
+    {
+      "frage": "Wie viele Flensburg-Punkte führen zum Entzug der Fahrerlaubnis?",
+      "antworten": [
+        "8 Punkte",
+        "18 Punkte",
+        "Punkte sammelt man doch beim Bäcker"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Was gilt in einer Tempo-30-Zone?",
+      "antworten": [
+        "30 km/h als Empfehlung",
+        "Höchstens 30 km/h",
+        "Mindestens 30 km/h"
+      ],
+      "richtig": 1
+    },
+    {
+      "frage": "Sie haben getrunken. Wer fährt?",
+      "antworten": [
+        "Ich, ich bin noch fit",
+        "Niemand von uns, wir nehmen ein Taxi",
+        "Der Beifahrer, der hatte nur fünf"
+      ],
+      "richtig": 1
+    },
+    {
+      "frage": "An einer Kreuzung ohne Schilder und Ampel gilt ...",
+      "antworten": [
+        "Rechts vor links",
+        "Wer zuerst hupt",
+        "Das teurere Auto zuerst"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Was machen Sie bei einer Polizeikontrolle?",
+      "antworten": [
+        "Anhalten und Papiere zeigen",
+        "Durchfahren und winken",
+        "Diskutieren, ob die Kelle rechtlich gültig ist"
+      ],
+      "richtig": 0
+    }
+  ],
+  "mpu": [
+    {
+      "frage": "Warum sind Sie heute hier?",
+      "antworten": [
+        "Weil ich Fehler gemacht habe und daraus gelernt habe",
+        "Weil die Blitzer alle falsch messen",
+        "Wegen einer Verschwörung des Kraftfahrt-Bundesamts"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Wie gehen Sie künftig mit Tempolimits um?",
+      "antworten": [
+        "Ich halte mich daran",
+        "Ich kaufe einen Blitzerwarner",
+        "Ich fahre nur noch nachts"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Was ist für Sie ein Auto?",
+      "antworten": [
+        "Ein Verkehrsmittel mit Verantwortung",
+        "Mein Lebensinhalt und meine Therapie",
+        "Eine Wohnung mit Rädern"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Sie sind spät dran. Was tun Sie?",
+      "antworten": [
+        "Früher losfahren, nächstes Mal",
+        "Schneller fahren, es ist ja dringend",
+        "Anrufen und einen Stau erfinden"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Bitte zeichnen Sie einen Baum.",
+      "antworten": [
+        "Einen Baum mit Wurzeln, Stamm und Krone",
+        "Einen Wunderbaum",
+        "Ich zeichne nichts ohne meinen Anwalt"
+      ],
+      "richtig": 0
+    },
+    {
+      "frage": "Was hat sich in Ihrem Leben geändert?",
+      "antworten": [
+        "Ich plane mehr Zeit ein und fahre ruhiger",
+        "Nichts, ich war schon immer perfekt",
+        "Ich habe jetzt ein Fahrrad. Ohne Licht."
+      ],
+      "richtig": 0
+    }
+  ],
+  "almanRaenge": [
+    {
+      "ab": 0,
+      "titel": "Lebenskünstler"
+    },
+    {
+      "ab": 10,
+      "titel": "Gelegenheits-Alman"
+    },
+    {
+      "ab": 25,
+      "titel": "Mülltrenner"
+    },
+    {
+      "ab": 50,
+      "titel": "Vereinsmeier"
+    },
+    {
+      "ab": 75,
+      "titel": "Gartenzwerg-Besitzer"
+    },
+    {
+      "ab": 100,
+      "titel": "Oberalman"
+    }
+  ],
+  "texte": {
+    "ohneFahrerlaubnisBlitzer": "Auf dem Blitzerfoto bist du gut zu erkennen. Einen gültigen Führerschein hast du aber nicht.",
+    "ohneFahrerlaubnisKontrolle": "Führerschein, bitte. Ah, haben Sie nicht. Das wird teuer.",
+    "einsteigenOhne": "Du hast keinen gültigen Führerschein für dieses Fahrzeug. Fahren ist trotzdem möglich. Erwischen lassen nicht.",
+    "kulanz": "Na gut, weil Sie so ordentlich aussehen: nur eine mündliche Verwarnung.",
+    "vorbildlich": "Fünf Minuten ohne Verstoß gefahren. Ein Rentner am Straßenrand nickt anerkennend.",
+    "puenktlich": "Pünktlich bezahlt. Die Bußgeldstelle schickt dir fast eine Dankeskarte.",
+    "mahnung": "Mahnung von der Bußgeldstelle: {0} € offen, plus {1} € Mahngebühr. Mit freundlichen Grüßen.",
+    "pfaendung": "Der Gerichtsvollzieher war da und hat {0} € vom Konto gepfändet. Er hat sich nicht mal die Schuhe ausgezogen.",
+    "toevUeberzogen": "Ihre TÖV-Plakette ist seit {0} Monaten abgelaufen. Das sehen wir hier gar nicht gern."
+  },
+  "toev": {
+    "name": "TÖV Prüfstelle West",
+    "x": -54,
+    "z": 16,
+    "rotY": 90,
+    "kosten": 140,
+    "intervallMonate": 24,
+    "startRestMonate": 2,
+    "mindestZustand": 50,
+    "reparaturZiel": 60,
+    "reparaturProProzent": 15,
+    "ueberzogen": [
+      {
+        "abMonate": 2,
+        "violationId": "toev_2"
+      },
+      {
+        "abMonate": 4,
+        "violationId": "toev_4"
+      },
+      {
+        "abMonate": 8,
+        "violationId": "toev_8"
+      }
+    ],
+    "pruefer": "Prüfingenieur Dipl.-Ing. Rostmann",
+    "maengel": [
+      "Bremsscheiben dünner als ein Bierdeckel.",
+      "Der Auspuff wird von Klebeband und Hoffnung gehalten.",
+      "Rost an Stellen, an denen kein Metall mehr ist.",
+      "Die Hupe spielt 'La Cucaracha'. Das ist nicht zulässig."
+    ],
+    "bestanden": [
+      "Alles in Ordnung. Fast schon langweilig.",
+      "Neue Plakette. Bitte nicht gleich wieder gegen einen Poller fahren.",
+      "Bestanden. Ich hätte trotzdem gern was gefunden."
+    ]
+  }
+}

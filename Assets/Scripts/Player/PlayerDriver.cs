@@ -1,6 +1,7 @@
 using System.Text;
 using Deutschland.Core;
 using Deutschland.Dialogue;
+using Deutschland.Law;
 using Deutschland.Traffic;
 using Deutschland.UI;
 using Deutschland.Vehicles;
@@ -68,6 +69,14 @@ namespace Deutschland.Player
 
             string fuel = vehicle.OutOfFuel ? " Der Tank ist leer." : "";
             GameEvents.RaiseToast($"Eingestiegen: {vehicle.Data.name}. Spiegel einstellen, anschnallen, losfahren.{fuel}");
+
+            // Phase 3: Führerschein. Fahren geht trotzdem, erwischt werden kostet.
+            var gm = GameManager.Instance;
+            if (gm != null && gm.Ordnung != null && !vehicle.IsExamVehicle && !gm.Ordnung.DarfFahren(vehicle.Data, out _))
+            {
+                string text = gm.Database.Ordnung.texte.einsteigenOhne;
+                GameEvents.RaiseToast(string.IsNullOrEmpty(text) ? "Du hast keinen gültigen Führerschein für dieses Fahrzeug." : text);
+            }
         }
 
         /// <summary>Aussteigen. force = auch in voller Fahrt (beim Laden oder Neustart).</summary>
@@ -169,6 +178,14 @@ namespace Deutschland.Player
 
         void TryRefuel(Vehicle v)
         {
+            // [T] ist die Stations-Taste: an der Tankstelle tanken, beim TÖV prüfen lassen.
+            var toev = ToevStation.At(v.transform.position);
+            if (toev != null)
+            {
+                if (v.SpeedKmh > 2f) GameEvents.RaiseToast("Erst anhalten. Der Prüfer springt nicht auf fahrende Autos.");
+                else toev.Pruefen(v);
+                return;
+            }
             var station = GasStation.At(v.transform.position);
             if (station == null)
             {
@@ -218,6 +235,15 @@ namespace Deutschland.Player
                 ? $"Tank: <color=#{red}>{v.Fuel:0.0} / {v.Data.tankLiter:0} L</color>"
                 : $"Tank: {v.Fuel:0.0} / {v.Data.tankLiter:0} L");
             sb.AppendLine($"Zustand: {v.Zustand:0} %   {(gm.Garage != null && gm.Garage.insured ? "versichert" : $"<color=#{red}>unversichert</color>")}");
+            if (gm.Ordnung != null && v.Record != null && v.Mode == VehicleMode.Owned && !v.IsExamVehicle)
+            {
+                float rest = v.Record.toevBis - gm.Ordnung.Jetzt;
+                sb.AppendLine(rest > 0
+                    ? $"TÖV: noch {Mathf.FloorToInt(rest / gm.Ordnung.Monat)} Monate"
+                    : $"TÖV: <color=#{red}>seit {Mathf.FloorToInt(-rest / gm.Ordnung.Monat)} Monaten fällig</color>");
+            }
+            if (gm.Ordnung != null && !v.IsExamVehicle && !gm.Ordnung.DarfFahren(v.Data, out _))
+                sb.AppendLine($"<color=#{red}>Ohne gültige Fahrerlaubnis!</color>");
             if (tm != null)
             {
                 string road = tm.RoadNameAt(v.transform.position);
@@ -226,7 +252,9 @@ namespace Deutschland.Player
             hud.SetVehicleInfo(sb.ToString());
 
             var station = GasStation.At(v.transform.position);
-            if (station != null)
+            if (ToevStation.At(v.transform.position) != null)
+                hud.SetPrompt($"[T] Hauptuntersuchung beim TÖV ({gm.Database.Ordnung.toev.kosten} €)");
+            else if (station != null)
             {
                 float price = station.PriceFor(v.Data.kraftstoff);
                 float missing = v.Data.tankLiter - v.Fuel;

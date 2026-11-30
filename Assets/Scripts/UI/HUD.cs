@@ -25,6 +25,7 @@ namespace Deutschland.UI
 
         readonly Queue<string> _toasts = new Queue<string>();
         float _toastUntil;
+        float _nextRefresh;
 
         void Awake()
         {
@@ -54,7 +55,7 @@ namespace Deutschland.UI
             Canvas.transform.SetParent(transform, false);
             var root = Canvas.transform;
 
-            _statsPanel = UIFactory.Panel(root, "Stats", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -24), new Vector2(420, 260), UIFactory.PanelColor);
+            _statsPanel = UIFactory.Panel(root, "Stats", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -24), new Vector2(460, 330), UIFactory.PanelColor);
             _statsText = UIFactory.Label(_statsPanel, "StatsText", 26, TextAnchor.UpperLeft, Color.white, 18);
 
             _questPanel = UIFactory.Panel(root, "Quests", new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -24), new Vector2(520, 260), UIFactory.PanelColor);
@@ -106,6 +107,13 @@ namespace Deutschland.UI
 
         void Update()
         {
+            // Countdowns (Fahrverbot, Sperrfrist) laufen auch ohne StatsChanged weiter.
+            if (_statsPanel.gameObject.activeSelf && Time.unscaledTime >= _nextRefresh)
+            {
+                _nextRefresh = Time.unscaledTime + 1f;
+                Refresh();
+            }
+
             if (_toastPanel.gameObject.activeSelf && Time.unscaledTime > _toastUntil)
                 _toastPanel.gameObject.SetActive(false);
             if (!_toastPanel.gameObject.activeSelf && _toasts.Count > 0)
@@ -134,8 +142,18 @@ namespace Deutschland.UI
             if (gm.PlayerCharacter != null)
                 sb.AppendLine($"<b>{gm.PlayerCharacter.name}</b>  <color=#{gold}>{gm.Database.FactionName(gm.PlayerCharacter.faction)}</color>");
             sb.AppendLine($"Kontostand: <b>{s.kontostand:N0} €</b>");
-            sb.AppendLine($"Alman-Level: <b>{s.almanLevel}</b>");
-            sb.AppendLine($"Flensburg-Punkte: <b>{s.flensburgPunkte}</b>");
+            var amt = gm.Ordnung;
+            string rang = gm.Database.Ordnung.Rang(s.almanLevel);
+            sb.AppendLine(string.IsNullOrEmpty(rang) ? $"Alman-Level: <b>{s.almanLevel}</b>" : $"Alman-Level: <b>{s.almanLevel}</b> ({rang})");
+            string stufe = amt != null ? amt.StufeName : "";
+            sb.AppendLine(s.flensburgPunkte > 0 && !string.IsNullOrEmpty(stufe)
+                ? $"Flensburg-Punkte: <color=#{(s.flensburgPunkte >= 6 ? red : gold)}><b>{s.flensburgPunkte}</b> ({stufe})</color>"
+                : $"Flensburg-Punkte: <b>{s.flensburgPunkte}</b>");
+            if (amt != null)
+            {
+                bool ok = !amt.Record.entzogen && !amt.Record.HatFahrverbot && amt.Record.klassen.Count > 0;
+                sb.AppendLine(ok ? $"Führerschein: <b>{amt.FuehrerscheinStatus}</b>" : $"Führerschein: <color=#{red}><b>{amt.FuehrerscheinStatus}</b></color>");
+            }
             sb.AppendLine(s.bussgelder > 0 ? $"Bußgelder: <color=#{red}><b>{s.bussgelder:N0} €</b></color>" : "Bußgelder: <b>0 €</b>");
             sb.Append($"Ruf: <b>{s.ruf}</b>");
             if (!string.IsNullOrEmpty(s.playerFaction))

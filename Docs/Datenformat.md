@@ -58,6 +58,7 @@ Ziele werden der Reihe nach erledigt. `count` gibt an, wie oft ein Ziel ausgelö
 | `tankLiter`, `verbrauchL100km`, `kraftstoff` | Tankgröße, Verbrauch, `benzin` oder `diesel` (Preis in `traffic.json` → `fuelPrices`) |
 | `laenge`, `breite`, `hoehe`, `masse` | Maße in m und Masse in kg für Graybox-Modell und Physik |
 | `farbe`, `beschreibung` | Lackfarbe (Hex) und Text beim Ansehen |
+| `fuehrerscheinklasse` | Nötige Klasse aus `ordnung.json` (`B`, `C`, `T`) |
 
 ## traffic.json (Phase 2)
 
@@ -76,9 +77,31 @@ Alle Positionen sind Weltkoordinaten in Metern (`x`, `z`), unabhängig von einer
 | `gasStations` | Tankstellen mit `priceOffset` (Autohof teurer) und `slogan` |
 | `parkedVehicles` | Geparkte Autos: `mode` `for_sale` (kaufbar) oder `locked` (nur ansehen) |
 | `aiMix` | Gewichtete Fahrzeugklassen für den KI-Verkehr |
-| `fines` | Bußgelder in €: `rotlicht`, `speedTolerance`, `speedTiers` (ab `overKmh` zu schnell), `maengel`, `ohneVersicherung`, `kontrolleDurchbrochen` |
 | `texts` | Meldungen. In `stau` steht `{0}` für den Straßennamen und `{1}` für den Grund |
 
 Neue Straße: Knoten in `nodes` anlegen, Kante in `edges` eintragen, dann **Deutschland → Prototyp-Szene bauen**. Der Asphalt kommt aus dem Graph, Ampeln, Blitzer und Co. baut der `TrafficManager` beim Start.
 
-Flensburg-Punkte und Führerschein gehören laut Roadmap zu Phase 3. Jeder Verstoß löst schon jetzt `GameEvents.TrafficViolation(id, euro)` aus, daran hängt Phase 3 die Punkte.
+Bußgelder stehen seit Phase 3 im Bußgeldkatalog in `ordnung.json`.
+
+## ordnung.json (Phase 3)
+
+Flensburg, Bußgeld, Alman-Level, Führerschein und TÖV. Zeiten sind Spielsekunden. Ein Spielmonat dauert `monatSekunden` (600 s), so passt er zur Abrechnung von Versicherung und Wartung.
+
+| Bereich | Inhalt |
+| --- | --- |
+| `tempoToleranz` | km/h, die vor jeder Messung abgezogen werden |
+| `punkte.stufen` | Vormerkung, Ermahnung, Verwarnung, Entzug, jeweils `ab` Punkten, mit `brief` vom Kraftfahrt-Bundesamt |
+| `punkte.entzugAb` | Ab so vielen Punkten ist der Führerschein weg (8) |
+| `punkte.tilgung` | Tilgungsfrist in Sekunden je nach Punkten des Verstoßes |
+| `punkte.seminar` | Fahreignungsseminar: `kosten`, `abzug`, nur bis `maxPunkte`, danach `sperreSekunden` Pause |
+| `katalog` | Verstöße mit `euro`, `punkte`, `fahrverbotMonate`, `almanMalus`. Der Code nutzt die IDs `rot_gegangen`, `rotlicht`, `kontrolle_durchbrochen`, `ohne_versicherung`, `maengel`, `unfall`, `ohne_fahrerlaubnis`, `fahrverbot_missachtet` und die TÖV-IDs aus `toev.ueberzogen` |
+| `tempoInnerorts`, `tempoAusserorts` | Tempostufen ab `ueber` km/h zu schnell (nach Toleranz). Außerorts gilt für Landstraße und Autobahn |
+| `mahnung` | Nach `fristSekunden` offener Bußgelder kommt eine Mahnung (+`gebuehr`, Alman-Malus). Nach `pfaendungAbMahnungen` pfändet der Gerichtsvollzieher. Wer vorher alles zahlt, bekommt `puenktlichBonus` Alman-Level |
+| `fuehrerschein` | `startKlassen`, `klassen` (Kosten, Prüfungsroute aus Straßenknoten, Zeitlimit), Theorie- und MPU-Regeln, Sperrfrist nach Entzug, Bonus und Malus |
+| `fahrschule` | Lage, Name des Prüfers, Startknoten des Prüfungswagens, `almanKulanzAb` (ab diesem Alman-Level lässt die Polizei Mängel durchgehen) |
+| `theorie`, `mpu` | Fragen mit `antworten` und Index der richtigen Antwort (`richtig`, ab 0). Im Spiel werden die Antworten gemischt |
+| `almanRaenge` | Titel ab einem Alman-Level, z. B. „Oberalman“ ab 100 |
+| `toev` | Prüfstelle: Lage, `kosten`, `intervallMonate`, `startRestMonate` für das Startauto, `mindestZustand`, Reparatur vor Ort, Bußgeldstufen bei Überziehung, Sprüche des Prüfers |
+| `texte` | Meldungen. In `mahnung` stehen `{0}` (offen) und `{1}` (Gebühr), in `pfaendung` `{0}`, in `toevUeberzogen` `{0}` (Monate) |
+
+Jeder Verstoß löst `GameEvents.TrafficViolation(id, euro)` aus. Spätere Systeme wie Fraktionen und Quests können daran anknüpfen.

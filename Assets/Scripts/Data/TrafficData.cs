@@ -20,7 +20,6 @@ namespace Deutschland.Data
         public GasStationData[] gasStations = new GasStationData[0];
         public ParkedVehicleData[] parkedVehicles = new ParkedVehicleData[0];
         public WeightedVehicle[] aiMix = new WeightedVehicle[0];
-        public FineTable fines = new FineTable();
         public TrafficTexts texts = new TrafficTexts();
     }
 
@@ -179,36 +178,6 @@ namespace Deutschland.Data
     {
         public string vehicleId;
         public int weight = 1;
-    }
-
-    [Serializable]
-    public class SpeedFineTier
-    {
-        public int overKmh;
-        public int euro;
-    }
-
-    /// <summary>
-    /// Bußgelder in Euro. Flensburg-Punkte und Führerscheinentzug kommen laut Roadmap erst in Phase 3.
-    /// </summary>
-    [Serializable]
-    public class FineTable
-    {
-        public int rotlicht = 90;
-        public float speedTolerance = 3f;
-        public SpeedFineTier[] speedTiers = new SpeedFineTier[0];
-        public int maengel = 90;
-        public int ohneVersicherung = 500;
-        public int kontrolleDurchbrochen = 250;
-
-        /// <summary>Bußgeld für eine Überschreitung um overKmh (nach Toleranzabzug). 0 = keins.</summary>
-        public int SpeedFine(float overKmh)
-        {
-            int euro = 0;
-            foreach (var t in speedTiers)
-                if (overKmh >= t.overKmh) euro = t.euro;
-            return euro;
-        }
     }
 
     [Serializable]
