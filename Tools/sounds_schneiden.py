@@ -4,10 +4,11 @@ OGG-Dateien für Assets/StreamingAssets/Sounds/.
 
     python Tools/sounds_schneiden.py Pfad/zu/Soundeffekte_alle.wav
 
-Braucht ffmpeg im PATH. Start und Länge (Sekunden) stehen unten, zwischen den Effekten liegen
+Braucht ffmpeg im PATH. Jeder Effekt wird auf -1 dB Spitze gebracht. Start und Länge (Sekunden) stehen unten, zwischen den Effekten liegen
 in der Sammeldatei je 2 Sekunden Stille.
 """
 import os
+import re
 import subprocess
 import sys
 
@@ -45,8 +46,14 @@ def main():
     for zeile in TEILE.strip().splitlines():
         name, start, dauer = zeile.split()
         out = os.path.join(ziel, name + ".ogg")
+        # Erst die lauteste Stelle messen, dann auf -1 dB Spitze anheben (manche Effekte kommen sehr leise).
+        mess = subprocess.run(["ffmpeg", "-ss", start, "-t", dauer, "-i", quelle, "-af", "volumedetect", "-f", "null", "-"],
+                              capture_output=True, text=True).stderr
+        m = re.search(r"max_volume: (-?[0-9.]+) dB", mess)
+        gain = -1.0 - float(m.group(1)) if m else 0.0
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", start, "-t", dauer, "-i", quelle,
-                        "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "4", out], check=True)
+                        "-af", f"volume={gain:.1f}dB", "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "4", out],
+                       check=True)
         print("geschrieben:", os.path.normpath(out))
 
 
