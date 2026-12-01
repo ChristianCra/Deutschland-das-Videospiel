@@ -69,6 +69,7 @@ namespace Deutschland.Traffic
                 {
                     _lastShot = Time.time;
                     _flash.enabled = true;
+                    Audio.Sfx.Play("blitzer", 1f, 1f);
                     _flashUntil = Time.time + 0.12f;
                     // Auf dem Foto sieht man auch, wer fährt.
                     amt.FahrerPruefen(car, GameManager.Instance.Database.Ordnung.texte.ohneFahrerlaubnisBlitzer);

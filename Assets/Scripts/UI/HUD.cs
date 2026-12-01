@@ -64,7 +64,7 @@ namespace Deutschland.UI
         static readonly (string key, string label)[] DriveKeys =
         {
             ("W/S", "Gas, Bremse"), ("A/D", "Lenken"), ("Leer", "Handbremse"), ("E", "Aussteigen"),
-            ("T", "Tanken, TÖV"), ("R", "Pannenhilfe"), ("Esc", "Menü")
+            ("T", "Tanken, TÖV"), ("R", "Pannenhilfe"), ("H", "Hupen"), ("Esc", "Menü")
         };
 
         bool _gameplayVisible;

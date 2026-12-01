@@ -139,6 +139,7 @@ namespace Deutschland.Core
         /// <summary>Wird von der Charakterauswahl aufgerufen.</summary>
         public void StartNewGame(PlayableCharacterData character)
         {
+            Audio.Sfx.ResetTracking();
             PlayerCharacter = character;
             ExitVehicleNow();
             Quests?.Unbind();
@@ -254,6 +255,7 @@ namespace Deutschland.Core
 
         public bool LoadGame(int slot)
         {
+            Audio.Sfx.ResetTracking();
             var data = SaveSystem.Read(slot);
             if (data == null || data.stats == null)
             {

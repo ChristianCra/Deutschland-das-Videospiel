@@ -1,0 +1,2 @@
+Musik: alle .ogg/.mp3/.wav in diesem Ordner laufen nacheinander in Schleife (alphabetisch).
+Lautstärke über Optionen → Musik. Leerer Ordner = keine Musik.

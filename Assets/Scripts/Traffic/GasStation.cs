@@ -115,6 +115,7 @@ namespace Deutschland.Traffic
             int cost = Mathf.CeilToInt(liters * price);
             gm.Stats.AddMoney(-cost);
             car.Fuel += liters;
+            Audio.Sfx.Play("tanken", 0.9f, 1f);
             if (car.Data.tankLiter - car.Fuel < 0.5f) ReportFull(car);
             string name = gm.Database.FuelName(car.Data.kraftstoff);
             return liters < missing - 0.1f

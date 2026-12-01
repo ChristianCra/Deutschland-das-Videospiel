@@ -45,6 +45,7 @@ namespace Deutschland.World
             else { _payout = 0; _pending = "Nichts. Das Rad zeigt auf \"Nächstes Mal\"."; }
 
             _spinUntil = Time.time + 1.5f;
+            Audio.Sfx.Play("casino_rad", 0.9f, 1f, 1.8f);
             GameEvents.RaiseInteracted("gluecksrad");
         }
 

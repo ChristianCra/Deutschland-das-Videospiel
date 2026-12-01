@@ -224,12 +224,25 @@ namespace Deutschland.UI
             Apply();
         }
 
-        public void OnPointerDown(PointerEventData e) { if (e.button == PointerEventData.InputButton.Left) _down = true; }
+        public void OnPointerDown(PointerEventData e)
+        {
+            if (e.button != PointerEventData.InputButton.Left) return;
+            _down = true;
+            if (_button == null || _button.IsInteractable()) Audio.Sfx.Play("ui_klick", 0.8f);
+        }
         public void OnPointerUp(PointerEventData e) { _down = false; }
-        public void OnPointerEnter(PointerEventData e) { _hover = true; }
+        public void OnPointerEnter(PointerEventData e)
+        {
+            _hover = true;
+            if (_button == null || _button.IsInteractable()) Audio.Sfx.Play("ui_hover", 0.5f, 0.06f);
+        }
         public void OnPointerExit(PointerEventData e) { _hover = false; _down = false; }
         // Enter oder Gamepad-A: kurz sichtbar eindrücken.
-        public void OnSubmit(BaseEventData e) { _submitUntil = Time.unscaledTime + 0.12f; }
+        public void OnSubmit(BaseEventData e)
+        {
+            _submitUntil = Time.unscaledTime + 0.12f;
+            Audio.Sfx.Play("ui_klick", 0.8f);
+        }
 
         void OnDisable()
         {
