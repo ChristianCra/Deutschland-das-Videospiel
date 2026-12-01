@@ -93,6 +93,22 @@ Ein Eintrag mit `"mode": "quest"` gehört zu einer Quest (`questId`). Vorher ste
   "rueckgabeX": 316, "rueckgabeZ": 546, "rueckgabeRotY": 0, "rueckgabeLabel": "Mr. Geils Fjord Mastang" }
 ```
 
+### Bahn
+
+`bahn` beschreibt die Deutsche Bummelbahn. Jeder Eintrag in `stationen` bekommt einen Fahrkartenautomaten bei `x`, `z` (`rotY`), angekommen wird bei `ankunftX`, `ankunftZ`.
+
+| Feld | Inhalt |
+| --- | --- |
+| `name`, `fraktion` | Anzeigename, Fraktion für +1 Ruf pro Fahrt |
+| `preisGrund`, `preisProKm` | Fahrpreis in € = Grund + km × Satz |
+| `puenktlich`, `verspaetung`, `ausfall` | Wahrscheinlichkeiten. Der Rest bis 1 ist Schienenersatzverkehr |
+| `verspaetungMin`, `verspaetungMax` | Verspätung in Minuten |
+| `erstattungProzent` | Erstattung bei Zugausfall |
+| `gruende` | Gründe für Verspätungen, zufällig gezogen |
+| `texte` | Meldungen. In `ausfall` steht `{erstattung}` für den Betrag |
+
+Gemeldete Ereignisse: `bahnfahrt`, `bahnfahrt:<stationId>`, `bahnausfall`.
+
 Bußgelder stehen seit Phase 3 im Bußgeldkatalog in `ordnung.json`.
 
 ## ordnung.json (Phase 3)
