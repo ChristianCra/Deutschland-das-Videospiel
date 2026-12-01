@@ -1,0 +1,113 @@
+Mr. Geil (mr_geil)
+37 Zeilen, Ordner Assets/StreamingAssets/Stimmen/mr_geil/
+
+--- greeting_1.mp3 (Begrüßung)
+Bist do geil? Ich bin Mr. Geil.
+
+--- greeting_2.mp3 (Begrüßung)
+Die Regierong öberwacht ons. Die Konzerne öberwachen ons.
+
+--- greeting_3.mp3 (Begrüßung)
+Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles.
+
+--- idle_1.mp3 (Smalltalk)
+Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch.
+
+--- idle_2.mp3 (Smalltalk)
+Ich hab Kopfweh. Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir.
+
+--- idle_3.mp3 (Smalltalk)
+Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa.
+
+--- idle_4.mp3 (Smalltalk)
+Bleibt geil, Leute. Tschöss, ciao!
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- datenleck_offer_1.mp3 (Datenleck: Angebot)
+Broder. Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles.
+
+--- datenleck_offer_2.mp3 (Datenleck: Angebot)
+Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin.
+
+--- datenleck_offer_3.mp3 (Datenleck: Angebot)
+Bin ich auch. Next Level, Broder. Aber das geht keinen was an.
+
+--- datenleck_offer_4.mp3 (Datenleck: Angebot)
+Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. Ganz geil, ganz leise.
+
+--- datenleck_accept_1.mp3 (Datenleck: angenommen)
+Geil. Do bist jetzt offiziell Mr. Geil Jonior. Nor ohne Röckenschmerzen.
+
+--- datenleck_decline_1.mp3 (Datenleck: abgelehnt)
+Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß.
+
+--- datenleck_inProgress_1.mp3 (Datenleck: läuft noch)
+Karte, Rechenzentrom, Server, Bonker. Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch.
+
+--- datenleck_complete_1.mp3 (Datenleck: Abschluss (Anruf))
+Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab.
+
+--- datenleck_complete_2.mp3 (Datenleck: Abschluss (Anruf))
+Hier, 1.200 Euro. Ond ich schalt dir den Polizeifonk frei. Bleib geil, Broder.
+
+--- glasfaser_endgegner_offer_1.mp3 (Glasfaser-Endgegner: Angebot)
+Digga, Notfall. Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren.
+
+--- glasfaser_endgegner_offer_2.mp3 (Glasfaser-Endgegner: Angebot)
+Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt.
+
+--- glasfaser_endgegner_offer_3.mp3 (Glasfaser-Endgegner: Angebot)
+Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät.
+
+--- glasfaser_endgegner_accept_1.mp3 (Glasfaser-Endgegner: angenommen)
+Geil! Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst.
+
+--- glasfaser_endgegner_decline_1.mp3 (Glasfaser-Endgegner: abgelehnt)
+Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland.
+
+--- glasfaser_endgegner_inProgress_1.mp3 (Glasfaser-Endgegner: läuft noch)
+Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock.
+
+--- glasfaser_endgegner_complete_1.mp3 (Glasfaser-Endgegner: Abschluss (Anruf))
+Internet ist wieder da! Mein Pols ist ronter. Ich bin wieder Mr. Geil.
+
+--- glasfaser_endgegner_complete_2.mp3 (Glasfaser-Endgegner: Abschluss (Anruf))
+Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute!
+
+--- geklaut_aber_geil_offer_1.mp3 (Geklaut, aber geil: Angebot)
+Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1.
+
+--- geklaut_aber_geil_offer_2.mp3 (Geklaut, aber geil: Angebot)
+Geklaut! Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da.
+
+--- geklaut_aber_geil_offer_3.mp3 (Geklaut, aber geil: Angebot)
+Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides.
+
+--- geklaut_aber_geil_offer_4.mp3 (Geklaut, aber geil: Angebot)
+Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog.
+
+--- geklaut_aber_geil_accept_1.mp3 (Geklaut, aber geil: angenommen)
+Geil. Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie.
+
+--- geklaut_aber_geil_accept_2.mp3 (Geklaut, aber geil: angenommen)
+Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag.
+
+--- geklaut_aber_geil_decline_1.mp3 (Geklaut, aber geil: abgelehnt)
+Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray.
+
+--- geklaut_aber_geil_inProgress_1.mp3 (Geklaut, aber geil: läuft noch)
+Blauer Wagen, weiße Streifen. Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich.
+
+--- geklaut_aber_geil_complete_1.mp3 (Geklaut, aber geil: Abschluss)
+Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil.
+
+--- geklaut_aber_geil_complete_2.mp3 (Geklaut, aber geil: Abschluss)
+Repariert ond vollgetankt? Bist do geil? Do bist geil!
+
+--- geklaut_aber_geil_complete_3.mp3 (Geklaut, aber geil: Abschluss)
+Hier, 1.500 Euro, bar. Ond wie immer: Bleibt geil!

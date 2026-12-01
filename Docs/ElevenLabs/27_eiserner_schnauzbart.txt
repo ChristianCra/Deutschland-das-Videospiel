@@ -1,0 +1,11 @@
+Der Eiserne Schnauzbart (eiserner_schnauzbart)
+3 Zeilen, Ordner Assets/StreamingAssets/Stimmen/eiserner_schnauzbart/
+
+--- greeting_1.mp3 (Begrüßung)
+Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

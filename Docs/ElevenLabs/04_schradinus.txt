@@ -1,0 +1,74 @@
+Schradinus (schradinus)
+24 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
+
+--- greeting_1.mp3 (Begrüßung)
+Hallo, hallo, und herzlich willkommen!
+
+--- greeting_2.mp3 (Begrüßung)
+Ich habe alles im Griff. Zumindest glaube ich das.
+
+--- idle_1.mp3 (Smalltalk)
+Chat, ist das gerade live?
+
+--- idle_2.mp3 (Smalltalk)
+Jetzt anrufen! Die Leitungen sind frei! Ach so, das war früher.
+
+--- idle_3.mp3 (Smalltalk)
+Rentner? Ich bin nicht alt. Ich bin vintage.
+
+--- idle_4.mp3 (Smalltalk)
+Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- technikproblem_offer_1.mp3 (Technikproblem: Angebot)
+Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder.
+
+--- technikproblem_offer_2.mp3 (Technikproblem: Angebot)
+Früher beim Fernsehen hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom.
+
+--- technikproblem_offer_3.mp3 (Technikproblem: Angebot)
+Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit.
+
+--- technikproblem_accept_1.mp3 (Technikproblem: angenommen)
+Wunderbar! Wir haben uns gerade kennen und lieben gelernt.
+
+--- technikproblem_decline_1.mp3 (Technikproblem: abgelehnt)
+Okay. Dann ruf ich den Jungspund an. Der sagt dann wieder Rentner zu mir. Frechheit.
+
+--- technikproblem_inProgress_1.mp3 (Technikproblem: läuft noch)
+Ersatzteile, einbauen, auf den Knopf. Der Knopf ist der rote. Glaub ich. Ich hab alles im Griff.
+
+--- technikproblem_complete_1.mp3 (Technikproblem: Abschluss (Anruf))
+Wir sind live! Chat, hört ihr mich? Chat? Ah, da. Hallo!
+
+--- technikproblem_complete_2.mp3 (Technikproblem: Abschluss (Anruf))
+300 Euro für dich. Und ein Platz auf meiner nächsten Rentner-Tour. Mit Seniorenmobil.
+
+--- vierundzwanzig_stunden_chaos_offer_1.mp3 (24 Stunden Chaos: Angebot)
+24 Stunden live. Am Stück. In meinem Alter. Das ist kein Stream, das ist ein Lebenswerk.
+
+--- vierundzwanzig_stunden_chaos_offer_2.mp3 (24 Stunden Chaos: Angebot)
+Problem: Die Sicherung fliegt alle zwei Stunden raus, und im Chat sind Trolle, die schreiben, ich soll ins Bett.
+
+--- vierundzwanzig_stunden_chaos_offer_3.mp3 (24 Stunden Chaos: Angebot)
+Router sichern, Sicherungen drücken, Trolle rausschmeißen. Der Hot Button ist heute auf dich gerichtet!
+
+--- vierundzwanzig_stunden_chaos_accept_1.mp3 (24 Stunden Chaos: angenommen)
+Toll! Und wenn ich einschlafe: nicht wecken. Einfach Kamera auf die Seniorenrampe schwenken.
+
+--- vierundzwanzig_stunden_chaos_decline_1.mp3 (24 Stunden Chaos: abgelehnt)
+Schade. Dann streame ich halt nur 23 Stunden. Die letzte ist sowieso Mittagsschlaf.
+
+--- vierundzwanzig_stunden_chaos_inProgress_1.mp3 (24 Stunden Chaos: läuft noch)
+Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern.
+
+--- vierundzwanzig_stunden_chaos_complete_1.mp3 (24 Stunden Chaos: Abschluss (Anruf))
+24 Stunden! Geschafft! Ich bin müde, aber ich fühl mich jung wie mit 50.
+
+--- vierundzwanzig_stunden_chaos_complete_2.mp3 (24 Stunden Chaos: Abschluss (Anruf))
+Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin.

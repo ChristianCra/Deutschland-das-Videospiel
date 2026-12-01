@@ -1,0 +1,14 @@
+Porsche-Chris (porsche_chris)
+4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/porsche_chris/
+
+--- greeting_1.mp3 (Begrüßung)
+Der Markt regelt das.
+
+--- idle_1.mp3 (Smalltalk)
+Lieber nicht regieren als falsch regieren.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
