@@ -158,7 +158,7 @@ Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Upd
 Comic-Stil (`UI/UiStyle.cs`): helle Papier-Karten mit dicken Tinten-Umrissen und hartem Schlagschatten, Schrift wie von Hand geschrieben, Überschriften in Comic-Lettern, Symbole mit Umriss und Rasterpunkte auf dunklen Hintergründen. Alle Formen entstehen beim Start im Code.
 
 - **HUD**: oben links Ressourcen als kleine Pillen mit Symbol (Geld, Alman-Level, Ruf, Flensburg-Punkte und Bußgelder nur wenn nötig, Uhrzeit), darunter Figur, Fraktion und Führerschein. Oben Mitte Balken: im Auto grünes Schild für den Zustand und blauer Tank, zu Fuß ein gelber Balken für Espresso, Vape und Co. Oben rechts die Quest-Karte. Unten links die Tasten als Tastenkappen, unten rechts der Tacho mit Tempolimit-Schild.
-- **Knöpfe mit Tiefe**: Unter jeder Knopf-Fläche liegt eine dunklere Kante. Mit der Maus drüber hebt sich die Fläche und kippt leicht, beim Klick (oder Enter) drückt sie sich auf die Kante.
+- **Knöpfe mit Tiefe**: Unter jeder Knopf-Fläche liegt eine dunklere Kante. Mit der Maus drüber hebt sich die Fläche gerade an, beim Klick (oder Enter) drückt sie sich auf die Kante.
 - **Menüs, Dialoge, Karte, Fraktionen, Besitz** nutzen dieselben Karten, Knöpfe und Farben. Schwarz-Rot-Gold bleibt als kleiner Akzent.
 - **Schriften**: `Assets/Resources/Grafik/Schrift.ttf` ist Patrick Hand (Handschrift, gut lesbar), `Titel.ttf` ist Bangers (Comic-Lettern für Überschriften und Tacho). Beide stehen unter der SIL Open Font License, Lizenztext in `Schriften-OFL.txt`. Andere Schrift: Datei gleichen Namens ersetzen.
 

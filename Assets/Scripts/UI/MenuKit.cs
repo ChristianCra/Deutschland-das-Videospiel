@@ -199,7 +199,7 @@ namespace Deutschland.UI
 
     /// <summary>
     /// Bewegt die Fläche eines Comic-Knopfs: normal liegt sie um "depth" über der Kante,
-    /// bei Maus drüber oder Auswahl etwas höher und leicht schief, beim Drücken ganz unten.
+    /// bei Maus drüber oder Auswahl etwas höher (gerade, nicht gekippt), beim Drücken ganz unten.
     /// Die Kante nimmt die Farbe der Fläche an, nur dunkler.
     /// </summary>
     public class ComicButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler, ISubmitHandler
@@ -249,7 +249,6 @@ namespace Deutschland.UI
             float target = pressed ? 0f : lifted ? _depth + 3f : _depth;
             _y = Mathf.MoveTowards(_y, target, Time.unscaledDeltaTime * 260f);
             Apply();
-            Face.localRotation = Quaternion.Euler(0f, 0f, lifted && !pressed ? -1.2f : 0f);
 
             if (LipImage != null && FaceImage != null)
             {
