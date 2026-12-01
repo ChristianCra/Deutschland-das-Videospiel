@@ -39,6 +39,8 @@ namespace Deutschland.Core
         public static bool PostProcessing { get => Get("grafik.post", 1) == 1; set => Set("grafik.post", value ? 1 : 0); }
 
         // ---------- Steuerung ----------
+        /// <summary>Tutorial nach "Neues Spiel" zeigen.</summary>
+        public static bool Tutorial { get => Get("tutorial.an", 1) == 1; set => Set("tutorial.an", value ? 1 : 0); }
         public static bool ShowControlHints { get => Get("steuerung.hinweise", 1) == 1; set => Set("steuerung.hinweise", value ? 1 : 0); }
         /// <summary>Grundabstand der Kamera in Prozent (Nah 80, Normal 100, Weit 130).</summary>
         public static int CameraDistance { get => Get("steuerung.kamera", 100); set => Set("steuerung.kamera", Mathf.Clamp(value, 50, 200)); }

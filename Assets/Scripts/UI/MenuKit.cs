@@ -168,7 +168,7 @@ namespace Deutschland.UI
         /// Einstellungszeile: Name links, Wert rechts. Links/Rechts (oder A/D, Steuerkreuz) ändern den Wert,
         /// Klick oder Enter schaltet weiter.
         /// </summary>
-        public static MenuOptionRow Option(Transform parent, string name, Func<string> value, Action<int> change, float height = 40f)
+        public static MenuOptionRow Option(Transform parent, string name, Func<string> value, Action<int> change, float height = 38f)
         {
             var b = AddButton(parent, name, null, height, 24);
             var valueText = UIFactory.Label(FaceOf(b), "Wert", 24, TextAnchor.MiddleRight, UIFactory.Gold, 22f);

@@ -153,6 +153,10 @@ Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Upd
 - Die Liste aller Zeilen mit Dateinamen steht in [Docs/Sprachzeilen.md](Docs/Sprachzeilen.md) (auch als `.csv` für Excel). Nach Textänderungen neu erzeugen: **Deutschland → Sprachzeilen-Liste erzeugen** oder `python Tools/sprachzeilen.py`. Schon vorhandene MP3s bekommen dort einen Haken.
 - Lautstärke der Stimmen: **Optionen → Stimmen**.
 
+## Tutorial
+
+Nach **Neues Spiel** führt eine Comic-Karte links durch die ersten Schritte: laufen, mit jemandem reden, Quest annehmen, Karte öffnen, ins Auto steigen, fahren, speichern. Die nächste Aufgabe kommt, sobald die aktuelle erledigt ist. **Überspringen** beendet es, in den Optionen lässt es sich ganz abschalten (`UI/Tutorial.cs`).
+
 ## Sound
 
 - **Soundeffekte** (mit ElevenLabs erzeugt) für Knöpfe, Meldungen, Geld, Bußgeld, Blitzer, Quest-Abschluss, Alman-Level, Motor (Tonhöhe nach Tempo), Hupe (H), Türen, Tanken, TÖV, Schritte, Vape, Sirene, Anrufe, Unfälle, Glücksrad und Karte. Liste: `Docs/Sounds.md`, Dateien unter `Assets/StreamingAssets/Sounds/`.
