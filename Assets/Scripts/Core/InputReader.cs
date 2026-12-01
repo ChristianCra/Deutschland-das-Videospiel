@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -13,6 +15,18 @@ namespace Deutschland.Core
     /// </summary>
     public static class InputReader
     {
+        /// <summary>True, solange in ein Textfeld getippt wird. Dann lösen Tasten keine Spielaktionen aus.</summary>
+        public static bool Typing
+        {
+            get
+            {
+                var es = EventSystem.current;
+                var go = es != null ? es.currentSelectedGameObject : null;
+                var field = go != null ? go.GetComponent<InputField>() : null;
+                return field != null && field.isFocused;
+            }
+        }
+
         public static Vector2 Move
         {
             get
@@ -55,6 +69,7 @@ namespace Deutschland.Core
         {
             get
             {
+                if (Typing) return false;
 #if ENABLE_INPUT_SYSTEM
                 var k = Keyboard.current;
                 var g = Gamepad.current;
@@ -70,6 +85,7 @@ namespace Deutschland.Core
         {
             get
             {
+                if (Typing) return false;
 #if ENABLE_INPUT_SYSTEM
                 var k = Keyboard.current;
                 var g = Gamepad.current;
@@ -85,6 +101,7 @@ namespace Deutschland.Core
         {
             get
             {
+                if (Typing) return false;
 #if ENABLE_INPUT_SYSTEM
                 var k = Keyboard.current;
                 var g = Gamepad.current;
@@ -100,6 +117,7 @@ namespace Deutschland.Core
         {
             get
             {
+                if (Typing) return 0;
 #if ENABLE_INPUT_SYSTEM
                 var k = Keyboard.current;
                 var g = Gamepad.current;
@@ -119,6 +137,7 @@ namespace Deutschland.Core
         {
             get
             {
+                if (Typing) return 0;
 #if ENABLE_INPUT_SYSTEM
                 var k = Keyboard.current;
                 var g = Gamepad.current;
@@ -146,6 +165,7 @@ namespace Deutschland.Core
 
         static bool DigitDown(int digit)
         {
+            if (Typing) return false;
 #if ENABLE_INPUT_SYSTEM
             var k = Keyboard.current;
             if (k == null) return false;
@@ -237,6 +257,15 @@ namespace Deutschland.Core
         );
 
         /// <summary>V: einen Zug von der Vape nehmen (wenn man eine hat).</summary>
+        /// <summary>F8: Fehler melden.</summary>
+        public static bool BugReportPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.F8
+#else
+            KeyCode.F8
+#endif
+        );
+
         public static bool VapePressed => KeyDown(
 #if ENABLE_INPUT_SYSTEM
             Key.V
@@ -250,6 +279,7 @@ namespace Deutschland.Core
         {
             get
             {
+                if (Typing) return false;
 #if ENABLE_INPUT_SYSTEM
                 var k = Keyboard.current;
                 var g = Gamepad.current;
@@ -265,6 +295,7 @@ namespace Deutschland.Core
         {
             get
             {
+                if (Typing) return false;
 #if ENABLE_INPUT_SYSTEM
                 var k = Keyboard.current;
                 var g = Gamepad.current;
@@ -293,11 +324,12 @@ namespace Deutschland.Core
 #if ENABLE_INPUT_SYSTEM
         static bool KeyDown(Key key)
         {
+            if (Typing) return false;
             var k = Keyboard.current;
             return k != null && k[key].wasPressedThisFrame;
         }
 #else
-        static bool KeyDown(KeyCode key) => Input.GetKeyDown(key);
+        static bool KeyDown(KeyCode key) => !Typing && Input.GetKeyDown(key);
 #endif
     }
 }
