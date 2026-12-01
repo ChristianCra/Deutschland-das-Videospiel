@@ -11,3 +11,5 @@
 *.fbx binary
 *.wav binary
 *.mp3 binary
+*.ttf binary
+*.otf binary

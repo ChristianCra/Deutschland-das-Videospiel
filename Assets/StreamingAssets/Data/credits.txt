@@ -10,8 +10,10 @@ mit Unterstützung von Claude Code
 ## Engine
 Unity 6
 
-## Schrift
-LegacyRuntime (Unity)
+## Schriften
+Patrick Hand von Patrick Wagesreiter
+Bangers von Vernon Adams
+beide unter der SIL Open Font License 1.1
 
 ## Grafik
 Prozedurale Low-Poly-Stadt, im Code gebaut

@@ -17,8 +17,8 @@ namespace Deutschland.UI
         {
             _canvas = UIFactory.CreateCanvas("Fraktionen", 49);
             _canvas.transform.SetParent(transform, false);
-            var panel = UIFactory.Panel(_canvas.transform, "Fenster", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1000f, 860f), UIFactory.PanelColor);
-            _text = UIFactory.Label(panel, "Text", 19, TextAnchor.UpperLeft, Color.white, 28f);
+            var panel = UIFactory.Panel(_canvas.transform, "Fenster", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1000f, 860f), UiStyle.CardStrong);
+            _text = UIFactory.Label(panel, "Text", 20, TextAnchor.UpperLeft, UiStyle.Text, 28f);
             _canvas.gameObject.SetActive(false);
         }
 
