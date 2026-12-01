@@ -29,6 +29,8 @@ Alle Spieldaten liegen in `Assets/StreamingAssets/Data` und werden mit Unitys `J
 | `requirements[].op` | `>=`, `<=`, `>`, `<`, `==` |
 | `objectives[].type` | `reach_area` (AreaTrigger.areaId), `interact` (WorldInteractable.eventId), `collect_item` (Item-ID), `talk_to` (Charakter-ID) |
 
+`dialogue.acceptAnswer` und `dialogue.declineAnswer` sind die Texte der zwei klickbaren Antwort-Felder beim Quest-Angebot (leer = „Annehmen“/„Ablehnen“). Die Spielfigur spricht nicht, die Antworten sind nur Text.
+
 Ziele werden der Reihe nach erledigt. `count` gibt an, wie oft ein Ziel ausgelöst werden muss (z. B. 5 Falschparker). Ist ein Dialog-Array leer, nutzt das Spiel einen Standardsatz.
 
 ## characters.json

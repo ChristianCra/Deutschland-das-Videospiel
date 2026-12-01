@@ -213,11 +213,27 @@
       },
       "nextQuestId": "glasfaser_endgegner",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Broder. Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles.",
+          "Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin.",
+          "Bin ich auch. Next Level, Broder. Aber das geht keinen was an.",
+          "Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. Ganz geil, ganz leise."
+        ],
+        "accept": [
+          "Geil. Do bist jetzt offiziell Mr. Geil Jonior. Nor ohne Röckenschmerzen."
+        ],
+        "decline": [
+          "Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß."
+        ],
+        "inProgress": [
+          "Karte, Rechenzentrom, Server, Bonker. Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch."
+        ],
+        "complete": [
+          "Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab.",
+          "Hier, 1.200 Euro. Ond ich schalt dir den Polizeifonk frei. Bleib geil, Broder."
+        ],
+        "acceptAnswer": "Ich bin geil. Ich mach's.",
+        "declineAnswer": "Zu ungeil für mich."
       }
     },
     {
@@ -272,11 +288,26 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Digga, Notfall. Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren.",
+          "Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt.",
+          "Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät."
+        ],
+        "accept": [
+          "Geil! Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst."
+        ],
+        "decline": [
+          "Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland."
+        ],
+        "inProgress": [
+          "Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock."
+        ],
+        "complete": [
+          "Internet ist wieder da! Mein Pols ist ronter. Ich bin wieder Mr. Geil.",
+          "Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute!"
+        ],
+        "acceptAnswer": "Ich rette das Internet.",
+        "declineAnswer": "Mein WLAN reicht mir."
       }
     },
     {
@@ -426,11 +457,27 @@
       },
       "nextQuestId": "das_turnier",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Bruder. Digga. Hör zu, Bruder. Das Casino braucht einen Sponsor.",
+          "Ich mach das nicht für die Kohle, Digga. Okay, Bruder, auch für die Kohle.",
+          "Sponsor-Sascha wartet draußen. Hol den Vertrag, Bruder, bevor die Konkurrenz ihm was Besseres anbietet.",
+          "Digga, ich komm aus Buxtehude. Buxtehude hat mich zu dem gemacht, der ich bin. Da lernt man Verhandeln im Kindergarten, Bruder."
+        ],
+        "accept": [
+          "Ehrenmann, Bruder! Und Digga: Glücksspiel ist nicht gut. Sag ich in jedem Stream. Danach gehen wir an den Tisch."
+        ],
+        "decline": [
+          "Alles gut, Bruder. Dann frag ich den Knaller, Digga. Der unterschreibt alles für ein Brötchen."
+        ],
+        "inProgress": [
+          "Bruder. Sascha treffen, Vertrag holen, Konkurrenz rauskegeln. Digga, ich hab schon die nächste Karre im Konfigurator."
+        ],
+        "complete": [
+          "BRUDER! Vertrag ist durch, Digga! Davon kauf ich mir direkt ein neues Auto. Der ist schon ziemlich geil, Bruder.",
+          "Hier, 800 Euro für dich, Bruder. Nicht alles verzocken, Digga. Ernsthaft jetzt."
+        ],
+        "acceptAnswer": "Läuft, Bruder.",
+        "declineAnswer": "Ich bin raus, Digga."
       }
     },
     {
@@ -482,11 +529,26 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Digga. Bruder. Wir machen ein Turnier. Großes Ding, Digga. Streamer aus ganz Deutschland. Live.",
+          "Bühne aufbauen, Security klarmachen, Finale durchziehen. Was soll schon schiefgehen, Bruder.",
+          "Und wenn was schiefgeht, Digga, sagen wir: Das war Content."
+        ],
+        "accept": [
+          "Bruder, ich wusste, auf dich ist Verlass. Mehr als auf meine Kreditkarte, Digga."
+        ],
+        "decline": [
+          "Schade, Bruder. Dann bau ich alles selber auf, Digga. Mit meinen Bodyguards. Die können nur gucken, Bruder."
+        ],
+        "inProgress": [
+          "Dreimal Aufbau, einmal Security, dann Finale, Bruder. Und Digga: Keiner drückt den Buzzer, bevor ich es sage."
+        ],
+        "complete": [
+          "Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut.",
+          "2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga."
+        ],
+        "acceptAnswer": "Ich bin dabei, Bruder.",
+        "declineAnswer": "Ohne mich, Digga."
       }
     },
     {
@@ -541,11 +603,26 @@
       },
       "nextQuestId": "vierundzwanzig_stunden_chaos",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder.",
+          "Früher beim Fernsehen hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom.",
+          "Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit."
+        ],
+        "accept": [
+          "Wunderbar! Wir haben uns gerade kennen und lieben gelernt."
+        ],
+        "decline": [
+          "Okay. Dann ruf ich den Jungspund an. Der sagt dann wieder Rentner zu mir. Frechheit."
+        ],
+        "inProgress": [
+          "Ersatzteile, einbauen, auf den Knopf. Der Knopf ist der rote. Glaub ich. Ich hab alles im Griff."
+        ],
+        "complete": [
+          "Wir sind live! Chat, hört ihr mich? Chat? Ah, da. Hallo!",
+          "300 Euro für dich. Und ein Platz auf meiner nächsten Rentner-Tour. Mit Seniorenmobil."
+        ],
+        "acceptAnswer": "Ich helf dir, Opa.",
+        "declineAnswer": "Keine Zeit, Schradinus."
       }
     },
     {
@@ -600,11 +677,26 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "24 Stunden live. Am Stück. In meinem Alter. Das ist kein Stream, das ist ein Lebenswerk.",
+          "Problem: Die Sicherung fliegt alle zwei Stunden raus, und im Chat sind Trolle, die schreiben, ich soll ins Bett.",
+          "Router sichern, Sicherungen drücken, Trolle rausschmeißen. Der Hot Button ist heute auf dich gerichtet!"
+        ],
+        "accept": [
+          "Toll! Und wenn ich einschlafe: nicht wecken. Einfach Kamera auf die Seniorenrampe schwenken."
+        ],
+        "decline": [
+          "Schade. Dann streame ich halt nur 23 Stunden. Die letzte ist sowieso Mittagsschlaf."
+        ],
+        "inProgress": [
+          "Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern."
+        ],
+        "complete": [
+          "24 Stunden! Geschafft! Ich bin müde, aber ich fühl mich jung wie mit 50.",
+          "Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin."
+        ],
+        "acceptAnswer": "Ich halt die Leitung frei.",
+        "declineAnswer": "Ich geh lieber schlafen."
       }
     },
     {
@@ -659,11 +751,26 @@
       },
       "nextQuestId": "fuenfhundert_liter_knoblauchsosse",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "GIG! Gastro ist geil! Hallo, hallo! Komm rein, hier ist alles XXL, sogar das Chaos!",
+          "In meiner Küche ist eine Currywurst abgehauen. Die Wurst lebt. Die ist so geil, die will nicht gegessen werden.",
+          "Durchsuch die Küche, check das Kühlhaus, bring mir die Wurst. Vollgas, Attacke!"
+        ],
+        "accept": [
+          "Geil! Gastro ist geil, und du bist auch geil!"
+        ],
+        "decline": [
+          "Ich bin zwar laut, aber ich kann auch lieb sein. Jetzt gerade nicht. Raus!"
+        ],
+        "inProgress": [
+          "Küche, Kühlhaus, Wurst! Das ist kein Hexenwerk, das ist Gastro!"
+        ],
+        "complete": [
+          "DA IST SIE! Die geilste Wurst Deutschlands. Mit XXL-Soße.",
+          "250 Euro für dich. Gastro ist geil! Sag es mir nach: Gastro ist geil!"
+        ],
+        "acceptAnswer": "GIG! Bin dabei!",
+        "declineAnswer": "Gastro ist nicht geil."
       }
     },
     {
@@ -713,11 +820,25 @@
       },
       "nextQuestId": "doenerkrieg",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "500 Liter Knoblauchsoße! Großbestellung! Deutschlands günstigstes Essen fährt sich nicht von alleine!",
+          "Hol den Lieferwagen, fahr in die Lieferzone und beliefer vier Kunden. Die Soße wartet nicht, die gärt!"
+        ],
+        "accept": [
+          "Geil! Und Fenster runter beim Fahren. Das ist kein Tipp, das ist Überleben."
+        ],
+        "decline": [
+          "Dann fahr ich selber! Mit dem Lambo! Der riecht danach zwar wie ein Döner, aber egal, Gastro ist geil!"
+        ],
+        "inProgress": [
+          "Vier Kunden! Vier! Ich hab früher mit nix angefangen, und du schaffst nicht mal vier Kunden?"
+        ],
+        "complete": [
+          "Alle beliefert? Das ist so geil, ich krieg Gänsehaut. Oder das ist der Knoblauch.",
+          "750 Euro! Weil du geil bist! GIG!"
+        ],
+        "acceptAnswer": "Vollgas, René!",
+        "declineAnswer": "Ich hab Knoblauch-Allergie."
       }
     },
     {
@@ -767,11 +888,26 @@
       },
       "nextQuestId": "kuecheninferno",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Krieg am Bahnhof! Der Döner-Sultan und der Döner-Kaiser zerfleischen sich um den Vorplatz!",
+          "Das ist schlecht fürs Geschäft. Für ALLE Geschäfte. Auch für meins. Vor allem für meins.",
+          "Rede mit beiden und bring ihnen meinen Friedensdöner. XXL. Mit alles. Damit regel ich jeden Streit."
+        ],
+        "accept": [
+          "Geil! Du bist jetzt Diplomat. Gastro-Diplomat. Das ist geiler als Bundestag."
+        ],
+        "decline": [
+          "Dann sollen die sich halt kloppen. Ich verkauf am Rand Pommes."
+        ],
+        "inProgress": [
+          "Sultan, Kaiser, Friedensdöner. In der Reihenfolge, sonst gibt's Soße auf die Schuhe."
+        ],
+        "complete": [
+          "Frieden am Bahnhof! Sultan und Kaiser teilen sich jetzt die Zwiebeln. Gastro ist geil!",
+          "1.000 Euro für dich. Und ein Döner aufs Haus. Mit alles."
+        ],
+        "acceptAnswer": "Ich stifte Frieden.",
+        "declineAnswer": "Ich halt mich raus."
       }
     },
     {
@@ -826,11 +962,26 @@
       },
       "nextQuestId": "das_alman_menue",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Es brennt! Diesmal wirklich! Das Chez Reboot brennt!",
+          "Vier Brandherde, drei offene Bestellungen, und mein Lambo steht im Halteverbot! Hilfe!",
+          "Lösch das Feuer und hau die Bestellungen raus. Der Gast merkt nix. Der Gast merkt nie was."
+        ],
+        "accept": [
+          "Attacke! Gastro ist geil, auch wenn sie brennt!"
+        ],
+        "decline": [
+          "Du lässt mich hier brennen? Ich bin zwar laut, aber jetzt bin ich auch traurig."
+        ],
+        "inProgress": [
+          "Vier Feuer, drei Teller! Und nicht in die Fritteuse gucken, die guckt zurück!"
+        ],
+        "complete": [
+          "Gerettet! Das Chez Reboot lebt! Ein bisschen schwarz, aber das ist jetzt Industrial-Style.",
+          "Du kriegst Ruf in der ganzen Gastroszene. Alle reden über dich. GIG!"
+        ],
+        "acceptAnswer": "Feuerlöscher her!",
+        "declineAnswer": "Ich ruf die 112."
       }
     },
     {
@@ -909,11 +1060,26 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Jetzt kommt das Größte. Das Alman-Menü. Für den Stern. Für Deutschland. Für Gastro!",
+          "Kartoffelsalat, Currywurst, Döner, Fischbrötchen. Bring mir alles, dann präsentieren wir.",
+          "Wenn das klappt, kriegst du dein eigenes Restaurant. Und ich steh am Eingang und schrei: Gastro ist geil!"
+        ],
+        "accept": [
+          "GIG! Ich hab Gänsehaut! XXL-Gänsehaut!"
+        ],
+        "decline": [
+          "Okay. Dann bleibt der Stern halt bei den Franzosen. Die wissen nicht mal, was Currywurst ist."
+        ],
+        "inProgress": [
+          "Vier Gerichte! Kartoffelsalat mit Mayo, nicht mit Essig, wir sind hier nicht in Schwaben!"
+        ],
+        "complete": [
+          "Kartoffelsalat. Currywurst. Döner. Fischbrötchen. Das ist... das ist Deutschland auf einem Teller.",
+          "Du bist jetzt Sternekoch. Das Restaurant gehört dir. Gastro ist geil, und du bist geil!"
+        ],
+        "acceptAnswer": "Für Gastro!",
+        "declineAnswer": "Ich ess lieber Toast."
       }
     },
     {
@@ -1237,11 +1403,26 @@
       },
       "nextQuestId": "formular_b",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Sie wollen einen Gewerbeschein? Dafür brauchen Sie Formular A.",
+          "Für Formular A brauchen Sie Formular B. Für Formular B brauchen Sie Formular A.",
+          "Ziehen Sie zuerst eine Nummer. Ohne Nummer sind Sie für uns nicht existent."
+        ],
+        "accept": [
+          "Bitte in Druckbuchstaben. Blauer Kugelschreiber. Nicht der dunkelblaue."
+        ],
+        "decline": [
+          "Dann eben nicht. Da könnte ja jeder kommen."
+        ],
+        "inProgress": [
+          "Ihre Nummer wurde noch nicht aufgerufen. Wir sind bei 12. Sie haben 847."
+        ],
+        "complete": [
+          "Formular A. Vollständig. Hm. Das hatten wir lange nicht.",
+          "Sie haben gerade ein bisschen deutscher geatmet. Alman-Level steigt."
+        ],
+        "acceptAnswer": "Ich zieh eine Nummer.",
+        "declineAnswer": "Ich komm morgen wieder."
       }
     },
     {
@@ -1277,11 +1458,25 @@
       },
       "nextQuestId": "formular_c",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Formular B. Bekommen Sie nur mit Formular A. Das haben Sie jetzt. Überraschend.",
+          "Es fehlt nur noch der Stempel. Der Stempel ist im Zimmer 304. Zimmer 304 ist im Erdgeschoss."
+        ],
+        "accept": [
+          "Der Stempel ist mittwochs nur vormittags da. Heute ist Mittwoch. Es ist nachmittags. Viel Erfolg."
+        ],
+        "decline": [
+          "Das haben wir schon immer so gemacht. Und das bleibt auch so."
+        ],
+        "inProgress": [
+          "Ohne Stempel ist ein Formular nur ein Blatt Papier mit Ambitionen."
+        ],
+        "complete": [
+          "Gestempelt. Gerade. Mittig. Respekt.",
+          "Ich trage Sie gedanklich als ordentlich ein."
+        ],
+        "acceptAnswer": "Ich hol den Stempel.",
+        "declineAnswer": "Stempel ist mir egal."
       }
     },
     {
@@ -1317,11 +1512,25 @@
       },
       "nextQuestId": "das_verlorene_dokument",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Formular C ist neu. Seit 1987.",
+          "Bitte in dreifacher Ausfertigung. Original, Kopie und Kopie der Kopie. Der Kopierer steht im Keller und hat Gefühle."
+        ],
+        "accept": [
+          "Drei Kopien. Nicht zwei. Nicht vier. Vier wäre Verschwendung von Steuergeldern."
+        ],
+        "decline": [
+          "Ohne Formular C kein Formular D. Das gibt es noch gar nicht, aber Sie brauchen es."
+        ],
+        "inProgress": [
+          "Der Kopierer meldet Papierstau? Das ist Ihre Aufgabe, nicht meine. Ich bin im Innendienst."
+        ],
+        "complete": [
+          "Drei Exemplare. Sauber geheftet. Ecke links oben. Sie lernen schnell.",
+          "Wir legen das ab. Irgendwo."
+        ],
+        "acceptAnswer": "Ich kopier das.",
+        "declineAnswer": "Das ist mir zu viel Papier."
       }
     },
     {
@@ -1364,11 +1573,26 @@
       },
       "nextQuestId": "antrag_genehmigt",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Ihr Antrag ist leider nicht mehr auffindbar.",
+          "Er liegt vermutlich im Archiv. Das Archiv ist digitalisiert. Also: Ordner im Keller, mit Laptop-Aufkleber.",
+          "Wenn Sie ihn finden, war er nie weg. Wenn nicht, müssen Sie neu anfangen. Bei Formular A."
+        ],
+        "accept": [
+          "Die Archivzeiten sind Dienstag von 9 bis 9 Uhr 15."
+        ],
+        "decline": [
+          "Gut. Dann beantragen Sie bitte einen Antrag auf Neubeantragung."
+        ],
+        "inProgress": [
+          "Im Archiv sind die Ordner nach Farbe sortiert. Ihrer ist beige. Alle sind beige."
+        ],
+        "complete": [
+          "Ach, da ist er ja. Lag unter dem Faxgerät. Das haben wir nicht verloren, das war Lagerung.",
+          "Ihre Akte ist wieder vollständig. Sie haben sich Alman-Punkte verdient."
+        ],
+        "acceptAnswer": "Ich such im Archiv.",
+        "declineAnswer": "Ich fang lieber neu an."
       }
     },
     {
@@ -1406,11 +1630,26 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Ich muss mich setzen. Ach, ich sitze ja.",
+          "Ihr Antrag ist vollständig. Formular A, B, C, gestempelt, kopiert, gefunden.",
+          "Es geschehen noch Zeichen und Wunder. Kommen Sie zur Abholung."
+        ],
+        "accept": [
+          "Bitte eine Unterschrift. Hier. Und hier. Und auf der Rückseite, da wo nichts steht."
+        ],
+        "decline": [
+          "Sie wollen ihn nicht? Nach allem? Das ist... sehr unkonventionell."
+        ],
+        "inProgress": [
+          "Der Gewerbeschein liegt bei mir. Ich gebe ihn nur persönlich heraus. Sie sind persönlich hier. Kommen Sie."
+        ],
+        "complete": [
+          "Hier ist Ihr Gewerbeschein. Ich habe noch nie einen ausgegeben. Ich bin ein bisschen gerührt.",
+          "Sie sind jetzt offiziell selbstständig. Selbst und ständig. Willkommen in Deutschland."
+        ],
+        "acceptAnswer": "Abholen, bitte.",
+        "declineAnswer": "Ich überleg's mir."
       }
     },
     {
@@ -1642,11 +1881,26 @@
       },
       "nextQuestId": "ersatzverkehr",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Sehr geehrte Fahrgäste. Ich bin's, Klaus. Wir haben eine Signalstörung.",
+          "Das Signal am Stellwerk spinnt. Darum fallen heute alle Züge aus. Und morgen auch, aus Tradition.",
+          "Reparierst du das? Ich darf nicht. Ich hab nur eine Ausbildung für Durchsagen."
+        ],
+        "accept": [
+          "Danke. Wir bitten um Ihr Verständnis. Also du um meins."
+        ],
+        "decline": [
+          "Verstehe. Dann sage ich durch: Grund dafür ist eine Verzögerung im Betriebsablauf. Stimmt ja immer."
+        ],
+        "inProgress": [
+          "Stellwerk, Signal, fertig. Bitte nicht in der Wagenreihung verlaufen. Die ist heute umgekehrt."
+        ],
+        "complete": [
+          "Das Signal ist grün. Ich hab Gänsehaut. Oder Zug. Bei uns zieht's immer.",
+          "Hier, ein Deutschlandticket. Für alle Züge, die fahren. Also für manche."
+        ],
+        "acceptAnswer": "Ich reparier das.",
+        "declineAnswer": "Ich nehm das Auto."
       }
     },
     {
@@ -1694,11 +1948,26 @@
       },
       "nextQuestId": "der_puenktliche_ice",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Dieser Zug endet hier. Bitte alle aussteigen. Es folgt: Schienenersatzverkehr.",
+          "Der Busfahrer hat sich krankgemeldet. Wegen Schienenersatzverkehr.",
+          "Du fährst den Bus. Sammle sechs Fahrgäste ein. Sie stehen da, wo kein Schild ist."
+        ],
+        "accept": [
+          "Danke. Ich mache die Durchsagen. Bitte nicht in den Türen stehen bleiben. Das sind Bustüren, die sind unberechenbar."
+        ],
+        "decline": [
+          "Gut. Dann laufen die Fahrgäste. Das ist gesund. Das sagt die Bahn auch immer."
+        ],
+        "inProgress": [
+          "Sechs Fahrgäste. Einer davon hat ein Fahrrad. Fahrräder sind im Ersatzverkehr verboten. Und erlaubt. Je nachdem."
+        ],
+        "complete": [
+          "Alle sind angekommen. Mit nur 45 Minuten Verspätung. Das ist für uns pünktlich.",
+          "Die Bahn ist stolz auf dich. Ich bin es auch. Vor allem die Bahn."
+        ],
+        "acceptAnswer": "Ich fahr den Bus.",
+        "declineAnswer": "Ich warte auf den Zug."
       }
     },
     {
@@ -1742,11 +2011,26 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Ich hab einen Traum. Einen ICE, der pünktlich ankommt.",
+          "Die Alten erzählen davon. 1998 soll es einmal passiert sein. Keiner hat Fotos.",
+          "Bring ihn ins Ziel. Auf die Minute. Keine Weiche, kein Personen im Gleis, keine Kuh."
+        ],
+        "accept": [
+          "Wenn das klappt, lass ich mich pensionieren. Dann hab ich alles gesehen."
+        ],
+        "decline": [
+          "Ich versteh dich. Pünktlichkeit macht mir auch Angst."
+        ],
+        "inProgress": [
+          "Bitte nicht rausschauen. Wenn du ein Signal siehst, siehst du nichts. Weiterfahren."
+        ],
+        "complete": [
+          "Sehr geehrte Fahrgäste. Wir erreichen den Zielbahnhof. Pünktlich.",
+          "Ich... ich muss kurz weinen. Das war UNMÖGLICH. Und du hast es geschafft."
+        ],
+        "acceptAnswer": "Wir schaffen das.",
+        "declineAnswer": "Das ist unmöglich."
       }
     },
     {
@@ -1794,11 +2078,26 @@
       },
       "nextQuestId": "auswaertsfahrt",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Heute ist Derby. Die Produktivität liegt bei Null. Und die Südkurve hat keine Choreo.",
+          "Fahnen, Papptafeln, Schwenker. Alles besorgen und auf der Tribüne verteilen. Jeder Platz kriegt eine Tafel.",
+          "Und wehe, jemand hält sie verkehrt rum. Letztes Jahr stand da „NEDIEW“."
+        ],
+        "accept": [
+          "Ehre! Du bist jetzt Teil der Kurve. Für immer. Auch montags."
+        ],
+        "decline": [
+          "Gegen den modernen Fußball, und offensichtlich auch gegen dich."
+        ],
+        "inProgress": [
+          "Material holen, Tribüne bestücken. Zwanzigtausend Tafeln. Das ist keine Bastelstunde, das ist Kunst."
+        ],
+        "complete": [
+          "Die Kurve leuchtet! Das ganze Stadion guckt rüber! Sogar der Schiri hat geklatscht.",
+          "Das ist Liebe. Für den Verein. Und ein bisschen für dich."
+        ],
+        "acceptAnswer": "Für die Kurve!",
+        "declineAnswer": "Ich guck lieber Sky."
       }
     },
     {
@@ -1846,11 +2145,26 @@
       },
       "nextQuestId": "derbytag",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "Auswärtsfahrt! Mit dem Regionalexpress. Was soll schon schiefgehen.",
+          "Zug erwischen, im Gästeblock ankommen. Dazwischen: dreimal umsteigen, einmal Schienenersatzverkehr, zweimal Polizei.",
+          "Wir fahren überall hin. Auch nach Bayerndorf. Auch wenn's wehtut."
+        ],
+        "accept": [
+          "Schal um, Bier im Rucksack, ab! Auswärts ist man nie allein."
+        ],
+        "decline": [
+          "Erfolgsfan. Hab ich gleich gewusst."
+        ],
+        "inProgress": [
+          "Regionalbahnhof, dann Gästeblock. Und keiner fragt den Schaffner nach der Verspätung. Der weint sonst."
+        ],
+        "complete": [
+          "Wir sind da! Gästeblock voll, Stimme weg, Verein verloren. Perfekter Tag.",
+          "Du hast dir Respekt in der Kurve verdient. Der ist mehr wert als Punkte."
+        ],
+        "acceptAnswer": "Auswärts sind wir da!",
+        "declineAnswer": "Ich bleib zu Hause."
       }
     },
     {
@@ -1895,11 +2209,25 @@
       },
       "nextQuestId": "",
       "dialogue": {
-        "offer": [],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "offer": [
+          "DERBY! Heute entscheidet sich, wer die Stadt regiert. Nicht der Bürgermeister. Wir.",
+          "Schnapp dir das Megafon und heiz der Kurve ein. Und dann: 90 Minuten durchstehen. Plus Nachspielzeit. Plus Elfmeterschießen in meinem Kopf."
+        ],
+        "accept": [
+          "Das ist dein Tag. Ultra für immer!"
+        ],
+        "decline": [
+          "Am Derbytag nein sagen? Das ist wie Weihnachten absagen."
+        ],
+        "inProgress": [
+          "Megafon an, dann Stadion. Und Finger weg von der Bengalo. Pyrotechnik ist kein Verbrechen, aber teuer."
+        ],
+        "complete": [
+          "Wir haben gewonnen! Oder unentschieden! Egal, wir waren lauter!",
+          "Ab heute bist du eine Ultra-Legende. In der Kurve singen sie schon dein Lied."
+        ],
+        "acceptAnswer": "Megafon her!",
+        "declineAnswer": "Fußball ist nur ein Spiel."
       }
     },
     {

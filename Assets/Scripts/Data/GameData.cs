@@ -114,6 +114,9 @@ namespace Deutschland.Data
         public string[] decline = new string[0];
         public string[] inProgress = new string[0];
         public string[] complete = new string[0];
+        /// <summary>Text der Antwort-Felder zum Annehmen/Ablehnen. Leer = "Annehmen"/"Ablehnen". Die Spielfigur spricht nicht, das ist nur Text.</summary>
+        public string acceptAnswer = "";
+        public string declineAnswer = "";
     }
 
     [Serializable]
