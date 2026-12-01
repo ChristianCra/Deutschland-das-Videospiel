@@ -1,0 +1,50 @@
+Tassenbaron (tassenbaron)
+16 Zeilen, Ordner Assets/StreamingAssets/Stimmen/tassenbaron/
+
+--- greeting_1.mp3 (Begrüßung)
+Siehst du diese Tasse?
+
+--- greeting_2.mp3 (Begrüßung)
+Diese Tasse macht mehr Umsatz als manche Unternehmen.
+
+--- idle_1.mp3 (Smalltalk)
+Filterkaffee ist kein Getränk. Filterkaffee ist eine Haltung.
+
+--- idle_2.mp3 (Smalltalk)
+Die Bohne regelt das.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- die_goldene_bohne_offer_1.mp3 (Die goldene Bohne: Angebot)
+Im Hafen steht Container 17.
+
+--- die_goldene_bohne_offer_2.mp3 (Die goldene Bohne: Angebot)
+Darin liegt die Goldene Bohne. Einzelstück. Unbezahlbar.
+
+--- die_goldene_bohne_offer_3.mp3 (Die goldene Bohne: Angebot)
+Holst du sie mir? Diskret. Ohne Quittung.
+
+--- die_goldene_bohne_accept_1.mp3 (Die goldene Bohne: angenommen)
+Sehr gut. Und kein Wort zum Zoll.
+
+--- die_goldene_bohne_decline_1.mp3 (Die goldene Bohne: abgelehnt)
+Dann eben nicht. Der Filterkaffee wartet auf dich.
+
+--- die_goldene_bohne_inProgress_1.mp3 (Die goldene Bohne: läuft noch)
+Container 17. Im Hafen. Das ist nicht kompliziert.
+
+--- die_goldene_bohne_complete_1.mp3 (Die goldene Bohne: Abschluss)
+Da ist sie ja. Sie glänzt sogar ohne Milchschaum.
+
+--- die_goldene_bohne_complete_2.mp3 (Die goldene Bohne: Abschluss)
+Hier, 500 Euro. Und ein Espresso aufs Haus.
+
+--- kaffeekrieg_offer_1.mp3 (Kaffeekrieg: Angebot)
+Drei Cafés in der Innenstadt machen mir die Preise kaputt.
+
+--- kaffeekrieg_offer_2.mp3 (Kaffeekrieg: Angebot)
+Finde sie. Ändere ihre Preisschilder. Hol mir ihre Kunden.

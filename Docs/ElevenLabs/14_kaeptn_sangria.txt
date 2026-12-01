@@ -1,0 +1,17 @@
+Käpt'n Sangria von der Reeperbahn (kaeptn_sangria)
+5 Zeilen, Ordner Assets/StreamingAssets/Stimmen/kaeptn_sangria/
+
+--- greeting_1.mp3 (Begrüßung)
+Ich hab alle Patente. A, B, C und die 6.
+
+--- greeting_2.mp3 (Begrüßung)
+Ich fahr die großen Pötte.
+
+--- idle_1.mp3 (Smalltalk)
+Ahoi. Hast du mal zwei Euro?
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

@@ -1,0 +1,17 @@
+Stahlarbeiter (arbeiter)
+5 Zeilen, Ordner Assets/StreamingAssets/Stimmen/arbeiter/
+
+--- greeting_1.mp3 (Begrüßung)
+Seit sechs Uhr am Hochofen. Und du so?
+
+--- greeting_2.mp3 (Begrüßung)
+Ohne Tarifvertrag kein Feierabendbier.
+
+--- idle_1.mp3 (Smalltalk)
+Der Chef wohnt im Tower. Wir wohnen im Schichtplan.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

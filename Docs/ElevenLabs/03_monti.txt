@@ -1,0 +1,77 @@
+Monti (monti)
+25 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
+
+--- greeting_1.mp3 (Begrüßung)
+Bruder. Digga. Bruder!
+
+--- greeting_2.mp3 (Begrüßung)
+Solange das Finanzamt nicht kommt, läuft alles hervorragend, Bruder.
+
+--- idle_1.mp3 (Smalltalk)
+Digga, das ist kein Glücksspiel. Das ist ein Geschäftsmodell, Bruder.
+
+--- idle_2.mp3 (Smalltalk)
+Bruder, Buxtehude hat mich zu dem gemacht, der ich bin. Und Buxtehude bereut nix, Digga.
+
+--- idle_3.mp3 (Smalltalk)
+Digga, ich hab mir wieder ein Auto gekauft. Aus Versehen, Bruder. Ich werd von allem süchtig.
+
+--- idle_4.mp3 (Smalltalk)
+Ganz ehrlich, Bruder: Zockt nicht, Digga. Außer hier. Hier ist es Kunst, Bruder.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- der_sponsor_offer_1.mp3 (Der Sponsor: Angebot)
+Bruder. Digga. Hör zu, Bruder. Das Casino braucht einen Sponsor.
+
+--- der_sponsor_offer_2.mp3 (Der Sponsor: Angebot)
+Ich mach das nicht für die Kohle, Digga. Okay, Bruder, auch für die Kohle.
+
+--- der_sponsor_offer_3.mp3 (Der Sponsor: Angebot)
+Sponsor-Sascha wartet draußen. Hol den Vertrag, Bruder, bevor die Konkurrenz ihm was Besseres anbietet.
+
+--- der_sponsor_offer_4.mp3 (Der Sponsor: Angebot)
+Digga, ich komm aus Buxtehude. Buxtehude hat mich zu dem gemacht, der ich bin. Da lernt man Verhandeln im Kindergarten, Bruder.
+
+--- der_sponsor_accept_1.mp3 (Der Sponsor: angenommen)
+Ehrenmann, Bruder! Und Digga: Glücksspiel ist nicht gut. Sag ich in jedem Stream. Danach gehen wir an den Tisch.
+
+--- der_sponsor_decline_1.mp3 (Der Sponsor: abgelehnt)
+Alles gut, Bruder. Dann frag ich den Knaller, Digga. Der unterschreibt alles für ein Brötchen.
+
+--- der_sponsor_inProgress_1.mp3 (Der Sponsor: läuft noch)
+Bruder. Sascha treffen, Vertrag holen, Konkurrenz rauskegeln. Digga, ich hab schon die nächste Karre im Konfigurator.
+
+--- der_sponsor_complete_1.mp3 (Der Sponsor: Abschluss (Anruf))
+BRUDER! Vertrag ist durch, Digga! Davon kauf ich mir direkt ein neues Auto. Der ist schon ziemlich geil, Bruder.
+
+--- der_sponsor_complete_2.mp3 (Der Sponsor: Abschluss (Anruf))
+Hier, 800 Euro für dich, Bruder. Nicht alles verzocken, Digga. Ernsthaft jetzt.
+
+--- das_turnier_offer_1.mp3 (Das Turnier: Angebot)
+Digga. Bruder. Wir machen ein Turnier. Großes Ding, Digga. Streamer aus ganz Deutschland. Live.
+
+--- das_turnier_offer_2.mp3 (Das Turnier: Angebot)
+Bühne aufbauen, Security klarmachen, Finale durchziehen. Was soll schon schiefgehen, Bruder.
+
+--- das_turnier_offer_3.mp3 (Das Turnier: Angebot)
+Und wenn was schiefgeht, Digga, sagen wir: Das war Content.
+
+--- das_turnier_accept_1.mp3 (Das Turnier: angenommen)
+Bruder, ich wusste, auf dich ist Verlass. Mehr als auf meine Kreditkarte, Digga.
+
+--- das_turnier_decline_1.mp3 (Das Turnier: abgelehnt)
+Schade, Bruder. Dann bau ich alles selber auf, Digga. Mit meinen Bodyguards. Die können nur gucken, Bruder.
+
+--- das_turnier_inProgress_1.mp3 (Das Turnier: läuft noch)
+Dreimal Aufbau, einmal Security, dann Finale, Bruder. Und Digga: Keiner drückt den Buzzer, bevor ich es sage.
+
+--- das_turnier_complete_1.mp3 (Das Turnier: Abschluss (Anruf))
+Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut.
+
+--- das_turnier_complete_2.mp3 (Das Turnier: Abschluss (Anruf))
+2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga.

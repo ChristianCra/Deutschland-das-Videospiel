@@ -263,6 +263,20 @@
       "z": 1100,
       "rotY": 90,
       "color": "#1C2833"
+    },
+    {
+      "characterId": "reh_live",
+      "x": 140,
+      "z": -70,
+      "rotY": 180,
+      "color": "#E67E22"
+    },
+    {
+      "characterId": "honigkot",
+      "x": 100,
+      "z": -70,
+      "rotY": 180,
+      "color": "#F7C948"
     }
   ],
   "areas": [

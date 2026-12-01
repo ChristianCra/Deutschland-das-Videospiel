@@ -1,0 +1,14 @@
+Döner-Kaiser (doener_kaiser)
+4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/doener_kaiser/
+
+--- greeting_1.mp3 (Begrüßung)
+Scharf? Ich frage nur einmal.
+
+--- idle_1.mp3 (Smalltalk)
+Der Sultan schneidet zu dick. Das ist Fakt.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

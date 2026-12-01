@@ -1,0 +1,50 @@
+Honigkot (honigkot)
+16 Zeilen, Ordner Assets/StreamingAssets/Stimmen/honigkot/
+
+--- greeting_1.mp3 (Begrüßung)
+Hiii! Warte, warte. Ist da eine Spinne hinter dir?
+
+--- greeting_2.mp3 (Begrüßung)
+Nein? Okay. Gut. Hallo!
+
+--- idle_1.mp3 (Smalltalk)
+Ich hab manchmal Angst, dass ich eine Spinne im Ohr hab. Ganz normal, oder?
+
+--- idle_2.mp3 (Smalltalk)
+Der Chat erzählt mir wieder Spinnengeschichten. Ich les das nicht. Ich les das doch.
+
+--- idle_3.mp3 (Smalltalk)
+Wer hat Lust auf eine Runde Galgen-Malen? Ich mal eine Biene. Wird wieder eine Kartoffel.
+
+--- idle_4.mp3 (Smalltalk)
+Chips? Nein danke. Seit der Chat-Geschichte ess ich keine Chips mehr.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- spinnenalarm_offer_1.mp3 (Spinnenalarm: Angebot)
+Okay, nicht lachen. Ich glaube, in meinem Ohr wohnt eine Spinne.
+
+--- spinnenalarm_offer_2.mp3 (Spinnenalarm: Angebot)
+Der Chat sagt, das passiert ständig. Der Chat lügt. Glaub ich. Hoffentlich.
+
+--- spinnenalarm_offer_3.mp3 (Spinnenalarm: Angebot)
+Mr. Geil hat so eine Ohren-Kamera. Der googelt doch immer alles. Holst du sie mir?
+
+--- spinnenalarm_accept_1.mp3 (Spinnenalarm: angenommen)
+Danke! Und lauf schnell. Die Spinne wird nicht kleiner.
+
+--- spinnenalarm_decline_1.mp3 (Spinnenalarm: abgelehnt)
+Okay. Dann steck ich mir einfach Watte rein. Für immer.
+
+--- spinnenalarm_inProgress_1.mp3 (Spinnenalarm: läuft noch)
+Tech-Bunker, Mr. Geil, Ohren-Kamera. Und bitte keine Spinnenfotos im Chat.
+
+--- spinnenalarm_complete_1.mp3 (Spinnenalarm: Abschluss)
+Und? Ist da was? Nur Ohr? Wirklich nur Ohr?
+
+--- spinnenalarm_complete_2.mp3 (Spinnenalarm: Abschluss)
+Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben.

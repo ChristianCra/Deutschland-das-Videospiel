@@ -1,0 +1,113 @@
+Herr von Eierkopf (herr_von_eierkopf)
+37 Zeilen, Ordner Assets/StreamingAssets/Stimmen/herr_von_eierkopf/
+
+--- greeting_1.mp3 (Begrüßung)
+Es gibt zwei Arten von Menschen.
+
+--- greeting_2.mp3 (Begrüßung)
+Aktionäre und Arbeitnehmer.
+
+--- idle_1.mp3 (Smalltalk)
+Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- der_praktikant_offer_1.mp3 (Der Praktikant: Angebot)
+Sie suchen Arbeit? Sehr gut. Ich suche jemanden, der Arbeit sucht.
+
+--- der_praktikant_offer_2.mp3 (Der Praktikant: Angebot)
+Praktikum in der Vorstandsetage. Unbezahlt, aber mit Blick auf meinen Privatjet.
+
+--- der_praktikant_offer_3.mp3 (Der Praktikant: Angebot)
+Kaffee holen, Bericht ablegen, Sitzung vorbereiten. Mehr arbeiten, weniger Work-Life-Balance. So wurde dieses Land groß.
+
+--- der_praktikant_accept_1.mp3 (Der Praktikant: angenommen)
+Hervorragend. Ihr Gehalt ist die Erfahrung. Die ist steuerfrei.
+
+--- der_praktikant_decline_1.mp3 (Der Praktikant: abgelehnt)
+Typisch. Lieber Teilzeit und Lastenrad. So wird das nichts mit dem Standort Deutschland.
+
+--- der_praktikant_inProgress_1.mp3 (Der Praktikant: läuft noch)
+Der Kaffee ist noch nicht da. In der Zeit hätte ich schon zwei Firmen übernommen.
+
+--- der_praktikant_complete_1.mp3 (Der Praktikant: Abschluss (Anruf))
+Kaffee, Bericht, Sitzung. Nicht schlecht für die Mittelschicht.
+
+--- der_praktikant_complete_2.mp3 (Der Praktikant: Abschluss (Anruf))
+Hier sind 500 Euro. Ausnahmsweise. Erzählen Sie es nicht dem Betriebsrat.
+
+--- containerkrise_offer_1.mp3 (Containerkrise: Angebot)
+Ein Container ist weg. Mein Container. Mit sehr wichtiger Ware.
+
+--- containerkrise_offer_2.mp3 (Containerkrise: Angebot)
+Was drin ist? Sagen wir: Dinge, die auf keinen Bierdeckel passen.
+
+--- containerkrise_offer_3.mp3 (Containerkrise: Angebot)
+Fahren Sie in den Hafen und holen Sie ihn zurück. Schnell und diskret, so wie ich Interviews gebe.
+
+--- containerkrise_accept_1.mp3 (Containerkrise: angenommen)
+Gut. Ich würde selbst fahren, aber mein Privatjet passt nicht in den Hafen.
+
+--- containerkrise_decline_1.mp3 (Containerkrise: abgelehnt)
+Dann rufe ich meinen Vermögensverwalter an. Der regelt so was. Der regelt alles.
+
+--- containerkrise_inProgress_1.mp3 (Containerkrise: läuft noch)
+Der Container ist im Hafen. Das ist das große Wasser mit den Kränen. Keine Sorge, das findet sogar die Mittelschicht.
+
+--- containerkrise_complete_1.mp3 (Containerkrise: Abschluss (Anruf))
+Die Ware ist sicher. Fragen Sie nicht, was es war. Es waren Aktien. In Kisten.
+
+--- containerkrise_complete_2.mp3 (Containerkrise: Abschluss (Anruf))
+1.500 Euro für Sie. Betrachten Sie es als Trickle-down. Es tröpfelt.
+
+--- der_streik_offer_1.mp3 (Der Streik: Angebot)
+Im Stahlwerk wird gestreikt. Gestreikt! Wegen Lohn. Und Pausen.
+
+--- der_streik_offer_2.mp3 (Der Streik: Angebot)
+Früher haben die Leute 60 Stunden gearbeitet und sich bedankt. Heute wollen sie Obstkörbe.
+
+--- der_streik_offer_3.mp3 (Der Streik: Angebot)
+Reden Sie mit den Arbeitern, finden Sie eine Lösung und bringen Sie den Hochofen wieder zum Laufen. Billig, bitte.
+
+--- der_streik_accept_1.mp3 (Der Streik: angenommen)
+Sehr gut. Und versprechen Sie nichts, was Geld kostet.
+
+--- der_streik_decline_1.mp3 (Der Streik: abgelehnt)
+Dann streike ich eben auch. Ab sofort arbeite ich nur noch 18 Stunden am Tag.
+
+--- der_streik_inProgress_1.mp3 (Der Streik: läuft noch)
+Der Hochofen ist kalt. Mein Herz auch, aber das war schon vorher so.
+
+--- der_streik_complete_1.mp3 (Der Streik: Abschluss (Anruf))
+Der Hochofen glüht wieder. Wie viel hat der Tarifvertrag gekostet? Nein, sagen Sie es nicht. Mir wird schlecht.
+
+--- der_streik_complete_2.mp3 (Der Streik: Abschluss (Anruf))
+Sie haben sich Respekt in der Industrie verdient. Geld gibt es dafür nicht, Respekt ist ja unbezahlbar.
+
+--- die_uebernahme_offer_1.mp3 (Die Übernahme: Angebot)
+Sie haben mich beeindruckt. Das schaffen sonst nur Quartalszahlen.
+
+--- die_uebernahme_offer_2.mp3 (Die Übernahme: Angebot)
+Werden Sie Aktionär. Kaufen Sie am Börsenterminal ein Aktienpaket und überzeugen Sie dann den Vorstand.
+
+--- die_uebernahme_offer_3.mp3 (Die Übernahme: Angebot)
+Der Vorstand bin übrigens ich. Seien Sie also überzeugend.
+
+--- die_uebernahme_accept_1.mp3 (Die Übernahme: angenommen)
+Willkommen in der gehobenen Mittelschicht. Der Privatjet kommt später.
+
+--- die_uebernahme_decline_1.mp3 (Die Übernahme: abgelehnt)
+Auch gut. Dann bleiben Sie eben Arbeitnehmer. Jemand muss es ja machen.
+
+--- die_uebernahme_inProgress_1.mp3 (Die Übernahme: läuft noch)
+Das Börsenterminal steht im Finanzviertel. Die Kurse warten nicht. Ich auch nicht.
+
+--- die_uebernahme_complete_1.mp3 (Die Übernahme: Abschluss)
+Sie besitzen jetzt Firmenanteile. Ab sofort verdient Ihr Geld Geld, während Sie schlafen.
+
+--- die_uebernahme_complete_2.mp3 (Die Übernahme: Abschluss)
+So funktioniert Leistung. Leistung von anderen.

@@ -1,0 +1,14 @@
+König Maggus I. von Weißwurstien (koenig_maggus)
+4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/koenig_maggus/
+
+--- greeting_1.mp3 (Begrüßung)
+Servus. Erst ein Foto mit meinem Leberkäs, dann reden wir.
+
+--- idle_1.mp3 (Smalltalk)
+Ich war schon immer dafür. Oder dagegen. Kommt drauf an.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

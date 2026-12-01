@@ -19,8 +19,8 @@
       "category": "questgeber",
       "role": "Hacker und Einsatzplaner",
       "location": "tech_bunker",
-      "greeting": ["Bist do geil? Ich bin Mr. Geil.", "Die Regierong öberwacht ons. Die Konzerne öberwachen ons.", "Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles."],
-      "idleLines": ["Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch.", "Ich hab Kopfweh. Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir.", "Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa.", "Bleibt geil, Leute. Tschöss, ciao!"],
+      "greeting": ["Bist do geil? Ich bin Mr. Geil, oder was?", "Die Regierong öberwacht ons. *rülps* Die Konzerne öberwachen ons.", "Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was?"],
+      "idleLines": ["Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch.", "Ich hab Kopfweh. *rülps* Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was?", "Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa.", "Bleibt geil, Leute. Tschöss, ciao, oder was?"],
       "abilities": [],
       "questIds": ["geklaut_aber_geil", "datenleck", "glasfaser_endgegner"]
     },
@@ -44,7 +44,7 @@
       "role": "Chaos-Streamer",
       "location": "wohnviertel",
       "greeting": ["Hallo, hallo, und herzlich willkommen!", "Ich habe alles im Griff. Zumindest glaube ich das."],
-      "idleLines": ["Chat, ist das gerade live?", "Jetzt anrufen! Die Leitungen sind frei! Ach so, das war früher.", "Rentner? Ich bin nicht alt. Ich bin vintage.", "Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes."],
+      "idleLines": ["Chat, ist das gerade live?", "Jetzt anrufen! Die Leitungen sind frei! Ach so, das war bei 9Live.", "Rentner? Ich bin nicht alt. Ich bin vintage.", "Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes.", "Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router."],
       "abilities": [],
       "questIds": ["technikproblem", "vierundzwanzig_stunden_chaos"]
     },
@@ -335,6 +335,30 @@
       "idleLines": ["Der König der Unterhaltung ist im Haus!", "Im Chat sind 80.000 Leute. Und alle schreiben: Knaller, iss was.", "Das Glücksrad ist ehrlich. Ehrlicher als mein Steuerberater.", "Wenn ich lache, hört man das bis Bayerndorf.", "Pausenbrot ist kein Snack. Pausenbrot ist eine Lebenseinstellung.", "Ich hab heute schon dreimal gewonnen. Gegen mich selbst. Im Armdrücken."],
       "abilities": [],
       "questIds": ["knaller_show", "knaller_stromausfall", "knaller_charity"]
+    },
+    {
+      "id": "reh_live",
+      "name": "Reh_Live",
+      "faction": "streamer",
+      "category": "questgeber",
+      "role": "Horror-Streamerin",
+      "location": "wohnviertel",
+      "greeting": ["Hey, hallo! Pssst. Ich bin gerade in einem Horrorspiel.", "Wenn ich gleich schreie, ist das kein Notfall. Das ist Content."],
+      "idleLines": ["Du schaffst das nicht! Hat man mir auch immer gesagt. Tja.", "Ich weine nicht. Das ist nur die Story. Okay, ich weine.", "Jumpscare Nummer 47 heute. Ich hab mitgezählt. Mein Puls auch.", "Erst eine Ausbildung machen, dann streamen. Das sag ich jedem.", "Wenn ich lache, klingt das wie ein Wasserkocher. Ich weiß."],
+      "abilities": [],
+      "questIds": ["horror_nacht"]
+    },
+    {
+      "id": "honigkot",
+      "name": "Honigkot",
+      "faction": "streamer",
+      "category": "questgeber",
+      "role": "Streamerin mit Spinnen-Angst",
+      "location": "wohnviertel",
+      "greeting": ["Hiii! Warte, warte. Ist da eine Spinne hinter dir?", "Nein? Okay. Gut. Hallo!"],
+      "idleLines": ["Ich hab manchmal Angst, dass ich eine Spinne im Ohr hab. Ganz normal, oder?", "Der Chat erzählt mir wieder Spinnengeschichten. Ich les das nicht. Ich les das doch.", "Wer hat Lust auf eine Runde Galgen-Malen? Ich mal eine Biene. Wird wieder eine Kartoffel.", "Chips? Nein danke. Seit der Chat-Geschichte ess ich keine Chips mehr."],
+      "abilities": [],
+      "questIds": ["spinnenalarm"]
     },
     {
       "id": "kunde",

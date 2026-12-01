@@ -1,0 +1,104 @@
+Der Knaller (der_knaller)
+34 Zeilen, Ordner Assets/StreamingAssets/Stimmen/der_knaller/
+
+--- greeting_1.mp3 (Begrüßung)
+JAAAA! Da ist ja mein Lieblingsmensch!
+
+--- greeting_2.mp3 (Begrüßung)
+Ich bin der Knaller. Laut, herzlich und immer auf Sendung.
+
+--- idle_1.mp3 (Smalltalk)
+Der König der Unterhaltung ist im Haus!
+
+--- idle_2.mp3 (Smalltalk)
+Im Chat sind 80.000 Leute. Und alle schreiben: Knaller, iss was.
+
+--- idle_3.mp3 (Smalltalk)
+Das Glücksrad ist ehrlich. Ehrlicher als mein Steuerberater.
+
+--- idle_4.mp3 (Smalltalk)
+Wenn ich lache, hört man das bis Bayerndorf.
+
+--- idle_5.mp3 (Smalltalk)
+Pausenbrot ist kein Snack. Pausenbrot ist eine Lebenseinstellung.
+
+--- idle_6.mp3 (Smalltalk)
+Ich hab heute schon dreimal gewonnen. Gegen mich selbst. Im Armdrücken.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- knaller_show_offer_1.mp3 (Die Knaller-Show: Angebot)
+Heute Abend: die Knaller-Show! Live! Aus dem Casino!
+
+--- knaller_show_offer_2.mp3 (Die Knaller-Show: Angebot)
+Mir fehlen nur Kandidaten, Licht und ein Glücksrad, das sich dreht.
+
+--- knaller_show_offer_3.mp3 (Die Knaller-Show: Angebot)
+Also eigentlich alles. Hilfst du mir?
+
+--- knaller_show_accept_1.mp3 (Die Knaller-Show: angenommen)
+JAAA! Ich wusste es! Du bist ein Knaller!
+
+--- knaller_show_decline_1.mp3 (Die Knaller-Show: abgelehnt)
+Schade. Dann moderiere ich wieder für die Topfpflanze. Die klatscht nie.
+
+--- knaller_show_inProgress_1.mp3 (Die Knaller-Show: läuft noch)
+Drei Kandidaten, Licht an, Rad drehen. Showbusiness ist ganz einfach.
+
+--- knaller_show_complete_1.mp3 (Die Knaller-Show: Abschluss)
+Was für eine Show! Der Chat ist komplett eskaliert!
+
+--- knaller_show_complete_2.mp3 (Die Knaller-Show: Abschluss)
+Hier, deine Gage. Bar auf die Hand. Wie früher.
+
+--- knaller_stromausfall_offer_1.mp3 (Stromausfall im Casino: Angebot)
+Mitten im Stream: zack, dunkel. 80.000 Leute sehen nur noch mein Gesicht im Handylicht.
+
+--- knaller_stromausfall_offer_2.mp3 (Stromausfall im Casino: Angebot)
+Die Sicherung ist im Keller, und im Hafen gibt es Kabeltrommeln.
+
+--- knaller_stromausfall_offer_3.mp3 (Stromausfall im Casino: Angebot)
+Bitte. Ich hab ein bisschen Angst im Dunkeln. Nur ein bisschen.
+
+--- knaller_stromausfall_accept_1.mp3 (Stromausfall im Casino: angenommen)
+Du bist mein Elektriker des Herzens!
+
+--- knaller_stromausfall_decline_1.mp3 (Stromausfall im Casino: abgelehnt)
+Dann streame ich halt mit Kerzen. Romantisch. Und brandgefährlich.
+
+--- knaller_stromausfall_inProgress_1.mp3 (Stromausfall im Casino: läuft noch)
+Keller, Sicherung, Hafen, Kabel. Und bitte nicht auf die Kabeltrommel treten.
+
+--- knaller_stromausfall_complete_1.mp3 (Stromausfall im Casino: Abschluss)
+Es werde Licht! Der Chat schreibt: bester Moment des Jahres.
+
+--- knaller_stromausfall_complete_2.mp3 (Stromausfall im Casino: Abschluss)
+Das hier ist für dich. Und ein Pausenbrot. Nein, das Pausenbrot behalte ich.
+
+--- knaller_charity_offer_1.mp3 (Das Charity-Turnier: Angebot)
+Jetzt mal ernst. Also, so ernst wie ich kann.
+
+--- knaller_charity_offer_2.mp3 (Das Charity-Turnier: Angebot)
+Heute geht jeder Cent ans Kinderheim am Rhein. In der Stadt stehen fünf Spendendosen.
+
+--- knaller_charity_offer_3.mp3 (Das Charity-Turnier: Angebot)
+Bring sie her, und wir machen den Rekord!
+
+--- knaller_charity_accept_1.mp3 (Das Charity-Turnier: angenommen)
+Mein Herz! Es macht Purzelbäume!
+
+--- knaller_charity_decline_1.mp3 (Das Charity-Turnier: abgelehnt)
+Okay. Ich spende dann halt doppelt. Aus Trotz.
+
+--- knaller_charity_inProgress_1.mp3 (Das Charity-Turnier: läuft noch)
+Fünf Dosen. Innenstadt, Altstadt, die Allee. Folg einfach dem Klimpern.
+
+--- knaller_charity_complete_1.mp3 (Das Charity-Turnier: Abschluss)
+Spendenrekord! Ich muss kurz weinen. Nicht gucken.
+
+--- knaller_charity_complete_2.mp3 (Das Charity-Turnier: Abschluss)
+Ab heute bist du offiziell Ehrenknaller. Das steht so in keinem Gesetz, aber in meinem Herzen.

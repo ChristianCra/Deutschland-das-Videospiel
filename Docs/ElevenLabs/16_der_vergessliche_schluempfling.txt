@@ -1,0 +1,14 @@
+Der Vergessliche Schlümpfling (der_vergessliche_schluempfling)
+4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/der_vergessliche_schluempfling/
+
+--- greeting_1.mp3 (Begrüßung)
+Daran kann ich mich nicht erinnern.
+
+--- idle_1.mp3 (Smalltalk)
+Haben wir uns schon mal getroffen? Ich weiß es nicht mehr.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

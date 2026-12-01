@@ -214,22 +214,22 @@
       "nextQuestId": "glasfaser_endgegner",
       "dialogue": {
         "offer": [
-          "Broder. Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles.",
-          "Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin.",
+          "Broder. *rülps* Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles.",
+          "Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin, oder was?",
           "Bin ich auch. Next Level, Broder. Aber das geht keinen was an.",
-          "Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. Ganz geil, ganz leise."
+          "Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. *rülps* Ganz geil, ganz leise, oder was?"
         ],
         "accept": [
           "Geil. Do bist jetzt offiziell Mr. Geil Jonior. Nor ohne Röckenschmerzen."
         ],
         "decline": [
-          "Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß."
+          "Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß, oder was?"
         ],
         "inProgress": [
-          "Karte, Rechenzentrom, Server, Bonker. Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch."
+          "Karte, Rechenzentrom, Server, Bonker. *rülps* Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch."
         ],
         "complete": [
-          "Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab.",
+          "Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab, oder was?",
           "Hier, 1.200 Euro. Ond ich schalt dir den Polizeifonk frei. Bleib geil, Broder."
         ],
         "acceptAnswer": "Ich bin geil. Ich mach's.",
@@ -289,21 +289,21 @@
       "nextQuestId": "",
       "dialogue": {
         "offer": [
-          "Digga, Notfall. Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren.",
+          "Digga, Notfall. *rülps* Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren, oder was?",
           "Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt.",
-          "Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät."
+          "Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät, oder was?"
         ],
         "accept": [
-          "Geil! Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst."
+          "Geil! *rülps* Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst."
         ],
         "decline": [
-          "Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland."
+          "Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland, oder was?"
         ],
         "inProgress": [
           "Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock."
         ],
         "complete": [
-          "Internet ist wieder da! Mein Pols ist ronter. Ich bin wieder Mr. Geil.",
+          "Internet ist wieder da! *rülps* Mein Pols ist ronter. Ich bin wieder Mr. Geil, oder was?",
           "Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute!"
         ],
         "acceptAnswer": "Ich rette das Internet.",
@@ -377,25 +377,25 @@
       "nextQuestId": "",
       "dialogue": {
         "offer": [
-          "Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1.",
-          "Geklaut! Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da.",
-          "Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides.",
+          "Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1, oder was?",
+          "Geklaut! *rülps* Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da.",
+          "Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides, oder was?",
           "Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog."
         ],
         "accept": [
-          "Geil. Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie.",
+          "Geil. *rülps* Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie, oder was?",
           "Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag."
         ],
         "decline": [
-          "Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray."
+          "Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray, oder was?"
         ],
         "inProgress": [
-          "Blauer Wagen, weiße Streifen. Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich."
+          "Blauer Wagen, weiße Streifen. *rülps* Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich."
         ],
         "complete": [
-          "Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil.",
+          "Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil, oder was?",
           "Repariert ond vollgetankt? Bist do geil? Do bist geil!",
-          "Hier, 1.500 Euro, bar. Ond wie immer: Bleibt geil!"
+          "Hier, 1.500 Euro, bar. *rülps* Ond wie immer: Bleibt geil, oder was?"
         ]
       }
     },
@@ -605,8 +605,8 @@
       "dialogue": {
         "offer": [
           "Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder.",
-          "Früher beim Fernsehen hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom.",
-          "Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit."
+          "Früher bei 9Live hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom.",
+          "Mein Kompetenzteam ist ratlos. Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit."
         ],
         "accept": [
           "Wunderbar! Wir haben uns gerade kennen und lieben gelernt."
@@ -619,7 +619,7 @@
         ],
         "complete": [
           "Wir sind live! Chat, hört ihr mich? Chat? Ah, da. Hallo!",
-          "300 Euro für dich. Und ein Platz auf meiner nächsten Rentner-Tour. Mit Seniorenmobil."
+          "300 Euro für dich. Ab heute bist du Ehrenmitglied im Kompetenzteam. Und dabei auf meiner nächsten Rentner-Tour."
         ],
         "acceptAnswer": "Ich helf dir, Opa.",
         "declineAnswer": "Keine Zeit, Schradinus."
@@ -680,7 +680,7 @@
         "offer": [
           "24 Stunden live. Am Stück. In meinem Alter. Das ist kein Stream, das ist ein Lebenswerk.",
           "Problem: Die Sicherung fliegt alle zwei Stunden raus, und im Chat sind Trolle, die schreiben, ich soll ins Bett.",
-          "Router sichern, Sicherungen drücken, Trolle rausschmeißen. Der Hot Button ist heute auf dich gerichtet!"
+          "Router sichern, Sicherungen drücken, Trolle rausschmeißen. Das Kompetenzteam schläft schon. Der Hot Button ist heute auf dich gerichtet!"
         ],
         "accept": [
           "Toll! Und wenn ich einschlafe: nicht wecken. Einfach Kamera auf die Seniorenrampe schwenken."
@@ -692,7 +692,7 @@
           "Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern."
         ],
         "complete": [
-          "24 Stunden! Geschafft! Ich bin müde, aber ich fühl mich jung wie mit 50.",
+          "24 Stunden! Geschafft! Das hab ich nicht mal bei 9Live durchgehalten. Ich fühl mich jung wie mit 50.",
           "Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin."
         ],
         "acceptAnswer": "Ich halt die Leitung frei.",
@@ -2479,6 +2479,140 @@
           "Spendenrekord! Ich muss kurz weinen. Nicht gucken.",
           "Ab heute bist du offiziell Ehrenknaller. Das steht so in keinem Gesetz, aber in meinem Herzen."
         ]
+      }
+    },
+    {
+      "id": "horror_nacht",
+      "title": "Horror-Nacht",
+      "giverId": "reh_live",
+      "faction": "streamer",
+      "summary": "Reh_Live will live durch den dunklen Casino-Keller laufen. Allein traut sie sich nicht.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "reh_live"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "keller",
+          "description": "Durch den dunklen Casino-Keller gehen",
+          "type": "reach_area",
+          "targetId": "casino_keller",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Reh_Live erzählen, was da unten war",
+          "type": "talk_to",
+          "targetId": "reh_live",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 300,
+        "almanLevel": 0,
+        "ruf": 5,
+        "factionRep": [
+          {
+            "faction": "streamer",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Okay, Chat, das hier ist echt. Kein Spiel. Unter dem Casino gibt es einen Keller. Ohne Licht.",
+          "Ich will da live durchgehen. Aber nicht allein. Alle sagen: Du schaffst das nicht!",
+          "Gehst du vor? Ich bleib direkt hinter dir. Sehr direkt."
+        ],
+        "accept": [
+          "Danke! Wenn ich schreie, lauf einfach weiter. Ich schrei immer."
+        ],
+        "decline": [
+          "Okay. Dann spiel ich wieder Horrorspiele. Da kann man wenigstens auf Pause drücken."
+        ],
+        "inProgress": [
+          "Casino-Keller. Ganz unten. Ich warte hier. Mit Taschenlampe. Für mich."
+        ],
+        "complete": [
+          "Du warst wirklich da unten? Und? Nur Kisten? Ich hab trotzdem dreimal geschrien.",
+          "Der Chat ist komplett eskaliert. Hier, 300 Euro. Und ich hab ein bisschen geweint. Wegen der Story."
+        ],
+        "acceptAnswer": "Ich geh vor.",
+        "declineAnswer": "Ich hab auch Angst."
+      }
+    },
+    {
+      "id": "spinnenalarm",
+      "title": "Spinnenalarm",
+      "giverId": "honigkot",
+      "faction": "streamer",
+      "summary": "Honigkot ist sicher, dass eine Spinne in ihrem Ohr wohnt. Mr. Geil hat angeblich eine Ohren-Kamera.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "honigkot"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kamera",
+          "description": "Bei Mr. Geil im Tech-Bunker die Ohren-Kamera holen",
+          "type": "talk_to",
+          "targetId": "mr_geil",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Honigkot ins Ohr gucken",
+          "type": "talk_to",
+          "targetId": "honigkot",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 250,
+        "almanLevel": 0,
+        "ruf": 5,
+        "factionRep": [
+          {
+            "faction": "streamer",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Okay, nicht lachen. Ich glaube, in meinem Ohr wohnt eine Spinne.",
+          "Der Chat sagt, das passiert ständig. Der Chat lügt. Glaub ich. Hoffentlich.",
+          "Mr. Geil hat so eine Ohren-Kamera. Der googelt doch immer alles. Holst du sie mir?"
+        ],
+        "accept": [
+          "Danke! Und lauf schnell. Die Spinne wird nicht kleiner."
+        ],
+        "decline": [
+          "Okay. Dann steck ich mir einfach Watte rein. Für immer."
+        ],
+        "inProgress": [
+          "Tech-Bunker, Mr. Geil, Ohren-Kamera. Und bitte keine Spinnenfotos im Chat."
+        ],
+        "complete": [
+          "Und? Ist da was? Nur Ohr? Wirklich nur Ohr?",
+          "Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben."
+        ],
+        "acceptAnswer": "Ich hol die Kamera.",
+        "declineAnswer": "Ich hab Angst vor Spinnen."
       }
     }
   ]

@@ -1,0 +1,17 @@
+Security-Sven (security)
+5 Zeilen, Ordner Assets/StreamingAssets/Stimmen/security/
+
+--- greeting_1.mp3 (Begrüßung)
+Du kommst hier nicht rein.
+
+--- greeting_2.mp3 (Begrüßung)
+...ach, du stehst auf der Liste. Trotzdem nicht.
+
+--- idle_1.mp3 (Smalltalk)
+Ich hab heute schon drei Leute abgewiesen. Einer davon war ich, im Spiegel.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

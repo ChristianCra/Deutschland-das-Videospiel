@@ -1,0 +1,17 @@
+Casino-Gast (casino_gast)
+5 Zeilen, Ordner Assets/StreamingAssets/Stimmen/casino_gast/
+
+--- greeting_1.mp3 (Begrüßung)
+Ich hab ein System. Das System heißt Hoffnung.
+
+--- idle_1.mp3 (Smalltalk)
+Rot. Immer Rot. Außer wenn Schwarz kommt.
+
+--- idle_2.mp3 (Smalltalk)
+Ich bin nur wegen dem Knaller hier. Und wegen dem Buffet.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

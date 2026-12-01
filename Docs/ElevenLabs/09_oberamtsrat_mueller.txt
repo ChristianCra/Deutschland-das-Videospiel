@@ -1,0 +1,131 @@
+Oberamtsrat Müller (oberamtsrat_mueller)
+43 Zeilen, Ordner Assets/StreamingAssets/Stimmen/oberamtsrat_mueller/
+
+--- greeting_1.mp3 (Begrüßung)
+Für Formular A brauchen Sie Formular B.
+
+--- greeting_2.mp3 (Begrüßung)
+Für Formular B brauchen Sie Formular A.
+
+--- idle_1.mp3 (Smalltalk)
+Ziehen Sie eine Nummer. Die Nummernausgabe ist heute geschlossen.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- formular_a_offer_1.mp3 (Formular A: Angebot)
+Sie wollen einen Gewerbeschein? Dafür brauchen Sie Formular A.
+
+--- formular_a_offer_2.mp3 (Formular A: Angebot)
+Für Formular A brauchen Sie Formular B. Für Formular B brauchen Sie Formular A.
+
+--- formular_a_offer_3.mp3 (Formular A: Angebot)
+Ziehen Sie zuerst eine Nummer. Ohne Nummer sind Sie für uns nicht existent.
+
+--- formular_a_accept_1.mp3 (Formular A: angenommen)
+Bitte in Druckbuchstaben. Blauer Kugelschreiber. Nicht der dunkelblaue.
+
+--- formular_a_decline_1.mp3 (Formular A: abgelehnt)
+Dann eben nicht. Da könnte ja jeder kommen.
+
+--- formular_a_inProgress_1.mp3 (Formular A: läuft noch)
+Ihre Nummer wurde noch nicht aufgerufen. Wir sind bei 12. Sie haben 847.
+
+--- formular_a_complete_1.mp3 (Formular A: Abschluss (Anruf))
+Formular A. Vollständig. Hm. Das hatten wir lange nicht.
+
+--- formular_a_complete_2.mp3 (Formular A: Abschluss (Anruf))
+Sie haben gerade ein bisschen deutscher geatmet. Alman-Level steigt.
+
+--- formular_b_offer_1.mp3 (Formular B: Angebot)
+Formular B. Bekommen Sie nur mit Formular A. Das haben Sie jetzt. Überraschend.
+
+--- formular_b_offer_2.mp3 (Formular B: Angebot)
+Es fehlt nur noch der Stempel. Der Stempel ist im Zimmer 304. Zimmer 304 ist im Erdgeschoss.
+
+--- formular_b_accept_1.mp3 (Formular B: angenommen)
+Der Stempel ist mittwochs nur vormittags da. Heute ist Mittwoch. Es ist nachmittags. Viel Erfolg.
+
+--- formular_b_decline_1.mp3 (Formular B: abgelehnt)
+Das haben wir schon immer so gemacht. Und das bleibt auch so.
+
+--- formular_b_inProgress_1.mp3 (Formular B: läuft noch)
+Ohne Stempel ist ein Formular nur ein Blatt Papier mit Ambitionen.
+
+--- formular_b_complete_1.mp3 (Formular B: Abschluss (Anruf))
+Gestempelt. Gerade. Mittig. Respekt.
+
+--- formular_b_complete_2.mp3 (Formular B: Abschluss (Anruf))
+Ich trage Sie gedanklich als ordentlich ein.
+
+--- formular_c_offer_1.mp3 (Formular C: Angebot)
+Formular C ist neu. Seit 1987.
+
+--- formular_c_offer_2.mp3 (Formular C: Angebot)
+Bitte in dreifacher Ausfertigung. Original, Kopie und Kopie der Kopie. Der Kopierer steht im Keller und hat Gefühle.
+
+--- formular_c_accept_1.mp3 (Formular C: angenommen)
+Drei Kopien. Nicht zwei. Nicht vier. Vier wäre Verschwendung von Steuergeldern.
+
+--- formular_c_decline_1.mp3 (Formular C: abgelehnt)
+Ohne Formular C kein Formular D. Das gibt es noch gar nicht, aber Sie brauchen es.
+
+--- formular_c_inProgress_1.mp3 (Formular C: läuft noch)
+Der Kopierer meldet Papierstau? Das ist Ihre Aufgabe, nicht meine. Ich bin im Innendienst.
+
+--- formular_c_complete_1.mp3 (Formular C: Abschluss (Anruf))
+Drei Exemplare. Sauber geheftet. Ecke links oben. Sie lernen schnell.
+
+--- formular_c_complete_2.mp3 (Formular C: Abschluss (Anruf))
+Wir legen das ab. Irgendwo.
+
+--- das_verlorene_dokument_offer_1.mp3 (Das verlorene Dokument: Angebot)
+Ihr Antrag ist leider nicht mehr auffindbar.
+
+--- das_verlorene_dokument_offer_2.mp3 (Das verlorene Dokument: Angebot)
+Er liegt vermutlich im Archiv. Das Archiv ist digitalisiert. Also: Ordner im Keller, mit Laptop-Aufkleber.
+
+--- das_verlorene_dokument_offer_3.mp3 (Das verlorene Dokument: Angebot)
+Wenn Sie ihn finden, war er nie weg. Wenn nicht, müssen Sie neu anfangen. Bei Formular A.
+
+--- das_verlorene_dokument_accept_1.mp3 (Das verlorene Dokument: angenommen)
+Die Archivzeiten sind Dienstag von 9 bis 9 Uhr 15.
+
+--- das_verlorene_dokument_decline_1.mp3 (Das verlorene Dokument: abgelehnt)
+Gut. Dann beantragen Sie bitte einen Antrag auf Neubeantragung.
+
+--- das_verlorene_dokument_inProgress_1.mp3 (Das verlorene Dokument: läuft noch)
+Im Archiv sind die Ordner nach Farbe sortiert. Ihrer ist beige. Alle sind beige.
+
+--- das_verlorene_dokument_complete_1.mp3 (Das verlorene Dokument: Abschluss (Anruf))
+Ach, da ist er ja. Lag unter dem Faxgerät. Das haben wir nicht verloren, das war Lagerung.
+
+--- das_verlorene_dokument_complete_2.mp3 (Das verlorene Dokument: Abschluss (Anruf))
+Ihre Akte ist wieder vollständig. Sie haben sich Alman-Punkte verdient.
+
+--- antrag_genehmigt_offer_1.mp3 (Antrag genehmigt: Angebot)
+Ich muss mich setzen. Ach, ich sitze ja.
+
+--- antrag_genehmigt_offer_2.mp3 (Antrag genehmigt: Angebot)
+Ihr Antrag ist vollständig. Formular A, B, C, gestempelt, kopiert, gefunden.
+
+--- antrag_genehmigt_offer_3.mp3 (Antrag genehmigt: Angebot)
+Es geschehen noch Zeichen und Wunder. Kommen Sie zur Abholung.
+
+--- antrag_genehmigt_accept_1.mp3 (Antrag genehmigt: angenommen)
+Bitte eine Unterschrift. Hier. Und hier. Und auf der Rückseite, da wo nichts steht.
+
+--- antrag_genehmigt_decline_1.mp3 (Antrag genehmigt: abgelehnt)
+Sie wollen ihn nicht? Nach allem? Das ist... sehr unkonventionell.
+
+--- antrag_genehmigt_inProgress_1.mp3 (Antrag genehmigt: läuft noch)
+Der Gewerbeschein liegt bei mir. Ich gebe ihn nur persönlich heraus. Sie sind persönlich hier. Kommen Sie.
+
+--- antrag_genehmigt_complete_1.mp3 (Antrag genehmigt: Abschluss)
+Hier ist Ihr Gewerbeschein. Ich habe noch nie einen ausgegeben. Ich bin ein bisschen gerührt.
+
+--- antrag_genehmigt_complete_2.mp3 (Antrag genehmigt: Abschluss)
+Sie sind jetzt offiziell selbstständig. Selbst und ständig. Willkommen in Deutschland.

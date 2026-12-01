@@ -1,0 +1,86 @@
+Oberwachtmeister Zollstock (oberwachtmeister_zollstock)
+28 Zeilen, Ordner Assets/StreamingAssets/Stimmen/oberwachtmeister_zollstock/
+
+--- greeting_1.mp3 (Begrüßung)
+Sie standen vier Zentimeter im Halteverbot.
+
+--- idle_1.mp3 (Smalltalk)
+Ordnung ist das halbe Leben. Die andere Hälfte ist Anzeigen schreiben.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- falschparker_offer_1.mp3 (Falschparker: Angebot)
+Bürger! Sie haben ein ordnungsliebendes Gesicht.
+
+--- falschparker_offer_2.mp3 (Falschparker: Angebot)
+In dieser Straße parken fünf Fahrzeuge vorschriftswidrig.
+
+--- falschparker_offer_3.mp3 (Falschparker: Angebot)
+Erfassen Sie sie. Mit Foto. Und Zentimeterangabe.
+
+--- falschparker_accept_1.mp3 (Falschparker: angenommen)
+Hervorragend. Ich hätte es nicht besser machen können. Außer ich.
+
+--- falschparker_decline_1.mp3 (Falschparker: abgelehnt)
+Das notiere ich mir.
+
+--- falschparker_inProgress_1.mp3 (Falschparker: läuft noch)
+Fünf Falschparker. Nicht vier. Fünf.
+
+--- falschparker_complete_1.mp3 (Falschparker: Abschluss)
+Fünf Anzeigen. Ich bin gerührt.
+
+--- falschparker_complete_2.mp3 (Falschparker: Abschluss)
+Hier sind 200 Euro aus der Kaffeekasse. Ordnungsgemäß quittiert.
+
+--- blitzerwoche_offer_1.mp3 (Blitzerwoche: Angebot)
+Achtung! Bundesweite Blitzerwoche. Für mich ist das wie Weihnachten, nur mit Messprotokoll.
+
+--- blitzerwoche_offer_2.mp3 (Blitzerwoche: Angebot)
+Ich brauche Hilfe beim Aufstellen. Mein Damenfahrrad hat leider keinen Anhänger.
+
+--- blitzerwoche_offer_3.mp3 (Blitzerwoche: Angebot)
+Gemessen wird übrigens auf den Zentimeter. Ich habe den Zollstock dabei. Ich habe ihn immer dabei.
+
+--- blitzerwoche_accept_1.mp3 (Blitzerwoche: angenommen)
+Vorbildlich. Ich notiere mir das. Positiv, ausnahmsweise.
+
+--- blitzerwoche_decline_1.mp3 (Blitzerwoche: abgelehnt)
+Verweigerung der Mithilfe. Das ist zwar keine Ordnungswidrigkeit, aber ich schreibe es trotzdem auf.
+
+--- blitzerwoche_inProgress_1.mp3 (Blitzerwoche: läuft noch)
+Der Blitzer steht noch nicht. Jede Sekunde ohne Messung ist eine verlorene Anzeige.
+
+--- blitzerwoche_complete_1.mp3 (Blitzerwoche: Abschluss (Anruf))
+Erster Blitz nach 14 Sekunden! Ein Kombi, 3 km/h zu schnell. Die Anzeige ist raus.
+
+--- blitzerwoche_complete_2.mp3 (Blitzerwoche: Abschluss (Anruf))
+Sie haben das Herz eines Ordnungshüters. Und meinen Respekt. Auf den Zentimeter genau.
+
+--- grosskontrolle_offer_1.mp3 (Großkontrolle: Angebot)
+Großkontrolle am Autobahnzubringer. Ich habe 400 Anzeigenformulare vorgedruckt.
+
+--- grosskontrolle_offer_2.mp3 (Großkontrolle: Angebot)
+Wir prüfen alles: Warndreieck, Verbandskasten, Profiltiefe, Abstand zum Bordstein.
+
+--- grosskontrolle_offer_3.mp3 (Großkontrolle: Angebot)
+Wer mit 1,59 Millimeter Profil fährt, lebt gefährlich. Und zahlt.
+
+--- grosskontrolle_accept_1.mp3 (Großkontrolle: angenommen)
+Sehr gut. Kurbeln Sie die Fenster runter und machen Sie Ihr strengstes Gesicht.
+
+--- grosskontrolle_decline_1.mp3 (Großkontrolle: abgelehnt)
+Schade. Dann kontrolliere ich eben alleine. Ich habe ja Zeit. Ich habe immer Zeit.
+
+--- grosskontrolle_inProgress_1.mp3 (Großkontrolle: läuft noch)
+Da kommt schon wieder einer! Warndreieck? Nicht griffbereit? Die Anzeige ist raus!
+
+--- grosskontrolle_complete_1.mp3 (Großkontrolle: Abschluss (Anruf))
+147 Mängel an einem Vormittag. Das ist ein neuer persönlicher Rekord.
+
+--- grosskontrolle_complete_2.mp3 (Großkontrolle: Abschluss (Anruf))
+Die Ordnung in diesem Land ist gerettet. Bis morgen früh um sechs.
