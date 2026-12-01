@@ -31,6 +31,8 @@ Alle Spieldaten liegen in `Assets/StreamingAssets/Data` und werden mit Unitys `J
 
 `dialogue.acceptAnswer` und `dialogue.declineAnswer` sind die Texte der zwei klickbaren Antwort-Felder beim Quest-Angebot (leer = „Annehmen“/„Ablehnen“). Die Spielfigur spricht nicht, die Antworten sind nur Text.
 
+Eine Dialogzeile, die nur aus `*rülps*` besteht, ist ein Rülpser: Das Spiel spielt dann zufällig `<figur>/ruelpser_1.mp3` bis `_3.mp3` statt einer Sprachzeile.
+
 Ziele werden der Reihe nach erledigt. `count` gibt an, wie oft ein Ziel ausgelöst werden muss (z. B. 5 Falschparker). Ist ein Dialog-Array leer, nutzt das Spiel einen Standardsatz.
 
 ## characters.json

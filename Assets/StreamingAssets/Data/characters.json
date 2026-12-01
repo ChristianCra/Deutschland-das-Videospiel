@@ -19,8 +19,8 @@
       "category": "questgeber",
       "role": "Hacker und Einsatzplaner",
       "location": "tech_bunker",
-      "greeting": ["Bist do geil? Ich bin Mr. Geil, oder was?", "Die Regierong öberwacht ons. *rülps* Die Konzerne öberwachen ons.", "Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was?"],
-      "idleLines": ["Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch.", "Ich hab Kopfweh. *rülps* Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was?", "Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa.", "Bleibt geil, Leute. Tschöss, ciao, oder was?"],
+      "greeting": ["Bist do geil? Ich bin Mr. Geil, oder was?", "Die Regierong öberwacht ons.", "*rülps*", "Die Konzerne öberwachen ons.", "Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was?"],
+      "idleLines": ["Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch.", "Ich hab Kopfweh. Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was?", "*rülps*", "Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa.", "Bleibt geil, Leute. Tschöss, ciao, oder was?"],
       "abilities": [],
       "questIds": ["geklaut_aber_geil", "datenleck", "glasfaser_endgegner"]
     },
@@ -38,7 +38,7 @@
     },
     {
       "id": "schradinus",
-      "name": "Schradinus",
+      "name": "Schradinus Habicht",
       "faction": "internet_legenden",
       "category": "questgeber",
       "role": "Chaos-Streamer",
@@ -92,9 +92,9 @@
       "role": "Industrie-Magnat und Endboss der Mittelstands-Fraktion",
       "location": "eierkopf_tower",
       "greeting": ["Es gibt zwei Arten von Menschen.", "Aktionäre und Arbeitnehmer."],
-      "idleLines": ["Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet."],
+      "idleLines": ["Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet.", "Die CxU ist die einzige Partei, die Leistung belohnt. Vor allem meine.", "Lattenarsch ist ein guter Junge. Er sagt, er ist links. Aber er hat Rendite im Herzen."],
       "abilities": ["Privatjet-Flug: entkommt jedem Stau", "Pascha-Rhetorik: senkt die Moral der Arbeiterklasse", "Vermögensverwalter-Schild"],
-      "questIds": ["der_praktikant", "containerkrise", "der_streik", "die_uebernahme"]
+      "questIds": ["der_praktikant", "eier_fuer_eierkopf", "containerkrise", "der_streik", "die_uebernahme"]
     },
     {
       "id": "oberamtsrat_mueller",
@@ -361,6 +361,42 @@
       "questIds": ["spinnenalarm"]
     },
     {
+      "id": "dreimacs",
+      "name": "Dreimacs",
+      "faction": "streamer",
+      "category": "meme_npc",
+      "role": "Streamer, sieht aus wie ein Dreieck",
+      "location": "wohnviertel",
+      "greeting": ["Moin Leute, Trymacs hier!", "Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck."],
+      "idleLines": ["Moin Leute, Trymacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck.", "Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf.", "Moin Leute, Trymacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben?", "Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin.", "Moin Leute, Trymacs hier! Ich steh nicht schief. Die Welt steht schief."],
+      "abilities": [],
+      "questIds": []
+    },
+    {
+      "id": "rewoutside",
+      "name": "Rewoutside",
+      "faction": "streamer",
+      "category": "meme_npc",
+      "role": "Erfolgloser Streamer und DJ",
+      "location": "wohnviertel",
+      "greeting": ["Yo! Rewoutside hier. Streamer, DJ, Künstler.", "Willst du meinen neuen Track hören? Bitte. Irgendwer."],
+      "idleLines": ["Mein Stream hat gerade drei Zuschauer. Zwei davon sind meine Eltern. Einer ist ein Bot.", "Neuer Track ist raus! Er heißt Bass im Sauerkraut. Bisher null Plays. Das ist Underground.", "Ich hab beim Stadtfest aufgelegt. Die Leute sind gegangen. Ich nenn das Exit-Tanz.", "Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst.", "Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser."],
+      "abilities": ["DJ-Set: alle NPCs in der Nähe gehen weg"],
+      "questIds": []
+    },
+    {
+      "id": "lattenarsch",
+      "name": "Lattenarsch",
+      "faction": "industrie",
+      "category": "meme_npc",
+      "role": "Streamer, angeblich links, sehr reich, Verbündeter von Herrn von Eierkopf",
+      "location": "finanzviertel",
+      "greeting": ["Hi. Ich bin übrigens links. Nur damit das klar ist.", "Die Jacke? 2.400 Euro. Aber fair produziert. Glaube ich."],
+      "idleLines": ["Ich bin total links. Mein Porsche hat einen Aufkleber dagegen.", "Umverteilung finde ich super. Aber erst ab dem nächsten Steuerjahr.", "Herr von Eierkopf und ich sind Freunde. Die CxU hat einfach gute Ideen. Für Leute wie mich.", "Ich trag nur Vintage. Also Designer von letzter Woche.", "Ich kenn das Leben der einfachen Leute. Ich hab mal einen Döner gegessen. Mit alles.", "Wählt, was ihr wollt. Ich wähl CxU. Aber links. Innerlich."],
+      "abilities": [],
+      "questIds": []
+    },
+    {
       "id": "bernd_benziner",
       "name": "Bernd Benziner",
       "faction": "klimakleber",
@@ -381,6 +417,18 @@
       "location": "hauptbahnhof",
       "greeting": ["Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner."],
       "idleLines": ["Technologieoffenheit! Also Diesel.", "Rettet den Industriestandort! Hupt, wenn ihr Benzin liebt!", "Ich bin mit dem SUV hergekommen. Mit dem Zug hätte ich ja selber im Stau... ach nee.", "Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder."],
+      "abilities": [],
+      "questIds": []
+    },
+    {
+      "id": "wal_demonstrant",
+      "name": "Wal-Demonstrant",
+      "faction": "politik",
+      "category": "statist",
+      "role": "Demonstriert mit gemalten Schildern für die Sprengung des Wals",
+      "location": "altstadt",
+      "greeting": ["Der Wal muss weg! Und zwar mit Knall!"],
+      "idleLines": ["Was hat der Wal je für Deutschland getan? Eben.", "Ich hab mein Schild selbst gemalt. Der Wal sieht aus wie eine Gurke, ist aber Absicht.", "Wieso wegschleppen? Sprengen ist schneller. Und lustiger.", "In Oregon haben sie das auch gemacht. Hat super geklappt. Glaub ich.", "Wir sind keine Wal-Gegner. Wir sind Sprengstoff-Befürworter."],
       "abilities": [],
       "questIds": []
     },

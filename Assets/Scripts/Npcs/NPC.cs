@@ -114,7 +114,7 @@ namespace Deutschland.Npcs
             else
             {
                 int i = _idleIndex % Data.idleLines.Length;
-                talk = new List<DialogueLine> { new DialogueLine(DisplayName, Data.idleLines[i], Voice($"idle_{i + 1}")) };
+                talk = Lines(new[] { Data.idleLines[i] }, $"idle_{i + 1}", false);
                 _idleIndex++;
             }
             gm.MarkMet(characterId);
@@ -149,12 +149,21 @@ namespace Deutschland.Npcs
         }
 
         /// <summary>Zeilen mit Sprachdatei "&lt;figur&gt;/&lt;key&gt;_1", "_2", ... (siehe Docs/Sprachzeilen.md).</summary>
-        List<DialogueLine> Lines(string[] texts, string key)
+        List<DialogueLine> Lines(string[] texts, string key, bool numbered = true)
         {
             var list = new List<DialogueLine>();
-            for (int i = 0; i < texts.Length; i++) list.Add(new DialogueLine(DisplayName, texts[i], Voice($"{key}_{i + 1}")));
+            for (int i = 0; i < texts.Length; i++)
+            {
+                // Rülpser sind eigene Zeilen mit eigener Audiodatei: "<figur>/ruelpser_1" bis "_3", zufällig.
+                bool ruelps = texts[i].Trim() == RuelpsMarker;
+                list.Add(new DialogueLine(DisplayName, texts[i], Voice(ruelps ? $"ruelpser_{UnityEngine.Random.Range(1, RuelpserAnzahl + 1)}" : numbered ? $"{key}_{i + 1}" : key)));
+            }
             return list;
         }
+
+        /// <summary>Eine Dialogzeile, die nur aus diesem Text besteht, spielt einen Rülpser statt einer Sprachzeile.</summary>
+        public const string RuelpsMarker = "*rülps*";
+        public const int RuelpserAnzahl = 3;
 
         /// <summary>Pfad der Sprachdatei dieser Figur, relativ zu StreamingAssets/Stimmen, ohne .mp3.</summary>
         string Voice(string key) => characterId + "/" + key;

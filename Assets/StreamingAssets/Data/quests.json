@@ -214,10 +214,14 @@
       "nextQuestId": "glasfaser_endgegner",
       "dialogue": {
         "offer": [
-          "Broder. *rülps* Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles.",
+          "Broder.",
+          "*rülps*",
+          "Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles.",
           "Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin, oder was?",
           "Bin ich auch. Next Level, Broder. Aber das geht keinen was an.",
-          "Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. *rülps* Ganz geil, ganz leise, oder was?"
+          "Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker.",
+          "*rülps*",
+          "Ganz geil, ganz leise, oder was?"
         ],
         "accept": [
           "Geil. Do bist jetzt offiziell Mr. Geil Jonior. Nor ohne Röckenschmerzen."
@@ -226,7 +230,9 @@
           "Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß, oder was?"
         ],
         "inProgress": [
-          "Karte, Rechenzentrom, Server, Bonker. *rülps* Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch."
+          "Karte, Rechenzentrom, Server, Bonker.",
+          "*rülps*",
+          "Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch."
         ],
         "complete": [
           "Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab, oder was?",
@@ -289,12 +295,16 @@
       "nextQuestId": "",
       "dialogue": {
         "offer": [
-          "Digga, Notfall. *rülps* Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren, oder was?",
+          "Digga, Notfall.",
+          "*rülps*",
+          "Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren, oder was?",
           "Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt.",
           "Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät, oder was?"
         ],
         "accept": [
-          "Geil! *rülps* Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst."
+          "Geil!",
+          "*rülps*",
+          "Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst."
         ],
         "decline": [
           "Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland, oder was?"
@@ -303,7 +313,9 @@
           "Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock."
         ],
         "complete": [
-          "Internet ist wieder da! *rülps* Mein Pols ist ronter. Ich bin wieder Mr. Geil, oder was?",
+          "Internet ist wieder da!",
+          "*rülps*",
+          "Mein Pols ist ronter. Ich bin wieder Mr. Geil, oder was?",
           "Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute!"
         ],
         "acceptAnswer": "Ich rette das Internet.",
@@ -378,24 +390,32 @@
       "dialogue": {
         "offer": [
           "Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1, oder was?",
-          "Geklaut! *rülps* Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da.",
+          "Geklaut!",
+          "*rülps*",
+          "Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da.",
           "Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides, oder was?",
           "Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog."
         ],
         "accept": [
-          "Geil. *rülps* Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie, oder was?",
+          "Geil.",
+          "*rülps*",
+          "Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie, oder was?",
           "Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag."
         ],
         "decline": [
           "Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray, oder was?"
         ],
         "inProgress": [
-          "Blauer Wagen, weiße Streifen. *rülps* Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich."
+          "Blauer Wagen, weiße Streifen.",
+          "*rülps*",
+          "Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich."
         ],
         "complete": [
           "Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil, oder was?",
           "Repariert ond vollgetankt? Bist do geil? Do bist geil!",
-          "Hier, 1.500 Euro, bar. *rülps* Ond wie immer: Bleibt geil, oder was?"
+          "Hier, 1.500 Euro, bar.",
+          "*rülps*",
+          "Ond wie immer: Bleibt geil, oder was?"
         ]
       }
     },
@@ -1152,6 +1172,73 @@
           "Kaffee, Bericht, Sitzung. Nicht schlecht für die Mittelschicht.",
           "Hier sind 500 Euro. Ausnahmsweise. Erzählen Sie es nicht dem Betriebsrat."
         ]
+      }
+    },
+    {
+      "id": "eier_fuer_eierkopf",
+      "title": "Eier für Eierkopf",
+      "giverId": "herr_von_eierkopf",
+      "faction": "industrie",
+      "summary": "Herr von Eierkopf braucht Eier. Er war noch nie in einem Supermarkt. Hol sie für ihn im Laden am Bankenplatz.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "der_praktikant"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "eier",
+          "description": "Im Supermarkt am Bankenplatz Eier kaufen",
+          "type": "collect_item",
+          "targetId": "eier",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Die Eier zu Herrn von Eierkopf bringen",
+          "type": "talk_to",
+          "targetId": "herr_von_eierkopf",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 300,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "industrie",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Mein Butler hat gekündigt. Wegen der Viertagewoche. Und jetzt habe ich keine Eier im Haus.",
+          "Ich war noch nie in einem Supermarkt. Ich bin schließlich gehobener Mittelstand.",
+          "Holen Sie mir Eier. Im Laden am Bankenplatz. Größe XL. Wie mein Kopf. Wie meine Rendite."
+        ],
+        "accept": [
+          "Sehr gut. Und keine Bio-Eier. Die Hühner haben mehr Rechte als meine Belegschaft."
+        ],
+        "decline": [
+          "Dann frühstücke ich eben Aktien. Die sind ohnehin nahrhafter."
+        ],
+        "inProgress": [
+          "Eier. Zehn Stück. Es ist nicht kompliziert. Sogar die Grünen kriegen das hin."
+        ],
+        "complete": [
+          "Ah, Eier. Und die waren wirklich so günstig? Erstaunlich, was die einfachen Leute alles wissen.",
+          "300 Euro für Sie. Das Wechselgeld behalte ich. Leistung muss sich lohnen."
+        ],
+        "acceptAnswer": "Ich hol die Eier.",
+        "declineAnswer": "Kaufen Sie selber ein."
       }
     },
     {

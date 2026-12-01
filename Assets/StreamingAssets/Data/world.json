@@ -527,6 +527,11 @@
       "id": "kabeltrommel",
       "name": "Kabeltrommel",
       "description": "50 Meter Kabel. Davon 49 Meter Knoten."
+    },
+    {
+      "id": "eier",
+      "name": "10 Eier, Größe XL",
+      "description": "Bodenhaltung. Herr von Eierkopf sagt, Freilandhaltung sei Sozialismus."
     }
   ],
   "buffs": [

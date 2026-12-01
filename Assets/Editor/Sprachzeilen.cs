@@ -62,6 +62,7 @@ namespace Deutschland.EditorTools
         public static List<Zeile> Sammeln(GameDatabase db)
         {
             var list = new List<Zeile>();
+            MitRuelpser.Clear();
             foreach (var c in db.Characters.characters)
             {
                 Add(list, c, c.greeting, "greeting", "Begrüßung");
@@ -85,6 +86,9 @@ namespace Deutschland.EditorTools
                     if ((talk && last.targetId == c.id) || (!talk && q.giverId == c.id))
                         Add(list, c, q.dialogue.complete, q.id + "_complete", $"{q.title}: Abschluss{(talk ? "" : " (Anruf)")}");
                 }
+                if (MitRuelpser.Contains(c.id))
+                    for (int r = 1; r <= Deutschland.Npcs.NPC.RuelpserAnzahl; r++)
+                        list.Add(Make(c, $"ruelpser_{r}", "Rülpser (nur Geräusch, kein Text)", "*rülps*"));
             }
             return list;
         }
@@ -92,8 +96,14 @@ namespace Deutschland.EditorTools
         static void Add(List<Zeile> list, CharacterData c, string[] texts, string key, string zweck)
         {
             if (texts == null) return;
-            for (int i = 0; i < texts.Length; i++) list.Add(Make(c, $"{key}_{i + 1}", zweck, texts[i]));
+            for (int i = 0; i < texts.Length; i++)
+            {
+                if (texts[i].Trim() == Deutschland.Npcs.NPC.RuelpsMarker) { MitRuelpser.Add(c.id); continue; }
+                list.Add(Make(c, $"{key}_{i + 1}", zweck, texts[i]));
+            }
         }
+
+        static readonly HashSet<string> MitRuelpser = new HashSet<string>();
 
         static Zeile Make(CharacterData c, string key, string zweck, string text) => new Zeile
         {
