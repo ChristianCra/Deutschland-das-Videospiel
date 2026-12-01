@@ -229,7 +229,8 @@ namespace Deutschland.Vehicles
             if (v == null || v.Data == null) return;
             var schild = new GameObject("Dachschild").transform;
             schild.SetParent(v.transform, false);
-            float y = v.Data.hoehe + 0.12f;
+            // Beim Kleinwagen auf die Dachbox setzen, sonst verdeckt sie die Schrift.
+            float y = v.Data.hoehe + (v.Data.id == "kleinwagen" ? 0.38f : 0.12f);
             schild.localPosition = new Vector3(0f, y, -v.Data.laenge * 0.05f);
             var mf = schild.gameObject.AddComponent<MeshFilter>();
             mf.sharedMesh = Modell.MeshKit.RundKasten(new Vector3(0.9f, 0.24f, 0.3f), 0.06f, new Modell.MeshKit.Schraege(0.85f));

@@ -146,6 +146,8 @@ namespace Deutschland.Vehicles.Modell
             public bool viertuerer = true;
             /// <summary>Hinteres Kennzeichen unten auf der Stoßstange (z. B. wenn ein Ersatzrad die Klappe belegt).</summary>
             public bool kennzeichenUnten;
+            /// <summary>Lage des Heckaufklebers als Anteil der Karosseriebreite (rechts).</summary>
+            public float aufkleberX = 0.27f;
             public Material radlauf;
             public Color felge = new Color(0.82f, 0.83f, 0.86f);
             public Color nabe = new Color(0.25f, 0.25f, 0.28f);
@@ -327,7 +329,7 @@ namespace Deutschland.Vehicles.Modell
             else w.Kennzeichen(new Vector3(0f, yKz, p.HeckZ(yKz) - 0.012f), Vector3.back);
             // Aufkleber links über der Stoßstange (nur manche Autos, Text pro Auto).
             float yA = p.boden + p.koerperH * 0.42f;
-            w.Aufkleber(new Vector3(p.bw * 0.27f, yA, p.HeckZ(yA) - 0.02f), Vector3.back, 0.36f, 0.06f);
+            w.Aufkleber(new Vector3(p.bw * p.aufkleberX, yA, p.HeckZ(yA) - 0.02f), Vector3.back, 0.36f, 0.06f);
 
             // Auspuff
             b.Zylinder(new Vector3(-p.bw * 0.3f, p.boden + 0.02f, -p.L * 0.5f + 0.06f), Vector3.back, 0.08f, 0.2f, Chrom);
@@ -523,7 +525,7 @@ namespace Deutschland.Vehicles.Modell
                 kabV = 0.78f, kabH = -1.98f, schrV = 0.52f, schrH = 0.14f, obenBreite = 0.88f,
                 nase = 0.14f, heck = 0.05f, radR = 0.44f, radB = 0.3f,
                 achseV = d.laenge * 0.5f - 0.95f, achseH = -d.laenge * 0.5f + 0.95f,
-                radlauf = Plastik, kennzeichenUnten = true, felge = new Color(0.35f, 0.36f, 0.4f), nabe = new Color(0.8f, 0.8f, 0.82f)
+                radlauf = Plastik, kennzeichenUnten = true, aufkleberX = 0.35f, felge = new Color(0.35f, 0.36f, 0.4f), nabe = new Color(0.8f, 0.8f, 0.82f)
             };
             Pkw(w, p);
             var b = w.b;
@@ -545,7 +547,8 @@ namespace Deutschland.Vehicles.Modell
 
             // Ersatzrad an der Heckklappe
             var rad = Rad(p.radR * 0.92f, p.radB, p.felge, p.nabe, 5);
-            float yE = p.boden + p.koerperH * 0.75f;
+            // Hoch genug, dass Kennzeichen (unten) und Aufkleber (seitlich) frei bleiben.
+            float yE = p.boden + p.koerperH * 0.88f;
             b.Teil(rad.mesh != null ? MeshKit.Drehteil(new[] { new Vector2(0f, -0.13f), new Vector2(rad.radius - 0.06f, -0.13f), new Vector2(rad.radius, -0.07f),
                 new Vector2(rad.radius, 0.07f), new Vector2(rad.radius - 0.06f, 0.13f), new Vector2(rad.radius * 0.6f, 0.13f), new Vector2(rad.radius * 0.6f, 0.09f), new Vector2(0f, 0.09f) }, 20) : null,
                 new Vector3(0f, yE, p.HeckZ(yE) - 0.14f), Quaternion.FromToRotation(Vector3.up, Vector3.back), Vector3.one, Reifen);
