@@ -481,7 +481,8 @@
           "Bruder. Digga. Hör zu, Bruder. Das Casino braucht einen Sponsor.",
           "Ich mach das nicht für die Kohle, Digga. Okay, Bruder, auch für die Kohle.",
           "Sponsor-Sascha wartet draußen. Hol den Vertrag, Bruder, bevor die Konkurrenz ihm was Besseres anbietet.",
-          "Digga, ich komm aus Buxtehude. Buxtehude hat mich zu dem gemacht, der ich bin. Da lernt man Verhandeln im Kindergarten, Bruder."
+          "Digga, ich komm aus Buxtehude. Buxtehude hat mich zu dem gemacht, der ich bin. Da lernt man Verhandeln im Kindergarten, Bruder.",
+          "Normalerweise macht das Agatha, Bruder. Meine Assistentin. Die ist grad nur... kurz weg, Digga."
         ],
         "accept": [
           "Ehrenmann, Bruder! Und Digga: Glücksspiel ist nicht gut. Sag ich in jedem Stream. Danach gehen wir an den Tisch."
@@ -490,11 +491,13 @@
           "Alles gut, Bruder. Dann frag ich den Knaller, Digga. Der unterschreibt alles für ein Brötchen."
         ],
         "inProgress": [
-          "Bruder. Sascha treffen, Vertrag holen, Konkurrenz rauskegeln. Digga, ich hab schon die nächste Karre im Konfigurator."
+          "Bruder. Sascha treffen, Vertrag holen, Konkurrenz rauskegeln. Digga, ich hab schon die nächste Karre im Konfigurator.",
+          "Agatha hätte das längst erledigt, Bruder. Die ist nur grad beim Zahnarzt, Digga. Schon seit Ostern."
         ],
         "complete": [
           "BRUDER! Vertrag ist durch, Digga! Davon kauf ich mir direkt ein neues Auto. Der ist schon ziemlich geil, Bruder.",
-          "Hier, 800 Euro für dich, Bruder. Nicht alles verzocken, Digga. Ernsthaft jetzt."
+          "Hier, 800 Euro für dich, Bruder. Nicht alles verzocken, Digga. Ernsthaft jetzt.",
+          "Ich sag Agatha, sie soll den Vertrag abheften, Bruder. Sobald sie wieder da ist, Digga."
         ],
         "acceptAnswer": "Läuft, Bruder.",
         "declineAnswer": "Ich bin raus, Digga."
@@ -552,7 +555,8 @@
         "offer": [
           "Digga. Bruder. Wir machen ein Turnier. Großes Ding, Digga. Streamer aus ganz Deutschland. Live.",
           "Bühne aufbauen, Security klarmachen, Finale durchziehen. Was soll schon schiefgehen, Bruder.",
-          "Und wenn was schiefgeht, Digga, sagen wir: Das war Content."
+          "Und wenn was schiefgeht, Digga, sagen wir: Das war Content.",
+          "Agatha macht die Gästeliste, Bruder. Hat sie zumindest nicht abgelehnt, Digga."
         ],
         "accept": [
           "Bruder, ich wusste, auf dich ist Verlass. Mehr als auf meine Kreditkarte, Digga."
@@ -561,11 +565,13 @@
           "Schade, Bruder. Dann bau ich alles selber auf, Digga. Mit meinen Bodyguards. Die können nur gucken, Bruder."
         ],
         "inProgress": [
-          "Dreimal Aufbau, einmal Security, dann Finale, Bruder. Und Digga: Keiner drückt den Buzzer, bevor ich es sage."
+          "Dreimal Aufbau, einmal Security, dann Finale, Bruder. Und Digga: Keiner drückt den Buzzer, bevor ich es sage.",
+          "Und Bruder, wenn du Agatha siehst: Sag ihr, die Gästeliste ist weg. Digga, ich glaub, die hat's nie gegeben."
         ],
         "complete": [
           "Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut.",
-          "2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga."
+          "2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga.",
+          "Agatha lässt dich übrigens grüßen, Bruder. Hat sie mir vorhin gesagt. Ganz leise, Digga."
         ],
         "acceptAnswer": "Ich bin dabei, Bruder.",
         "declineAnswer": "Ohne mich, Digga."

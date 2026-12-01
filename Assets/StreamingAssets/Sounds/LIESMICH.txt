@@ -1,3 +1,4 @@
 Soundeffekte: <name>.ogg (oder .mp3 / .wav). Die Namen stehen in Docs/Sounds.md.
 Fehlt eine Datei, bleibt das Spiel an der Stelle still.
 Die Sammeldatei aus ElevenLabs zerlegt: python Tools/sounds_schneiden.py Soundeffekte_alle.wav
+Krater-Lautsprecher an Schradinus' E-Rollator: eigene Aufnahme als krater.mp3 hier ablegen (optional krater_2.mp3, krater_3.mp3).

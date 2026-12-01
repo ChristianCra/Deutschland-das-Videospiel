@@ -25,6 +25,15 @@ Abgespielt über `Audio/Sfx.cs` (`Sfx.Play("name")`), Lautstärke über Optionen
 | `crash` | Unfall mit dem Auto | Blech-Bonk |
 | `casino_rad` | Glücksrad im Casino | Ratschen, wird langsamer |
 | `karte` | Karte öffnen und schließen (M) | Papier rascheln |
+| `krater` | Lautsprecher an Schradinus' E-Rollator, alle 25–50 s, wenn man in der Nähe ist | **Eigene Aufnahme von Christian**, liegt noch nicht bei (siehe unten) |
+
+### Krater-Lautsprecher (Schradinus)
+
+Den Originalton aus dem 9Live-Clip legen wir nicht ins Repo (Urheberrecht). Deine eigene Aufnahme kommt nach
+`Assets/StreamingAssets/Sounds/krater.mp3` (`.ogg` oder `.wav` gehen auch). Willst du Abwechslung, leg zusätzlich
+`krater_2.mp3` und `krater_3.mp3` daneben, dann wird zufällig gemischt. Ohne Datei bleibt der Lautsprecher stumm,
+die gelbe „KRATER!“-Blase und der Chat-Spam kommen trotzdem. Pausen, Blasentext und Chat stehen in
+`content.json` → `rollatorFahrten`.
 
 Einen Effekt austauschen: Datei mit gleichem Namen ersetzen. Neue Effekte in `Sfx.Names` eintragen.
 

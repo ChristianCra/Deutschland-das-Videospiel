@@ -16,6 +16,8 @@ namespace Deutschland.Data
         public NpcPlacement[] npcs = new NpcPlacement[0];
         public AreaPlacement[] areas = new AreaPlacement[0];
         public ObjectPlacement[] objects = new ObjectPlacement[0];
+        /// <summary>Figuren, die auf einem E-Rollator durch die Stadt fahren und dabei streamen (Schradinus).</summary>
+        public RollatorFahrt[] rollatorFahrten = new RollatorFahrt[0];
 
         /// <summary>Grundflächen aller Inhalte, damit dort keine generierten Häuser stehen.</summary>
         public List<Rect> Footprints(float margin)
@@ -91,6 +93,8 @@ namespace Deutschland.Data
         public float spread = 4f;
         public MapPoint[] positions = new MapPoint[0];
         /// <summary>true = beliebig oft benutzbar.</summary>
+        /// <summary>Nur bei kind "leerer_platz": Texte, die beim Ansehen der Reihe nach kommen.</summary>
+        public string[] meldungen = new string[0];
         public bool repeat;
         public bool hideAfterUse;
 
@@ -113,5 +117,35 @@ namespace Deutschland.Data
             }
             return list;
         }
+    }
+
+    /// <summary>
+    /// Eine Figur fährt mit E-Rollator auf dem Gehweg über das Straßennetz und streamt live:
+    /// LIVE-Anzeige, Zuschauerzahl, Chat neben dem Kopf, Lautsprecher mit eigenem Sound.
+    /// </summary>
+    [Serializable]
+    public class RollatorFahrt
+    {
+        public string characterId;
+        /// <summary>Fahrtempo in km/h.</summary>
+        public float tempoKmh = 9f;
+        /// <summary>Bleibt höchstens so weit (m) von seinem Platz aus content.json npcs weg, 0 = überall.</summary>
+        public float radius = 450f;
+        /// <summary>Erlaubte Straßenarten aus traffic.json (roadType). Leer = alle.</summary>
+        public string[] strassenarten = { "innerorts" };
+        /// <summary>Hält an, wenn der Spieler zu Fuß näher als so viele Meter ist.</summary>
+        public float anhalteAbstand = 4.5f;
+        /// <summary>Schrift vorne am Korb.</summary>
+        public string schild = "KOMPETENZTEAM MOBIL";
+        /// <summary>Sound aus StreamingAssets/Sounds. Varianten &lt;name&gt;_2, _3 werden zufällig gemischt, falls vorhanden.</summary>
+        public string sound = "krater";
+        /// <summary>Text der Blase am Lautsprecher, wenn der Sound läuft.</summary>
+        public string soundBlase = "KRATER!";
+        public float soundPauseMin = 25f, soundPauseMax = 50f;
+        public int zuschauer = 1337;
+        public string[] chatNamen = new string[0];
+        public string[] chat = new string[0];
+        /// <summary>Chat-Zeilen direkt nach dem Lautsprecher-Sound.</summary>
+        public string[] soundChat = new string[0];
     }
 }

@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-588 Zeilen von 43 Figuren.
+616 Zeilen von 43 Figuren.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -92,25 +92,41 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `monti/idle_2.mp3` | Smalltalk | Bruder, Buxtehude hat mich zu dem gemacht, der ich bin. Und Buxtehude bereut nix, Digga. |
 | `monti/idle_3.mp3` | Smalltalk | Digga, ich hab mir wieder ein Auto gekauft. Aus Versehen, Bruder. Ich werd von allem süchtig. |
 | `monti/idle_4.mp3` | Smalltalk | Ganz ehrlich, Bruder: Zockt nicht, Digga. Außer hier. Hier ist es Kunst, Bruder. |
+| `monti/idle_5.mp3` | Smalltalk | Bruder, Agatha sagt, du sollst nicht an ihren Schreibtisch, Digga. Hat sie mir gesagt. Ganz sicher. |
+| `monti/idle_6.mp3` | Smalltalk | Digga, du hast Agatha knapp verpasst. Die war gerade noch da, Bruder. Wirklich. Frag den Stuhl. |
+| `monti/idle_7.mp3` | Smalltalk | Agatha ist Teilzeit, Bruder. Sehr Teilzeit. So Teilzeit, dass sie nie da ist, Digga. |
+| `monti/idle_8.mp3` | Smalltalk | Bruder, Agatha hat nur kein Instagram, keinen Ausweis und kein Gesicht, das ich beschreiben kann. Ganz normale Frau, Digga. |
+| `monti/ambient_1.mp3` | Zuruf (Sprechblase in der Welt) | AGATHAAA! Bruder, hat einer Agatha gesehen? Digga, die war eben noch da. |
+| `monti/ambient_2.mp3` | Zuruf (Sprechblase in der Welt) | Agatha, mach mal Kaffee, Bruder! ... Agatha? Digga, die hört wieder nix. |
+| `monti/ambient_3.mp3` | Zuruf (Sprechblase in der Welt) | Digga, Agatha hat heute Homeoffice. Seit drei Jahren, Bruder. |
+| `monti/ambient_4.mp3` | Zuruf (Sprechblase in der Welt) | Bruder, Agatha macht bei mir die Buchhaltung. Deswegen findet das Finanzamt auch nix, Digga. |
+| `monti/ambient_5.mp3` | Zuruf (Sprechblase in der Welt) | Agatha! Ruf mal den Autohändler an, Bruder! Ich brauch wieder ein Auto, Digga! |
+| `monti/ambient_6.mp3` | Zuruf (Sprechblase in der Welt) | Digga, Agatha ist meine beste Mitarbeiterin, Bruder. Meine einzige. Und die unsichtbarste. |
 | `monti/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `monti/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 | `monti/der_sponsor_offer_1.mp3` | Der Sponsor: Angebot | Bruder. Digga. Hör zu, Bruder. Das Casino braucht einen Sponsor. |
 | `monti/der_sponsor_offer_2.mp3` | Der Sponsor: Angebot | Ich mach das nicht für die Kohle, Digga. Okay, Bruder, auch für die Kohle. |
 | `monti/der_sponsor_offer_3.mp3` | Der Sponsor: Angebot | Sponsor-Sascha wartet draußen. Hol den Vertrag, Bruder, bevor die Konkurrenz ihm was Besseres anbietet. |
 | `monti/der_sponsor_offer_4.mp3` | Der Sponsor: Angebot | Digga, ich komm aus Buxtehude. Buxtehude hat mich zu dem gemacht, der ich bin. Da lernt man Verhandeln im Kindergarten, Bruder. |
+| `monti/der_sponsor_offer_5.mp3` | Der Sponsor: Angebot | Normalerweise macht das Agatha, Bruder. Meine Assistentin. Die ist grad nur... kurz weg, Digga. |
 | `monti/der_sponsor_accept_1.mp3` | Der Sponsor: angenommen | Ehrenmann, Bruder! Und Digga: Glücksspiel ist nicht gut. Sag ich in jedem Stream. Danach gehen wir an den Tisch. |
 | `monti/der_sponsor_decline_1.mp3` | Der Sponsor: abgelehnt | Alles gut, Bruder. Dann frag ich den Knaller, Digga. Der unterschreibt alles für ein Brötchen. |
 | `monti/der_sponsor_inProgress_1.mp3` | Der Sponsor: läuft noch | Bruder. Sascha treffen, Vertrag holen, Konkurrenz rauskegeln. Digga, ich hab schon die nächste Karre im Konfigurator. |
+| `monti/der_sponsor_inProgress_2.mp3` | Der Sponsor: läuft noch | Agatha hätte das längst erledigt, Bruder. Die ist nur grad beim Zahnarzt, Digga. Schon seit Ostern. |
 | `monti/der_sponsor_complete_1.mp3` | Der Sponsor: Abschluss (Anruf) | BRUDER! Vertrag ist durch, Digga! Davon kauf ich mir direkt ein neues Auto. Der ist schon ziemlich geil, Bruder. |
 | `monti/der_sponsor_complete_2.mp3` | Der Sponsor: Abschluss (Anruf) | Hier, 800 Euro für dich, Bruder. Nicht alles verzocken, Digga. Ernsthaft jetzt. |
+| `monti/der_sponsor_complete_3.mp3` | Der Sponsor: Abschluss (Anruf) | Ich sag Agatha, sie soll den Vertrag abheften, Bruder. Sobald sie wieder da ist, Digga. |
 | `monti/das_turnier_offer_1.mp3` | Das Turnier: Angebot | Digga. Bruder. Wir machen ein Turnier. Großes Ding, Digga. Streamer aus ganz Deutschland. Live. |
 | `monti/das_turnier_offer_2.mp3` | Das Turnier: Angebot | Bühne aufbauen, Security klarmachen, Finale durchziehen. Was soll schon schiefgehen, Bruder. |
 | `monti/das_turnier_offer_3.mp3` | Das Turnier: Angebot | Und wenn was schiefgeht, Digga, sagen wir: Das war Content. |
+| `monti/das_turnier_offer_4.mp3` | Das Turnier: Angebot | Agatha macht die Gästeliste, Bruder. Hat sie zumindest nicht abgelehnt, Digga. |
 | `monti/das_turnier_accept_1.mp3` | Das Turnier: angenommen | Bruder, ich wusste, auf dich ist Verlass. Mehr als auf meine Kreditkarte, Digga. |
 | `monti/das_turnier_decline_1.mp3` | Das Turnier: abgelehnt | Schade, Bruder. Dann bau ich alles selber auf, Digga. Mit meinen Bodyguards. Die können nur gucken, Bruder. |
 | `monti/das_turnier_inProgress_1.mp3` | Das Turnier: läuft noch | Dreimal Aufbau, einmal Security, dann Finale, Bruder. Und Digga: Keiner drückt den Buzzer, bevor ich es sage. |
+| `monti/das_turnier_inProgress_2.mp3` | Das Turnier: läuft noch | Und Bruder, wenn du Agatha siehst: Sag ihr, die Gästeliste ist weg. Digga, ich glaub, die hat's nie gegeben. |
 | `monti/das_turnier_complete_1.mp3` | Das Turnier: Abschluss (Anruf) | Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut. |
 | `monti/das_turnier_complete_2.mp3` | Das Turnier: Abschluss (Anruf) | 2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga. |
+| `monti/das_turnier_complete_3.mp3` | Das Turnier: Abschluss (Anruf) | Agatha lässt dich übrigens grüßen, Bruder. Hat sie mir vorhin gesagt. Ganz leise, Digga. |
 
 ## Schradinus Habicht (`schradinus`)
 
@@ -123,6 +139,16 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/idle_3.mp3` | Smalltalk | Rentner? Ich bin nicht alt. Ich bin vintage. |
 | `schradinus/idle_4.mp3` | Smalltalk | Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes. |
 | `schradinus/idle_5.mp3` | Smalltalk | Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router. |
+| `schradinus/idle_6.mp3` | Smalltalk | Das ist kein Rollator. Das ist ein mobiles Sendestudio mit Sitzfläche. |
+| `schradinus/idle_7.mp3` | Smalltalk | Der Lautsprecher? Den hat mir das Kompetenzteam eingebaut. Ausschalten kann ihn keiner. |
+| `schradinus/ambient_1.mp3` | Zuruf (Sprechblase in der Welt) | Hallo, hallo, liebe Zuschauer! Wir sind live! Vom Gehweg! |
+| `schradinus/ambient_2.mp3` | Zuruf (Sprechblase in der Welt) | Chat, wir fahren gerade sagenhafte neun Stundenkilometer. Neuer Rekord fürs Kompetenzteam! |
+| `schradinus/ambient_3.mp3` | Zuruf (Sprechblase in der Welt) | Der Akku hat noch zwölf Prozent. Das reicht bis zum Bäcker. Oder bis zur Notaufnahme. |
+| `schradinus/ambient_4.mp3` | Zuruf (Sprechblase in der Welt) | Jetzt anrufen, die Leitungen sind frei! Ach nee, das war bei 9Live. Heute schreibt ihr einfach in den Chat. |
+| `schradinus/ambient_5.mp3` | Zuruf (Sprechblase in der Welt) | Achtung, Bordstein! Kompetenzteam, festhalten! |
+| `schradinus/ambient_6.mp3` | Zuruf (Sprechblase in der Welt) | Wer hat schon wieder den Lautsprecher angemacht? Ich find den Knopf nicht. |
+| `schradinus/ambient_7.mp3` | Zuruf (Sprechblase in der Welt) | Rentner-Tour, Etappe eins: einmal um den Block. Die Bodyguards auf den E-Bikes haben wir leider abgehängt. |
+| `schradinus/ambient_8.mp3` | Zuruf (Sprechblase in der Welt) | Bei 9Live hatte ich ein Studio. Heute hab ich einen Rollator. Ist auch ein Studio. Mit Bremse. |
 | `schradinus/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `schradinus/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 | `schradinus/technikproblem_offer_1.mp3` | Technikproblem: Angebot | Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder. |
@@ -785,6 +811,7 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `security/greeting_1.mp3` | Begrüßung | Du kommst hier nicht rein. |
 | `security/greeting_2.mp3` | Begrüßung | ...ach, du stehst auf der Liste. Trotzdem nicht. |
 | `security/idle_1.mp3` | Smalltalk | Ich hab heute schon drei Leute abgewiesen. Einer davon war ich, im Spiegel. |
+| `security/idle_2.mp3` | Smalltalk | Agatha? Ich steh seit drei Jahren an dieser Tür. Hier ist nie eine Agatha reingekommen. Und auch keine raus. |
 | `security/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `security/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
@@ -805,6 +832,7 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `casino_gast/greeting_1.mp3` | Begrüßung | Ich hab ein System. Das System heißt Hoffnung. |
 | `casino_gast/idle_1.mp3` | Smalltalk | Rot. Immer Rot. Außer wenn Schwarz kommt. |
 | `casino_gast/idle_2.mp3` | Smalltalk | Ich bin nur wegen dem Knaller hier. Und wegen dem Buffet. |
+| `casino_gast/idle_3.mp3` | Smalltalk | Monti hat mir mal Agatha vorgestellt. Da stand keiner. Ich hab trotzdem Hallo gesagt. |
 | `casino_gast/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `casino_gast/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 

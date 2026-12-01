@@ -1,5 +1,5 @@
 Monti (monti)
-25 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
+41 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
 
 --- greeting_1.mp3 (Begrüßung)
 Bruder. Digga. Bruder!
@@ -19,6 +19,36 @@ Digga, ich hab mir wieder ein Auto gekauft. Aus Versehen, Bruder. Ich werd von a
 --- idle_4.mp3 (Smalltalk)
 Ganz ehrlich, Bruder: Zockt nicht, Digga. Außer hier. Hier ist es Kunst, Bruder.
 
+--- idle_5.mp3 (Smalltalk)
+Bruder, Agatha sagt, du sollst nicht an ihren Schreibtisch, Digga. Hat sie mir gesagt. Ganz sicher.
+
+--- idle_6.mp3 (Smalltalk)
+Digga, du hast Agatha knapp verpasst. Die war gerade noch da, Bruder. Wirklich. Frag den Stuhl.
+
+--- idle_7.mp3 (Smalltalk)
+Agatha ist Teilzeit, Bruder. Sehr Teilzeit. So Teilzeit, dass sie nie da ist, Digga.
+
+--- idle_8.mp3 (Smalltalk)
+Bruder, Agatha hat nur kein Instagram, keinen Ausweis und kein Gesicht, das ich beschreiben kann. Ganz normale Frau, Digga.
+
+--- ambient_1.mp3 (Zuruf (Sprechblase in der Welt))
+AGATHAAA! Bruder, hat einer Agatha gesehen? Digga, die war eben noch da.
+
+--- ambient_2.mp3 (Zuruf (Sprechblase in der Welt))
+Agatha, mach mal Kaffee, Bruder! ... Agatha? Digga, die hört wieder nix.
+
+--- ambient_3.mp3 (Zuruf (Sprechblase in der Welt))
+Digga, Agatha hat heute Homeoffice. Seit drei Jahren, Bruder.
+
+--- ambient_4.mp3 (Zuruf (Sprechblase in der Welt))
+Bruder, Agatha macht bei mir die Buchhaltung. Deswegen findet das Finanzamt auch nix, Digga.
+
+--- ambient_5.mp3 (Zuruf (Sprechblase in der Welt))
+Agatha! Ruf mal den Autohändler an, Bruder! Ich brauch wieder ein Auto, Digga!
+
+--- ambient_6.mp3 (Zuruf (Sprechblase in der Welt))
+Digga, Agatha ist meine beste Mitarbeiterin, Bruder. Meine einzige. Und die unsichtbarste.
+
 --- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
 Ah, gut, dass du da bist.
 
@@ -37,6 +67,9 @@ Sponsor-Sascha wartet draußen. Hol den Vertrag, Bruder, bevor die Konkurrenz ih
 --- der_sponsor_offer_4.mp3 (Der Sponsor: Angebot)
 Digga, ich komm aus Buxtehude. Buxtehude hat mich zu dem gemacht, der ich bin. Da lernt man Verhandeln im Kindergarten, Bruder.
 
+--- der_sponsor_offer_5.mp3 (Der Sponsor: Angebot)
+Normalerweise macht das Agatha, Bruder. Meine Assistentin. Die ist grad nur... kurz weg, Digga.
+
 --- der_sponsor_accept_1.mp3 (Der Sponsor: angenommen)
 Ehrenmann, Bruder! Und Digga: Glücksspiel ist nicht gut. Sag ich in jedem Stream. Danach gehen wir an den Tisch.
 
@@ -46,11 +79,17 @@ Alles gut, Bruder. Dann frag ich den Knaller, Digga. Der unterschreibt alles fü
 --- der_sponsor_inProgress_1.mp3 (Der Sponsor: läuft noch)
 Bruder. Sascha treffen, Vertrag holen, Konkurrenz rauskegeln. Digga, ich hab schon die nächste Karre im Konfigurator.
 
+--- der_sponsor_inProgress_2.mp3 (Der Sponsor: läuft noch)
+Agatha hätte das längst erledigt, Bruder. Die ist nur grad beim Zahnarzt, Digga. Schon seit Ostern.
+
 --- der_sponsor_complete_1.mp3 (Der Sponsor: Abschluss (Anruf))
 BRUDER! Vertrag ist durch, Digga! Davon kauf ich mir direkt ein neues Auto. Der ist schon ziemlich geil, Bruder.
 
 --- der_sponsor_complete_2.mp3 (Der Sponsor: Abschluss (Anruf))
 Hier, 800 Euro für dich, Bruder. Nicht alles verzocken, Digga. Ernsthaft jetzt.
+
+--- der_sponsor_complete_3.mp3 (Der Sponsor: Abschluss (Anruf))
+Ich sag Agatha, sie soll den Vertrag abheften, Bruder. Sobald sie wieder da ist, Digga.
 
 --- das_turnier_offer_1.mp3 (Das Turnier: Angebot)
 Digga. Bruder. Wir machen ein Turnier. Großes Ding, Digga. Streamer aus ganz Deutschland. Live.
@@ -61,6 +100,9 @@ Bühne aufbauen, Security klarmachen, Finale durchziehen. Was soll schon schiefg
 --- das_turnier_offer_3.mp3 (Das Turnier: Angebot)
 Und wenn was schiefgeht, Digga, sagen wir: Das war Content.
 
+--- das_turnier_offer_4.mp3 (Das Turnier: Angebot)
+Agatha macht die Gästeliste, Bruder. Hat sie zumindest nicht abgelehnt, Digga.
+
 --- das_turnier_accept_1.mp3 (Das Turnier: angenommen)
 Bruder, ich wusste, auf dich ist Verlass. Mehr als auf meine Kreditkarte, Digga.
 
@@ -70,8 +112,14 @@ Schade, Bruder. Dann bau ich alles selber auf, Digga. Mit meinen Bodyguards. Die
 --- das_turnier_inProgress_1.mp3 (Das Turnier: läuft noch)
 Dreimal Aufbau, einmal Security, dann Finale, Bruder. Und Digga: Keiner drückt den Buzzer, bevor ich es sage.
 
+--- das_turnier_inProgress_2.mp3 (Das Turnier: läuft noch)
+Und Bruder, wenn du Agatha siehst: Sag ihr, die Gästeliste ist weg. Digga, ich glaub, die hat's nie gegeben.
+
 --- das_turnier_complete_1.mp3 (Das Turnier: Abschluss (Anruf))
 Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut.
 
 --- das_turnier_complete_2.mp3 (Das Turnier: Abschluss (Anruf))
 2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga.
+
+--- das_turnier_complete_3.mp3 (Das Turnier: Abschluss (Anruf))
+Agatha lässt dich übrigens grüßen, Bruder. Hat sie mir vorhin gesagt. Ganz leise, Digga.

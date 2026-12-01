@@ -24,6 +24,8 @@ namespace Deutschland.Data
         public string location;
         public string[] greeting = new string[0];
         public string[] idleLines = new string[0];
+        /// <summary>Zurufe als Sprechblase, ohne dass man die Figur anspricht (Sprachdatei ambient_1, _2, ...).</summary>
+        public string[] ambientLines = new string[0];
         public string[] abilities = new string[0];
         public string[] questIds = new string[0];
     }

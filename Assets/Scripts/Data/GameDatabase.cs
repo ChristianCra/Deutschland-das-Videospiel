@@ -279,6 +279,12 @@ namespace Deutschland.Data
                 if (GetCharacter(n.characterId) == null) errors.Add($"Inhalt: Figur '{n.characterId}' fehlt in characters.json.");
                 npcs.Add(n.characterId);
             }
+            foreach (var r in c.rollatorFahrten)
+            {
+                if (GetCharacter(r.characterId) == null) errors.Add($"Inhalt: Rollator-Fahrer '{r.characterId}' fehlt in characters.json.");
+                if (!npcs.Contains(r.characterId)) errors.Add($"Inhalt: Rollator-Fahrer '{r.characterId}' steht nicht in npcs.");
+                if (r.tempoKmh <= 0f) errors.Add($"Inhalt: Rollator von '{r.characterId}' hat kein Tempo.");
+            }
             foreach (var a in c.areas)
             {
                 if (string.IsNullOrEmpty(a.areaId)) errors.Add("Inhalt: Zone ohne areaId.");
@@ -290,7 +296,8 @@ namespace Deutschland.Data
             foreach (var o in c.objects)
             {
                 if (!ids.Add(o.id)) errors.Add($"Inhalt: Objekt '{o.id}' ist doppelt.");
-                if (o.kind != "objekt" && o.kind != "gluecksrad") errors.Add($"Inhalt: Objekt '{o.id}' hat unbekannte Art '{o.kind}' (objekt, gluecksrad).");
+                if (o.kind != "objekt" && o.kind != "gluecksrad" && o.kind != "leerer_platz") errors.Add($"Inhalt: Objekt '{o.id}' hat unbekannte Art '{o.kind}' (objekt, gluecksrad, leerer_platz).");
+                if (o.kind == "leerer_platz" && (o.meldungen == null || o.meldungen.Length == 0)) errors.Add($"Inhalt: Leerer Platz '{o.id}' hat keine meldungen.");
                 if (o.shape != "cube" && o.shape != "cylinder" && o.shape != "sphere" && o.shape != "capsule") errors.Add($"Inhalt: Objekt '{o.id}' hat unbekannte Form '{o.shape}'.");
                 if (!string.IsNullOrEmpty(o.grantItemId))
                 {

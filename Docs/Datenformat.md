@@ -171,7 +171,13 @@ Was in der offenen Welt steht. Der `ContentSpawner` baut alles beim Start, der B
 | `areas` | Quest-Zone (`areaId`) mit Mitte `x`, `z` und Größe `sx`, `sz`. `name` wird beim Betreten eingeblendet |
 | `objects` | Quest-Objekte, siehe unten |
 
-Ein Objekt hat `id`, `kind` (`objekt` oder `gluecksrad`), `eventId` (für `interact`), `grantItemId` (für `collect_item`), `prompt` (Text nach [E]), `message`, `label` (Schild darüber), `shape`, `color`, Position `x`, `z`, Größe `sx`, `sy`, `sz` (bei Zylindern ist `sy` die echte Höhe), `rotY` und `questId` (nur benutzbar, solange diese Quest aktiv ist). Mehrere gleiche Objekte: `copies` Stück im Kreis mit Radius `spread` oder genau an `positions` (`[{"x":…,"z":…}]`). `repeat` = beliebig oft benutzbar, `hideAfterUse` = verschwindet nach Benutzung.
+Ein Objekt hat `id`, `kind` (`objekt`, `gluecksrad` oder `leerer_platz`), `eventId` (für `interact`), `grantItemId` (für `collect_item`), `prompt` (Text nach [E]), `message`, `label` (Schild darüber), `shape`, `color`, Position `x`, `z`, Größe `sx`, `sy`, `sz` (bei Zylindern ist `sy` die echte Höhe), `rotY` und `questId` (nur benutzbar, solange diese Quest aktiv ist). Mehrere gleiche Objekte: `copies` Stück im Kreis mit Radius `spread` oder genau an `positions` (`[{"x":…,"z":…}]`). `repeat` = beliebig oft benutzbar, `hideAfterUse` = verschwindet nach Benutzung.
+
+`leerer_platz` ist ein Schreibtisch mit weggerolltem Stuhl, an dem nie jemand sitzt (Agathas Platz bei Monti). Statt `message` hat er `meldungen`: Texte, die beim Ansehen der Reihe nach kommen. `label` ist das Schild darüber und die Überschrift im Textfenster.
+
+`rollatorFahrten`: Figuren, die auf einem E-Rollator über das Straßennetz fahren und dabei live streamen (Schradinus). Felder: `characterId` (muss in `npcs` stehen, dort ist sein Startplatz), `tempoKmh`, `radius` (m um den Startplatz, 0 = überall), `strassenarten` (`roadType` aus traffic.json, leer = alle), `anhalteAbstand` (hält an, wenn man zu Fuß so nah ist), `schild` (Schrift am Korb), `sound` (Datei in StreamingAssets/Sounds, Varianten `_2`/`_3`), `soundBlase`, `soundPauseMin`/`soundPauseMax` (s), `zuschauer` (Startwert), `chatNamen`, `chat`, `soundChat` (Chat direkt nach dem Sound).
+
+In characters.json gibt es zusätzlich `ambientLines`: Zurufe als Sprechblase, ohne dass man die Figur anspricht (Sprachdateien `<figur>/ambient_<n>.mp3`). Monti ruft so nach Agatha, Schradinus kommentiert seinen Stream.
 
 Die Datenprüfung kontrolliert für jede Quest mit `"prototype": true`, dass Questgeber, Startzone, Zonen, Objekte (auch die Anzahl), Gegenstände und Gesprächspartner wirklich in der Welt stehen. Zonen dürfen auch Wahrzeichen-Zonen aus `map.json` und Bezirks-IDs sein, die meldet der `DistrictTracker` beim Betreten.
 
