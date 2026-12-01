@@ -1,4 +1,4 @@
-// Nachbearbeitung für Deutschland – Das Videospiel (eingebaute Render-Pipeline).
+// Nachbearbeitung für Deutschland - Meme World (eingebaute Render-Pipeline).
 // Pass 0: helle Stellen für Bloom, Pass 1: Weichzeichnen beim Skalieren, Pass 2: Zusammensetzen mit Farbkorrektur und Vignette.
 Shader "Hidden/Deutschland/PostFX"
 {
