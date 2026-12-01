@@ -368,6 +368,13 @@
       "z": -70,
       "rotY": 180,
       "color": "#C68E4E"
+    },
+    {
+      "characterId": "thorsten_toaster",
+      "x": 206,
+      "z": -68,
+      "rotY": 200,
+      "color": "#BDC3C7"
     }
   ],
   "areas": [
@@ -1985,6 +1992,29 @@
       "repeat": true,
       "hideAfterUse": false,
       "id": "wal_schild_4"
+    },
+    {
+      "id": "wg_bernd_thorsten",
+      "kind": "objekt",
+      "eventId": "",
+      "grantItemId": "",
+      "prompt": "Klingelschild lesen",
+      "message": "Klingel: Bernd das Brot & Thorsten Toaster. Darunter, kleiner: Bitte nicht klingeln. (Bernd)",
+      "label": "WG Bernd & Thorsten",
+      "shape": "cube",
+      "color": "#F5CBA7",
+      "x": 203,
+      "z": -60,
+      "sx": 3,
+      "sy": 2.5,
+      "sz": 0.3,
+      "rotY": 0,
+      "questId": "",
+      "copies": 1,
+      "spread": 4,
+      "positions": [],
+      "repeat": true,
+      "hideAfterUse": false
     }
   ]
 }

@@ -1,0 +1,32 @@
+Thorsten Toaster (thorsten_toaster)
+10 Zeilen, Ordner Assets/StreamingAssets/Stimmen/thorsten_toaster/
+
+--- greeting_1.mp3 (Begrüßung)
+Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt!
+
+--- greeting_2.mp3 (Begrüßung)
+Er weiß es nur noch nicht.
+
+--- idle_1.mp3 (Smalltalk)
+Bernd, Frühstück? Ich bin schon vorgeheizt!
+
+--- idle_2.mp3 (Smalltalk)
+Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung.
+
+--- idle_3.mp3 (Smalltalk)
+WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof.
+
+--- idle_4.mp3 (Smalltalk)
+Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen.
+
+--- idle_5.mp3 (Smalltalk)
+Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme.
+
+--- idle_6.mp3 (Smalltalk)
+Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

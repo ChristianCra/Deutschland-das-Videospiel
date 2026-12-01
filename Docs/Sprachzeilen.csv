@@ -515,6 +515,8 @@ bernd_brot;bernd_brot/idle_3.mp3;Smalltalk;Heute ist der schlimmste Tag meines L
 bernd_brot;bernd_brot/idle_4.mp3;Smalltalk;Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast.
 bernd_brot;bernd_brot/idle_5.mp3;Smalltalk;Super. Ganz toll. Noch ein Mensch, der mit mir reden will.
 bernd_brot;bernd_brot/idle_6.mp3;Smalltalk;Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig.
+bernd_brot;bernd_brot/idle_7.mp3;Smalltalk;Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen.
+bernd_brot;bernd_brot/idle_8.mp3;Smalltalk;WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist.
 bernd_brot;bernd_brot/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 bernd_brot;bernd_brot/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
 bernd_brot;bernd_brot/einfach_nur_ruhe_offer_1.mp3;Einfach nur Ruhe: Angebot;Mist.
@@ -525,6 +527,16 @@ bernd_brot;bernd_brot/einfach_nur_ruhe_decline_1.mp3;Einfach nur Ruhe: abgelehnt
 bernd_brot;bernd_brot/einfach_nur_ruhe_inProgress_1.mp3;Einfach nur Ruhe: läuft noch;Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich.
 bernd_brot;bernd_brot/einfach_nur_ruhe_complete_1.mp3;Einfach nur Ruhe: Abschluss;Es ist still. Wirklich still.
 bernd_brot;bernd_brot/einfach_nur_ruhe_complete_2.mp3;Einfach nur Ruhe: Abschluss;Hier, 150 Euro. Und jetzt geh bitte. Ich will den Moment allein genießen. Mist, jetzt bin ich fast glücklich.
+thorsten_toaster;thorsten_toaster/greeting_1.mp3;Begrüßung;Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt!
+thorsten_toaster;thorsten_toaster/greeting_2.mp3;Begrüßung;Er weiß es nur noch nicht.
+thorsten_toaster;thorsten_toaster/idle_1.mp3;Smalltalk;Bernd, Frühstück? Ich bin schon vorgeheizt!
+thorsten_toaster;thorsten_toaster/idle_2.mp3;Smalltalk;Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung.
+thorsten_toaster;thorsten_toaster/idle_3.mp3;Smalltalk;WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof.
+thorsten_toaster;thorsten_toaster/idle_4.mp3;Smalltalk;Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen.
+thorsten_toaster;thorsten_toaster/idle_5.mp3;Smalltalk;Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme.
+thorsten_toaster;thorsten_toaster/idle_6.mp3;Smalltalk;Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier.
+thorsten_toaster;thorsten_toaster/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
+thorsten_toaster;thorsten_toaster/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
 bernd_benziner;bernd_benziner/greeting_1.mp3;Begrüßung;Guten Tag. Wir kleben hier für den Verbrennungsmotor.
 bernd_benziner;bernd_benziner/greeting_2.mp3;Begrüßung;Busse und Züge blockieren wir. Autos dürfen natürlich durch. Wir sind ja keine Unmenschen.
 bernd_benziner;bernd_benziner/idle_1.mp3;Smalltalk;Wir müssen technologieoffen bleiben. Solange die Technologie ein Auspuff ist.

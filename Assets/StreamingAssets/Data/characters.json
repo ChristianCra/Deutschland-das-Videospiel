@@ -404,9 +404,21 @@
       "role": "Schlecht gelauntes Kastenbrot",
       "location": "wohnviertel",
       "greeting": ["Mist.", "Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe."],
-      "idleLines": ["Mist!", "Mist. Mist. Mist.", "Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder.", "Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast.", "Super. Ganz toll. Noch ein Mensch, der mit mir reden will.", "Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig."],
+      "idleLines": ["Mist!", "Mist. Mist. Mist.", "Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder.", "Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast.", "Super. Ganz toll. Noch ein Mensch, der mit mir reden will.", "Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig.", "Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen.", "WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist."],
       "abilities": ["Schlechte Laune: senkt die Stimmung aller NPCs in der Nähe"],
       "questIds": ["einfach_nur_ruhe"]
+    },
+    {
+      "id": "thorsten_toaster",
+      "name": "Thorsten Toaster",
+      "faction": "streamer",
+      "category": "meme_npc",
+      "role": "Gut gelaunter Toaster, Bernds Mitbewohner",
+      "location": "wohnviertel",
+      "greeting": ["Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt!", "Er weiß es nur noch nicht."],
+      "idleLines": ["Bernd, Frühstück? Ich bin schon vorgeheizt!", "Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung.", "WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof.", "Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen.", "Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme.", "Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier."],
+      "abilities": ["Vorheizen: macht Bernd nervös"],
+      "questIds": []
     },
     {
       "id": "bernd_benziner",
