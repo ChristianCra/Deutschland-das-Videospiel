@@ -5,8 +5,9 @@ using UnityEngine;
 namespace Deutschland.Vehicles
 {
     /// <summary>
-    /// Baut Graybox-Fahrzeuge zur Laufzeit aus world.json, damit Verkehr ohne Prefabs funktioniert.
-    /// Später können hier echte Modelle pro Fahrzeugklasse eingehängt werden.
+    /// Baut die Fahrzeuge zur Laufzeit aus world.json, damit Verkehr ohne Prefabs funktioniert.
+    /// Aussehen: Modell/AutoDesigns (runde Comic-Modelle aus Code). Ein Modell aus einem Asset-Paket hat Vorrang.
+    /// BuildBody ist die alte Klötzchenform und bleibt als Notfall-Ersatz.
     /// </summary>
     public static class VehicleFactory
     {
@@ -51,10 +52,35 @@ namespace Deutschland.Vehicles
             col.sharedMaterial = NoFriction;
 
             Color paint = ParseColor(data.farbe, Color.gray);
-            // Grafik: Modell aus einem Asset-Paket (grafik.json → modelle, id "fahrzeug_{id}"), sonst die eingebaute Form.
-            if (!World.AssetPacks.TrySpawn("fahrzeug_" + data.id, root.transform, Vector3.zero, 0f, new Vector3(data.breite, data.hoehe, data.laenge)))
-                BuildBody(root.transform, data, paint);
-            AddLights(root.transform, data);
+            // Grafik: Modell aus einem Asset-Paket (grafik.json → modelle, id "fahrzeug_{id}"), sonst das eingebaute Comic-Modell.
+            if (World.AssetPacks.TrySpawn("fahrzeug_" + data.id, root.transform, Vector3.zero, 0f, new Vector3(data.breite, data.hoehe, data.laenge)))
+            {
+                AddLights(root.transform, data);
+            }
+            else
+            {
+                string seed = record?.instanceId ?? parkedId;
+                if (string.IsNullOrEmpty(seed) && mode != VehicleMode.Ai) seed = data.id + position.ToString("F0");
+                try
+                {
+                    var modell = Modell.Fahrzeugmodelle.Modell(data, Modell.Fahrzeugmodelle.Lack(data, seed, paint));
+                    var leben = Modell.Fahrzeugmodelle.Aufstellen(modell, root.transform,
+                        Modell.Fahrzeugmodelle.Kennzeichen(data, seed), Modell.Fahrzeugmodelle.AufkleberText(data, seed));
+                    // Jeder vierte Streifenwagen im Verkehr ist gerade im Einsatz.
+                    leben.Einsatz = data.id == "polizei" && mode == VehicleMode.Ai && Random.value < 0.25f;
+                }
+                catch (System.Exception e)
+                {
+                    // Sicherheitsnetz: lieber die alte Klötzchenform als gar kein Auto.
+                    Debug.LogWarning($"[Fahrzeuge] Modell für {data.id} fehlgeschlagen, nehme Graybox: {e}");
+                    var alt = root.transform.Find("Modell");
+                    if (alt != null) Object.Destroy(alt.gameObject);
+                    var altLeben = root.GetComponent<Modell.AutoLeben>();
+                    if (altLeben != null) Object.Destroy(altLeben);
+                    BuildBody(root.transform, data, paint);
+                    AddLights(root.transform, data);
+                }
+            }
 
             var vehicle = root.AddComponent<Vehicle>();
             vehicle.Setup(data, record ?? new OwnedVehicle { vehicleId = data.id, fuel = data.tankLiter * 0.6f }, mode, parkedId);
@@ -195,6 +221,35 @@ namespace Deutschland.Vehicles
             go.transform.localScale = scale;
             go.GetComponent<Renderer>().sharedMaterial = World.WorldMaterials.Get(color);
             return go;
+        }
+
+        /// <summary>Dachschild, z. B. FAHRSCHULE auf dem Prüfungsauto.</summary>
+        public static void Dachschild(Vehicle v, string text, Color farbe)
+        {
+            if (v == null || v.Data == null) return;
+            var schild = new GameObject("Dachschild").transform;
+            schild.SetParent(v.transform, false);
+            float y = v.Data.hoehe + 0.12f;
+            schild.localPosition = new Vector3(0f, y, -v.Data.laenge * 0.05f);
+            var mf = schild.gameObject.AddComponent<MeshFilter>();
+            mf.sharedMesh = Modell.MeshKit.RundKasten(new Vector3(0.9f, 0.24f, 0.3f), 0.06f, new Modell.MeshKit.Schraege(0.85f));
+            schild.gameObject.AddComponent<MeshRenderer>().sharedMaterial = World.WorldMaterials.Lack(farbe, 0.4f);
+            foreach (float s in new[] { 1f, -1f })
+            {
+                var go = new GameObject("Schrift");
+                go.transform.SetParent(schild, false);
+                go.transform.localPosition = new Vector3(0f, 0f, s * 0.165f);
+                go.transform.localRotation = Quaternion.LookRotation(new Vector3(0f, 0f, -s));
+                var tm = go.AddComponent<TextMesh>();
+                tm.font = Modell.Fahrzeugmodelle.StandardFont;
+                go.GetComponent<MeshRenderer>().sharedMaterial = tm.font.material;
+                tm.text = text;
+                tm.color = Color.white;
+                tm.anchor = TextAnchor.MiddleCenter;
+                tm.fontStyle = FontStyle.Bold;
+                tm.fontSize = 64;
+                tm.characterSize = 0.012f;
+            }
         }
 
         public static NameTag Label(GameObject go, string text, float height, Color color)
