@@ -1,0 +1,29 @@
+Dreimacs (dreimacs)
+9 Zeilen, Ordner Assets/StreamingAssets/Stimmen/dreimacs/
+
+--- greeting_1.mp3 (Begrüßung)
+Moin Leute, Trymacs hier!
+
+--- greeting_2.mp3 (Begrüßung)
+Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck.
+
+--- idle_1.mp3 (Smalltalk)
+Moin Leute, Trymacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck.
+
+--- idle_2.mp3 (Smalltalk)
+Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf.
+
+--- idle_3.mp3 (Smalltalk)
+Moin Leute, Trymacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben?
+
+--- idle_4.mp3 (Smalltalk)
+Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin.
+
+--- idle_5.mp3 (Smalltalk)
+Moin Leute, Trymacs hier! Ich steh nicht schief. Die Welt steht schief.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

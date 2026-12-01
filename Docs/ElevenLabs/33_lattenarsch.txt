@@ -1,0 +1,32 @@
+Lattenarsch (lattenarsch)
+10 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lattenarsch/
+
+--- greeting_1.mp3 (Begrüßung)
+Hi. Ich bin übrigens links. Nur damit das klar ist.
+
+--- greeting_2.mp3 (Begrüßung)
+Die Jacke? 2.400 Euro. Aber fair produziert. Glaube ich.
+
+--- idle_1.mp3 (Smalltalk)
+Ich bin total links. Mein Porsche hat einen Aufkleber dagegen.
+
+--- idle_2.mp3 (Smalltalk)
+Umverteilung finde ich super. Aber erst ab dem nächsten Steuerjahr.
+
+--- idle_3.mp3 (Smalltalk)
+Herr von Eierkopf und ich sind Freunde. Die CxU hat einfach gute Ideen. Für Leute wie mich.
+
+--- idle_4.mp3 (Smalltalk)
+Ich trag nur Vintage. Also Designer von letzter Woche.
+
+--- idle_5.mp3 (Smalltalk)
+Ich kenn das Leben der einfachen Leute. Ich hab mal einen Döner gegessen. Mit alles.
+
+--- idle_6.mp3 (Smalltalk)
+Wählt, was ihr wollt. Ich wähl CxU. Aber links. Innerlich.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

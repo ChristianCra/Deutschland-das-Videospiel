@@ -1,5 +1,5 @@
 Herr von Eierkopf (herr_von_eierkopf)
-37 Zeilen, Ordner Assets/StreamingAssets/Stimmen/herr_von_eierkopf/
+47 Zeilen, Ordner Assets/StreamingAssets/Stimmen/herr_von_eierkopf/
 
 --- greeting_1.mp3 (Begrüßung)
 Es gibt zwei Arten von Menschen.
@@ -9,6 +9,12 @@ Aktionäre und Arbeitnehmer.
 
 --- idle_1.mp3 (Smalltalk)
 Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet.
+
+--- idle_2.mp3 (Smalltalk)
+Die CxU ist die einzige Partei, die Leistung belohnt. Vor allem meine.
+
+--- idle_3.mp3 (Smalltalk)
+Lattenarsch ist ein guter Junge. Er sagt, er ist links. Aber er hat Rendite im Herzen.
 
 --- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
 Ah, gut, dass du da bist.
@@ -39,6 +45,30 @@ Kaffee, Bericht, Sitzung. Nicht schlecht für die Mittelschicht.
 
 --- der_praktikant_complete_2.mp3 (Der Praktikant: Abschluss (Anruf))
 Hier sind 500 Euro. Ausnahmsweise. Erzählen Sie es nicht dem Betriebsrat.
+
+--- eier_fuer_eierkopf_offer_1.mp3 (Eier für Eierkopf: Angebot)
+Mein Butler hat gekündigt. Wegen der Viertagewoche. Und jetzt habe ich keine Eier im Haus.
+
+--- eier_fuer_eierkopf_offer_2.mp3 (Eier für Eierkopf: Angebot)
+Ich war noch nie in einem Supermarkt. Ich bin schließlich gehobener Mittelstand.
+
+--- eier_fuer_eierkopf_offer_3.mp3 (Eier für Eierkopf: Angebot)
+Holen Sie mir Eier. Im Laden am Bankenplatz. Größe XL. Wie mein Kopf. Wie meine Rendite.
+
+--- eier_fuer_eierkopf_accept_1.mp3 (Eier für Eierkopf: angenommen)
+Sehr gut. Und keine Bio-Eier. Die Hühner haben mehr Rechte als meine Belegschaft.
+
+--- eier_fuer_eierkopf_decline_1.mp3 (Eier für Eierkopf: abgelehnt)
+Dann frühstücke ich eben Aktien. Die sind ohnehin nahrhafter.
+
+--- eier_fuer_eierkopf_inProgress_1.mp3 (Eier für Eierkopf: läuft noch)
+Eier. Zehn Stück. Es ist nicht kompliziert. Sogar die Grünen kriegen das hin.
+
+--- eier_fuer_eierkopf_complete_1.mp3 (Eier für Eierkopf: Abschluss)
+Ah, Eier. Und die waren wirklich so günstig? Erstaunlich, was die einfachen Leute alles wissen.
+
+--- eier_fuer_eierkopf_complete_2.mp3 (Eier für Eierkopf: Abschluss)
+300 Euro für Sie. Das Wechselgeld behalte ich. Leistung muss sich lohnen.
 
 --- containerkrise_offer_1.mp3 (Containerkrise: Angebot)
 Ein Container ist weg. Mein Container. Mit sehr wichtiger Ware.
