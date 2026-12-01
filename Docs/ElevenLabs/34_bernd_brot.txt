@@ -1,5 +1,5 @@
 Bernd das Brot (bernd_brot)
-18 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bernd_brot/
+20 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bernd_brot/
 
 --- greeting_1.mp3 (Begrüßung)
 Mist.
@@ -24,6 +24,12 @@ Super. Ganz toll. Noch ein Mensch, der mit mir reden will.
 
 --- idle_6.mp3 (Smalltalk)
 Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig.
+
+--- idle_7.mp3 (Smalltalk)
+Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen.
+
+--- idle_8.mp3 (Smalltalk)
+WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist.
 
 --- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
 Ah, gut, dass du da bist.
