@@ -49,6 +49,7 @@ namespace Deutschland.Player
         {
             if (vehicle == null || IsDriving || ChangedThisFrame) return;
             Current = vehicle;
+            Audio.Sfx.Play("tuer", 0.8f, 0.3f);
             _changedFrame = Time.frameCount;
 
             if (_controller != null)
@@ -93,6 +94,7 @@ namespace Deutschland.Player
             }
 
             var vehicle = Current;
+            if (!force) Audio.Sfx.Play("tuer", 0.8f, 0.3f);
             Vector3 exitPos = ExitPosition();
             Current = null;
             _changedFrame = Time.frameCount;

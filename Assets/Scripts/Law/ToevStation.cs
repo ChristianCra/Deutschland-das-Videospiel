@@ -113,6 +113,7 @@ namespace Deutschland.Law
 
         void Erteilen(Vehicle car, Bussgeldstelle amt, bool warUeberzogen, List<DialogueLine> lines)
         {
+            Audio.Sfx.Play("reparatur", 0.9f, 1f);
             car.Record.toevBis = amt.Jetzt + _data.intervallMonate * amt.Monat;
             lines.Add(new DialogueLine(_data.pruefer, $"{Pick(_data.bestanden, "Bestanden.")} Neue Plakette, nächste Hauptuntersuchung in {_data.intervallMonate} Monaten."));
             if (!warUeberzogen) GameManager.Instance.Stats.AddAlman(1);

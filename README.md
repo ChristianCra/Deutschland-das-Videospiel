@@ -153,6 +153,12 @@ Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Upd
 - Die Liste aller Zeilen mit Dateinamen steht in [Docs/Sprachzeilen.md](Docs/Sprachzeilen.md) (auch als `.csv` für Excel). Nach Textänderungen neu erzeugen: **Deutschland → Sprachzeilen-Liste erzeugen** oder `python Tools/sprachzeilen.py`. Schon vorhandene MP3s bekommen dort einen Haken.
 - Lautstärke der Stimmen: **Optionen → Stimmen**.
 
+## Sound
+
+- **Soundeffekte** (mit ElevenLabs erzeugt) für Knöpfe, Meldungen, Geld, Bußgeld, Blitzer, Quest-Abschluss, Alman-Level, Motor (Tonhöhe nach Tempo), Hupe (H), Türen, Tanken, TÖV, Schritte, Vape, Sirene, Anrufe, Unfälle, Glücksrad und Karte. Liste: `Docs/Sounds.md`, Dateien unter `Assets/StreamingAssets/Sounds/`.
+- **Musik**: Dateien in `Assets/StreamingAssets/Musik/` laufen nacheinander in Schleife.
+- Lautstärken für Musik, Effekte und Stimmen in den Optionen.
+
 ## Oberfläche
 
 Comic-Stil (`UI/UiStyle.cs`): helle Papier-Karten mit dicken Tinten-Umrissen und hartem Schlagschatten, Schrift wie von Hand geschrieben, Überschriften in Comic-Lettern, Symbole mit Umriss und Rasterpunkte auf dunklen Hintergründen. Alle Formen entstehen beim Start im Code.

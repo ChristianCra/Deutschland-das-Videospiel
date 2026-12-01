@@ -48,6 +48,7 @@ namespace Deutschland.Traffic
 
         void SetActive(bool active)
         {
+            if (active && !Active) Audio.Sfx.PlayAt("sirene", transform.position, 0.8f, 5f);
             Active = active;
             if (!active) _checkedThisShift = false;
             if (_officer != null) _officer.SetActive(active);

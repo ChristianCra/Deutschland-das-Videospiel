@@ -201,8 +201,20 @@ namespace Deutschland.Dialogue
         System.Collections.IEnumerator NextCall()
         {
             yield return null;
+            if (IsOpen || _pendingCalls.Count == 0)
+            {
+                _callScheduled = false;
+                yield break;
+            }
+            // Erst klingelt das Handy, dann ist die Person dran.
+            Audio.Sfx.Play("telefon", 0.9f, 1f, 2.2f);
+            yield return new WaitForSecondsRealtime(Audio.Sfx.Has("telefon") ? 1.6f : 0f);
             _callScheduled = false;
-            if (IsOpen || _pendingCalls.Count == 0) yield break;
+            if (IsOpen || _pendingCalls.Count == 0)
+            {
+                ScheduleCall();
+                yield break;
+            }
             Show(_pendingCalls.Dequeue());
         }
 

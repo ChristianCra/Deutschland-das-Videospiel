@@ -200,6 +200,15 @@ namespace Deutschland.Core
 #endif
         );
 
+        /// <summary>H: hupen (im Auto).</summary>
+        public static bool HornPressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.H
+#else
+            KeyCode.H
+#endif
+        );
+
         /// <summary>M: Stadtkarte öffnen und schließen.</summary>
         public static bool MapPressed => KeyDown(
 #if ENABLE_INPUT_SYSTEM

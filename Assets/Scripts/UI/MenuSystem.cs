@@ -410,6 +410,7 @@ namespace Deutschland.UI
             { "T", "Tanken, beim TÖV Hauptuntersuchung" },
             { "R", "Pannenhilfe bei leerem Tank" },
             { "V", "Zug von der Vape: kurz schneller laufen" },
+            { "H", "Hupen (im Auto)" },
             { "P", "Offene Bußgelder bezahlen" },
             { "M", "Stadtkarte" },
             { "F", "Fraktionen" },

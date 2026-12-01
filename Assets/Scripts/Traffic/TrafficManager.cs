@@ -383,6 +383,7 @@ namespace Deutschland.Traffic
             if (impactKmh < Data.settings.accidentMinImpactKmh) return;
 
             playerCar.Zustand -= impactKmh * 0.5f;
+            Audio.Sfx.Play("crash", Mathf.Clamp01(0.4f + impactKmh / 60f), 0.4f);
             var other = collision.collider.GetComponentInParent<Vehicle>();
             var gm = GameManager.Instance;
 
