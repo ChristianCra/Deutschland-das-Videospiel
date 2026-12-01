@@ -16,6 +16,10 @@ namespace Deutschland.Alltag
         public FesteData feste = new FesteData();
         public MuellData muell = new MuellData();
         public NachbarnData nachbarn = new NachbarnData();
+        public MinispieleData minispiele = new MinispieleData();
+        public HandyData handy = new HandyData();
+        public DackelData dackel = new DackelData();
+        public ErfolgeData erfolge = new ErfolgeData();
         /// <summary>Alles, was in der Welt steht: Tonnen, Buden, Grill, Schwarzes Brett ...</summary>
         public AlltagOrt[] orte = new AlltagOrt[0];
 
@@ -275,6 +279,122 @@ namespace Deutschland.Alltag
         /// <summary>Grund: hupe, rasen, altglas, grill, muell, dackel, kegeln ...</summary>
         public string grund;
         public string text;
+    }
+
+    // ---------- Minispiele ----------
+
+    [Serializable]
+    public class MinispieleData
+    {
+        public KegelnData kegeln = new KegelnData();
+        public SkatData skat = new SkatData();
+        public SchiessenData schiessen = new SchiessenData();
+
+        [Serializable]
+        public class KegelnData
+        {
+            public int preis = 3;
+            public int wuerfe = 5;
+            public int gutAb = 30, gutPreis = 15;
+            public int koenigAb = 38, koenigPreis = 40;
+            public string koenigTitel = "Kegelkönig";
+        }
+
+        [Serializable]
+        public class SkatData
+        {
+            public string[] gegner = { "Heinz", "Günther" };
+            public int einsatz = 2;
+            public float euroProPunkt = 0.1f;
+            public string[] verlorenSprueche = new string[0];
+        }
+
+        [Serializable]
+        public class SchiessenData
+        {
+            public int preis = 5;
+            public int schuss = 10;
+            public float scheibeSekunden = 2.2f;
+            public int preisAb = 60;
+            public int koenigAb = 80, koenigPreis = 50;
+            public string koenigTitel = "Schützenkönig";
+            public string[] preise = new string[0];
+        }
+    }
+
+    // ---------- Handy ----------
+
+    [Serializable]
+    public class HandyData
+    {
+        /// <summary>Taste zum Öffnen (KeyCode-Name). H ist schon die Hupe.</summary>
+        public string taste = "Tab";
+        /// <summary>Etwa alle n Sekunden ein neuer Post im Feed.</summary>
+        public float postsAlle = 90f;
+        public FeedPost[] posts = new FeedPost[0];
+        /// <summary>Posts zu Ereignissen: "quest", "verstoss" oder ein Zähler wie "kegeln_alle_neune". {x} = Wert, {figur} = Spielfigur.</summary>
+        public FeedEreignis[] ereignisse = new FeedEreignis[0];
+        public string[] wetterSprueche = new string[0];
+    }
+
+    [Serializable]
+    public class FeedPost
+    {
+        public string konto;
+        public string text;
+    }
+
+    [Serializable]
+    public class FeedEreignis
+    {
+        public string ereignis;
+        public FeedPost[] posts = new FeedPost[0];
+    }
+
+    // ---------- Dackel ----------
+
+    [Serializable]
+    public class DackelData
+    {
+        public string taste = "G";
+        public int schutzgebuehr = 120;
+        public int hundesteuer = 10;
+        public int futterPreis = 6;
+        /// <summary>Zufriedenheit sinkt pro Sekunde um so viel ...</summary>
+        public float hungerProSekunde = 0.05f;
+        /// <summary>... und steigt pro gelaufenem Meter um so viel.</summary>
+        public float gassiProMeter = 0.02f;
+        /// <summary>Sekunden zwischen zwei Funden (Müll apportieren).</summary>
+        public float fundMin = 70f, fundMax = 150f;
+        public string[] namen = { "Waldi" };
+        public string[] streichelSprueche = new string[0];
+    }
+
+    // ---------- Erfolge ----------
+
+    [Serializable]
+    public class ErfolgeData
+    {
+        public ErfolgData[] liste = new ErfolgData[0];
+    }
+
+    /// <summary>
+    /// Ein Erfolg (für Steam: steamId = API-Name im Steamworks-Backend).
+    /// Auslöser, genau einer: zaehler (Alltags-Zähler, z. B. "muell_richtig", "event:formular_a", "quests")
+    /// mit ziel, oder stat (kontostand, almanLevel, ruf, flensburgPunkte) mit ziel als Mindestwert.
+    /// </summary>
+    [Serializable]
+    public class ErfolgData
+    {
+        public string id;
+        public string steamId;
+        public string name;
+        public string beschreibung;
+        public string zaehler;
+        public string stat;
+        public int ziel = 1;
+        /// <summary>Versteckt bis freigeschaltet.</summary>
+        public bool geheim;
     }
 
     // ---------- Orte ----------

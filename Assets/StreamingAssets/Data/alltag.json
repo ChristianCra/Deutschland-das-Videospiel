@@ -1164,6 +1164,516 @@
       "farbe": "#9C7A4B",
       "label": "Bierzeltgarnitur",
       "param": "sommerfest"
+    },
+    {
+      "id": "kegelbahn_west",
+      "kind": "kegelbahn",
+      "x": -160,
+      "z": -16.5,
+      "rotY": 0,
+      "sx": 4,
+      "sy": 2.4,
+      "sz": 3,
+      "shape": "cube",
+      "farbe": "#6D4C41",
+      "label": "Kegelkeller „Alle Neune“"
+    },
+    {
+      "id": "stammtisch_west",
+      "kind": "skat",
+      "x": -140,
+      "z": -16.5,
+      "rotY": 0,
+      "sx": 2.4,
+      "sy": 0.8,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#8D6E63",
+      "label": "Stammtisch (Skat)"
+    },
+    {
+      "id": "schiessbude_bayern",
+      "kind": "schiessbude",
+      "x": 1350,
+      "z": -1605,
+      "rotY": 0,
+      "sx": 5,
+      "sy": 2.8,
+      "sz": 2.5,
+      "shape": "cube",
+      "farbe": "#B71C1C",
+      "label": "Schießbude Schützenverein 1848"
+    },
+    {
+      "id": "tierheim_sued",
+      "kind": "tierheim",
+      "x": -58.5,
+      "z": -200,
+      "rotY": 0,
+      "sx": 3,
+      "sy": 2.2,
+      "sz": 4,
+      "shape": "cube",
+      "farbe": "#A1887F",
+      "label": "Tierheim Wuff & Weg"
     }
-  ]
+  ],
+  "minispiele": {
+    "kegeln": {
+      "preis": 3,
+      "wuerfe": 5,
+      "gutAb": 30,
+      "gutPreis": 15,
+      "koenigAb": 38,
+      "koenigPreis": 40,
+      "koenigTitel": "Kegelkönig"
+    },
+    "skat": {
+      "gegner": [
+        "Heinz",
+        "Günther"
+      ],
+      "einsatz": 2,
+      "euroProPunkt": 0.1,
+      "verlorenSprueche": [
+        "Heinz: \"Wer nicht reizen kann, soll Mau-Mau spielen.\"",
+        "Günther mischt schon. Mitleidig.",
+        "\"Kontra wär's gewesen\", murmelt Heinz.",
+        "Der Wirt bringt ungefragt einen Korn. Zum Trost."
+      ]
+    },
+    "schiessen": {
+      "preis": 5,
+      "schuss": 10,
+      "scheibeSekunden": 2.2,
+      "preisAb": 60,
+      "koenigAb": 80,
+      "koenigPreis": 50,
+      "koenigTitel": "Schützenkönig",
+      "preise": [
+        "eine Plastikrose",
+        "ein Plüsch-Dackel",
+        "ein Lebkuchenherz \"Für die Beste\"",
+        "ein Schlüsselanhänger mit Bierflaschenöffner"
+      ]
+    }
+  },
+  "handy": {
+    "taste": "Tab",
+    "postsAlle": 90,
+    "posts": [
+      {
+        "konto": "@almanmemes",
+        "text": "POV: Du klingelst beim Nachbarn und er macht auf, ohne vorher durch den Spion zu gucken. Respektlos."
+      },
+      {
+        "konto": "@almanmemes",
+        "text": "Ich: Bin um 18 Uhr da.\nAuch ich: steht seit 17:45 vor der Tür und wartet."
+      },
+      {
+        "konto": "@stadtgefluester",
+        "text": "Wer hat sein Auto schon wieder vor der Einfahrt in der Südallee geparkt? Kennzeichen ist notiert."
+      },
+      {
+        "konto": "@stadtgefluester",
+        "text": "Achtung: In der Innenstadt steht ein neuer Blitzer. Hinter dem Busch. Natürlich."
+      },
+      {
+        "konto": "@der_knaller",
+        "text": "HEUTE ABEND im Casino: Glücksrad mit dreifachem Einsatz!!! Ihr seid ALLE eingeladen!!! (außer Heinz)"
+      },
+      {
+        "konto": "@reh_live",
+        "text": "Kurzes Update: Hab mich verlaufen. Der Stream läuft trotzdem. Wo bin ich? Sagt's mir im Chat."
+      },
+      {
+        "konto": "@honigkot",
+        "text": "Neues Rezept: Toast Hawaii, aber mit Liebe. Und Ananas aus der Dose. Link in Bio."
+      },
+      {
+        "konto": "@bummelbahn_info",
+        "text": "Wegen einer Störung im Betriebsablauf verzögert sich die Störung im Betriebsablauf."
+      },
+      {
+        "konto": "@ordnungsamt_offiziell",
+        "text": "Erinnerung: Die Mittagsruhe gilt auch für Laubbläser. Und für Gedanken an Laubbläser."
+      },
+      {
+        "konto": "@kleingarten_verein",
+        "text": "Heckenhöhe max. 1,25 m. Wir messen nach. Mit Lineal."
+      },
+      {
+        "konto": "@wetter_ohne_gewaehr",
+        "text": "Morgen: Wetter. Mit einer Wahrscheinlichkeit von 100 %."
+      },
+      {
+        "konto": "@almanmemes",
+        "text": "Deutsche, wenn die Sonne 5 Minuten scheint: *kauft sofort einen Grill für 900 €*"
+      },
+      {
+        "konto": "@almanmemes",
+        "text": "Wenn der Kassierer schneller scannt, als du einpacken kannst: Puls 180."
+      },
+      {
+        "konto": "@stadtgefluester",
+        "text": "Hat jemand eine Katze gesehen? Grau, schaut beleidigt, heißt Herr Müller."
+      },
+      {
+        "konto": "@mr_geil",
+        "text": "Hab meinen Fjord Mastang geputzt. Glänzt korz. Oder was? *rülps*"
+      }
+    ],
+    "ereignisse": [
+      {
+        "ereignis": "quest",
+        "posts": [
+          {
+            "konto": "@stadtgefluester",
+            "text": "Gerüchten zufolge hat {figur} „{x}“ erledigt. Respekt. Oder Anzeige? Mal sehen."
+          },
+          {
+            "konto": "@almanmemes",
+            "text": "Wenn du „{x}“ endlich abgeschlossen hast und erst mal einen Ordner dafür anlegst."
+          }
+        ]
+      },
+      {
+        "ereignis": "verstoss",
+        "posts": [
+          {
+            "konto": "@blitzerfotos_der_stadt",
+            "text": "Neues Blitzerfoto im Umlauf: {figur}, Gesichtsausdruck unbezahlbar. Kosten: {x}."
+          },
+          {
+            "konto": "@almanmemes",
+            "text": "Wenn du {x} Bußgeld zahlst und trotzdem zuerst denkst: Ist das steuerlich absetzbar?"
+          }
+        ]
+      },
+      {
+        "ereignis": "kegeln_alle_neune",
+        "posts": [
+          {
+            "konto": "@kegelclub_alle_neune",
+            "text": "ALLE NEUNE! {figur} räumt im Kegelkeller ab. Die Runde Korn geht auf ihn/sie."
+          }
+        ]
+      },
+      {
+        "ereignis": "schuetzenkoenig",
+        "posts": [
+          {
+            "konto": "@schuetzenverein_1848",
+            "text": "Wir haben einen neuen Schützenkönig: {figur}! Freibier ab 19 Uhr (zahlt der König)."
+          }
+        ]
+      },
+      {
+        "ereignis": "beschwerden",
+        "posts": [
+          {
+            "konto": "@hausgemeinschaft_suedallee",
+            "text": "Liebe Hausgemeinschaft, es gab wieder Lärm. Wir wissen, wer es war. (Es war {figur}.)"
+          }
+        ]
+      },
+      {
+        "ereignis": "muell_falsch",
+        "posts": [
+          {
+            "konto": "@hausgemeinschaft_suedallee",
+            "text": "Foto: Pizzakarton in der falschen Tonne. Täter*in ist bekannt. Ich sage nur: {figur}."
+          }
+        ]
+      },
+      {
+        "ereignis": "wetter_schnee",
+        "posts": [
+          {
+            "konto": "@almanmemes",
+            "text": "3 cm Schnee. Bahn: fällt aus. Schulen: zu. Ich: kauft 12 Packungen Klopapier."
+          }
+        ]
+      },
+      {
+        "ereignis": "wetter_hitze",
+        "posts": [
+          {
+            "konto": "@almanmemes",
+            "text": "32 Grad. Deutsche: „Viel zu heiß.“ Dieselben Deutschen im Januar: „Wann wird's endlich Sommer?“"
+          }
+        ]
+      },
+      {
+        "ereignis": "grill_verkohlt",
+        "posts": [
+          {
+            "konto": "@grillmeister_ost",
+            "text": "Sah heute jemanden eine Wurst verkohlen. Ich musste mich setzen."
+          }
+        ]
+      },
+      {
+        "ereignis": "skat_grand",
+        "posts": [
+          {
+            "konto": "@stammtisch_alle_neune",
+            "text": "{figur} hat einen Grand gewonnen. Heinz redet seitdem nicht mehr."
+          }
+        ]
+      }
+    ],
+    "wetterSprueche": [
+      "Wechselhaft, wie immer.",
+      "Am Wochenende Regen. Natürlich.",
+      "Erst Sonne, dann Regen, dann wieder Sonne. Typisch April. Auch wenn kein April ist.",
+      "Unwetterwarnung möglich. Gartenmöbel festbinden."
+    ]
+  },
+  "dackel": {
+    "taste": "G",
+    "schutzgebuehr": 120,
+    "hundesteuer": 10,
+    "futterPreis": 6,
+    "hungerProSekunde": 0.05,
+    "gassiProMeter": 0.02,
+    "fundMin": 70,
+    "fundMax": 150,
+    "namen": [
+      "Waldi",
+      "Herr Rüdiger",
+      "Krümel",
+      "Bismarck",
+      "Frau Schmidt",
+      "Wurst"
+    ],
+    "streichelSprueche": [
+      "{name} wedelt so doll, dass der ganze Dackel wackelt.",
+      "{name} legt sich auf den Rücken. Bauch kraulen ist Pflicht.",
+      "{name} knurrt einen Gartenzwerg an. Aus Prinzip.",
+      "{name} schaut dich an, als hättest du Wurst. Hast du nicht.",
+      "{name} niest. Das war Zustimmung."
+    ]
+  },
+  "erfolge": {
+    "liste": [
+      {
+        "id": "formular_a",
+        "steamId": "ACH_FORMULAR_A",
+        "name": "Formular A ausgefüllt",
+        "beschreibung": "Beim Bürgeramt das Formular A ausgefüllt. Im ersten Anlauf.",
+        "ziel": 1,
+        "zaehler": "event:formular_a"
+      },
+      {
+        "id": "puenktlicher_zug",
+        "steamId": "ACH_PUENKTLICHER_ZUG",
+        "name": "Pünktlicher Zug gesehen",
+        "beschreibung": "Eine Bahnfahrt ohne Verspätung. Fotografier das.",
+        "ziel": 1,
+        "zaehler": "event:bahn_puenktlich"
+      },
+      {
+        "id": "sev",
+        "steamId": "ACH_SEV",
+        "name": "Schienenersatzverkehr",
+        "beschreibung": "Statt Zug: Bus. Statt Ankunft: Hoffnung.",
+        "ziel": 1,
+        "zaehler": "event:bahn_sev"
+      },
+      {
+        "id": "pfandkoenig",
+        "steamId": "ACH_PFAND",
+        "name": "Pfandkönig",
+        "beschreibung": "10 Mal Pfand abgegeben.",
+        "ziel": 10,
+        "zaehler": "event:pfand_abgegeben"
+      },
+      {
+        "id": "muelltrenner",
+        "steamId": "ACH_MUELL_10",
+        "name": "Mülltrenner",
+        "beschreibung": "10 Teile richtig getrennt.",
+        "ziel": 10,
+        "zaehler": "muell_richtig"
+      },
+      {
+        "id": "muellprofi",
+        "steamId": "ACH_MUELL_100",
+        "name": "Recycling-Beauftragte*r",
+        "beschreibung": "100 Teile richtig getrennt.",
+        "ziel": 100,
+        "zaehler": "muell_richtig"
+      },
+      {
+        "id": "falsche_tonne",
+        "steamId": "ACH_FALSCHE_TONNE",
+        "name": "Pizzakarton-Rebell",
+        "beschreibung": "Etwas in die falsche Tonne geworfen.",
+        "ziel": 1,
+        "zaehler": "muell_falsch"
+      },
+      {
+        "id": "erster_zettel",
+        "steamId": "ACH_ZETTEL",
+        "name": "Post vom Nachbarn",
+        "beschreibung": "Den ersten Zettel im Treppenhaus bekommen.",
+        "ziel": 1,
+        "zaehler": "beschwerden"
+      },
+      {
+        "id": "hausversammlung",
+        "steamId": "ACH_HAUSVERSAMMLUNG",
+        "name": "Tagesordnungspunkt: Du",
+        "beschreibung": "12 Beschwerden. Die Hausversammlung tagt.",
+        "ziel": 12,
+        "zaehler": "beschwerden",
+        "geheim": true
+      },
+      {
+        "id": "kuchen",
+        "steamId": "ACH_KUCHEN",
+        "name": "Friedensangebot",
+        "beschreibung": "Den Nachbarn einen Kuchen gebacken.",
+        "ziel": 1,
+        "zaehler": "kuchen"
+      },
+      {
+        "id": "rasen",
+        "steamId": "ACH_RASEN",
+        "name": "Englischer Rasen",
+        "beschreibung": "10 Mal den Rasen außerhalb der Ruhezeit gemäht.",
+        "ziel": 10,
+        "zaehler": "rasen_gemaeht"
+      },
+      {
+        "id": "grillmeister",
+        "steamId": "ACH_GRILL",
+        "name": "Grillmeister",
+        "beschreibung": "5 Würste perfekt gegrillt.",
+        "ziel": 5,
+        "zaehler": "grill_perfekt"
+      },
+      {
+        "id": "verkohlt",
+        "steamId": "ACH_VERKOHLT",
+        "name": "Grillkohle",
+        "beschreibung": "Eine Wurst verkohlen lassen.",
+        "ziel": 1,
+        "zaehler": "grill_verkohlt"
+      },
+      {
+        "id": "weihnachtsmarkt",
+        "steamId": "ACH_GLUEHWEIN",
+        "name": "Mit Schuss",
+        "beschreibung": "Auf dem Weihnachtsmarkt einen Glühwein getrunken.",
+        "ziel": 1,
+        "zaehler": "fest_wm_gluehwein"
+      },
+      {
+        "id": "schnee",
+        "steamId": "ACH_SCHNEE",
+        "name": "Das Land steht still",
+        "beschreibung": "Den ersten Schnee erlebt.",
+        "ziel": 1,
+        "zaehler": "wetter_schnee"
+      },
+      {
+        "id": "alle_neune",
+        "steamId": "ACH_ALLE_NEUNE",
+        "name": "Alle Neune!",
+        "beschreibung": "Beim Kegeln alle neun Kegel mit einem Wurf.",
+        "ziel": 1,
+        "zaehler": "kegeln_alle_neune"
+      },
+      {
+        "id": "kegelkoenig",
+        "steamId": "ACH_KEGELKOENIG",
+        "name": "Kegelkönig",
+        "beschreibung": "Beim Kegeln die Königswertung geschafft.",
+        "ziel": 1,
+        "zaehler": "kegeln_koenig"
+      },
+      {
+        "id": "skat_sieg",
+        "steamId": "ACH_SKAT",
+        "name": "Gut gereizt",
+        "beschreibung": "Ein Skatspiel als Alleinspieler gewonnen.",
+        "ziel": 1,
+        "zaehler": "skat_gewonnen"
+      },
+      {
+        "id": "skat_grand",
+        "steamId": "ACH_GRAND",
+        "name": "Grand mit Vieren",
+        "beschreibung": "Einen Grand gewonnen.",
+        "ziel": 1,
+        "zaehler": "skat_grand"
+      },
+      {
+        "id": "schuetzenkoenig",
+        "steamId": "ACH_SCHUETZENKOENIG",
+        "name": "Schützenkönig",
+        "beschreibung": "Beim Schützenfest-Schießen König geworden.",
+        "ziel": 1,
+        "zaehler": "schuetzenkoenig"
+      },
+      {
+        "id": "dackel",
+        "steamId": "ACH_DACKEL",
+        "name": "Bester Freund",
+        "beschreibung": "Einen Dackel aus dem Tierheim adoptiert.",
+        "ziel": 1,
+        "zaehler": "dackel_adoptiert"
+      },
+      {
+        "id": "gassi",
+        "steamId": "ACH_GASSI",
+        "name": "Gassi-Profi",
+        "beschreibung": "10 km mit dem Dackel Gassi gegangen.",
+        "ziel": 10,
+        "zaehler": "dackel_gassi_km"
+      },
+      {
+        "id": "handy",
+        "steamId": "ACH_HANDY",
+        "name": "Bildschirmzeit",
+        "beschreibung": "Das Handy 50 Mal aufgemacht.",
+        "ziel": 50,
+        "zaehler": "handy_geoeffnet"
+      },
+      {
+        "id": "quests10",
+        "steamId": "ACH_QUESTS_10",
+        "name": "Erledigt",
+        "beschreibung": "10 Quests abgeschlossen.",
+        "ziel": 10,
+        "zaehler": "quests"
+      },
+      {
+        "id": "geblitzt",
+        "steamId": "ACH_BLITZER",
+        "name": "Lächeln bitte",
+        "beschreibung": "Zum ersten Mal einen Verkehrsverstoß kassiert.",
+        "ziel": 1,
+        "zaehler": "verstoesse"
+      },
+      {
+        "id": "oberalman",
+        "steamId": "ACH_ALMAN_100",
+        "name": "Oberalman",
+        "beschreibung": "Alman-Level 100 erreicht.",
+        "ziel": 100,
+        "stat": "almanLevel"
+      },
+      {
+        "id": "millionaer",
+        "steamId": "ACH_MILLION",
+        "name": "Steuerprüfung kommt",
+        "beschreibung": "1.000.000 € auf dem Konto.",
+        "ziel": 1000000,
+        "stat": "kontostand"
+      }
+    ]
+  }
 }
