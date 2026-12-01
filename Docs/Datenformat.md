@@ -262,3 +262,7 @@ Wird von `Alltag/AlltagSystem.cs` selbst geladen, nicht über die GameDatabase.
 - `muell`: `tonnen` (`id`, `name`, `farbe`, `laut` = Einwerfen ist Lärm), `teile` (`tonne` = richtige Tonne, `chance`, `erklaerung`), Mengen und Strafen.
 - `nachbarn`: `ruhezeiten` (`tage` 0 = Montag, leer = täglich; `von`/`bis` dürfen über Mitternacht gehen), `eskalation` (ab n Beschwerden), `nachbarn` (Unterschriften), `zettel` (`grund`: hupe, rasen, altglas, grill, muell, dackel, kegeln, allgemein).
 - `orte`: Objekte in der Welt. `kind`: `tonne` (`param` = Tonnen-ID), `bude`/`festdeko`/`grill` (`param` = Fest-ID, beim Grill leer = immer), `brett`, `rasen`, `deko`. Position `x`/`z`, Maße `sx`/`sy`/`sz`, `shape`, `farbe`, `label`. Die Orte liegen 6–7 m neben Straßen, dort baut der Stadtgenerator keine Häuser.
+- `minispiele`: `kegeln` (Preis, Würfe, Schwellen und Preise), `skat` (Gegnernamen, Einsatz, `euroProPunkt`, Sprüche), `schiessen` (Preis, Schuss, Sekunden pro Scheibe, Schwellen, Preise). Orte: `kind` `kegelbahn`, `skat`, `schiessbude`.
+- `handy`: `taste`, `postsAlle` (Sekunden), `posts` (`konto`, `text`), `ereignisse` (`ereignis` = `quest`, `verstoss` oder ein Zähler wie `kegeln_alle_neune`; `{x}` = Wert, `{figur}` = Spielfigur), `wetterSprueche`.
+- `dackel`: `taste`, `schutzgebuehr`, `hundesteuer`, `futterPreis`, `hungerProSekunde`, `gassiProMeter`, `fundMin`/`fundMax`, `namen`, `streichelSprueche` (`{name}`). Ort: `kind` `tierheim`.
+- `erfolge.liste`: siehe `Docs/Erfolge.md`.

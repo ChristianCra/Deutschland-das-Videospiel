@@ -146,6 +146,8 @@ namespace Deutschland.Traffic
                 Factions.FactionSystem.GiveRep(gm.Database, gm.Stats, _bahn.fraktion, 1);
             GameEvents.RaiseInteracted("bahnfahrt");
             GameEvents.RaiseInteracted("bahnfahrt:" + ziel.id);
+            if (minuten == 0 && !sev) GameEvents.RaiseInteracted("bahn_puenktlich");
+            if (sev) GameEvents.RaiseInteracted("bahn_sev");
         }
 
         /// <summary>Vollbild-Tafel im Comic-Stil während der Fahrt.</summary>

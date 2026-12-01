@@ -113,6 +113,17 @@ namespace Deutschland.Alltag
             GameEvents.RaiseToast($"{teil.name} aufgehoben. Du trägst {s.muell.Count}/{D.tragenMax}. Ab in die richtige Tonne.");
         }
 
+        /// <summary>Der Dackel bringt ein Müllteil (wenn noch Platz in den Händen ist).</summary>
+        public void Bringe(string hund)
+        {
+            var s = _sys.State;
+            var teil = ZufallsTeil();
+            if (teil == null || s.muell.Count >= Mathf.Max(1, D.tragenMax)) return;
+            s.muell.Add(teil.id);
+            _sys.Zaehle("dackel_fund");
+            GameEvents.RaiseToast($"{hund} bringt dir stolz: {teil.name}. Ab in die richtige Tonne damit.");
+        }
+
         // ---------- Tonnen ----------
 
         public void Binde(AlltagObjekt obj)

@@ -24,6 +24,9 @@ namespace Deutschland.Alltag
         public int hoechsteEskalation;
         public List<Zettel> zettel = new List<Zettel>();
         public float rasenGemaehtUm = -9999f;
+        public List<Post> feed = new List<Post>();
+        public int feedUngelesen;
+        public DackelState dackel = new DackelState();
         /// <summary>Zähler für Statistik und Erfolge, z. B. "muell_richtig".</summary>
         public List<Zaehler> zaehler = new List<Zaehler>();
 
@@ -47,6 +50,24 @@ namespace Deutschland.Alltag
     {
         public string key;
         public int wert;
+    }
+
+    [Serializable]
+    public class DackelState
+    {
+        public bool adoptiert;
+        public string name;
+        public float zufriedenheit = 80f;
+        public float gassiMeter;
+    }
+
+    [Serializable]
+    public class Post
+    {
+        public string konto;
+        public string text;
+        public int likes;
+        public float zeit;
     }
 
     [Serializable]
@@ -74,6 +95,9 @@ namespace Deutschland.Alltag
         public Wetter Wetter { get; private set; }
         public Feste Feste { get; private set; }
         public Nachbarn Nachbarn { get; private set; }
+        public Minispiele Minispiele { get; private set; }
+        public Dackel Dackel { get; private set; }
+        public Erfolge Erfolge { get; private set; }
 
         /// <summary>Ein Zähler ist gestiegen (Schlüssel, neuer Wert). Für Erfolge und Handy.</summary>
         public static event Action<string, int> Gezaehlt;
@@ -102,18 +126,23 @@ namespace Deutschland.Alltag
             Wetter = new Wetter(this);
             Feste = new Feste(this);
             Nachbarn = new Nachbarn(this);
+            Minispiele = new Minispiele(this);
+            Dackel = new Dackel(this);
+            Erfolge = new Erfolge(this);
         }
 
         void OnDestroy()
         {
             if (Instance == this) Instance = null;
             Wetter?.Aufraeumen();
+            Erfolge?.Abmelden();
         }
 
         void Start()
         {
             BaueOrte();
             Wetter.Init();
+            gameObject.AddComponent<Handy>().Init(this);
         }
 
         void Update()
@@ -127,6 +156,8 @@ namespace Deutschland.Alltag
             Feste.Tick(dt);
             Muell.Tick(dt);
             Nachbarn.Tick(dt);
+            Dackel.Tick(dt);
+            Erfolge.Tick(dt);
         }
 
         void LateUpdate() => Wetter?.LateTick();
@@ -141,7 +172,10 @@ namespace Deutschland.Alltag
             // Die Uhrzeit steht nicht im Spielstand: ohne das zählte das Laden als neuer Tag.
             State.letzteStunde = -1f;
             if (neu) Wetter.NeuesSpiel();
+            if (State.dackel == null) State.dackel = new DackelState();
+            if (State.feed == null) State.feed = new List<Post>();
             Muell.Zuruecksetzen();
+            Dackel.Zuruecksetzen();
             Wetter.Anwenden(sofort: true);
         }
 
@@ -266,6 +300,10 @@ namespace Deutschland.Alltag
                     case "grill": Feste.Binde(obj); break;
                     case "brett":
                     case "rasen": Nachbarn.Binde(obj); break;
+                    case "kegelbahn":
+                    case "skat":
+                    case "schiessbude": Minispiele.Binde(obj); break;
+                    case "tierheim": Dackel.Binde(obj); break;
                     default: BindeWeitere(obj); break;
                 }
             }

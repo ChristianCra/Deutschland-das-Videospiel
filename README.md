@@ -210,6 +210,16 @@ Comic-Stil (`UI/UiStyle.cs`): helle Papier-Karten mit dicken Tinten-Umrissen und
 - **Nachbarn**: Mittagsruhe (werktags 13–15 Uhr), Nachtruhe (22–7 Uhr), Sonntagsruhe. Wer dann hupt (H), Rasen mäht, Altglas einwirft oder grillt, bekommt oft einen Zettel. Beschwerden eskalieren: Hausverwaltung, Ordnungsamt (55 €), Anwaltsschreiben (250 €), Hausversammlung (500 €). Am **Schwarzen Brett** der Südallee 7 liest man die Zettel und kann für 15 € Kuchen backen (2 Beschwerden weniger). Rasenmähen außerhalb der Ruhezeit gibt Alman +2. Im Industriehafen stört sich niemand.
 - Spielstand: neues Feld `alltag`, keine Versionsänderung. Ältere Stände starten mit frischem Kalender.
 
+## Alltag: Minispiele, Handy, Dackel, Erfolge
+
+- **Kegeln** im Kegelkeller „Alle Neune“ an der Weststraße (3 €): 5 Würfe in die Vollen. Erst zielen, dann Kraft, jeweils mit Leertaste stoppen. Ab 30 Holz gibt es Geld, ab 38 den Titel Kegelkönig.
+- **Skat** am Stammtisch daneben mit Heinz und Günther (2 € Einsatz pro Spiel): Spiel ansagen (Kreuz, Pik, Herz, Karo, Grand) oder passen. Gereizt wird nicht, der Skat wird automatisch gedrückt, sonst echte Regeln: Bedienpflicht, Buben-Trümpfe, 61 Augen, Spitzen, Schneider. Abgerechnet wird mit 10 Cent pro Punkt.
+- **Schützenfest-Schießen** an der Schießbude am Festplatz Bayerndorf (5 €): 10 Scheiben, die schrumpfen, mit der Maus treffen. Ab 80 Ringen Schützenkönig.
+- Minispiele schließt man mit der Rücktaste oder „Aufhören“.
+- **Handy** auf **Tab**: Meme-Feed (füllt sich von selbst und reagiert auf Quests, Blitzer, alle Neune, Nachbarn ...), Quests, Konto, Wetter mit Ruhezeiten und Festen, Zettel der Hausgemeinschaft, Erfolge.
+- **Dackel** aus dem Tierheim „Wuff & Weg“ an der Südallee (120 € Schutzgebühr, 10 € Hundesteuer im Monat): Name aussuchen, er läuft hinterher, fährt im Auto mit, bringt ab und zu Müll zum Trennen. Braucht Gassi (zu Fuß gehen) und Futter (Tierheim), sonst bellt er, auch in der Ruhezeit. **G** ruft und streichelt. Eigenes Modell: `Assets/Resources/Figuren/dackel` (mit Animator bekommt es `Tempo`).
+- **Erfolge**: 27 Stück, von „Formular A ausgefüllt“ und „Pünktlicher Zug gesehen“ bis „Grand mit Vieren“. Liste mit Steam-API-Namen und Anleitung für Steamworks: `Docs/Erfolge.md`.
+
 ## Projektstruktur
 
 ```
