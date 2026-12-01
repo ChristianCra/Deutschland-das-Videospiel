@@ -58,6 +58,8 @@ namespace Deutschland.Player
                 _controller.enabled = false;
             }
             if (_cc != null) _cc.enabled = false;
+            // Nur sichtbare Teile merken: ein eigenes Figurenmodell versteckt die Platzhalter-Kapsel dauerhaft.
+            _renderers = System.Array.FindAll(GetComponentsInChildren<Renderer>(true), r => r != null && r.enabled);
             foreach (var r in _renderers) if (r != null) r.enabled = false;
             transform.SetParent(vehicle.transform, false);
             transform.localPosition = Vector3.up;

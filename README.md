@@ -157,6 +157,10 @@ Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Upd
 
 Nach **Neues Spiel** führt eine Comic-Karte links durch die ersten Schritte: laufen, mit jemandem reden, Quest annehmen, Karte öffnen, ins Auto steigen, fahren, speichern. Die nächste Aufgabe kommt, sobald die aktuelle erledigt ist. **Überspringen** beendet es, in den Optionen lässt es sich ganz abschalten (`UI/Tutorial.cs`).
 
+## Figuren und Animationen
+
+Eigene Modelle nach `Assets/Resources/Figuren/<id>.fbx` legen, dann ersetzen sie die Kapseln. Mit Animator setzt das Spiel `Tempo`, `Sprint`, `Redet` und `Vape`, eine Vorlage gibt es im Menü **Deutschland → Animator-Vorlage für Figuren**. Ohne Modell wackeln die Kapseln im Comic-Stil. Anleitung: `Docs/Figuren.md`.
+
 ## Sound
 
 - **Soundeffekte** (mit ElevenLabs erzeugt) für Knöpfe, Meldungen, Geld, Bußgeld, Blitzer, Quest-Abschluss, Alman-Level, Motor (Tonhöhe nach Tempo), Hupe (H), Türen, Tanken, TÖV, Schritte, Vape, Sirene, Anrufe, Unfälle, Glücksrad und Karte. Liste: `Docs/Sounds.md`, Dateien unter `Assets/StreamingAssets/Sounds/`.

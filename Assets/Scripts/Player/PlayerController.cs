@@ -140,7 +140,10 @@ namespace Deutschland.Player
 
         public void ApplyAppearance(PlayableCharacterData character)
         {
-            if (character == null || bodyRenderer == null) return;
+            if (character == null) return;
+            // Eigenes Modell aus Resources/Figuren, sonst Kapsel mit Comic-Wackeln.
+            Characters.FigurRig.Attach(gameObject, character.id, true);
+            if (bodyRenderer == null) return;
             if (ColorUtility.TryParseHtmlString(character.color, out var color))
             {
                 // .material erzeugt eine Instanz, damit das geteilte Material unverändert bleibt.
