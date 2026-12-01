@@ -3,16 +3,19 @@ using UnityEngine.UI;
 
 namespace Deutschland.UI
 {
-    /// <summary>Baut einfache uGUI-Elemente im Code, damit der Prototyp ohne Prefabs auskommt.</summary>
+    /// <summary>
+    /// Baut einfache uGUI-Elemente im Code, damit der Prototyp ohne Prefabs auskommt.
+    /// Farben, Schrift und Formen kommen aus <see cref="UiStyle"/>.
+    /// </summary>
     public static class UIFactory
     {
-        static Font _font;
-        public static Font DefaultFont => _font != null ? _font : (_font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
+        public static Font DefaultFont => UiStyle.Font;
 
-        public static readonly Color PanelColor = new Color(0.06f, 0.07f, 0.09f, 0.82f);
-        // Schwarz-Rot-Gold als Akzente, aber gedeckt.
-        public static readonly Color Gold = new Color(1f, 0.8f, 0.2f);
-        public static readonly Color Red = new Color(0.86f, 0.2f, 0.2f);
+        public static readonly Color PanelColor = UiStyle.Card;
+        /// <summary>Akzent für Hervorhebungen im Text (kräftiges Orange, auf Papier lesbar).</summary>
+        public static readonly Color Gold = UiStyle.Accent;
+        /// <summary>Warnfarbe (Koralle).</summary>
+        public static readonly Color Red = UiStyle.Coral;
 
         public static Canvas CreateCanvas(string name, int sortOrder)
         {
@@ -27,7 +30,8 @@ namespace Deutschland.UI
             return canvas;
         }
 
-        public static RectTransform Panel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 position, Vector2 size, Color color)
+        /// <param name="rounded">false für Flächen ohne Rundung (Bildschirm abdunkeln, Karte).</param>
+        public static RectTransform Panel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 position, Vector2 size, Color color, bool rounded = true)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
@@ -37,7 +41,9 @@ namespace Deutschland.UI
             rt.pivot = pivot;
             rt.anchoredPosition = position;
             rt.sizeDelta = size;
-            go.GetComponent<Image>().color = color;
+            var img = UiStyle.Shape(go.GetComponent<Image>(), rounded ? UiStyle.Rounded : null, color);
+            // Sichtbare Karten bekommen den harten Comic-Schatten.
+            if (rounded && color.a > 0.5f) UiStyle.Pop(img);
             return rt;
         }
 
@@ -59,9 +65,28 @@ namespace Deutschland.UI
             text.supportRichText = true;
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.raycastTarget = false;
+            UiStyle.Lettering(text);
             return text;
         }
 
         public static string Hex(Color c) => ColorUtility.ToHtmlStringRGB(c);
+
+        /// <summary>Flaches Symbol aus <see cref="UiStyle.Icon"/>, eingefärbt.</summary>
+        public static Image Icon(Transform parent, string icon, Color color, float size)
+        {
+            var go = new GameObject("Symbol " + icon, typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+            go.transform.SetParent(parent, false);
+            var img = go.GetComponent<Image>();
+            img.sprite = UiStyle.Icon(icon);
+            img.color = color;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            ((RectTransform)go.transform).sizeDelta = new Vector2(size, size);
+            var le = go.GetComponent<LayoutElement>();
+            le.preferredWidth = le.minWidth = size;
+            le.preferredHeight = le.minHeight = size;
+            return img;
+        }
     }
 }

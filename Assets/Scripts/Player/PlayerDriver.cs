@@ -1,4 +1,3 @@
-using System.Text;
 using Deutschland.Core;
 using Deutschland.Dialogue;
 using Deutschland.Law;
@@ -219,37 +218,30 @@ namespace Deutschland.Player
             var hud = HUD.Instance;
             if (hud == null || gm == null) return;
             var tm = TrafficManager.Instance;
-            string gold = UIFactory.Hex(UIFactory.Gold);
-            string red = UIFactory.Hex(UIFactory.Red);
-
-            var sb = new StringBuilder();
-            sb.AppendLine($"<b>{v.Data.name}</b>");
             float limit = tm != null ? tm.SpeedLimitAt(v.transform.position, v.transform.forward) : -1f;
-            string limitText = limit > 0 ? $"  Limit {limit:0}" : limit == 0 ? "  <i>unbegrenzt</i>" : "";
-            bool tooFast = limit > 0 && v.SpeedKmh > limit + 3f;
-            sb.AppendLine(tooFast
-                ? $"<color=#{red}><b>{v.SpeedKmh:0} km/h</b></color>{limitText}"
-                : $"<b>{v.SpeedKmh:0} km/h</b>{limitText}");
-            float fuelPct = v.Data.tankLiter > 0 ? v.Fuel / v.Data.tankLiter : 0f;
-            sb.AppendLine(fuelPct < 0.15f
-                ? $"Tank: <color=#{red}>{v.Fuel:0.0} / {v.Data.tankLiter:0} L</color>"
-                : $"Tank: {v.Fuel:0.0} / {v.Data.tankLiter:0} L");
-            sb.AppendLine($"Zustand: {v.Zustand:0} %   {(gm.Garage != null && gm.Garage.insured ? "versichert" : $"<color=#{red}>unversichert</color>")}");
+            var info = new VehicleHud
+            {
+                name = v.Data.name,
+                speedKmh = v.SpeedKmh,
+                limit = limit,
+                tooFast = limit > 0 && v.SpeedKmh > limit + 3f,
+                fuel01 = v.Data.tankLiter > 0 ? v.Fuel / v.Data.tankLiter : 0f,
+                fuelText = $"{v.Fuel:0.0} / {v.Data.tankLiter:0} L",
+                zustand01 = v.Zustand / 100f,
+                insured = gm.Garage == null || gm.Garage.insured,
+                road = tm != null ? tm.RoadNameAt(v.transform.position) : null
+            };
             if (gm.Ordnung != null && v.Record != null && v.Mode == VehicleMode.Owned && !v.IsExamVehicle)
             {
                 float rest = v.Record.toevBis - gm.Ordnung.Jetzt;
-                sb.AppendLine(rest > 0
-                    ? $"TÖV: noch {Mathf.FloorToInt(rest / gm.Ordnung.Monat)} Monate"
-                    : $"TÖV: <color=#{red}>seit {Mathf.FloorToInt(-rest / gm.Ordnung.Monat)} Monaten fällig</color>");
+                info.warnToev = rest <= 0;
+                info.toevText = rest > 0
+                    ? $"TÖV noch {Mathf.FloorToInt(rest / gm.Ordnung.Monat)} Monate"
+                    : $"TÖV seit {Mathf.FloorToInt(-rest / gm.Ordnung.Monat)} Monaten fällig";
             }
             if (gm.Ordnung != null && !v.IsExamVehicle && !gm.Ordnung.DarfFahren(v.Data, out _))
-                sb.AppendLine($"<color=#{red}>Ohne gültige Fahrerlaubnis!</color>");
-            if (tm != null)
-            {
-                string road = tm.RoadNameAt(v.transform.position);
-                if (!string.IsNullOrEmpty(road)) sb.Append($"<color=#{gold}>{road}</color>");
-            }
-            hud.SetVehicleInfo(sb.ToString());
+                info.warning = "Ohne gültige Fahrerlaubnis!";
+            hud.SetVehicle(info);
 
             var station = GasStation.At(v.transform.position);
             if (ToevStation.At(v.transform.position) != null)

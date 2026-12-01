@@ -64,9 +64,9 @@ namespace Deutschland.UI
             _canvas = UIFactory.CreateCanvas("Stadtkarte", 50);
             _canvas.transform.SetParent(transform, false);
 
-            var frame = UIFactory.Panel(_canvas.transform, "Rahmen", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(MapPixels + 40f, MapPixels + 100f), UIFactory.PanelColor);
+            var frame = UIFactory.Panel(_canvas.transform, "Rahmen", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(MapPixels + 40f, MapPixels + 100f), UiStyle.CardStrong);
             var headerRect = UIFactory.Panel(frame, "Kopf", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, 60f), new Color(0f, 0f, 0f, 0f));
-            _header = UIFactory.Label(headerRect, "Titel", 24, TextAnchor.MiddleLeft, Color.white, 20f);
+            _header = UIFactory.Label(headerRect, "Titel", 26, TextAnchor.MiddleLeft, UiStyle.Text, 20f);
 
             var land = db.Map.Style(db.Map.landStyle);
             var landColor = land != null && land.colors.Length > 0 ? Vehicles.VehicleFactory.ParseColor(land.colors[0], new Color(0.45f, 0.6f, 0.35f)) : new Color(0.45f, 0.6f, 0.35f);
@@ -108,11 +108,11 @@ namespace Deutschland.UI
             }
 
             _player = Box(_map, "Spieler", 0f, 0f, 12f, 16f, UIFactory.Red);
-            var nose = UIFactory.Panel(_player, "Spitze", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(4f, 6f), Color.white);
+            var nose = UIFactory.Panel(_player, "Spitze", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(4f, 6f), Color.white, false);
             nose.SetAsLastSibling();
         }
 
         RectTransform Box(Transform parent, string name, float worldX, float worldZ, float width, float height, Color color) =>
-            UIFactory.Panel(parent, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), ToMap(worldX, worldZ), new Vector2(width, height), color);
+            UIFactory.Panel(parent, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), ToMap(worldX, worldZ), new Vector2(width, height), color, false);
     }
 }
