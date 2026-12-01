@@ -31,6 +31,9 @@ namespace Deutschland.World
             objRoot.SetParent(root, false);
             foreach (var o in content.objects)
                 foreach (var p in o.Positions()) SpawnObject(objRoot, o, p);
+
+            // Werkstätten, Bushaltestellen, Läden und Pfandflaschen aus stadt.json.
+            Stadt.StadtSpawner.Build(gm.Database);
         }
 
         static void SpawnNpc(Transform parent, NpcPlacement n)

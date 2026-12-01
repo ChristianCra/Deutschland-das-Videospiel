@@ -161,8 +161,10 @@ namespace Deutschland.Traffic
                     continue;
                 }
                 var mode = p.mode == "for_sale" ? VehicleMode.ForSale : VehicleMode.Locked;
-                var rec = new OwnedVehicle { vehicleId = data.id, fuel = data.tankLiter * 0.25f, zustand = mode == VehicleMode.ForSale ? 90f : 100f };
-                _playerSide.Add(VehicleFactory.Create(data, rec, mode, new Vector3(p.x, 0.05f, p.z), p.rotY, _vehicleRoot, p.id));
+                var rec = new OwnedVehicle { vehicleId = data.id, fuel = data.tankLiter * 0.25f, zustand = mode == VehicleMode.ForSale ? Mathf.Clamp(p.verkaufZustand, 0f, 100f) : 100f };
+                var parked = VehicleFactory.Create(data, rec, mode, new Vector3(p.x, 0.05f, p.z), p.rotY, _vehicleRoot, p.id);
+                if (mode == VehicleMode.ForSale) parked.PreisOverride = p.preis;
+                _playerSide.Add(parked);
             }
         }
 
@@ -219,6 +221,22 @@ namespace Deutschland.Traffic
         public void RegisterOwned(Vehicle v)
         {
             if (!_playerSide.Contains(v)) _playerSide.Add(v);
+        }
+
+        /// <summary>Eigenes Auto verkauft (Autohandel): aus Garage und Welt nehmen.</summary>
+        public void RemoveOwned(OwnedVehicle record)
+        {
+            if (record == null) return;
+            GameManager.Instance?.Garage?.vehicles.Remove(record);
+            for (int i = _playerSide.Count - 1; i >= 0; i--)
+            {
+                var v = _playerSide[i];
+                if (v != null && v.Record == record)
+                {
+                    Destroy(v.gameObject);
+                    _playerSide.RemoveAt(i);
+                }
+            }
         }
 
         /// <summary>Vor dem Speichern: Positionen der eigenen Autos in die Garage schreiben.</summary>

@@ -22,6 +22,8 @@ namespace Deutschland.Data
         public WirtschaftDatabase Wirtschaft { get; private set; } = new WirtschaftDatabase();
         /// <summary>Tageszeit, Licht, Deko und Ersatzmodelle (optional, grafik.json).</summary>
         public GrafikDatabase Grafik { get; private set; } = new GrafikDatabase();
+        /// <summary>Werkstätten, Busnetz, Läden und Pfand (stadt.json).</summary>
+        public StadtDatabase Stadt { get; private set; } = new StadtDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -46,6 +48,7 @@ namespace Deutschland.Data
             db.Content = Load<ContentDatabase>("content.json") ?? new ContentDatabase();
             db.Wirtschaft = Load<WirtschaftDatabase>("wirtschaft.json") ?? new WirtschaftDatabase();
             db.Grafik = Load<GrafikDatabase>("grafik.json", optional: true) ?? new GrafikDatabase();
+            db.Stadt = Load<StadtDatabase>("stadt.json") ?? new StadtDatabase();
             db.BuildIndex();
             return db;
         }
@@ -146,7 +149,59 @@ namespace Deutschland.Data
             ValidateFactions(errors);
             ValidateContent(errors);
             ValidateWirtschaft(errors);
+            ValidateStadt(errors);
             return errors;
+        }
+
+        void ValidateStadt(List<string> errors)
+        {
+            var s = Stadt;
+            var ids = new HashSet<string>();
+            foreach (var w in s.werkstaetten)
+            {
+                if (!ids.Add(w.id)) errors.Add($"Stadt: ID '{w.id}' ist doppelt.");
+                if (!Map.Contains(w.x, w.z)) errors.Add($"Werkstatt '{w.id}' liegt außerhalb der Karte.");
+                if (w.preisProProzent <= 0f) errors.Add($"Werkstatt '{w.id}': preisProProzent muss größer als 0 sein.");
+            }
+            foreach (var h in s.haltestellen)
+            {
+                if (!ids.Add(h.id)) errors.Add($"Stadt: ID '{h.id}' ist doppelt.");
+                if (!Map.Contains(h.x, h.z)) errors.Add($"Haltestelle '{h.id}' liegt außerhalb der Karte.");
+                if (s.LinienAn(h.id).Count == 0) errors.Add($"Haltestelle '{h.id}': keine Linie hält hier.");
+            }
+            foreach (var l in s.buslinien)
+            {
+                if (!ids.Add(l.id)) errors.Add($"Stadt: ID '{l.id}' ist doppelt.");
+                if (l.haltestellen.Length < 2) errors.Add($"Buslinie '{l.id}' braucht mindestens zwei Haltestellen.");
+                foreach (var h in l.haltestellen)
+                    if (s.Haltestelle(h) == null) errors.Add($"Buslinie '{l.id}': Haltestelle '{h}' fehlt.");
+            }
+            if (!string.IsNullOrEmpty(s.bus.ticketItemId) && GetItem(s.bus.ticketItemId) == null)
+                errors.Add($"Bus: Ticket '{s.bus.ticketItemId}' fehlt in world.json (items).");
+            var aktionen = new HashSet<string> { "", "pfand_abgeben", "bussgelder_zahlen", "auto_verkaufen" };
+            foreach (var l in s.laeden)
+            {
+                if (!ids.Add(l.id)) errors.Add($"Stadt: ID '{l.id}' ist doppelt.");
+                if (!Map.Contains(l.x, l.z)) errors.Add($"Laden '{l.id}' liegt außerhalb der Karte.");
+                if (l.angebote.Length == 0) errors.Add($"Laden '{l.id}' hat keine Angebote.");
+                foreach (var a in l.angebote)
+                {
+                    if (!string.IsNullOrEmpty(a.itemId) && GetItem(a.itemId) == null) errors.Add($"Laden '{l.id}': Gegenstand '{a.itemId}' fehlt in world.json.");
+                    if (!string.IsNullOrEmpty(a.buffId) && GetBuff(a.buffId) == null) errors.Add($"Laden '{l.id}': Buff '{a.buffId}' fehlt in world.json.");
+                    if (!aktionen.Contains(a.aktion ?? "")) errors.Add($"Laden '{l.id}': Aktion '{a.aktion}' kennt der Code nicht.");
+                    if (a.nurEinmal && string.IsNullOrEmpty(a.itemId)) errors.Add($"Laden '{l.id}': '{a.name}' ist nurEinmal, braucht dafür aber eine itemId.");
+                    if (a.preis < 0) errors.Add($"Laden '{l.id}': '{a.name}' hat einen negativen Preis.");
+                }
+            }
+            if (s.pfand != null && s.pfand.positionen.Length > 0)
+            {
+                if (GetItem(s.pfand.itemId) == null) errors.Add($"Pfand: Gegenstand '{s.pfand.itemId}' fehlt in world.json.");
+                bool automat = false;
+                foreach (var l in s.laeden) foreach (var a in l.angebote) if (a.aktion == "pfand_abgeben") automat = true;
+                if (!automat) errors.Add("Pfand: Kein Laden nimmt Pfand an (Aktion 'pfand_abgeben').");
+                foreach (var p in s.pfand.positionen)
+                    if (!Map.Contains(p.x, p.z)) errors.Add($"Pfandflasche bei ({p.x}, {p.z}) liegt außerhalb der Karte.");
+            }
         }
 
         void ValidateWirtschaft(List<string> errors)
@@ -249,6 +304,19 @@ namespace Deutschland.Data
                 foreach (var p in o.Positions())
                     if (!Map.Contains(p.x, p.y)) errors.Add($"Inhalt: Objekt '{o.id}' liegt außerhalb der Karte.");
             }
+
+            // Stadt (stadt.json): Aussteigen, Werkstatt, Einkauf, Pfand und Autoverkauf sind beliebig oft möglich.
+            foreach (var h in Stadt.haltestellen) { events.Add(StadtEvents.BusAnkunft + h.id); repeatable.Add(StadtEvents.BusAnkunft + h.id); }
+            foreach (var w in Stadt.werkstaetten) { events.Add(StadtEvents.Werkstatt + w.id); repeatable.Add(StadtEvents.Werkstatt + w.id); }
+            foreach (var l in Stadt.laeden)
+            {
+                events.Add(StadtEvents.Laden + l.id);
+                repeatable.Add(StadtEvents.Laden + l.id);
+                foreach (var a in l.angebote) if (!string.IsNullOrEmpty(a.itemId)) granted.Add(a.itemId);
+            }
+            events.Add(StadtEvents.Pfand); repeatable.Add(StadtEvents.Pfand);
+            events.Add(StadtEvents.AutoVerkauft); repeatable.Add(StadtEvents.AutoVerkauft);
+            if (Stadt.pfand != null && Stadt.pfand.positionen.Length > 0) granted.Add(Stadt.pfand.itemId);
 
             // Quest-Fahrzeuge aus traffic.json melden "gefunden:", "repariert:" und "vollgetankt:" plus ihre ID.
             foreach (var p in Traffic.parkedVehicles)

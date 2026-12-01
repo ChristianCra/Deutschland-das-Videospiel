@@ -177,7 +177,14 @@ namespace Deutschland.Player
 
         void TryRefuel(Vehicle v)
         {
-            // [T] ist die Stations-Taste: an der Tankstelle tanken, beim TÖV prüfen lassen.
+            // [T] ist die Stations-Taste: an der Tankstelle tanken, beim TÖV prüfen lassen, in der Werkstatt reparieren.
+            var werkstatt = Stadt.Werkstatt.At(v.transform.position);
+            if (werkstatt != null)
+            {
+                if (v.SpeedKmh > 2f) GameEvents.RaiseToast("Erst anhalten. Der Meister legt sich nicht vor fahrende Autos.");
+                else werkstatt.Reparieren(v);
+                return;
+            }
             var toev = ToevStation.At(v.transform.position);
             if (toev != null)
             {
@@ -244,7 +251,10 @@ namespace Deutschland.Player
             hud.SetVehicle(info);
 
             var station = GasStation.At(v.transform.position);
-            if (ToevStation.At(v.transform.position) != null)
+            var werkstattHier = Stadt.Werkstatt.At(v.transform.position);
+            if (werkstattHier != null)
+                hud.SetPrompt($"[T] {werkstattHier.Data.name}: Reparatur (Zustand {v.Zustand:0} %)");
+            else if (ToevStation.At(v.transform.position) != null)
                 hud.SetPrompt($"[T] Hauptuntersuchung beim TÖV ({gm.Database.Ordnung.toev.kosten} €)");
             else if (station != null)
             {

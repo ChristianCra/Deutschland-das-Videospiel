@@ -107,6 +107,25 @@ namespace Deutschland.UI
                 text.text = l.label;
             }
 
+            // Stadt (stadt.json): Haltestellen als gelbes H, Werkstätten als orangefarbene Punkte mit Namen.
+            var stadt = db.Stadt;
+            if (stadt != null)
+            {
+                foreach (var h in stadt.haltestellen)
+                {
+                    var dot = Box(_map, "H " + h.name, h.x, h.z, 9f, 9f, new Color(0.98f, 0.82f, 0.12f));
+                    var t = UIFactory.Label(dot, "H", 8, TextAnchor.MiddleCenter, new Color(0.1f, 0.45f, 0.25f), 0f);
+                    t.text = "<b>H</b>";
+                }
+                foreach (var w in stadt.werkstaetten)
+                {
+                    var dot = Box(_map, w.name, w.x, w.z, 8f, 8f, new Color(0.95f, 0.55f, 0.15f));
+                    var holder = UIFactory.Panel(dot, "Text", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(6f, 0f), new Vector2(160f, 18f), new Color(0f, 0f, 0f, 0f));
+                    var text = UIFactory.Label(holder, "Name", 12, TextAnchor.MiddleLeft, new Color(0.08f, 0.08f, 0.1f), 0f);
+                    text.text = w.name;
+                }
+            }
+
             _player = Box(_map, "Spieler", 0f, 0f, 12f, 16f, UIFactory.Red);
             var nose = UIFactory.Panel(_player, "Spitze", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(4f, 6f), Color.white, false);
             nose.SetAsLastSibling();
