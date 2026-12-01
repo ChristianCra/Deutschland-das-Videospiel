@@ -361,6 +361,13 @@
       "z": -18,
       "rotY": 270,
       "color": "#E67E22"
+    },
+    {
+      "characterId": "bernd_brot",
+      "x": 200,
+      "z": -70,
+      "rotY": 180,
+      "color": "#C68E4E"
     }
   ],
   "areas": [

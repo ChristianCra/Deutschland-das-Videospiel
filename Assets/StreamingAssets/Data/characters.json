@@ -397,6 +397,18 @@
       "questIds": []
     },
     {
+      "id": "bernd_brot",
+      "name": "Bernd das Brot",
+      "faction": "streamer",
+      "category": "questgeber",
+      "role": "Schlecht gelauntes Kastenbrot",
+      "location": "wohnviertel",
+      "greeting": ["Mist.", "Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe."],
+      "idleLines": ["Mist!", "Mist. Mist. Mist.", "Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder.", "Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast.", "Super. Ganz toll. Noch ein Mensch, der mit mir reden will.", "Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig."],
+      "abilities": ["Schlechte Laune: senkt die Stimmung aller NPCs in der Nähe"],
+      "questIds": ["einfach_nur_ruhe"]
+    },
+    {
       "id": "bernd_benziner",
       "name": "Bernd Benziner",
       "faction": "klimakleber",

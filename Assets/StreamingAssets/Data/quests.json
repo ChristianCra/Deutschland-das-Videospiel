@@ -2775,6 +2775,68 @@
         "acceptAnswer": "Ich hol die Kamera.",
         "declineAnswer": "Ich hab Angst vor Spinnen."
       }
+    },
+    {
+      "id": "einfach_nur_ruhe",
+      "title": "Einfach nur Ruhe",
+      "giverId": "bernd_brot",
+      "faction": "streamer",
+      "summary": "Bernd das Brot will schlafen. Nebenan legt Rewoutside auf. Seit drei Tagen.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "bernd_brot"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "dj",
+          "description": "Rewoutside bitten, die Musik auszumachen",
+          "type": "talk_to",
+          "targetId": "rewoutside",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Bernd das Brot Bescheid sagen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 150,
+        "almanLevel": 2,
+        "ruf": 0,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Mist.",
+          "Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot.",
+          "Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber ich hab keine Beine. Mist."
+        ],
+        "accept": [
+          "Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht."
+        ],
+        "decline": [
+          "Natürlich nicht. Warum sollte heute auch mal was klappen. Mist."
+        ],
+        "inProgress": [
+          "Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich."
+        ],
+        "complete": [
+          "Es ist still. Wirklich still.",
+          "Hier, 150 Euro. Und jetzt geh bitte. Ich will den Moment allein genießen. Mist, jetzt bin ich fast glücklich."
+        ],
+        "acceptAnswer": "Ich red mit dem DJ.",
+        "declineAnswer": "Ich mag den Track."
+      }
     }
   ]
 }
