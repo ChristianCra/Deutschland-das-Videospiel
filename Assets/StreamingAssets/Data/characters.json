@@ -44,7 +44,7 @@
       "role": "Chaos-Streamer",
       "location": "wohnviertel",
       "greeting": ["Hallo, hallo, und herzlich willkommen!", "Ich habe alles im Griff. Zumindest glaube ich das."],
-      "idleLines": ["Chat, ist das gerade live?", "Jetzt anrufen! Die Leitungen sind frei! Ach so, das war früher.", "Rentner? Ich bin nicht alt. Ich bin vintage.", "Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes."],
+      "idleLines": ["Chat, ist das gerade live?", "Jetzt anrufen! Die Leitungen sind frei! Ach so, das war bei 9Live.", "Rentner? Ich bin nicht alt. Ich bin vintage.", "Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes.", "Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router."],
       "abilities": [],
       "questIds": ["technikproblem", "vierundzwanzig_stunden_chaos"]
     },

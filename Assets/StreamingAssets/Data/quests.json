@@ -605,8 +605,8 @@
       "dialogue": {
         "offer": [
           "Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder.",
-          "Früher beim Fernsehen hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom.",
-          "Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit."
+          "Früher bei 9Live hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom.",
+          "Mein Kompetenzteam ist ratlos. Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit."
         ],
         "accept": [
           "Wunderbar! Wir haben uns gerade kennen und lieben gelernt."
@@ -619,7 +619,7 @@
         ],
         "complete": [
           "Wir sind live! Chat, hört ihr mich? Chat? Ah, da. Hallo!",
-          "300 Euro für dich. Und ein Platz auf meiner nächsten Rentner-Tour. Mit Seniorenmobil."
+          "300 Euro für dich. Ab heute bist du Ehrenmitglied im Kompetenzteam. Und dabei auf meiner nächsten Rentner-Tour."
         ],
         "acceptAnswer": "Ich helf dir, Opa.",
         "declineAnswer": "Keine Zeit, Schradinus."
@@ -680,7 +680,7 @@
         "offer": [
           "24 Stunden live. Am Stück. In meinem Alter. Das ist kein Stream, das ist ein Lebenswerk.",
           "Problem: Die Sicherung fliegt alle zwei Stunden raus, und im Chat sind Trolle, die schreiben, ich soll ins Bett.",
-          "Router sichern, Sicherungen drücken, Trolle rausschmeißen. Der Hot Button ist heute auf dich gerichtet!"
+          "Router sichern, Sicherungen drücken, Trolle rausschmeißen. Das Kompetenzteam schläft schon. Der Hot Button ist heute auf dich gerichtet!"
         ],
         "accept": [
           "Toll! Und wenn ich einschlafe: nicht wecken. Einfach Kamera auf die Seniorenrampe schwenken."
@@ -692,7 +692,7 @@
           "Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern."
         ],
         "complete": [
-          "24 Stunden! Geschafft! Ich bin müde, aber ich fühl mich jung wie mit 50.",
+          "24 Stunden! Geschafft! Das hab ich nicht mal bei 9Live durchgehalten. Ich fühl mich jung wie mit 50.",
           "Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin."
         ],
         "acceptAnswer": "Ich halt die Leitung frei.",
