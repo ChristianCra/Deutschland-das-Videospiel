@@ -1,6 +1,7 @@
 using Deutschland.Core;
 using Deutschland.Data;
 using Deutschland.Player;
+using Deutschland.Quests;
 using Deutschland.Traffic;
 using Deutschland.World;
 using UnityEngine;
@@ -47,6 +48,9 @@ namespace Deutschland.Vehicles
         /// <summary>Fahrschulwagen für die Prüfungsfahrt (Phase 3). Gehört nicht in die Garage.</summary>
         public bool IsExamVehicle { get; set; }
 
+        /// <summary>Quest-Auto (traffic.json, mode "quest"): die Quest, in der man es findet.</summary>
+        public string QuestId { get; set; }
+
         /// <summary>Eigener Schildtext statt "Dein ..." oder "Zu verkaufen".</summary>
         public string LabelOverride
         {
@@ -92,7 +96,8 @@ namespace Deutschland.Vehicles
         {
             Data = data;
             Record = record;
-            ParkedId = parkedId;
+            // Gekaufte und geliehene Autos aus dem Spielstand behalten ihre ID aus traffic.json.
+            ParkedId = !string.IsNullOrEmpty(parkedId) ? parkedId : record?.boughtFromParkedId;
             SetMode(mode);
         }
 
@@ -108,7 +113,7 @@ namespace Deutschland.Vehicles
             string text = null;
             if (!string.IsNullOrEmpty(_labelOverride)) text = IsPlayerDriven ? "" : _labelOverride;
             else if (Mode == VehicleMode.ForSale && Data != null) text = $"Zu verkaufen\n{Data.name}: {Data.kaufpreis:N0} €";
-            else if (Mode == VehicleMode.Owned && Data != null && !IsPlayerDriven) text = $"Dein {Data.name}";
+            else if (Mode == VehicleMode.Owned && Data != null && !IsPlayerDriven) text = Record != null && Record.leihgabe ? $"Geliehen: {Data.name}" : $"Dein {Data.name}";
 
             if (string.IsNullOrEmpty(text))
             {
@@ -152,7 +157,7 @@ namespace Deutschland.Vehicles
                 {
                     case VehicleMode.Owned: return $"Einsteigen ({Data.name})";
                     case VehicleMode.ForSale: return $"{Data.name} kaufen für {Data.kaufpreis:N0} €";
-                    default: return $"{Data.name} ansehen";
+                    default: return WaitingToBeFound ? $"{Data.name} sicherstellen" : $"{Data.name} ansehen";
                 }
             }
         }
@@ -170,11 +175,59 @@ namespace Deutschland.Vehicles
                     TryBuy();
                     break;
                 default:
+                    if (WaitingToBeFound)
+                    {
+                        TakeAsLoan();
+                        break;
+                    }
                     string hint = Data.id == "polizei" ? "Polizeiauto. Finger weg, das gibt nur Ärger." :
                                   Data.id == "taxi" ? "Taxi. Der Fahrer macht gerade Pause. Seit 2017." : Data.beschreibung;
                     GameEvents.RaiseToast($"{Data.name}: {hint}");
                     break;
             }
+        }
+
+        /// <summary>True, wenn das Quest-Auto gerade gesucht wird (aktuelles Ziel "gefunden:" + ParkedId).</summary>
+        bool WaitingToBeFound
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(QuestId) || Mode != VehicleMode.Locked) return false;
+                var gm = GameManager.Instance;
+                var quest = gm != null && gm.Database != null ? gm.Database.GetQuest(QuestId) : null;
+                if (quest == null || gm.Quests == null) return false;
+                var state = gm.Quests.GetState(QuestId);
+                if (state == null || state.status != QuestStatus.Active) return false;
+                var obj = gm.Quests.CurrentObjective(quest);
+                return obj != null && obj.type == "interact" && obj.targetId == QuestVehicleEvents.Gefunden + ParkedId;
+            }
+        }
+
+        /// <summary>
+        /// Quest-Auto gefunden: Es kommt als Leihgabe in die Garage (ohne laufende Kosten),
+        /// damit man es fahren, reparieren und tanken kann und es im Spielstand bleibt.
+        /// </summary>
+        void TakeAsLoan()
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || gm.Garage == null) return;
+            var record = new OwnedVehicle
+            {
+                instanceId = Garage.NewId(),
+                vehicleId = Data.id,
+                fuel = Record != null ? Record.fuel : 0f,
+                zustand = Record != null ? Record.zustand : 100f,
+                boughtFromParkedId = ParkedId,
+                leihgabe = true,
+                // Mr. Geils Plakette gilt noch, sonst zahlt man beim TÖV seine Strafe.
+                toevBis = (gm.Ordnung != null ? gm.Ordnung.Jetzt : 0f) + gm.Database.Ordnung.toev.intervallMonate * gm.Database.Ordnung.monatSekunden
+            };
+            gm.Garage.vehicles.Add(record);
+            Record = record;
+            SetMode(VehicleMode.Owned);
+            LabelOverride = null;
+            if (TrafficManager.Instance != null) TrafficManager.Instance.RegisterOwned(this);
+            GameEvents.RaiseInteracted(QuestVehicleEvents.Gefunden + ParkedId);
         }
 
         void TryBuy()

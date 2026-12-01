@@ -343,6 +343,7 @@ namespace Deutschland.UI
             var first = MenuKit.Option(col, "Gesamtlautstärke", () => GameSettings.MasterVolume + " %", d => GameSettings.MasterVolume += d * 10);
             MenuKit.Option(col, "Musik", () => GameSettings.MusicVolume + " %", d => GameSettings.MusicVolume += d * 10);
             MenuKit.Option(col, "Effekte", () => GameSettings.EffectsVolume + " %", d => GameSettings.EffectsVolume += d * 10);
+            MenuKit.Option(col, "Stimmen", () => GameSettings.VoiceVolume + " %", d => GameSettings.VoiceVolume += d * 10);
 
             MenuKit.Heading(col, "Grafik", 24, UIFactory.Gold, 30f);
             MenuKit.Option(col, "Qualität", () => QualitySettings.names.Length > 0 ? QualitySettings.names[QualitySettings.GetQualityLevel()] : "–", d =>
@@ -410,6 +411,7 @@ namespace Deutschland.UI
             { "Leertaste", "Dialog weiter, im Auto Handbremse" },
             { "T", "Tanken, beim TÖV Hauptuntersuchung" },
             { "R", "Pannenhilfe bei leerem Tank" },
+            { "V", "Zug von der Vape: kurz schneller laufen" },
             { "P", "Offene Bußgelder bezahlen" },
             { "M", "Stadtkarte" },
             { "F", "Fraktionen" },

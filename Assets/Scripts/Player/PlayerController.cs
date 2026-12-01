@@ -7,6 +7,7 @@ namespace Deutschland.Player
     /// <summary>
     /// Top-down Steuerung mit CharacterController. Bewegung relativ zur Kamera.
     /// Buffs wie der Espresso-Buff erhöhen die Geschwindigkeit für eine Zeit.
+    /// Mit der Vape im Inventar gibt V einen Zug: kurzer Tempo-Buff plus Dampfwolke.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class PlayerController : MonoBehaviour
@@ -15,6 +16,12 @@ namespace Deutschland.Player
         public float sprintSpeed = 8.5f;
         public float turnSpeed = 720f;
         public float gravity = -20f;
+
+        [Header("Vape")]
+        public string vapeItemId = "vape";
+        public string vapeBuffId = "vape_zug";
+        [Tooltip("Sekunden bis zum nächsten Zug.")]
+        public float vapeCooldown = 30f;
 
         [Tooltip("Optional: Renderer, der die Farbe der gewählten Spielfigur bekommt.")]
         public Renderer bodyRenderer;
@@ -26,6 +33,17 @@ namespace Deutschland.Player
         float _verticalVelocity;
         float _buffMultiplier = 1f;
         float _buffUntil;
+        float _nextVape;
+        int _vapeCount;
+
+        static readonly string[] VapeSprueche =
+        {
+            "Blaue Razz Eisbonbon. Du riechst jetzt wie ein Jahrmarkt.",
+            "Eine Wolke, so groß wie dein Selbstbewusstsein.",
+            "Der Rauchmelder im Nachbarhaus wird nervös.",
+            "Ein Rentner schüttelt den Kopf. Du läufst einfach schneller weg.",
+            "Geschmack: Wassermelone. Nachgeschmack: Reue."
+        };
 
         void Awake()
         {
@@ -44,6 +62,7 @@ namespace Deutschland.Player
         void Update()
         {
             if (Time.time > _buffUntil) _buffMultiplier = 1f;
+            if (!InputLocked && InputReader.VapePressed) TryVape();
 
             Vector2 input = InputLocked ? Vector2.zero : InputReader.Move;
             Vector3 forward = Vector3.forward, right = Vector3.right;
@@ -76,6 +95,26 @@ namespace Deutschland.Player
             _buffMultiplier = buff.speedMultiplier;
             _buffUntil = Time.time + buff.duration;
             GameEvents.RaiseToast($"{buff.name}: {buff.description} ({buff.duration:0} s)");
+        }
+
+        void TryVape()
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || gm.Paused || gm.Inventory == null) return;
+            if (!gm.Inventory.Has(vapeItemId))
+            {
+                GameEvents.RaiseToast("Du hast keine Vape. Am Tankstellen-Shop gibt es eine Gratisprobe.");
+                return;
+            }
+            if (Time.time < _nextVape)
+            {
+                GameEvents.RaiseToast($"Noch {Mathf.CeilToInt(_nextVape - Time.time)} s. Die Vape muss erst wieder warm werden.");
+                return;
+            }
+            _nextVape = Time.time + vapeCooldown;
+            VapeCloud.Spawn(transform.position + Vector3.up * 1.6f + transform.forward * 0.4f);
+            GameEvents.RaiseToast(VapeSprueche[_vapeCount++ % VapeSprueche.Length]);
+            GameEvents.RaiseBuffGranted(vapeBuffId);
         }
 
         public void Teleport(Vector3 position)

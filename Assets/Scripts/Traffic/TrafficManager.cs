@@ -51,6 +51,7 @@ namespace Deutschland.Traffic
             if (Instance == this) Instance = null;
             var gm = GameManager.Instance;
             if (gm != null) gm.GameStarted -= OnGameStarted;
+            GameEvents.QuestFinished -= OnQuestFinished;
         }
 
         void Start()
@@ -100,6 +101,7 @@ namespace Deutschland.Traffic
             SpawnAiTraffic();
 
             gm.GameStarted += OnGameStarted;
+            GameEvents.QuestFinished += OnQuestFinished;
             _ready = true;
             // Ohne Charakterauswahl hat das Spiel schon vor diesem Start begonnen.
             if (!gm.InCharacterSelect) OnGameStarted();
@@ -153,9 +155,64 @@ namespace Deutschland.Traffic
                 if (garage != null && garage.BoughtFrom(p.id)) continue;
                 var data = gm.Database.GetVehicle(p.vehicleId);
                 if (data == null) continue;
+                if (p.mode == "quest")
+                {
+                    SpawnQuestVehicle(p, data);
+                    continue;
+                }
                 var mode = p.mode == "for_sale" ? VehicleMode.ForSale : VehicleMode.Locked;
                 var rec = new OwnedVehicle { vehicleId = data.id, fuel = data.tankLiter * 0.25f, zustand = mode == VehicleMode.ForSale ? 90f : 100f };
                 _playerSide.Add(VehicleFactory.Create(data, rec, mode, new Vector3(p.x, 0.05f, p.z), p.rotY, _vehicleRoot, p.id));
+            }
+        }
+
+        /// <summary>
+        /// Quest-Auto: vor und während der Quest am Fundort (abgeschlossen, Zustand und Tank aus traffic.json),
+        /// nach der Quest am Rückgabeplatz mit Schild. Gefunden wird es über Vehicle.Interact.
+        /// </summary>
+        void SpawnQuestVehicle(ParkedVehicleData p, VehicleData data)
+        {
+            var quests = GameManager.Instance.Quests;
+            var state = quests != null ? quests.GetState(p.questId) : null;
+            bool done = state != null && state.status == Deutschland.Quests.QuestStatus.Completed;
+            var rec = new OwnedVehicle
+            {
+                vehicleId = data.id,
+                fuel = done ? data.tankLiter : (p.startFuel >= 0f ? Mathf.Min(p.startFuel, data.tankLiter) : data.tankLiter * 0.25f),
+                zustand = done ? 100f : Mathf.Clamp(p.startZustand, 0f, 100f)
+            };
+            var pos = done ? new Vector3(p.rueckgabeX, 0.05f, p.rueckgabeZ) : new Vector3(p.x, 0.05f, p.z);
+            var v = VehicleFactory.Create(data, rec, VehicleMode.Locked, pos, done ? p.rueckgabeRotY : p.rotY, _vehicleRoot, p.id);
+            v.QuestId = p.questId;
+            if (done && !string.IsNullOrEmpty(p.rueckgabeLabel)) v.LabelOverride = p.rueckgabeLabel;
+            _playerSide.Add(v);
+        }
+
+        /// <summary>Quest fertig: geliehenes Quest-Auto aus der Garage nehmen und an den Rückgabeplatz stellen.</summary>
+        void OnQuestFinished(string questId)
+        {
+            if (!_ready) return;
+            var gm = GameManager.Instance;
+            if (gm == null || gm.Database == null) return;
+            foreach (var p in Data.parkedVehicles)
+            {
+                if (p.mode != "quest" || p.questId != questId) continue;
+                var data = gm.Database.GetVehicle(p.vehicleId);
+                if (data == null) continue;
+                // Sitzt man noch drin, erst aussteigen. Talk-Ziele gehen nur zu Fuß, aber sicher ist sicher.
+                var driver = PlayerDriver.Instance;
+                if (driver != null && driver.Current != null && driver.Current.ParkedId == p.id) driver.Exit();
+                for (int i = _playerSide.Count - 1; i >= 0; i--)
+                {
+                    var v = _playerSide[i];
+                    if (v != null && v.ParkedId == p.id)
+                    {
+                        Destroy(v.gameObject);
+                        _playerSide.RemoveAt(i);
+                    }
+                }
+                gm.Garage?.ReturnLoan(p.id);
+                SpawnQuestVehicle(p, data);
             }
         }
 

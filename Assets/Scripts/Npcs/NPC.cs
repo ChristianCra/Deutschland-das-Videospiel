@@ -59,10 +59,10 @@ namespace Deutschland.Npcs
             if (waiting != null)
             {
                 bool finishesQuest = quests.GetState(waiting.id).objectiveIndex == waiting.objectives.Length - 1;
-                var text = finishesQuest && waiting.dialogue.complete.Length > 0
-                    ? waiting.dialogue.complete
-                    : new[] { "Ah, gut, dass du da bist." };
-                dm.Show(Lines(text), null, () => GameEvents.RaiseTalkedTo(characterId));
+                var lines = finishesQuest && waiting.dialogue.complete.Length > 0
+                    ? Lines(waiting.dialogue.complete, waiting.id + "_complete")
+                    : new List<DialogueLine> { new DialogueLine(DisplayName, "Ah, gut, dass du da bist.", Voice("allgemein_gut_dass_du_da_bist")) };
+                dm.Show(lines, null, () => GameEvents.RaiseTalkedTo(characterId));
                 gm.MarkMet(characterId);
                 return;
             }
@@ -77,9 +77,9 @@ namespace Deutschland.Npcs
                 if (state.status == Quests.QuestStatus.Active)
                 {
                     var reminder = q.dialogue.inProgress.Length > 0
-                        ? q.dialogue.inProgress
-                        : new[] { $"Wie läuft es mit \"{q.title}\"?" };
-                    dm.Show(Lines(reminder));
+                        ? Lines(q.dialogue.inProgress, q.id + "_inProgress")
+                        : new List<DialogueLine> { new DialogueLine(DisplayName, $"Wie läuft es mit \"{q.title}\"?", "-") };
+                    dm.Show(reminder);
                     return;
                 }
 
@@ -97,8 +97,8 @@ namespace Deutschland.Npcs
                 {
                     dm.Show(new[]
                     {
-                        new DialogueLine(DisplayName, "Ich hätte da was für dich. Aber noch nicht."),
-                        new DialogueLine("Hinweis", $"Voraussetzung für \"{q.title}\": {unmet}")
+                        new DialogueLine(DisplayName, "Ich hätte da was für dich. Aber noch nicht.", Voice("allgemein_noch_nicht")),
+                        new DialogueLine("Hinweis", $"Voraussetzung für \"{q.title}\": {unmet}", "-")
                     });
                     return;
                 }
@@ -106,53 +106,57 @@ namespace Deutschland.Npcs
             }
 
             // 5. Begrüßung beim ersten Treffen, danach Smalltalk.
-            string[] talk;
+            List<DialogueLine> talk;
             if (!gm.HasMet(characterId) || Data.idleLines.Length == 0)
             {
-                talk = Data.greeting;
+                talk = Lines(Data.greeting, "greeting");
             }
             else
             {
-                talk = new[] { Data.idleLines[_idleIndex % Data.idleLines.Length] };
+                int i = _idleIndex % Data.idleLines.Length;
+                talk = new List<DialogueLine> { new DialogueLine(DisplayName, Data.idleLines[i], Voice($"idle_{i + 1}")) };
                 _idleIndex++;
             }
             gm.MarkMet(characterId);
-            dm.Show(Lines(talk), null, () => GameEvents.RaiseTalkedTo(characterId));
+            dm.Show(talk, null, () => GameEvents.RaiseTalkedTo(characterId));
         }
 
         void OfferQuest(QuestData q, GameManager gm)
         {
             var lines = new List<DialogueLine>();
-            if (!gm.HasMet(characterId))
-                foreach (var g in Data.greeting) lines.Add(new DialogueLine(DisplayName, g));
+            if (!gm.HasMet(characterId)) lines.AddRange(Lines(Data.greeting, "greeting"));
             gm.MarkMet(characterId);
 
             if (q.dialogue.offer.Length > 0)
-                foreach (var o in q.dialogue.offer) lines.Add(new DialogueLine(DisplayName, o));
+                lines.AddRange(Lines(q.dialogue.offer, q.id + "_offer"));
             else
-                lines.Add(new DialogueLine(DisplayName, q.summary));
-            lines.Add(new DialogueLine("Quest", $"{q.title}: {q.summary}"));
+                lines.Add(new DialogueLine(DisplayName, q.summary, "-"));
+            lines.Add(new DialogueLine("Quest", $"{q.title}: {q.summary}", "-"));
 
             var choices = new List<DialogueChoice>
             {
                 new DialogueChoice("Annehmen", () =>
                 {
                     gm.Quests.Accept(q.id);
-                    if (q.dialogue.accept.Length > 0) DialogueManager.Instance.Show(Lines(q.dialogue.accept));
+                    if (q.dialogue.accept.Length > 0) DialogueManager.Instance.Show(Lines(q.dialogue.accept, q.id + "_accept"));
                 }),
                 new DialogueChoice("Ablehnen", () =>
                 {
-                    if (q.dialogue.decline.Length > 0) DialogueManager.Instance.Show(Lines(q.dialogue.decline));
+                    if (q.dialogue.decline.Length > 0) DialogueManager.Instance.Show(Lines(q.dialogue.decline, q.id + "_decline"));
                 })
             };
             DialogueManager.Instance.Show(lines, choices);
         }
 
-        List<DialogueLine> Lines(string[] texts)
+        /// <summary>Zeilen mit Sprachdatei "&lt;figur&gt;/&lt;key&gt;_1", "_2", ... (siehe Docs/Sprachzeilen.md).</summary>
+        List<DialogueLine> Lines(string[] texts, string key)
         {
             var list = new List<DialogueLine>();
-            foreach (var t in texts) list.Add(new DialogueLine(DisplayName, t));
+            for (int i = 0; i < texts.Length; i++) list.Add(new DialogueLine(DisplayName, texts[i], Voice($"{key}_{i + 1}")));
             return list;
         }
+
+        /// <summary>Pfad der Sprachdatei dieser Figur, relativ zu StreamingAssets/Stimmen, ohne .mp3.</summary>
+        string Voice(string key) => characterId + "/" + key;
     }
 }

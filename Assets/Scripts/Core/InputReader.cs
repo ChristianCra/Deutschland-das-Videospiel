@@ -227,6 +227,15 @@ namespace Deutschland.Core
 #endif
         );
 
+        /// <summary>V: einen Zug von der Vape nehmen (wenn man eine hat).</summary>
+        public static bool VapePressed => KeyDown(
+#if ENABLE_INPUT_SYSTEM
+            Key.V
+#else
+            KeyCode.V
+#endif
+        );
+
         /// <summary>Esc oder Gamepad-Start: Pausenmenü.</summary>
         public static bool PausePressed
         {

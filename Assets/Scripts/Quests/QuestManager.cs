@@ -230,6 +230,7 @@ namespace Deutschland.Quests
 
             GameEvents.RaiseToast($"Quest abgeschlossen: {quest.title}. Da kann man nicht meckern.");
             QuestCompleted?.Invoke(quest);
+            GameEvents.RaiseQuestFinished(quest.id);
             GameEvents.RaiseQuestsChanged();
         }
 

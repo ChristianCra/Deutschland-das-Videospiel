@@ -176,7 +176,32 @@ namespace Deutschland.Data
         public float x;
         public float z;
         public float rotY;
+        /// <summary>locked (nur ansehen), for_sale (beim Händler) oder quest (gehört zu einer Quest).</summary>
         public string mode = "locked";
+
+        // Nur für mode "quest":
+        /// <summary>Quest, in der das Auto gesucht wird. Vorher und nachher ist es abgeschlossen.</summary>
+        public string questId;
+        /// <summary>Zustand (0–100) und Liter im Tank, wenn man das Auto findet.</summary>
+        public float startZustand = 100f;
+        public float startFuel = -1f;
+        /// <summary>Wo das Auto nach der Quest steht, und das Schild darüber.</summary>
+        public float rueckgabeX;
+        public float rueckgabeZ;
+        public float rueckgabeRotY;
+        public string rueckgabeLabel;
+    }
+
+    /// <summary>
+    /// Ereignisse, die ein Quest-Fahrzeug meldet, jeweils mit der ID aus parkedVehicles dahinter.
+    /// In quests.json als Ziel vom Typ "interact" nutzbar, z. B. "repariert:geil_mastang".
+    /// </summary>
+    public static class QuestVehicleEvents
+    {
+        public const string Gefunden = "gefunden:";
+        public const string Repariert = "repariert:";
+        public const string Vollgetankt = "vollgetankt:";
+        public static readonly string[] Prefixes = { Gefunden, Repariert, Vollgetankt };
     }
 
     [Serializable]

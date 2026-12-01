@@ -116,6 +116,8 @@ namespace Deutschland.Law
             car.Record.toevBis = amt.Jetzt + _data.intervallMonate * amt.Monat;
             lines.Add(new DialogueLine(_data.pruefer, $"{Pick(_data.bestanden, "Bestanden.")} Neue Plakette, nächste Hauptuntersuchung in {_data.intervallMonate} Monaten."));
             if (!warUeberzogen) GameManager.Instance.Stats.AddAlman(1);
+            // Quest-Autos (z. B. Mr. Geils Fjord Mastang): Plakette heißt "repariert".
+            if (!string.IsNullOrEmpty(car.ParkedId)) GameEvents.RaiseInteracted(QuestVehicleEvents.Repariert + car.ParkedId);
         }
 
         static string Pick(string[] pool, string fallback) =>

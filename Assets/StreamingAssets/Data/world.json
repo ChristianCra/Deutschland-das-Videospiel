@@ -403,9 +403,33 @@
       "farbe": "#3E7D32",
       "beschreibung": "25 km/h. Auf der einzigen Straße ohne Überholmöglichkeit.",
       "fuehrerscheinklasse": "T"
+    },
+    {
+      "id": "mastang",
+      "name": "Fjord Mastang",
+      "versicherung": 0,
+      "wartung": 0,
+      "kaufpreis": 0,
+      "maxSpeedKmh": 250,
+      "beschleunigung": 11,
+      "tankLiter": 61,
+      "verbrauchL100km": 16,
+      "kraftstoff": "benzin",
+      "laenge": 4.8,
+      "breite": 1.92,
+      "hoehe": 1.35,
+      "masse": 1700,
+      "farbe": "#1F4FA8",
+      "beschreibung": "V8, Rennstreifen, 16 Liter auf 100 km. Gehört Mr. Geil. Steht nicht zum Verkauf, steht kaum still.",
+      "fuehrerscheinklasse": "B"
     }
   ],
   "items": [
+    {
+      "id": "vape",
+      "name": "Vape (Geschmack: Blaue Razz Eisbonbon)",
+      "description": "Ein Zug und du läufst kurz schneller. Taste V. Riecht nach Jahrmarkt und schlechten Entscheidungen."
+    },
     {
       "id": "goldene_bohne",
       "name": "Goldene Bohne",
@@ -501,6 +525,13 @@
       "description": "Egal was passiert. Tja. Weitermachen.",
       "speedMultiplier": 1.0,
       "duration": 120
+    },
+    {
+      "id": "vape_zug",
+      "name": "Vape-Zug",
+      "description": "Du läufst schneller und riechst nach Blaubeere mit Eis.",
+      "speedMultiplier": 1.35,
+      "duration": 20
     }
   ],
   "jobs": [

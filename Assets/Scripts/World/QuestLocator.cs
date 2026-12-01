@@ -34,6 +34,11 @@ namespace Deutschland.World
                         if (npc.characterId == obj.targetId) Consider(npc.transform.position);
                     break;
                 case "interact":
+                    // Quest-Autos: zum TÖV oder zur nächsten Tankstelle. Das Auto selbst muss man suchen.
+                    if (obj.targetId.StartsWith(QuestVehicleEvents.Repariert))
+                        foreach (var t in Law.ToevStation.All) if (t != null) Consider(t.transform.position);
+                    if (obj.targetId.StartsWith(QuestVehicleEvents.Vollgetankt))
+                        foreach (var g in Traffic.GasStation.All) if (g != null) Consider(g.transform.position);
                     if (obj.targetId == "gluecksrad")
                         foreach (var w in Object.FindObjectsByType<CasinoWheel>(FindObjectsSortMode.None)) Consider(w.transform.position);
                     foreach (var wi in Object.FindObjectsByType<WorldInteractable>(FindObjectsSortMode.None))

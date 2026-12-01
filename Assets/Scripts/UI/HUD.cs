@@ -19,9 +19,11 @@ namespace Deutschland.UI
         RectTransform _statsPanel, _questPanel, _dialoguePanel, _promptPanel, _toastPanel, _vehiclePanel;
         Text _statsText, _questText, _promptText, _toastText, _controlsText, _vehicleText;
 
-        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · P Bußgelder zahlen · F5 speichern · F9 laden · Esc Menü";
+        const string WalkControls = "WASD bewegen · Shift rennen · E interagieren/einsteigen · V Vape · P Bußgelder zahlen · F5 speichern · F9 laden · Esc Menü";
         const string DriveControls = "W Gas · S Bremse/rückwärts · A/D lenken · Leertaste Handbremse · E aussteigen · T tanken · R Pannenhilfe · F5 speichern · Esc Menü";
         Text _dialogueSpeaker, _dialogueBody, _dialogueFooter;
+        RectTransform _choiceColumn;
+        System.Action _onDialogueClick;
 
         bool _gameplayVisible;
 
@@ -82,6 +84,24 @@ namespace Deutschland.UI
             _dialogueSpeaker.fontStyle = FontStyle.Bold;
             _dialogueBody = UIFactory.Label(_dialoguePanel, "Body", 32, TextAnchor.UpperLeft, Color.white, 28);
             _dialogueFooter = UIFactory.Label(_dialoguePanel, "Footer", 24, TextAnchor.LowerRight, UIFactory.Gold, 18);
+            // Klick ins Dialogfenster = weiter.
+            var advance = _dialoguePanel.gameObject.AddComponent<Button>();
+            advance.transition = Selectable.Transition.None;
+            advance.navigation = new Navigation { mode = Navigation.Mode.None };
+            advance.onClick.AddListener(() =>
+            {
+                MenuKit.ClearSelection();
+                _onDialogueClick?.Invoke();
+            });
+            // Antworten als klickbare Felder, rechts über dem Dialogfenster gestapelt.
+            _choiceColumn = MenuKit.Column(_dialoguePanel, "Antworten", 8f);
+            _choiceColumn.anchorMin = new Vector2(1, 1);
+            _choiceColumn.anchorMax = new Vector2(1, 1);
+            _choiceColumn.pivot = new Vector2(1, 0);
+            _choiceColumn.anchoredPosition = new Vector2(-24, 12);
+            _choiceColumn.sizeDelta = new Vector2(620, 0);
+            var fitter = _choiceColumn.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             var controls = new GameObject("Controls", typeof(RectTransform));
             controls.transform.SetParent(root, false);
@@ -206,16 +226,43 @@ namespace Deutschland.UI
             if (show) _promptText.text = text;
         }
 
-        public void ShowDialogue(string speaker, string body, string footer)
+        /// <param name="choices">Antworten als klickbare Felder, oder null.</param>
+        /// <param name="onChoice">Bekommt den Index der angeklickten Antwort.</param>
+        /// <param name="onClick">Klick ins Dialogfenster (weiter).</param>
+        public void ShowDialogue(string speaker, string body, string footer,
+            IList<string> choices = null, System.Action<int> onChoice = null, System.Action onClick = null)
         {
             _dialoguePanel.gameObject.SetActive(true);
             _promptPanel.gameObject.SetActive(false);
             _dialogueSpeaker.text = speaker;
             _dialogueBody.text = body;
             _dialogueFooter.text = footer;
+            _onDialogueClick = onClick;
+
+            for (int i = _choiceColumn.childCount - 1; i >= 0; i--)
+            {
+                var child = _choiceColumn.GetChild(i).gameObject;
+                child.transform.SetParent(null);
+                Destroy(child);
+            }
+            if (choices == null) return;
+            for (int i = 0; i < choices.Count; i++)
+            {
+                int index = i;
+                var b = MenuKit.AddButton(_choiceColumn, choices[i], () =>
+                {
+                    MenuKit.ClearSelection();
+                    onChoice?.Invoke(index);
+                }, 54f, 26);
+                b.navigation = new Navigation { mode = Navigation.Mode.None };
+            }
         }
 
-        public void HideDialogue() => _dialoguePanel.gameObject.SetActive(false);
+        public void HideDialogue()
+        {
+            _onDialogueClick = null;
+            _dialoguePanel.gameObject.SetActive(false);
+        }
 
         /// <summary>Tacho-Anzeige unten rechts. null blendet sie aus und stellt die Lauf-Steuerung wieder her.</summary>
         public void SetVehicleInfo(string text)

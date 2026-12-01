@@ -91,6 +91,12 @@ namespace Deutschland.Traffic
             return null;
         }
 
+        /// <summary>Quest-Autos melden "vollgetankt:" plus ihre ID aus traffic.json.</summary>
+        static void ReportFull(Vehicle car)
+        {
+            if (!string.IsNullOrEmpty(car.ParkedId)) GameEvents.RaiseInteracted(QuestVehicleEvents.Vollgetankt + car.ParkedId);
+        }
+
         /// <summary>Tankt so viel, wie Tank und Kontostand hergeben. Gibt eine Meldung zurück.</summary>
         public string Refuel(Vehicle car)
         {
@@ -98,13 +104,18 @@ namespace Deutschland.Traffic
             if (gm == null || gm.Stats == null || car == null || car.Data == null) return null;
             float price = PriceFor(car.Data.kraftstoff);
             float missing = car.Data.tankLiter - car.Fuel;
-            if (missing < 0.5f) return "Tank ist schon voll. Scheibe wischen kostet extra.";
+            if (missing < 0.5f)
+            {
+                ReportFull(car);
+                return "Tank ist schon voll. Scheibe wischen kostet extra.";
+            }
             float affordable = Mathf.Max(0, gm.Stats.kontostand) / price;
             float liters = Mathf.Min(missing, affordable);
             if (liters < 0.5f) return "Kein Geld für Sprit. Der Kassierer schaut mitleidig.";
             int cost = Mathf.CeilToInt(liters * price);
             gm.Stats.AddMoney(-cost);
             car.Fuel += liters;
+            if (car.Data.tankLiter - car.Fuel < 0.5f) ReportFull(car);
             string name = gm.Database.FuelName(car.Data.kraftstoff);
             return liters < missing - 0.1f
                 ? $"{liters:0.0} L {name} für {cost} €. Mehr gibt das Konto nicht her."
