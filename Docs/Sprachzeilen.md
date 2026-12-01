@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-474 Zeilen von 35 Figuren.
+498 Zeilen von 37 Figuren.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -347,6 +347,14 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `lokfuehrer_klaus/ersatzverkehr_inProgress_1.mp3` | Ersatzverkehr: läuft noch | Sechs Fahrgäste. Einer davon hat ein Fahrrad. Fahrräder sind im Ersatzverkehr verboten. Und erlaubt. Je nachdem. |
 | `lokfuehrer_klaus/ersatzverkehr_complete_1.mp3` | Ersatzverkehr: Abschluss (Anruf) | Alle sind angekommen. Mit nur 45 Minuten Verspätung. Das ist für uns pünktlich. |
 | `lokfuehrer_klaus/ersatzverkehr_complete_2.mp3` | Ersatzverkehr: Abschluss (Anruf) | Die Bahn ist stolz auf dich. Ich bin es auch. Vor allem die Bahn. |
+| `lokfuehrer_klaus/festgeklebt_offer_1.mp3` | Festgeklebt: Angebot | Sehr geehrte Fahrgäste. Wir haben eine neue Störung. Klimakleber vor dem Hauptbahnhof. |
+| `lokfuehrer_klaus/festgeklebt_offer_2.mp3` | Festgeklebt: Angebot | Sie demonstrieren für den Verbrennungsmotor. Sie blockieren nur Züge und Busse. Die Autos winken sie durch. |
+| `lokfuehrer_klaus/festgeklebt_offer_3.mp3` | Festgeklebt: Angebot | Kannst du mit denen reden? Ich hab's mit einer Durchsage versucht. Die haben geklatscht. |
+| `lokfuehrer_klaus/festgeklebt_accept_1.mp3` | Festgeklebt: angenommen | Danke. Nimm Speiseöl mit. Damit kriegt man die angeblich los. Oder sie wollen es tanken. |
+| `lokfuehrer_klaus/festgeklebt_decline_1.mp3` | Festgeklebt: abgelehnt | Verstehe. Dann sage ich durch: Grund ist eine Kundgebung für Stau. |
+| `lokfuehrer_klaus/festgeklebt_inProgress_1.mp3` | Festgeklebt: läuft noch | Drei Kleber und ihr Pressesprecher. Ich warte. Das kann ich gut. |
+| `lokfuehrer_klaus/festgeklebt_complete_1.mp3` | Festgeklebt: Abschluss | Sie sind weg? Sie fahren mit dem Auto nach Hause und stehen jetzt im Stau? Herrlich. |
+| `lokfuehrer_klaus/festgeklebt_complete_2.mp3` | Festgeklebt: Abschluss | Hier, 400 Euro. Und die Bahn bedankt sich. Mit fünf Minuten Verspätung. |
 | `lokfuehrer_klaus/der_puenktliche_ice_offer_1.mp3` | Der pünktliche ICE: Angebot | Ich hab einen Traum. Einen ICE, der pünktlich ankommt. |
 | `lokfuehrer_klaus/der_puenktliche_ice_offer_2.mp3` | Der pünktliche ICE: Angebot | Die Alten erzählen davon. 1998 soll es einmal passiert sein. Keiner hat Fotos. |
 | `lokfuehrer_klaus/der_puenktliche_ice_offer_3.mp3` | Der pünktliche ICE: Angebot | Bring ihn ins Ziel. Auf die Minute. Keine Weiche, kein Personen im Gleis, keine Kuh. |
@@ -602,6 +610,32 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `honigkot/spinnenalarm_inProgress_1.mp3` | Spinnenalarm: läuft noch | Tech-Bunker, Mr. Geil, Ohren-Kamera. Und bitte keine Spinnenfotos im Chat. |
 | `honigkot/spinnenalarm_complete_1.mp3` | Spinnenalarm: Abschluss | Und? Ist da was? Nur Ohr? Wirklich nur Ohr? |
 | `honigkot/spinnenalarm_complete_2.mp3` | Spinnenalarm: Abschluss | Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben. |
+
+## Bernd Benziner (`bernd_benziner`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `bernd_benziner/greeting_1.mp3` | Begrüßung | Guten Tag. Wir kleben hier für den Verbrennungsmotor. |
+| `bernd_benziner/greeting_2.mp3` | Begrüßung | Busse und Züge blockieren wir. Autos dürfen natürlich durch. Wir sind ja keine Unmenschen. |
+| `bernd_benziner/idle_1.mp3` | Smalltalk | Wir müssen technologieoffen bleiben. Solange die Technologie ein Auspuff ist. |
+| `bernd_benziner/idle_2.mp3` | Smalltalk | Nur der Verbrenner kann den Industriestandort Deutschland retten. Das steht so in meinem Gefühl. |
+| `bernd_benziner/idle_3.mp3` | Smalltalk | Der Zug ist das eigentliche Problem. Fährt einfach an Staus vorbei. Unsolidarisch. |
+| `bernd_benziner/idle_4.mp3` | Smalltalk | Unser Kleber ist auf Erdölbasis. Aus Prinzip. |
+| `bernd_benziner/idle_5.mp3` | Smalltalk | Wir kleben nur an Schienen und Bushaltestellen. Auf der Straße wäre ja Verkehr. |
+| `bernd_benziner/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `bernd_benziner/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+
+## Klimakleber (`klimakleber`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `klimakleber/greeting_1.mp3` | Begrüßung | Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner. |
+| `klimakleber/idle_1.mp3` | Smalltalk | Technologieoffenheit! Also Diesel. |
+| `klimakleber/idle_2.mp3` | Smalltalk | Rettet den Industriestandort! Hupt, wenn ihr Benzin liebt! |
+| `klimakleber/idle_3.mp3` | Smalltalk | Ich bin mit dem SUV hergekommen. Mit dem Zug hätte ich ja selber im Stau... ach nee. |
+| `klimakleber/idle_4.mp3` | Smalltalk | Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder. |
+| `klimakleber/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `klimakleber/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Laufkundschaft (`kunde`)
 

@@ -130,7 +130,7 @@
       "greeting": ["Der Zug ist pünktlich.", "Das macht mir Angst."],
       "idleLines": ["Verzögerungen im Betriebsablauf. Wie jeden Tag."],
       "abilities": [],
-      "questIds": ["signalstoerung", "ersatzverkehr", "der_puenktliche_ice"]
+      "questIds": ["signalstoerung", "ersatzverkehr", "festgeklebt", "der_puenktliche_ice"]
     },
     {
       "id": "ultra_uwe",
@@ -359,6 +359,30 @@
       "idleLines": ["Ich hab manchmal Angst, dass ich eine Spinne im Ohr hab. Ganz normal, oder?", "Der Chat erzählt mir wieder Spinnengeschichten. Ich les das nicht. Ich les das doch.", "Wer hat Lust auf eine Runde Galgen-Malen? Ich mal eine Biene. Wird wieder eine Kartoffel.", "Chips? Nein danke. Seit der Chat-Geschichte ess ich keine Chips mehr."],
       "abilities": [],
       "questIds": ["spinnenalarm"]
+    },
+    {
+      "id": "bernd_benziner",
+      "name": "Bernd Benziner",
+      "faction": "klimakleber",
+      "category": "meme_npc",
+      "role": "Pressesprecher der Klimakleber für Verbrenner",
+      "location": "hauptbahnhof",
+      "greeting": ["Guten Tag. Wir kleben hier für den Verbrennungsmotor.", "Busse und Züge blockieren wir. Autos dürfen natürlich durch. Wir sind ja keine Unmenschen."],
+      "idleLines": ["Wir müssen technologieoffen bleiben. Solange die Technologie ein Auspuff ist.", "Nur der Verbrenner kann den Industriestandort Deutschland retten. Das steht so in meinem Gefühl.", "Der Zug ist das eigentliche Problem. Fährt einfach an Staus vorbei. Unsolidarisch.", "Unser Kleber ist auf Erdölbasis. Aus Prinzip.", "Wir kleben nur an Schienen und Bushaltestellen. Auf der Straße wäre ja Verkehr."],
+      "abilities": ["Sekundenkleber: blockiert Züge und Busse, Autos fahren vorbei"],
+      "questIds": []
+    },
+    {
+      "id": "klimakleber",
+      "name": "Klimakleber",
+      "faction": "klimakleber",
+      "category": "statist",
+      "role": "Sitzt festgeklebt vor Bussen und Zügen",
+      "location": "hauptbahnhof",
+      "greeting": ["Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner."],
+      "idleLines": ["Technologieoffenheit! Also Diesel.", "Rettet den Industriestandort! Hupt, wenn ihr Benzin liebt!", "Ich bin mit dem SUV hergekommen. Mit dem Zug hätte ich ja selber im Stau... ach nee.", "Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder."],
+      "abilities": [],
+      "questIds": []
     },
     {
       "id": "kunde",

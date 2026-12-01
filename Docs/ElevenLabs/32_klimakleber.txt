@@ -1,0 +1,23 @@
+Klimakleber (klimakleber)
+7 Zeilen, Ordner Assets/StreamingAssets/Stimmen/klimakleber/
+
+--- greeting_1.mp3 (Begrüßung)
+Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner.
+
+--- idle_1.mp3 (Smalltalk)
+Technologieoffenheit! Also Diesel.
+
+--- idle_2.mp3 (Smalltalk)
+Rettet den Industriestandort! Hupt, wenn ihr Benzin liebt!
+
+--- idle_3.mp3 (Smalltalk)
+Ich bin mit dem SUV hergekommen. Mit dem Zug hätte ich ja selber im Stau... ach nee.
+
+--- idle_4.mp3 (Smalltalk)
+Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

@@ -1,5 +1,5 @@
 Lokführer Klaus (lokfuehrer_klaus)
-29 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lokfuehrer_klaus/
+37 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lokfuehrer_klaus/
 
 --- greeting_1.mp3 (Begrüßung)
 Der Zug ist pünktlich.
@@ -63,6 +63,30 @@ Alle sind angekommen. Mit nur 45 Minuten Verspätung. Das ist für uns pünktlic
 
 --- ersatzverkehr_complete_2.mp3 (Ersatzverkehr: Abschluss (Anruf))
 Die Bahn ist stolz auf dich. Ich bin es auch. Vor allem die Bahn.
+
+--- festgeklebt_offer_1.mp3 (Festgeklebt: Angebot)
+Sehr geehrte Fahrgäste. Wir haben eine neue Störung. Klimakleber vor dem Hauptbahnhof.
+
+--- festgeklebt_offer_2.mp3 (Festgeklebt: Angebot)
+Sie demonstrieren für den Verbrennungsmotor. Sie blockieren nur Züge und Busse. Die Autos winken sie durch.
+
+--- festgeklebt_offer_3.mp3 (Festgeklebt: Angebot)
+Kannst du mit denen reden? Ich hab's mit einer Durchsage versucht. Die haben geklatscht.
+
+--- festgeklebt_accept_1.mp3 (Festgeklebt: angenommen)
+Danke. Nimm Speiseöl mit. Damit kriegt man die angeblich los. Oder sie wollen es tanken.
+
+--- festgeklebt_decline_1.mp3 (Festgeklebt: abgelehnt)
+Verstehe. Dann sage ich durch: Grund ist eine Kundgebung für Stau.
+
+--- festgeklebt_inProgress_1.mp3 (Festgeklebt: läuft noch)
+Drei Kleber und ihr Pressesprecher. Ich warte. Das kann ich gut.
+
+--- festgeklebt_complete_1.mp3 (Festgeklebt: Abschluss)
+Sie sind weg? Sie fahren mit dem Auto nach Hause und stehen jetzt im Stau? Herrlich.
+
+--- festgeklebt_complete_2.mp3 (Festgeklebt: Abschluss)
+Hier, 400 Euro. Und die Bahn bedankt sich. Mit fünf Minuten Verspätung.
 
 --- der_puenktliche_ice_offer_1.mp3 (Der pünktliche ICE: Angebot)
 Ich hab einen Traum. Einen ICE, der pünktlich ankommt.
