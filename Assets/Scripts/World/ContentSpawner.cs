@@ -32,6 +32,12 @@ namespace Deutschland.World
                     z.characterId = n.characterId;
                     z.zeilen = data.ambientLines;
                 }
+                // Immer eine Vape in der Hand (Monti).
+                if (data != null && data.dauerVape && npc.GetComponent<Characters.DauerVape>() == null)
+                {
+                    var vape = npc.AddComponent<Characters.DauerVape>();
+                    vape.farbe = VehicleFactory.ParseColor(data.vapeFarbe, vape.farbe);
+                }
                 // E-Rollator mit Livestream (Schradinus).
                 foreach (var r in content.rollatorFahrten)
                 {

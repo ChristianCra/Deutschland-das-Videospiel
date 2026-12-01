@@ -26,3 +26,16 @@ Parameter, die das Spiel jedes Frame setzt (`Characters/FigurRig.cs`):
 | `Vape` | trigger | Spieler nimmt einen Zug |
 
 Fehlende Parameter werden einfach übersprungen. Mit Animator wackelt die Figur nicht mehr zusätzlich.
+
+## Montis Dauer-Vape (`dauerVape` in characters.json)
+
+Figuren mit `"dauerVape": true` (Farbe über `vapeFarbe`, Hex) halten immer eine Pod-Vape und nehmen alle 5 bis 11 Sekunden einen Zug: Hand zum Mund, LED glüht, dann pusten sie eine Comic-Dampfwolke aus (`Characters/DauerVape.cs`). Im Moment hat das nur Monti.
+
+Wo die Vape im eigenen Modell sitzt, in dieser Reihenfolge:
+
+1. Ein leeres Objekt namens **`VapeHalter`** irgendwo im Modell, am besten als Kind der rechten Hand. Die Vape sitzt dann genau dort (Mundstück zeigt entlang der lokalen Y-Achse). Das ist der sicherste Weg.
+2. Humanoid-Rig: die rechte Hand.
+3. Ein Knochen mit üblichem Namen (`RightHand`, `Hand_R`, `hand.R`, `mixamorig:RightHand`, …).
+4. Sonst (Kapsel oder Modell ohne Knochen) schwebt die Vape vor dem Körper und fliegt bei jedem Zug selbst zum Mund.
+
+Bei 1 bis 3 löst jeder Zug den Animator-Trigger `Vape` aus, die Handbewegung kommt also aus deinem Vape-Clip. Die Wolke kommt am Kopf-Knochen (`Head`) raus, ohne Kopf-Knochen auf etwa 80 % der Figurenhöhe. Nach einem Modellwechsel dockt die Vape automatisch neu an.
