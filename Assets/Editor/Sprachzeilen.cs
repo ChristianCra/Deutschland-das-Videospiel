@@ -91,6 +91,18 @@ namespace Deutschland.EditorTools
                     for (int r = 1; r <= Deutschland.Npcs.NPC.RuelpserAnzahl; r++)
                         list.Add(Make(c, $"ruelpser_{r}", "Rülpser (nur Geräusch, kein Text)", "*rülps*"));
             }
+
+            // Erzähler im Intro: StreamingAssets/Stimmen/erzaehler/<panel>.mp3
+            var intro = Deutschland.UI.IntroDaten.Laden();
+            foreach (var p in intro.panels)
+                list.Add(new Zeile
+                {
+                    figur = intro.sprecher,
+                    name = "Erzähler (Intro)",
+                    datei = $"{intro.sprecher}/{p.id}.mp3",
+                    zweck = "Intro: " + p.kapitel,
+                    text = p.text ?? ""
+                });
             return list;
         }
 

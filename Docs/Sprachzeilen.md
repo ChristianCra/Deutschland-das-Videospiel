@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-616 Zeilen von 43 Figuren.
+631 Zeilen von 44 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -835,6 +835,26 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `casino_gast/idle_3.mp3` | Smalltalk | Monti hat mir mal Agatha vorgestellt. Da stand keiner. Ich hab trotzdem Hallo gesagt. |
 | `casino_gast/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `casino_gast/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+
+## Erzähler (Intro) (`erzaehler`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `erzaehler/intro_01.mp3` | Intro: Deutschland, Ende der Neunziger | Deutschland, Ende der Neunziger. Das Internet kommt an. Es piept, es rauscht, und solange Papa online ist, darf keiner telefonieren. |
+| `erzaehler/intro_02.mp3` | Intro: 56k | Mit 56 Kilobit pro Sekunde lädt ein Foto ungefähr so schnell wie ein Antrag beim Amt. |
+| `erzaehler/intro_03.mp3` | Intro: Die Foren | Die Deutschen gründen Foren. In jedem Forum gibt es einen Moderator, eine Signatur mit Lebensweisheit und mindestens einen, der die Rechtschreibung korrigiert. |
+| `erzaehler/intro_04.mp3` | Intro: 2013 | Im Jahr 2013 wird das Internet von ganz oben offiziell zu Neuland erklärt. Der Rest der Welt war da schon fünfzehn Jahre drin. Wir wollten nur sichergehen. |
+| `erzaehler/intro_05.mp3` | Intro: Mobiles Internet | Mobiles Internet gibt es auch. Theoretisch. Praktisch gibt es Funklöcher. Sie sind so deutsch wie Pfandflaschen und Gartenzwerge. |
+| `erzaehler/intro_06.mp3` | Intro: Die Memes | Dann kommen die Memes. Ein Land, das Humor eigentlich nur nach Feierabend erlaubt, lacht plötzlich über Bilder mit weißer Schrift. |
+| `erzaehler/intro_07.mp3` | Intro: Die Streamer | Aus Kinderzimmern werden Studios. Wer laut genug in eine Webcam ruft, hat bald mehr Zuschauer als das Regionalfernsehen. |
+| `erzaehler/intro_08.mp3` | Intro: Das Amt | Und trotzdem steht im Amt noch das Faxgerät. Es hat alles überlebt. Es wird uns alle überleben. |
+| `erzaehler/intro_09.mp3` | Intro: Glasfaser | Glasfaser wird versprochen. Ein Bagger kommt. Der Bagger bleibt. Die Glasfaser nicht. |
+| `erzaehler/intro_10.mp3` | Intro: Deutschland: Meme World | Willkommen in Deutschland, Meme World. Eine Stadt voller Internetlegenden. Alle frei erfunden. Ähnlichkeiten sind rein zufällig. Das sagen wir mit sehr ernstem Gesicht. |
+| `erzaehler/intro_11.mp3` | Intro: Deine Figur | Du suchst dir eine Figur aus, schließt dich einer Fraktion an und arbeitest dich hoch. Vom Niemand zur Legende. |
+| `erzaehler/intro_12.mp3` | Intro: Aufträge | Streamer, Dönerkönige und Wutbürger haben Aufträge für dich. Hör gut zu. Jeder redet auf seine eigene Art. Manche rülpsen dabei. |
+| `erzaehler/intro_13.mp3` | Intro: Ordnung muss sein | Aber Vorsicht. Hier wird geblitzt, geprüft und gestempelt. Wer rast, sammelt Punkte in Flensburg. Wer den TÖV verpasst, sammelt Ärger. |
+| `erzaehler/intro_14.mp3` | Intro: Der Alltag | Und dann ist da noch der Alltag. Mülltrennung, Ruhezeiten, Nachbarn mit Zetteln. Die wahren Endgegner. |
+| `erzaehler/intro_15.mp3` | Intro: Los geht's | Also: Schnall dich an, steck das Handy weg. Das Internet ist vielleicht Neuland. Aber du bist jetzt mittendrin. |
 
 ## Andere Sprecher
 

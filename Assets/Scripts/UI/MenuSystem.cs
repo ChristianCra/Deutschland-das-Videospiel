@@ -55,6 +55,8 @@ namespace Deutschland.UI
         {
             var gm = GameManager.Instance;
             if (gm == null) return;
+            // Das Intro hat eigene Tasten (Esc = überspringen), solange es läuft und im Frame danach.
+            if (IntroSequenz.Laeuft || Time.frameCount <= IntroSequenz.EndeFrame + 1) return;
 
             // F8: Fehler melden, im Spiel und in allen Menüs (nicht in der Charakterauswahl, die hat ihren eigenen Bildschirm).
             if (InputReader.BugReportPressed && _screen != Screen.BugReport && !_capturing && (_screen != Screen.None || !gm.InCharacterSelect))
@@ -233,6 +235,14 @@ namespace Deutschland.UI
 
         void NewGame()
         {
+            CloseAll();
+            // Erst das Erzähler-Intro (überspringbar, in den Optionen abschaltbar), dann die Figurenwahl.
+            if (GameSettings.Intro) IntroSequenz.Abspielen(ZurFigurenwahl);
+            else ZurFigurenwahl();
+        }
+
+        void ZurFigurenwahl()
+        {
             var select = FindFirstObjectByType<CharacterSelectScreen>();
             if (select == null)
             {
@@ -380,7 +390,9 @@ namespace Deutschland.UI
                 d => GameSettings.CameraDistance = GameSettings.Step(GameSettings.CameraSteps, GameSettings.CameraDistance, d));
             MenuKit.Option(col, "Tastenhinweise im HUD", () => MenuKit.OnOff(GameSettings.ShowControlHints), d => GameSettings.ShowControlHints = !GameSettings.ShowControlHints);
             MenuKit.Option(col, "Tutorial bei neuem Spiel", () => MenuKit.OnOff(GameSettings.Tutorial), d => GameSettings.Tutorial = !GameSettings.Tutorial);
+            MenuKit.Option(col, "Intro bei neuem Spiel", () => MenuKit.OnOff(GameSettings.Intro), d => GameSettings.Intro = !GameSettings.Intro);
             var reihe = MenuKit.Row(col, "Weitere", 40f, 12f);
+            MenuKit.AddButton(reihe, "Intro ansehen", () => IntroSequenz.Abspielen(null), 40f, 24);
             MenuKit.AddButton(reihe, "Tastenbelegung ansehen", () => Open(Screen.Controls), 40f, 24);
             MenuKit.AddButton(reihe, "Fehler melden", OpenBugReport, 40f, 24);
 
