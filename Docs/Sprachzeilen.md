@@ -56,17 +56,17 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `mr_geil/glasfaser_endgegner_inProgress_1.mp3` | Glasfaser-Endgegner: läuft noch | Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock. |
 | `mr_geil/glasfaser_endgegner_complete_1.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Internet ist wieder da! Mein Pols ist ronter. Ich bin wieder Mr. Geil. |
 | `mr_geil/glasfaser_endgegner_complete_2.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute! |
-| `mr_geil/geklaut_aber_geil_offer_1.mp3` | Geklaut, aber geil: Angebot | Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1. |
-| `mr_geil/geklaut_aber_geil_offer_2.mp3` | Geklaut, aber geil: Angebot | Geklaut. Direkt vor dem Bunker. An der einzigen Stelle ohne Kamera, weil ich die Kameras abgeklebt habe. |
-| `mr_geil/geklaut_aber_geil_offer_3.mp3` | Geklaut, aber geil: Angebot | Mein Handy sagt, er war zuletzt im Hafen. Mein Handy sagt aber auch, ich hätte 9.000 ungelesene Mails. |
-| `mr_geil/geklaut_aber_geil_offer_4.mp3` | Geklaut, aber geil: Angebot | Findest du ihn? Ich kann nicht raus. Draußen ist fremdes WLAN. |
-| `mr_geil/geklaut_aber_geil_accept_1.mp3` | Geklaut, aber geil: angenommen | Geil. Wenn du ihn hast: Die Diebe haben bestimmt nicht getankt. Diebe tanken nie. |
-| `mr_geil/geklaut_aber_geil_accept_2.mp3` | Geklaut, aber geil: angenommen | Und lass ihn beim TÖV durchchecken. Wer weiß, was die eingebaut haben. Einen Tracker. Oder einen Duftbaum. |
-| `mr_geil/geklaut_aber_geil_decline_1.mp3` | Geklaut, aber geil: abgelehnt | Okay. Dann such ich ihn selbst. Mit Drohne. Nein, Drohnen überwachen einen. Ohne Drohne. |
-| `mr_geil/geklaut_aber_geil_inProgress_1.mp3` | Geklaut, aber geil: läuft noch | Blauer Wagen, weiße Streifen. Erst finden, dann TÖV, dann Tanke. In der Reihenfolge. Ich hab ein Flussdiagramm. |
-| `mr_geil/geklaut_aber_geil_complete_1.mp3` | Geklaut, aber geil: Abschluss | Da ist er! Und er riecht nach frischer Plakette. |
-| `mr_geil/geklaut_aber_geil_complete_2.mp3` | Geklaut, aber geil: Abschluss | Repariert und vollgetankt? Das ist... geil. Wirklich geil. |
-| `mr_geil/geklaut_aber_geil_complete_3.mp3` | Geklaut, aber geil: Abschluss | Hier, 1.500 Euro. Bar. Überweisungen werden überwacht. |
+| `mr_geil/geklaut_aber_geil_offer_1.mp3` | Geklaut, aber geil: Angebot | Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1. |
+| `mr_geil/geklaut_aber_geil_offer_2.mp3` | Geklaut, aber geil: Angebot | Geklaut! Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da. |
+| `mr_geil/geklaut_aber_geil_offer_3.mp3` | Geklaut, aber geil: Angebot | Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides. |
+| `mr_geil/geklaut_aber_geil_offer_4.mp3` | Geklaut, aber geil: Angebot | Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog. |
+| `mr_geil/geklaut_aber_geil_accept_1.mp3` | Geklaut, aber geil: angenommen | Geil. Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie. |
+| `mr_geil/geklaut_aber_geil_accept_2.mp3` | Geklaut, aber geil: angenommen | Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag. |
+| `mr_geil/geklaut_aber_geil_decline_1.mp3` | Geklaut, aber geil: abgelehnt | Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray. |
+| `mr_geil/geklaut_aber_geil_inProgress_1.mp3` | Geklaut, aber geil: läuft noch | Blauer Wagen, weiße Streifen. Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich. |
+| `mr_geil/geklaut_aber_geil_complete_1.mp3` | Geklaut, aber geil: Abschluss | Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil. |
+| `mr_geil/geklaut_aber_geil_complete_2.mp3` | Geklaut, aber geil: Abschluss | Repariert ond vollgetankt? Bist do geil? Do bist geil! |
+| `mr_geil/geklaut_aber_geil_complete_3.mp3` | Geklaut, aber geil: Abschluss | Hier, 1.500 Euro, bar. Ond wie immer: Bleibt geil! |
 
 ## Monti (`monti`)
 
