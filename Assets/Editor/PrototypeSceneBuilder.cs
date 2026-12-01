@@ -102,7 +102,8 @@ namespace Deutschland.EditorTools
             {
                 float h = 6 + (i * 37 % 5) * 2.5f;
                 var p = haeuser[i];
-                Box(world, "Haus " + (i + 1), new Vector3(p.x, h / 2, p.z), new Vector3(11, h, 9), putz[i % putz.Length]);
+                var haus = Box(world, "Haus " + (i + 1), new Vector3(p.x, h / 2, p.z), new Vector3(11, h, 9), putz[i % putz.Length]);
+                haus.AddComponent<FassadenHaus>().colorIndex = i;
             }
 
             // ---------- Kaffeehaus (Quest: Die goldene Bohne) ----------
@@ -203,6 +204,7 @@ namespace Deutschland.EditorTools
 
             // ---------- Finanzviertel: Eierkopf Tower ----------
             var tower = Box(world, "Eierkopf Tower", new Vector3(-48, 18, 32), new Vector3(14, 36, 14), Mat("Glasfassade", new Color(0.35f, 0.5f, 0.6f)));
+            tower.AddComponent<FassadenHaus>().styleId = "finanz";
             tower.AddComponent<NameTag>().height = 19f;
             tower.GetComponent<NameTag>().text = "EIERKOPF TOWER";
             Npc(world, "herr_von_eierkopf", new Vector3(-48, 1, 23), new Color(0.2f, 0.2f, 0.22f));
