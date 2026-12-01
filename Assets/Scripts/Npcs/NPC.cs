@@ -135,12 +135,12 @@ namespace Deutschland.Npcs
 
             var choices = new List<DialogueChoice>
             {
-                new DialogueChoice("Annehmen", () =>
+                new DialogueChoice(string.IsNullOrEmpty(q.dialogue.acceptAnswer) ? "Annehmen" : q.dialogue.acceptAnswer, () =>
                 {
                     gm.Quests.Accept(q.id);
                     if (q.dialogue.accept.Length > 0) DialogueManager.Instance.Show(Lines(q.dialogue.accept, q.id + "_accept"));
                 }),
-                new DialogueChoice("Ablehnen", () =>
+                new DialogueChoice(string.IsNullOrEmpty(q.dialogue.declineAnswer) ? "Ablehnen" : q.dialogue.declineAnswer, () =>
                 {
                     if (q.dialogue.decline.Length > 0) DialogueManager.Instance.Show(Lines(q.dialogue.decline, q.id + "_decline"));
                 })
