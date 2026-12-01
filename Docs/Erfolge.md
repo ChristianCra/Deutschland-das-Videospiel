@@ -5,13 +5,11 @@ Freigeschaltete Erfolge gelten fürs ganze Spiel (nicht pro Spielstand) und lieg
 
 ## Steam anbinden
 
-Im Steamworks-Backend je Zeile einen Erfolg mit dem API-Namen aus der ersten Spalte anlegen. Im Code:
+Erledigt: `Assets/Scripts/Steam/SteamManager.cs` hört auf `Erfolge.Freigeschaltet`, setzt den Erfolg per `SteamUserStats.SetAchievement(steamId)` und gleicht beim Start alle lokal freigeschalteten Erfolge ab (z. B. nach Neuinstallation oder wenn offline gespielt wurde). Klappt das Setzen noch nicht (Steam hat die Spielerdaten noch nicht geladen, API-Name fehlt im Backend), versucht er es alle 2 Sekunden erneut.
 
-```csharp
-Deutschland.Alltag.Erfolge.Freigeschaltet += e => { SteamUserStats.SetAchievement(e.steamId); SteamUserStats.StoreStats(); };
-// Beim Start einmal abgleichen (z. B. nach Neuinstallation):
-foreach (var e in Deutschland.Alltag.AlltagSystem.Instance.Erfolge.AlleFreigeschalteten()) SteamUserStats.SetAchievement(e.steamId);
-```
+Im Steamworks-Backend je Zeile unten einen Erfolg mit dem API-Namen aus der ersten Spalte anlegen, Geheime als „versteckt“ markieren, je zwei 256 × 256-Icons hochladen und veröffentlichen. Mit der Platzhalter-App-ID 480 werden keine Erfolge gesendet. Mehr in `Docs/Steam/`.
+
+Neue Erfolge: in `alltag.json` eintragen (mit `steamId`), hier in die Liste und im Steamworks-Backend anlegen.
 
 ## Auslöser
 

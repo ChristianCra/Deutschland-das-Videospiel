@@ -1,0 +1,18 @@
+"DepotBuild"
+{
+	"DepotID" "481"
+
+	// Alles aus Builds/Windows/ hochladen, Ordnerstruktur bleibt erhalten.
+	"FileMapping"
+	{
+		"LocalPath" "*"
+		"DepotPath" "."
+		"Recursive" "1"
+	}
+
+	// Was Unity neben den Build legt, aber nicht zu den Spielern soll.
+	"FileExclusion" "*.pdb"
+	"FileExclusion" "*_BurstDebugInformation_DoNotShip*"
+	"FileExclusion" "*_BackUpThisFolder_ButDontShipItWithYourGame*"
+	"FileExclusion" "steam_appid.txt"
+}

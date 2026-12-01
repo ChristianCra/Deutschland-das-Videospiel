@@ -220,11 +220,21 @@ Comic-Stil (`UI/UiStyle.cs`): helle Papier-Karten mit dicken Tinten-Umrissen und
 - **Dackel** aus dem Tierheim „Wuff & Weg“ an der Südallee (120 € Schutzgebühr, 10 € Hundesteuer im Monat): Name aussuchen, er läuft hinterher, fährt im Auto mit, bringt ab und zu Müll zum Trennen. Braucht Gassi (zu Fuß gehen) und Futter (Tierheim), sonst bellt er, auch in der Ruhezeit. **G** ruft und streichelt. Eigenes Modell: `Assets/Resources/Figuren/dackel` (mit Animator bekommt es `Tempo`).
 - **Erfolge**: 27 Stück, von „Formular A ausgefüllt“ und „Pünktlicher Zug gesehen“ bis „Grand mit Vieren“. Liste mit Steam-API-Namen und Anleitung für Steamworks: `Docs/Erfolge.md`.
 
+## Steam
+
+Alles für die Steam-Beta liegt in [`Docs/Steam/`](Docs/Steam/). Anfangen mit der [Launch-Checkliste](Docs/Steam/LAUNCH-CHECKLISTE.md).
+
+- **Steamworks.NET** ist als Paket eingebettet (`Packages/com.rlabrecque.steamworks.net`). `SteamManager` startet Steam beim Spielstart und schickt freigeschaltete Erfolge. Ohne Steam läuft das Spiel normal.
+- **App-ID** steht in `Assets/Scripts/Steam/SteamKonfig.cs` und ist bis zur echten App die 480 (Valves Testspiel). Umstellen mit `python Tools/steam_ids.py <AppID> <DepotID>`.
+- **Build**: Deutschland → Steam → Windows-Build (Beta), oder `Tools\build_windows.bat`. Ergebnis in `Builds/Windows/`.
+- **Upload**: `Tools\steam_upload.bat <Steam-Login>` lädt per SteamPipe hoch und setzt den Build auf den Branch `beta`.
+
 ## Projektstruktur
 
 ```
 Assets/
   Editor/PrototypeSceneBuilder.cs   Menü "Deutschland": Szene bauen, Daten prüfen, Spielstand löschen
+  Editor/SteamBuild.cs              Menü "Deutschland → Steam": Windows-Build für Steam
   Scripts/
     Core/       GameManager, GameEvents (Event-Bus), InputReader
     Data/       Datenklassen + GameDatabase (lädt die JSON-Dateien)
@@ -242,6 +252,7 @@ Assets/
     World/      Interactable, WorldInteractable, AreaTrigger, RedLightZone, NameTag, WorldStreamer, TileGenerator, DistrictTracker, ContentSpawner, CasinoWheel, QuestLocator,
                 CityMesher, LowPoly, FacadeTextures, WorldMaterials, DayNightCycle, PostEffects, WaterSurface, AssetPacks (Grafik)
     Save/       SaveSystem
+    Steam/      SteamManager (Steamworks, Erfolge), SteamKonfig (App-ID)
     UI/         HUD, CharacterSelectScreen, MapScreen, FactionScreen, BesitzScreen, UIFactory, MenuSystem, MenuKit
   Resources/Grafik/                 PostFX.shader, Material-Vorlagen (vom Szenen-Builder)
   StreamingAssets/Data/

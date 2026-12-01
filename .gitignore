@@ -42,3 +42,7 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 .DS_Store
 Thumbs.db
+
+# SteamPipe: Upload-Protokolle und Cache von steamcmd
+/Steam/output/
+/Steam/steamcmd/
