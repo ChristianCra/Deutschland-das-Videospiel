@@ -1,5 +1,5 @@
 Monti (monti)
-41 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
+47 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
 
 --- greeting_1.mp3 (Begrüßung)
 Bruder. Digga. Bruder!
@@ -31,6 +31,15 @@ Agatha ist Teilzeit, Bruder. Sehr Teilzeit. So Teilzeit, dass sie nie da ist, Di
 --- idle_8.mp3 (Smalltalk)
 Bruder, Agatha hat nur kein Instagram, keinen Ausweis und kein Gesicht, das ich beschreiben kann. Ganz normale Frau, Digga.
 
+--- idle_9.mp3 (Smalltalk)
+Digga, das ist kein Rauchen, Bruder. Das ist Wassermelone-Eis. Mit Nikotin, Digga.
+
+--- idle_10.mp3 (Smalltalk)
+Bruder, ich hör auf mit der Vape. Nach dem Zug. Und dem danach, Digga.
+
+--- idle_11.mp3 (Smalltalk)
+Die Vape hat mir Agatha geschenkt, Bruder. Lag einfach auf ihrem Schreibtisch, Digga. Zählt das?
+
 --- ambient_1.mp3 (Zuruf (Sprechblase in der Welt))
 AGATHAAA! Bruder, hat einer Agatha gesehen? Digga, die war eben noch da.
 
@@ -48,6 +57,15 @@ Agatha! Ruf mal den Autohändler an, Bruder! Ich brauch wieder ein Auto, Digga!
 
 --- ambient_6.mp3 (Zuruf (Sprechblase in der Welt))
 Digga, Agatha ist meine beste Mitarbeiterin, Bruder. Meine einzige. Und die unsichtbarste.
+
+--- ambient_7.mp3 (Zuruf (Sprechblase in der Welt))
+*zieht* ... Bruder. *pustet* ... Digga, das war ein guter Zug.
+
+--- ambient_8.mp3 (Zuruf (Sprechblase in der Welt))
+Agatha! Bring mal neue Pods, Bruder! ... Agatha? Digga, ich mach's selber.
+
+--- ambient_9.mp3 (Zuruf (Sprechblase in der Welt))
+Bruder, ich vape nur, wenn ich wach bin, Digga. Und manchmal im Schlaf.
 
 --- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
 Ah, gut, dass du da bist.
