@@ -28,6 +28,10 @@ namespace Deutschland.Data
         public string[] ambientLines = new string[0];
         public string[] abilities = new string[0];
         public string[] questIds = new string[0];
+        /// <summary>Figur hat immer eine Vape in der Hand und pafft ab und zu (Characters/DauerVape.cs), z. B. Monti.</summary>
+        public bool dauerVape;
+        /// <summary>Farbe der Vape als Hex, leer = Standard-Lila.</summary>
+        public string vapeFarbe;
     }
 
     // ---------- Quests ----------

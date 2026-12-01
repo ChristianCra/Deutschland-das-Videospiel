@@ -210,6 +210,7 @@ namespace Deutschland.UI
 
         void BuildMain()
         {
+            CoverHintergrund();
             var col = SideFrame("DEUTSCHLAND", "Meme World");
             Button first = null;
             int latest = SaveSystem.LatestSlot;

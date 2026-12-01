@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-631 Zeilen von 44 Sprechern.
+637 Zeilen von 44 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -96,12 +96,18 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `monti/idle_6.mp3` | Smalltalk | Digga, du hast Agatha knapp verpasst. Die war gerade noch da, Bruder. Wirklich. Frag den Stuhl. |
 | `monti/idle_7.mp3` | Smalltalk | Agatha ist Teilzeit, Bruder. Sehr Teilzeit. So Teilzeit, dass sie nie da ist, Digga. |
 | `monti/idle_8.mp3` | Smalltalk | Bruder, Agatha hat nur kein Instagram, keinen Ausweis und kein Gesicht, das ich beschreiben kann. Ganz normale Frau, Digga. |
+| `monti/idle_9.mp3` | Smalltalk | Digga, das ist kein Rauchen, Bruder. Das ist Wassermelone-Eis. Mit Nikotin, Digga. |
+| `monti/idle_10.mp3` | Smalltalk | Bruder, ich hör auf mit der Vape. Nach dem Zug. Und dem danach, Digga. |
+| `monti/idle_11.mp3` | Smalltalk | Die Vape hat mir Agatha geschenkt, Bruder. Lag einfach auf ihrem Schreibtisch, Digga. Zählt das? |
 | `monti/ambient_1.mp3` | Zuruf (Sprechblase in der Welt) | AGATHAAA! Bruder, hat einer Agatha gesehen? Digga, die war eben noch da. |
 | `monti/ambient_2.mp3` | Zuruf (Sprechblase in der Welt) | Agatha, mach mal Kaffee, Bruder! ... Agatha? Digga, die hört wieder nix. |
 | `monti/ambient_3.mp3` | Zuruf (Sprechblase in der Welt) | Digga, Agatha hat heute Homeoffice. Seit drei Jahren, Bruder. |
 | `monti/ambient_4.mp3` | Zuruf (Sprechblase in der Welt) | Bruder, Agatha macht bei mir die Buchhaltung. Deswegen findet das Finanzamt auch nix, Digga. |
 | `monti/ambient_5.mp3` | Zuruf (Sprechblase in der Welt) | Agatha! Ruf mal den Autohändler an, Bruder! Ich brauch wieder ein Auto, Digga! |
 | `monti/ambient_6.mp3` | Zuruf (Sprechblase in der Welt) | Digga, Agatha ist meine beste Mitarbeiterin, Bruder. Meine einzige. Und die unsichtbarste. |
+| `monti/ambient_7.mp3` | Zuruf (Sprechblase in der Welt) | *zieht* ... Bruder. *pustet* ... Digga, das war ein guter Zug. |
+| `monti/ambient_8.mp3` | Zuruf (Sprechblase in der Welt) | Agatha! Bring mal neue Pods, Bruder! ... Agatha? Digga, ich mach's selber. |
+| `monti/ambient_9.mp3` | Zuruf (Sprechblase in der Welt) | Bruder, ich vape nur, wenn ich wach bin, Digga. Und manchmal im Schlaf. |
 | `monti/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `monti/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 | `monti/der_sponsor_offer_1.mp3` | Der Sponsor: Angebot | Bruder. Digga. Hör zu, Bruder. Das Casino braucht einen Sponsor. |

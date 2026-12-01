@@ -15,12 +15,18 @@ namespace Deutschland.Player
         Vector3[] _drift;
         Material _mat;
         float _age;
+        float _size = 1f;
+        Vector3 _wind = Vector3.zero;
 
-        public static void Spawn(Vector3 position)
+        /// <param name="size">1 = normaler Zug, größer = dickere Wolke.</param>
+        /// <param name="wind">Zusätzliche Drift in m/s, z. B. Blickrichtung beim Ausatmen.</param>
+        public static void Spawn(Vector3 position, float size = 1f, Vector3 wind = default)
         {
             var go = new GameObject("Vape-Wolke");
             go.transform.position = position;
-            go.AddComponent<VapeCloud>();
+            var cloud = go.AddComponent<VapeCloud>();
+            cloud._size = Mathf.Max(0.1f, size);
+            cloud._wind = wind;
         }
 
         void Start()
@@ -34,14 +40,14 @@ namespace Deutschland.Player
             {
                 var p = new GameObject("Dampf");
                 p.transform.SetParent(transform, false);
-                p.transform.localPosition = Random.insideUnitSphere * 0.15f;
-                p.transform.localScale = Vector3.one * Random.Range(0.15f, 0.3f);
+                p.transform.localPosition = Random.insideUnitSphere * 0.15f * _size;
+                p.transform.localScale = Vector3.one * Random.Range(0.15f, 0.3f) * _size;
                 p.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var r = p.AddComponent<MeshRenderer>();
                 r.sharedMaterial = _mat;
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 _puffs[i] = p.transform;
-                _drift[i] = new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(0.4f, 0.9f), Random.Range(-0.5f, 0.5f));
+                _drift[i] = new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(0.4f, 0.9f), Random.Range(-0.5f, 0.5f)) + _wind;
             }
         }
 
@@ -57,7 +63,7 @@ namespace Deutschland.Player
             for (int i = 0; i < Puffs; i++)
             {
                 _puffs[i].localPosition += _drift[i] * Time.deltaTime;
-                _puffs[i].localScale += Vector3.one * (0.6f * Time.deltaTime);
+                _puffs[i].localScale += Vector3.one * (0.6f * _size * Time.deltaTime);
             }
             var c = _mat.color;
             c.a = 0.75f * (1f - t);

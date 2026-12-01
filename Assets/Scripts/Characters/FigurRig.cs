@@ -37,6 +37,13 @@ namespace Deutschland.Characters
         static readonly int PVape = Animator.StringToHash("Vape");
         bool _hasTempo, _hasSprint, _hasRedet, _hasVape;
 
+        /// <summary>Was gerade sichtbar ist: das Modell aus Resources/Figuren oder der Platzhalter-Körper.</summary>
+        public Transform Visual => _visual;
+        /// <summary>Animator des Modells, null bei der Kapsel.</summary>
+        public Animator Animator => _animator;
+        /// <summary>Zählt bei jedem Modellwechsel hoch, damit Anbauten (z. B. die Dauer-Vape) neu andocken.</summary>
+        public int ModellVersion { get; private set; }
+
         /// <summary>Rig an eine Figur hängen (Spieler oder NPC). Mehrfach aufrufen ist ok, z. B. nach Figurenwechsel.</summary>
         public static FigurRig Attach(GameObject go, string id, bool player)
         {
@@ -88,6 +95,7 @@ namespace Deutschland.Characters
             }
             ReadParameters();
             _phase = Random.value * 10f;
+            ModellVersion++;
         }
 
         static GameObject Load(string id)
@@ -171,6 +179,14 @@ namespace Deutschland.Characters
         {
             if (!isPlayer || buffId == null || !buffId.StartsWith("vape")) return;
             if (_hasVape) _animator.SetTrigger(PVape);
+        }
+
+        /// <summary>Vape-Animation abspielen, falls der Animator den Trigger "Vape" hat (z. B. Montis Dauer-Vape).</summary>
+        public bool SpieleVape()
+        {
+            if (!_hasVape || _animator == null) return false;
+            _animator.SetTrigger(PVape);
+            return true;
         }
 
         bool Talking()
