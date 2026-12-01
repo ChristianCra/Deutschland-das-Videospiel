@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-498 Zeilen von 37 Figuren.
+558 Zeilen von 41 Figuren.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -31,42 +31,56 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | Datei | Wofür | Text |
 | --- | --- | --- |
 | `mr_geil/greeting_1.mp3` | Begrüßung | Bist do geil? Ich bin Mr. Geil, oder was? |
-| `mr_geil/greeting_2.mp3` | Begrüßung | Die Regierong öberwacht ons. *rülps* Die Konzerne öberwachen ons. |
-| `mr_geil/greeting_3.mp3` | Begrüßung | Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was? |
+| `mr_geil/greeting_2.mp3` | Begrüßung | Die Regierong öberwacht ons. |
+| `mr_geil/greeting_4.mp3` | Begrüßung | Die Konzerne öberwachen ons. |
+| `mr_geil/greeting_5.mp3` | Begrüßung | Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was? |
 | `mr_geil/idle_1.mp3` | Smalltalk | Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch. |
-| `mr_geil/idle_2.mp3` | Smalltalk | Ich hab Kopfweh. *rülps* Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was? |
-| `mr_geil/idle_3.mp3` | Smalltalk | Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa. |
-| `mr_geil/idle_4.mp3` | Smalltalk | Bleibt geil, Leute. Tschöss, ciao, oder was? |
+| `mr_geil/idle_2.mp3` | Smalltalk | Ich hab Kopfweh. Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was? |
+| `mr_geil/idle_4.mp3` | Smalltalk | Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa. |
+| `mr_geil/idle_5.mp3` | Smalltalk | Bleibt geil, Leute. Tschöss, ciao, oder was? |
 | `mr_geil/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `mr_geil/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `mr_geil/datenleck_offer_1.mp3` | Datenleck: Angebot | Broder. *rülps* Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles. |
-| `mr_geil/datenleck_offer_2.mp3` | Datenleck: Angebot | Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin, oder was? |
-| `mr_geil/datenleck_offer_3.mp3` | Datenleck: Angebot | Bin ich auch. Next Level, Broder. Aber das geht keinen was an. |
-| `mr_geil/datenleck_offer_4.mp3` | Datenleck: Angebot | Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. *rülps* Ganz geil, ganz leise, oder was? |
+| `mr_geil/datenleck_offer_1.mp3` | Datenleck: Angebot | Broder. |
+| `mr_geil/datenleck_offer_3.mp3` | Datenleck: Angebot | Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles. |
+| `mr_geil/datenleck_offer_4.mp3` | Datenleck: Angebot | Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin, oder was? |
+| `mr_geil/datenleck_offer_5.mp3` | Datenleck: Angebot | Bin ich auch. Next Level, Broder. Aber das geht keinen was an. |
+| `mr_geil/datenleck_offer_6.mp3` | Datenleck: Angebot | Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. |
+| `mr_geil/datenleck_offer_8.mp3` | Datenleck: Angebot | Ganz geil, ganz leise, oder was? |
 | `mr_geil/datenleck_accept_1.mp3` | Datenleck: angenommen | Geil. Do bist jetzt offiziell Mr. Geil Jonior. Nor ohne Röckenschmerzen. |
 | `mr_geil/datenleck_decline_1.mp3` | Datenleck: abgelehnt | Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß, oder was? |
-| `mr_geil/datenleck_inProgress_1.mp3` | Datenleck: läuft noch | Karte, Rechenzentrom, Server, Bonker. *rülps* Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch. |
+| `mr_geil/datenleck_inProgress_1.mp3` | Datenleck: läuft noch | Karte, Rechenzentrom, Server, Bonker. |
+| `mr_geil/datenleck_inProgress_3.mp3` | Datenleck: läuft noch | Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch. |
 | `mr_geil/datenleck_complete_1.mp3` | Datenleck: Abschluss (Anruf) | Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab, oder was? |
 | `mr_geil/datenleck_complete_2.mp3` | Datenleck: Abschluss (Anruf) | Hier, 1.200 Euro. Ond ich schalt dir den Polizeifonk frei. Bleib geil, Broder. |
-| `mr_geil/glasfaser_endgegner_offer_1.mp3` | Glasfaser-Endgegner: Angebot | Digga, Notfall. *rülps* Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren, oder was? |
-| `mr_geil/glasfaser_endgegner_offer_2.mp3` | Glasfaser-Endgegner: Angebot | Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt. |
-| `mr_geil/glasfaser_endgegner_offer_3.mp3` | Glasfaser-Endgegner: Angebot | Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät, oder was? |
-| `mr_geil/glasfaser_endgegner_accept_1.mp3` | Glasfaser-Endgegner: angenommen | Geil! *rülps* Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst. |
+| `mr_geil/glasfaser_endgegner_offer_1.mp3` | Glasfaser-Endgegner: Angebot | Digga, Notfall. |
+| `mr_geil/glasfaser_endgegner_offer_3.mp3` | Glasfaser-Endgegner: Angebot | Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren, oder was? |
+| `mr_geil/glasfaser_endgegner_offer_4.mp3` | Glasfaser-Endgegner: Angebot | Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt. |
+| `mr_geil/glasfaser_endgegner_offer_5.mp3` | Glasfaser-Endgegner: Angebot | Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät, oder was? |
+| `mr_geil/glasfaser_endgegner_accept_1.mp3` | Glasfaser-Endgegner: angenommen | Geil! |
+| `mr_geil/glasfaser_endgegner_accept_3.mp3` | Glasfaser-Endgegner: angenommen | Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst. |
 | `mr_geil/glasfaser_endgegner_decline_1.mp3` | Glasfaser-Endgegner: abgelehnt | Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland, oder was? |
 | `mr_geil/glasfaser_endgegner_inProgress_1.mp3` | Glasfaser-Endgegner: läuft noch | Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock. |
-| `mr_geil/glasfaser_endgegner_complete_1.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Internet ist wieder da! *rülps* Mein Pols ist ronter. Ich bin wieder Mr. Geil, oder was? |
-| `mr_geil/glasfaser_endgegner_complete_2.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute! |
+| `mr_geil/glasfaser_endgegner_complete_1.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Internet ist wieder da! |
+| `mr_geil/glasfaser_endgegner_complete_3.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Mein Pols ist ronter. Ich bin wieder Mr. Geil, oder was? |
+| `mr_geil/glasfaser_endgegner_complete_4.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute! |
 | `mr_geil/geklaut_aber_geil_offer_1.mp3` | Geklaut, aber geil: Angebot | Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1, oder was? |
-| `mr_geil/geklaut_aber_geil_offer_2.mp3` | Geklaut, aber geil: Angebot | Geklaut! *rülps* Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da. |
-| `mr_geil/geklaut_aber_geil_offer_3.mp3` | Geklaut, aber geil: Angebot | Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides, oder was? |
-| `mr_geil/geklaut_aber_geil_offer_4.mp3` | Geklaut, aber geil: Angebot | Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog. |
-| `mr_geil/geklaut_aber_geil_accept_1.mp3` | Geklaut, aber geil: angenommen | Geil. *rülps* Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie, oder was? |
-| `mr_geil/geklaut_aber_geil_accept_2.mp3` | Geklaut, aber geil: angenommen | Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag. |
+| `mr_geil/geklaut_aber_geil_offer_2.mp3` | Geklaut, aber geil: Angebot | Geklaut! |
+| `mr_geil/geklaut_aber_geil_offer_4.mp3` | Geklaut, aber geil: Angebot | Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da. |
+| `mr_geil/geklaut_aber_geil_offer_5.mp3` | Geklaut, aber geil: Angebot | Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides, oder was? |
+| `mr_geil/geklaut_aber_geil_offer_6.mp3` | Geklaut, aber geil: Angebot | Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog. |
+| `mr_geil/geklaut_aber_geil_accept_1.mp3` | Geklaut, aber geil: angenommen | Geil. |
+| `mr_geil/geklaut_aber_geil_accept_3.mp3` | Geklaut, aber geil: angenommen | Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie, oder was? |
+| `mr_geil/geklaut_aber_geil_accept_4.mp3` | Geklaut, aber geil: angenommen | Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag. |
 | `mr_geil/geklaut_aber_geil_decline_1.mp3` | Geklaut, aber geil: abgelehnt | Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray, oder was? |
-| `mr_geil/geklaut_aber_geil_inProgress_1.mp3` | Geklaut, aber geil: läuft noch | Blauer Wagen, weiße Streifen. *rülps* Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich. |
+| `mr_geil/geklaut_aber_geil_inProgress_1.mp3` | Geklaut, aber geil: läuft noch | Blauer Wagen, weiße Streifen. |
+| `mr_geil/geklaut_aber_geil_inProgress_3.mp3` | Geklaut, aber geil: läuft noch | Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich. |
 | `mr_geil/geklaut_aber_geil_complete_1.mp3` | Geklaut, aber geil: Abschluss | Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil, oder was? |
 | `mr_geil/geklaut_aber_geil_complete_2.mp3` | Geklaut, aber geil: Abschluss | Repariert ond vollgetankt? Bist do geil? Do bist geil! |
-| `mr_geil/geklaut_aber_geil_complete_3.mp3` | Geklaut, aber geil: Abschluss | Hier, 1.500 Euro, bar. *rülps* Ond wie immer: Bleibt geil, oder was? |
+| `mr_geil/geklaut_aber_geil_complete_3.mp3` | Geklaut, aber geil: Abschluss | Hier, 1.500 Euro, bar. |
+| `mr_geil/geklaut_aber_geil_complete_5.mp3` | Geklaut, aber geil: Abschluss | Ond wie immer: Bleibt geil, oder was? |
+| `mr_geil/ruelpser_1.mp3` | Rülpser (nur Geräusch, kein Text) | *rülps* |
+| `mr_geil/ruelpser_2.mp3` | Rülpser (nur Geräusch, kein Text) | *rülps* |
+| `mr_geil/ruelpser_3.mp3` | Rülpser (nur Geräusch, kein Text) | *rülps* |
 
 ## Monti (`monti`)
 
@@ -98,7 +112,7 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `monti/das_turnier_complete_1.mp3` | Das Turnier: Abschluss (Anruf) | Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut. |
 | `monti/das_turnier_complete_2.mp3` | Das Turnier: Abschluss (Anruf) | 2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga. |
 
-## Schradinus (`schradinus`)
+## Schradinus Habicht (`schradinus`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
@@ -206,6 +220,8 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `herr_von_eierkopf/greeting_1.mp3` | Begrüßung | Es gibt zwei Arten von Menschen. |
 | `herr_von_eierkopf/greeting_2.mp3` | Begrüßung | Aktionäre und Arbeitnehmer. |
 | `herr_von_eierkopf/idle_1.mp3` | Smalltalk | Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet. |
+| `herr_von_eierkopf/idle_2.mp3` | Smalltalk | Die CxU ist die einzige Partei, die Leistung belohnt. Vor allem meine. |
+| `herr_von_eierkopf/idle_3.mp3` | Smalltalk | Lattenarsch ist ein guter Junge. Er sagt, er ist links. Aber er hat Rendite im Herzen. |
 | `herr_von_eierkopf/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `herr_von_eierkopf/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 | `herr_von_eierkopf/der_praktikant_offer_1.mp3` | Der Praktikant: Angebot | Sie suchen Arbeit? Sehr gut. Ich suche jemanden, der Arbeit sucht. |
@@ -216,6 +232,14 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `herr_von_eierkopf/der_praktikant_inProgress_1.mp3` | Der Praktikant: läuft noch | Der Kaffee ist noch nicht da. In der Zeit hätte ich schon zwei Firmen übernommen. |
 | `herr_von_eierkopf/der_praktikant_complete_1.mp3` | Der Praktikant: Abschluss (Anruf) | Kaffee, Bericht, Sitzung. Nicht schlecht für die Mittelschicht. |
 | `herr_von_eierkopf/der_praktikant_complete_2.mp3` | Der Praktikant: Abschluss (Anruf) | Hier sind 500 Euro. Ausnahmsweise. Erzählen Sie es nicht dem Betriebsrat. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_offer_1.mp3` | Eier für Eierkopf: Angebot | Mein Butler hat gekündigt. Wegen der Viertagewoche. Und jetzt habe ich keine Eier im Haus. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_offer_2.mp3` | Eier für Eierkopf: Angebot | Ich war noch nie in einem Supermarkt. Ich bin schließlich gehobener Mittelstand. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_offer_3.mp3` | Eier für Eierkopf: Angebot | Holen Sie mir Eier. Im Laden am Bankenplatz. Größe XL. Wie mein Kopf. Wie meine Rendite. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_accept_1.mp3` | Eier für Eierkopf: angenommen | Sehr gut. Und keine Bio-Eier. Die Hühner haben mehr Rechte als meine Belegschaft. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_decline_1.mp3` | Eier für Eierkopf: abgelehnt | Dann frühstücke ich eben Aktien. Die sind ohnehin nahrhafter. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_inProgress_1.mp3` | Eier für Eierkopf: läuft noch | Eier. Zehn Stück. Es ist nicht kompliziert. Sogar die Grünen kriegen das hin. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_complete_1.mp3` | Eier für Eierkopf: Abschluss | Ah, Eier. Und die waren wirklich so günstig? Erstaunlich, was die einfachen Leute alles wissen. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_complete_2.mp3` | Eier für Eierkopf: Abschluss | 300 Euro für Sie. Das Wechselgeld behalte ich. Leistung muss sich lohnen. |
 | `herr_von_eierkopf/containerkrise_offer_1.mp3` | Containerkrise: Angebot | Ein Container ist weg. Mein Container. Mit sehr wichtiger Ware. |
 | `herr_von_eierkopf/containerkrise_offer_2.mp3` | Containerkrise: Angebot | Was drin ist? Sagen wir: Dinge, die auf keinen Bierdeckel passen. |
 | `herr_von_eierkopf/containerkrise_offer_3.mp3` | Containerkrise: Angebot | Fahren Sie in den Hafen und holen Sie ihn zurück. Schnell und diskret, so wie ich Interviews gebe. |
@@ -611,6 +635,49 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `honigkot/spinnenalarm_complete_1.mp3` | Spinnenalarm: Abschluss | Und? Ist da was? Nur Ohr? Wirklich nur Ohr? |
 | `honigkot/spinnenalarm_complete_2.mp3` | Spinnenalarm: Abschluss | Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben. |
 
+## Dreimacs (`dreimacs`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `dreimacs/greeting_1.mp3` | Begrüßung | Moin Leute, Trymacs hier! |
+| `dreimacs/greeting_2.mp3` | Begrüßung | Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck. |
+| `dreimacs/idle_1.mp3` | Smalltalk | Moin Leute, Trymacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck. |
+| `dreimacs/idle_2.mp3` | Smalltalk | Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf. |
+| `dreimacs/idle_3.mp3` | Smalltalk | Moin Leute, Trymacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben? |
+| `dreimacs/idle_4.mp3` | Smalltalk | Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin. |
+| `dreimacs/idle_5.mp3` | Smalltalk | Moin Leute, Trymacs hier! Ich steh nicht schief. Die Welt steht schief. |
+| `dreimacs/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `dreimacs/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+
+## Rewoutside (`rewoutside`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `rewoutside/greeting_1.mp3` | Begrüßung | Yo! Rewoutside hier. Streamer, DJ, Künstler. |
+| `rewoutside/greeting_2.mp3` | Begrüßung | Willst du meinen neuen Track hören? Bitte. Irgendwer. |
+| `rewoutside/idle_1.mp3` | Smalltalk | Mein Stream hat gerade drei Zuschauer. Zwei davon sind meine Eltern. Einer ist ein Bot. |
+| `rewoutside/idle_2.mp3` | Smalltalk | Neuer Track ist raus! Er heißt Bass im Sauerkraut. Bisher null Plays. Das ist Underground. |
+| `rewoutside/idle_3.mp3` | Smalltalk | Ich hab beim Stadtfest aufgelegt. Die Leute sind gegangen. Ich nenn das Exit-Tanz. |
+| `rewoutside/idle_4.mp3` | Smalltalk | Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst. |
+| `rewoutside/idle_5.mp3` | Smalltalk | Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser. |
+| `rewoutside/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `rewoutside/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+
+## Lattenarsch (`lattenarsch`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `lattenarsch/greeting_1.mp3` | Begrüßung | Hi. Ich bin übrigens links. Nur damit das klar ist. |
+| `lattenarsch/greeting_2.mp3` | Begrüßung | Die Jacke? 2.400 Euro. Aber fair produziert. Glaube ich. |
+| `lattenarsch/idle_1.mp3` | Smalltalk | Ich bin total links. Mein Porsche hat einen Aufkleber dagegen. |
+| `lattenarsch/idle_2.mp3` | Smalltalk | Umverteilung finde ich super. Aber erst ab dem nächsten Steuerjahr. |
+| `lattenarsch/idle_3.mp3` | Smalltalk | Herr von Eierkopf und ich sind Freunde. Die CxU hat einfach gute Ideen. Für Leute wie mich. |
+| `lattenarsch/idle_4.mp3` | Smalltalk | Ich trag nur Vintage. Also Designer von letzter Woche. |
+| `lattenarsch/idle_5.mp3` | Smalltalk | Ich kenn das Leben der einfachen Leute. Ich hab mal einen Döner gegessen. Mit alles. |
+| `lattenarsch/idle_6.mp3` | Smalltalk | Wählt, was ihr wollt. Ich wähl CxU. Aber links. Innerlich. |
+| `lattenarsch/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `lattenarsch/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+
 ## Bernd Benziner (`bernd_benziner`)
 
 | Datei | Wofür | Text |
@@ -636,6 +703,19 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `klimakleber/idle_4.mp3` | Smalltalk | Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder. |
 | `klimakleber/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `klimakleber/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+
+## Wal-Demonstrant (`wal_demonstrant`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `wal_demonstrant/greeting_1.mp3` | Begrüßung | Der Wal muss weg! Und zwar mit Knall! |
+| `wal_demonstrant/idle_1.mp3` | Smalltalk | Was hat der Wal je für Deutschland getan? Eben. |
+| `wal_demonstrant/idle_2.mp3` | Smalltalk | Ich hab mein Schild selbst gemalt. Der Wal sieht aus wie eine Gurke, ist aber Absicht. |
+| `wal_demonstrant/idle_3.mp3` | Smalltalk | Wieso wegschleppen? Sprengen ist schneller. Und lustiger. |
+| `wal_demonstrant/idle_4.mp3` | Smalltalk | In Oregon haben sie das auch gemacht. Hat super geklappt. Glaub ich. |
+| `wal_demonstrant/idle_5.mp3` | Smalltalk | Wir sind keine Wal-Gegner. Wir sind Sprengstoff-Befürworter. |
+| `wal_demonstrant/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `wal_demonstrant/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Laufkundschaft (`kunde`)
 

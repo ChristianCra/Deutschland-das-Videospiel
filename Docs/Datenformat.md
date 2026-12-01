@@ -31,6 +31,8 @@ Alle Spieldaten liegen in `Assets/StreamingAssets/Data` und werden mit Unitys `J
 
 `dialogue.acceptAnswer` und `dialogue.declineAnswer` sind die Texte der zwei klickbaren Antwort-Felder beim Quest-Angebot (leer = „Annehmen“/„Ablehnen“). Die Spielfigur spricht nicht, die Antworten sind nur Text.
 
+Eine Dialogzeile, die nur aus `*rülps*` besteht, ist ein Rülpser: Das Spiel spielt dann zufällig `<figur>/ruelpser_1.mp3` bis `_3.mp3` statt einer Sprachzeile.
+
 Ziele werden der Reihe nach erledigt. `count` gibt an, wie oft ein Ziel ausgelöst werden muss (z. B. 5 Falschparker). Ist ein Dialog-Array leer, nutzt das Spiel einen Standardsatz.
 
 ## characters.json
@@ -220,6 +222,20 @@ Was man in der Stadt erledigen kann. Die Gebäude (Bäckerei, Supermarkt, Autoha
 Ein Angebot hat `name`, `preis`, optional `itemId` (Gegenstand), `buffId` (Tempo-Buff), `alman`, `ruf`, `nurEinmal` (nur solange man `itemId` nicht hat), `text` (Antwort des Verkäufers) und `aktion`: `pfand_abgeben`, `bussgelder_zahlen` oder `auto_verkaufen` (Händler kauft ein eigenes Auto: Listenpreis × `faktor` × Zustandsabschlag, geliehene und das gerade gefahrene Auto nicht).
 
 Für Quests (Ziel-Typ `interact`, beliebig oft): `bus:<haltestelle>` beim Aussteigen, `werkstatt:<id>` nach jeder Reparatur, `laden:<id>` nach jedem Kauf, `pfand_abgegeben`, `auto_verkauft`. Werkstätten melden bei Quest-Autos außerdem `repariert:<parkedId>`, genau wie der TÖV.
+
+## wohnen.json (Eigenes Zuhause)
+
+Optional. Fehlt die Datei, gibt es keine Haustüren.
+
+- `schlafenAb`, `schlafenBis`, `aufwachStunde`: Ab `schlafenAb` Uhr (oder vor `schlafenBis`) schläft man bis `aufwachStunde`, sonst Nickerchen von `nickerchenStunden`.
+- `innenHoehe`: Die Innenräume entstehen beim Betreten so viele Meter über dem Gebäude.
+- `kleinanzeigenAnteil`: Anteil des Kaufpreises beim Verkauf eines Möbelstücks.
+- `wohnungen[]`: `immobilie` (ID aus wirtschaft.json), `grundriss`, `tapete`, `boden` (Hex-Farben), `umgebung` (`garten` oder `treppenhaus`), `mieter`, `mieterSprueche[]`, `einzugText`.
+- `grundrisse[]`: `id`, `breite`, `tiefe`, `wandHoehe`, optional `garten` (Tiefe) und `gartenBreite`. `plaetze[]` mit `id`, `art` (`bett`, `sitz`, `tisch`, `schrank`, `deko`, `garten`), `x`, `z` relativ zur Raummitte (z positiv = hintere Wand, die Tür ist vorne rechts), `rotY` (90 = an der rechten Wand, -90 = links) und optional `start` (Möbel beim Einzug).
+- `moebel[]`: `id`, `name`, `art`, `preis` (0 = Gratis-Kram, wird beim Wegräumen weggeworfen), `gemuetlichkeit`, `alman` (nur beim ersten Kauf), `text`, `teile[]` aus Grundformen (`form`: `box`, `zylinder`, `kugel`; Mitte `x`, `y`, `z`, Größe `sx`, `sy`, `sz`, `farbe`, `leuchtet`). Die Vorderseite zeigt nach -z. Ein Modell in grafik.json mit der ID `moebel_<id>` ersetzt die Teile.
+- `stufen[]`: `ab` (Gemütlichkeit), `name`, `buff` (ID aus world.json, nach einer ganzen Nacht), `text`.
+
+Gespeichert wird das Zuhause im Spielstand unter `zuhause` (Wohnsitz, Belegung der Plätze, Lager). Ältere Spielstände starten ohne Zuhause.
 
 ## grafik.json (Grafik)
 

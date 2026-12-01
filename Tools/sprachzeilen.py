@@ -14,8 +14,14 @@ chars = load("characters.json")["characters"]
 quests = load("quests.json")["quests"]
 rows = []
 
+RUELPS = "*rülps*"   # eigene Zeile = Rülpser mit eigener Datei ruelpser_1..3 (siehe NPC.RuelpsMarker)
+mit_ruelpser = set()
+
 def add(c, texts, key, zweck):
     for i, t in enumerate(texts or []):
+        if t.strip() == RUELPS:
+            mit_ruelpser.add(c["id"])
+            continue
         rows.append((c, f"{key}_{i + 1}", zweck, t))
 
 for c in chars:
@@ -36,6 +42,9 @@ for c in chars:
             add(c, d.get("complete"), q["id"] + "_complete", q["title"] + ": Abschluss")
         elif not talk and q["giverId"] == c["id"]:
             add(c, d.get("complete"), q["id"] + "_complete", q["title"] + ": Abschluss (Anruf)")
+    if c["id"] in mit_ruelpser:
+        for r in range(1, 4):
+            rows.append((c, f"ruelpser_{r}", "Rülpser (nur Geräusch, kein Text)", RUELPS))
 
 md = ["# Sprachzeilen", "",
       "Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). "

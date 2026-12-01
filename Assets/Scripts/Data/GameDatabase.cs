@@ -24,6 +24,8 @@ namespace Deutschland.Data
         public GrafikDatabase Grafik { get; private set; } = new GrafikDatabase();
         /// <summary>Werkstätten, Busnetz, Läden und Pfand (stadt.json).</summary>
         public StadtDatabase Stadt { get; private set; } = new StadtDatabase();
+        /// <summary>Eigenes Zuhause: Wohnungen, Grundrisse, Möbel (optional, wohnen.json).</summary>
+        public WohnenDatabase Wohnen { get; private set; } = new WohnenDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -49,6 +51,7 @@ namespace Deutschland.Data
             db.Wirtschaft = Load<WirtschaftDatabase>("wirtschaft.json") ?? new WirtschaftDatabase();
             db.Grafik = Load<GrafikDatabase>("grafik.json", optional: true) ?? new GrafikDatabase();
             db.Stadt = Load<StadtDatabase>("stadt.json") ?? new StadtDatabase();
+            db.Wohnen = Load<WohnenDatabase>("wohnen.json", optional: true) ?? new WohnenDatabase();
             db.BuildIndex();
             return db;
         }
