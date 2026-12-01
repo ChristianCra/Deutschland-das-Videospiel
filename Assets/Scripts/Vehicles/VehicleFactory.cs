@@ -242,7 +242,7 @@ namespace Deutschland.Vehicles
                 go.transform.localRotation = Quaternion.LookRotation(new Vector3(0f, 0f, -s));
                 var tm = go.AddComponent<TextMesh>();
                 tm.font = Modell.Fahrzeugmodelle.StandardFont;
-                go.GetComponent<MeshRenderer>().sharedMaterial = tm.font.material;
+                go.GetComponent<MeshRenderer>().sharedMaterial = Modell.Fahrzeugmodelle.SchriftMaterial(tm.font);
                 tm.text = text;
                 tm.color = Color.white;
                 tm.anchor = TextAnchor.MiddleCenter;

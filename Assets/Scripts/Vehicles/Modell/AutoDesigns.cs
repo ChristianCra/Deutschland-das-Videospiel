@@ -83,7 +83,7 @@ namespace Deutschland.Vehicles.Modell
                 var rot = Quaternion.LookRotation(normale);
                 b.Kasten(mitte, new Vector3(0.52f, 0.12f, 0.02f) * skala, 0.012f * skala, Weiss, default, rot);
                 // EU-Streifen links aus Sicht des Betrachters.
-                var links = Vector3.Cross(normale, Vector3.up).normalized;
+                var links = Vector3.Cross(Vector3.up, normale).normalized;
                 b.Kasten(mitte + links * 0.235f * skala + normale * 0.004f, new Vector3(0.045f, 0.11f, 0.02f) * skala, 0.006f * skala, EuBlau, default, rot, false);
                 Schrift(null, mitte + normale * 0.008f - links * 0.02f * skala, normale, 0.4f * skala, 0.08f * skala, new Color(0.05f, 0.05f, 0.06f), false,
                     AutoModell.SchriftArt.Kennzeichen);
@@ -144,6 +144,8 @@ namespace Deutschland.Vehicles.Modell
             public float augenR = 0.11f;
             public bool chrom;
             public bool viertuerer = true;
+            /// <summary>Hinteres Kennzeichen unten auf der Stoßstange (z. B. wenn ein Ersatzrad die Klappe belegt).</summary>
+            public bool kennzeichenUnten;
             public Material radlauf;
             public Color felge = new Color(0.82f, 0.83f, 0.86f);
             public Color nabe = new Color(0.25f, 0.25f, 0.28f);
@@ -321,7 +323,8 @@ namespace Deutschland.Vehicles.Modell
             float zS = -p.L * 0.5f + 0.09f;
             b.Kasten(new Vector3(0f, p.boden + 0.06f, zS), new Vector3(p.bw + 0.04f, 0.2f, 0.22f), 0.09f, p.chrom ? Chrom : Plastik);
             float yKz = p.boden + p.koerperH * 0.38f;
-            w.Kennzeichen(new Vector3(0f, yKz, p.HeckZ(yKz) - 0.012f), Vector3.back);
+            if (p.kennzeichenUnten) w.Kennzeichen(new Vector3(0f, p.boden + 0.06f, zS - 0.115f), Vector3.back);
+            else w.Kennzeichen(new Vector3(0f, yKz, p.HeckZ(yKz) - 0.012f), Vector3.back);
             // Aufkleber links über der Stoßstange (nur manche Autos, Text pro Auto).
             float yA = p.boden + p.koerperH * 0.42f;
             w.Aufkleber(new Vector3(p.bw * 0.27f, yA, p.HeckZ(yA) - 0.02f), Vector3.back, 0.36f, 0.06f);
@@ -520,7 +523,7 @@ namespace Deutschland.Vehicles.Modell
                 kabV = 0.78f, kabH = -1.98f, schrV = 0.52f, schrH = 0.14f, obenBreite = 0.88f,
                 nase = 0.14f, heck = 0.05f, radR = 0.44f, radB = 0.3f,
                 achseV = d.laenge * 0.5f - 0.95f, achseH = -d.laenge * 0.5f + 0.95f,
-                radlauf = Plastik, felge = new Color(0.35f, 0.36f, 0.4f), nabe = new Color(0.8f, 0.8f, 0.82f)
+                radlauf = Plastik, kennzeichenUnten = true, felge = new Color(0.35f, 0.36f, 0.4f), nabe = new Color(0.8f, 0.8f, 0.82f)
             };
             Pkw(w, p);
             var b = w.b;
@@ -825,7 +828,7 @@ namespace Deutschland.Vehicles.Modell
                 w.Gruppe(s > 0 ? AutoModell.LichtArt.BlinkerRechts : AutoModell.LichtArt.BlinkerLinks, BlinkerAus, BlinkerAn)
                     .Kasten(new Vector3(s * (W * 0.5f - 0.55f), 0.85f, kofferH - 0.02f), new Vector3(0.14f, 0.14f, 0.05f), 0.04f, null, default, null, false);
             }
-            w.Kennzeichen(new Vector3(0f, 0.85f, kofferH - 0.02f), Vector3.back);
+            w.Kennzeichen(new Vector3(0f, 0.88f, kofferH - 0.02f), Vector3.back, 1.35f);
 
             // Achsen: eine vorne, zwei hinten. Kotflügel und Schmutzfänger.
             float zV = L * 0.5f - 1.25f;

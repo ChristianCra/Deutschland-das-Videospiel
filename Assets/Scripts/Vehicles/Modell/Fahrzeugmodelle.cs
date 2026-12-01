@@ -74,6 +74,39 @@ namespace Deutschland.Vehicles.Modell
             }
         }
 
+        static readonly Dictionary<Font, Material> _schriftMaterial = new Dictionary<Font, Material>();
+        static Shader _schriftShader;
+        static bool _schriftGeprueft;
+
+        /// <summary>
+        /// Material für TextMesh auf Autos, mit Tiefentest (Shader Resources/Grafik/Schrift3D).
+        /// Fällt auf das Font-Material zurück, wenn der Shader fehlt.
+        /// </summary>
+        public static Material SchriftMaterial(Font font)
+        {
+            if (font == null) return null;
+            if (!_schriftGeprueft)
+            {
+                _schriftGeprueft = true;
+                _schriftShader = Resources.Load<Shader>("Grafik/Schrift3D");
+                if (_schriftShader == null) _schriftShader = Shader.Find("Hidden/Deutschland/Schrift3D");
+                if (_schriftShader != null && !_schriftShader.isSupported) _schriftShader = null;
+                if (_schriftShader == null) Debug.LogWarning("[Fahrzeuge] Shader Hidden/Deutschland/Schrift3D fehlt, Autoschrift ohne Tiefentest.");
+                else Font.textureRebuilt += SchriftTexturNeu;
+            }
+            if (_schriftShader == null) return font.material;
+            if (_schriftMaterial.TryGetValue(font, out var m) && m != null) return m;
+            m = new Material(_schriftShader) { name = "Autoschrift " + font.name, mainTexture = font.material.mainTexture };
+            _schriftMaterial[font] = m;
+            return m;
+        }
+
+        /// <summary>Dynamische Fonts bauen ihre Textur neu, wenn neue Zeichen dazukommen.</summary>
+        static void SchriftTexturNeu(Font font)
+        {
+            if (font != null && _schriftMaterial.TryGetValue(font, out var m) && m != null) m.mainTexture = font.material.mainTexture;
+        }
+
         /// <summary>Schwarze Comic-Konturlinie (Shader Resources/Grafik/Kontur). null, wenn der Shader fehlt.</summary>
         public static Material Kontur
         {
@@ -211,7 +244,7 @@ namespace Deutschland.Vehicles.Modell
             var font = s.comic ? ComicFont : StandardFont;
             tm.font = font;
             var mr = go.GetComponent<MeshRenderer>();
-            mr.sharedMaterial = font.material;
+            mr.sharedMaterial = SchriftMaterial(font);
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             tm.text = text;
             tm.color = s.farbe;
