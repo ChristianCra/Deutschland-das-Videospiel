@@ -267,7 +267,8 @@ namespace Deutschland.UI
         // ---------- Symbole ----------
         /// <summary>
         /// Comic-Symbol: weiße Fläche (zum Einfärben über Image.color) mit Tinten-Umriss.
-        /// Namen: kreis, muenze, schild, stern, ticket, warnung, fuehrerschein, uhr, tropfen, blitz, krug, flagge, pin, auto, haus, haken.
+        /// Namen: kreis, muenze, schild, stern, ticket, warnung, fuehrerschein, uhr, tropfen, blitz, krug, flagge, pin, auto, haus, haken,
+        /// fürs Intro außerdem fax, wlan, sprechblase, webcam, bagger, muell.
         /// </summary>
         public static Sprite Icon(string name)
         {
@@ -333,6 +334,29 @@ namespace Deutschland.UI
                     return p => Union(Poly(p, new[] { V(0f, 0.92f), V(0.92f, 0.1f), V(-0.92f, 0.1f) }), Sub(Box(p, V(0f, -0.4f), new Vector2(0.62f, 0.52f), 0.06f), Box(p, V(0f, -0.62f), new Vector2(0.17f, 0.32f), 0.04f)));
                 case "haken":
                     return p => Union(Capsule(p, V(-0.6f, 0f), V(-0.15f, -0.5f), 0.14f), Capsule(p, V(-0.15f, -0.5f), V(0.65f, 0.55f), 0.14f));
+                // Für das Intro:
+                case "fax":
+                    // Gerät mit Papier oben und Hörer an der Seite.
+                    return p => Union(Union(Sub(Box(p, V(0f, -0.3f), new Vector2(0.9f, 0.42f), 0.12f), Box(p, V(0.35f, -0.25f), new Vector2(0.3f, 0.08f), 0.04f)),
+                        Box(p, V(-0.2f, 0.4f), new Vector2(0.46f, 0.36f), 0.04f)), Capsule(p, V(0.55f, 0.32f), V(0.55f, 0.32f), 0.18f));
+                case "wlan":
+                    return p => Union(Circ(p, V(0f, -0.62f), 0.15f),
+                        Union(Sub(Sub(Circ(p, V(0f, -0.62f), 0.62f), Circ(p, V(0f, -0.62f), 0.42f)), Poly(p, new[] { V(0f, -0.62f), V(-1.2f, -0.1f), V(-1.2f, -1.2f), V(1.2f, -1.2f), V(1.2f, -0.1f) })),
+                              Sub(Sub(Circ(p, V(0f, -0.62f), 1.12f), Circ(p, V(0f, -0.62f), 0.9f)), Poly(p, new[] { V(0f, -0.62f), V(-1.2f, -0.1f), V(-1.2f, -1.2f), V(1.2f, -1.2f), V(1.2f, -0.1f) }))));
+                case "sprechblase":
+                    return p => Union(Box(p, V(0f, 0.15f), new Vector2(0.9f, 0.62f), 0.3f), Poly(p, new[] { V(-0.45f, -0.3f), V(-0.05f, -0.3f), V(-0.6f, -0.92f) }));
+                case "webcam":
+                    return p => Union(Sub(Circ(p, V(0f, 0.18f), 0.7f), Sub(Circ(p, V(0f, 0.18f), 0.36f), Circ(p, V(0f, 0.18f), 0.16f))),
+                        Union(Box(p, V(0f, -0.62f), new Vector2(0.18f, 0.2f), 0.04f), Box(p, V(0f, -0.84f), new Vector2(0.55f, 0.1f), 0.06f)));
+                case "bagger":
+                    // Kette, Kabine und ein Arm mit Schaufel.
+                    return p => Union(Union(Box(p, V(-0.25f, -0.7f), new Vector2(0.62f, 0.18f), 0.16f), Box(p, V(-0.3f, -0.2f), new Vector2(0.42f, 0.3f), 0.06f)),
+                        Union(Capsule(p, V(0.05f, 0f), V(0.6f, 0.55f), 0.09f), Union(Capsule(p, V(0.6f, 0.55f), V(0.82f, -0.25f), 0.08f),
+                              Poly(p, new[] { V(0.62f, -0.2f), V(0.95f, -0.2f), V(0.88f, -0.55f), V(0.6f, -0.45f) }))));
+                case "muell":
+                    // Mülltonne mit Deckel und Rädern.
+                    return p => Union(Union(Poly(p, new[] { V(-0.6f, 0.45f), V(0.6f, 0.45f), V(0.48f, -0.78f), V(-0.48f, -0.78f) }) - 0.03f,
+                        Box(p, V(0f, 0.6f), new Vector2(0.72f, 0.12f), 0.06f)), Union(Circ(p, V(-0.4f, -0.82f), 0.14f), Circ(p, V(0.4f, -0.82f), 0.14f)));
                 default:
                     return p => Circ(p, Vector2.zero, 0.92f);
             }

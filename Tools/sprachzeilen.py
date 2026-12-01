@@ -47,11 +47,18 @@ for c in chars:
         for r in range(1, 4):
             rows.append((c, f"ruelpser_{r}", "Rülpser (nur Geräusch, kein Text)", RUELPS))
 
+# Erzähler im Intro (intro.json): eigener Ordner, eine Zeile pro Panel.
+intro = load("intro.json")
+erz = {"id": intro.get("sprecher", "erzaehler"), "name": "Erzähler (Intro)"}
+for p in intro.get("panels", []):
+    rows.append((erz, p["id"], "Intro: " + p.get("kapitel", ""), p["text"]))
+figuren = len(chars) + (1 if intro.get("panels") else 0)
+
 md = ["# Sprachzeilen", "",
       "Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). "
       "MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. "
       "Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.", "",
-      f"{len(rows)} Zeilen von {len(chars)} Figuren.", ""]
+      f"{len(rows)} Zeilen von {figuren} Sprechern.", ""]
 last = None
 for c, key, zweck, text in rows:
     if c["id"] != last:
@@ -87,7 +94,7 @@ for f in os.listdir(EL):
     if f.endswith(".txt"):
         os.remove(os.path.join(EL, f))
 nr = 0
-for c in chars:
+for c in chars + [erz]:
     eigene = [r for r in rows if r[0]["id"] == c["id"]]
     if not eigene:
         continue

@@ -1,2 +1,3 @@
 Hier liegen die Sprachaufnahmen der Figuren als MP3, ein Ordner pro Figur (ID aus characters.json).
 Welche Dateien es gibt, steht in Docs/Sprachzeilen.md. Fehlende Dateien werden einfach übersprungen.
+Der Erzähler im Intro liegt unter erzaehler/intro_01.mp3 bis intro_15.mp3 (Texte in Docs/ElevenLabs/44_erzaehler.txt).

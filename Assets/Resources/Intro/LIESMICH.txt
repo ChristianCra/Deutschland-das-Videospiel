@@ -1,0 +1,3 @@
+Eigene Bilder fürs Intro: intro_01.png bis intro_15.png hier ablegen (Panel-ID aus StreamingAssets/Data/intro.json).
+Ein Bild ersetzt die gezeichnete Szene des Panels. Querformat, etwa 1140 x 540 Pixel, passt am besten.
+Ohne Bild zeichnet das Spiel die Szene aus Symbolen und dem Comic-Lautwort.
