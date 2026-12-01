@@ -1,0 +1,19 @@
+"AppBuild"
+{
+	"AppID" "480"
+	"Desc" "Deutschland - Meme World Beta"
+
+	// Nach dem Upload automatisch auf diesen Branch setzen. Der Branch muss in Steamworks
+	// unter SteamPipe > Builds schon angelegt sein. Den Standard-Branch ("default") darf
+	// steamcmd nicht live schalten, das geht nur im Steamworks-Backend per Klick.
+	"SetLive" "beta"
+
+	// Pfade relativ zu diesem Skript (Steam/scripts/).
+	"ContentRoot" "..\..\Builds\Windows\"
+	"BuildOutput" "..\output\"
+
+	"Depots"
+	{
+		"481" "depot_build_windows.vdf"
+	}
+}

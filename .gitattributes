@@ -14,3 +14,4 @@
 *.ttf binary
 *.otf binary
 *.ogg binary
+*.bat text eol=crlf
