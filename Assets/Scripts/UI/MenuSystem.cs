@@ -208,7 +208,7 @@ namespace Deutschland.UI
 
         void BuildMain()
         {
-            var col = SideFrame("DEUTSCHLAND", "Das Videospiel");
+            var col = SideFrame("DEUTSCHLAND", "Meme World");
             Button first = null;
             int latest = SaveSystem.LatestSlot;
             if (latest >= 0)
@@ -491,7 +491,7 @@ namespace Deutschland.UI
         static string CreditsText()
         {
             string path = Path.Combine(GameDatabase.DataFolder, "credits.txt");
-            string raw = File.Exists(path) ? File.ReadAllText(path) : "# Deutschland – Das Videospiel\nIdee und Spieldesign: Christian";
+            string raw = File.Exists(path) ? File.ReadAllText(path) : "# Deutschland - Meme World\nIdee und Spieldesign: Christian";
             // Aktive Asset-Pakete aus grafik.json automatisch dazu.
             var gm = GameManager.Instance;
             if (gm != null && gm.Database != null && gm.Database.Grafik.pakete != null)
