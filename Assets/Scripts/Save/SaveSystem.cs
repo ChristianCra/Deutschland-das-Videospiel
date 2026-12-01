@@ -30,6 +30,8 @@ namespace Deutschland.Save
         /// <summary>Für die Speicherplatz-Liste: Name der Figur und Spielzeit in Sekunden (ab den Menüs).</summary>
         public string figur;
         public float spielzeit;
+        /// <summary>Kalender, Wetter, Müll, Nachbarn (Alltag). Fehlt bei älteren Spielständen.</summary>
+        public Alltag.AlltagState alltag;
     }
 
     /// <summary>Was die Speicherplatz-Liste über einen Platz zeigt.</summary>

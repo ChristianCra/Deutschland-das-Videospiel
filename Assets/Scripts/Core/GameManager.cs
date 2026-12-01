@@ -78,6 +78,8 @@ namespace Deutschland.Core
             if (FindFirstObjectByType<UI.MenuSystem>() == null) gameObject.AddComponent<UI.MenuSystem>();
             // Dasselbe für den Tag-Nacht-Wechsel aus der Grafik-Phase.
             if (FindFirstObjectByType<World.DayNightCycle>() == null) gameObject.AddComponent<World.DayNightCycle>();
+            // Alltag: Wetter, Jahreszeiten, Feste, Mülltrennung, Nachbarn (alltag.json).
+            if (FindFirstObjectByType<Alltag.AlltagSystem>() == null) gameObject.AddComponent<Alltag.AlltagSystem>();
         }
 
         void Start()
@@ -154,6 +156,7 @@ namespace Deutschland.Core
             _metCharacters.Clear();
             PlayTime = 0f;
             _autosaveTimer = 0f;
+            Alltag.AlltagSystem.Import(null);
             BeginPlay();
             if (character != null)
                 GameEvents.RaiseToast($"Du spielst {character.name} ({Database.FactionName(character.faction)}).");
@@ -247,7 +250,8 @@ namespace Deutschland.Core
                 fahrer = Ordnung != null ? Ordnung.Record : null,
                 wirtschaft = Wirtschaft != null ? Wirtschaft.State : null,
                 figur = PlayerCharacter != null ? PlayerCharacter.name : Stats.playerCharacterId,
-                spielzeit = PlayTime
+                spielzeit = PlayTime,
+                alltag = Alltag.AlltagSystem.Export()
             };
             SaveSystem.Write(data, slot);
             if (!quiet) GameEvents.RaiseToast($"Gespeichert: {SaveSystem.SlotName(slot)}.");
@@ -288,6 +292,8 @@ namespace Deutschland.Core
             foreach (var id in data.metCharacters) _metCharacters.Add(id);
             PlayTime = data.spielzeit;
             _autosaveTimer = 0f;
+            // Spielstände ohne Alltag starten mit frischem Kalender und Sonne.
+            Alltag.AlltagSystem.Import(data.alltag != null && data.alltag.zaehler != null ? data.alltag : null);
             if (player != null) player.Teleport(data.playerPosition);
 
             BeginPlay();

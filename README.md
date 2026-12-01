@@ -180,6 +180,16 @@ Comic-Stil (`UI/UiStyle.cs`): helle Papier-Karten mit dicken Tinten-Umrissen und
 - **Menüs, Dialoge, Karte, Fraktionen, Besitz** nutzen dieselben Karten, Knöpfe und Farben. Schwarz-Rot-Gold bleibt als kleiner Akzent.
 - **Schriften**: `Assets/Resources/Grafik/Schrift.ttf` ist Patrick Hand (Handschrift, gut lesbar), `Titel.ttf` ist Bangers (Comic-Lettern für Überschriften und Tacho). Beide stehen unter der SIL Open Font License, Lizenztext in `Schriften-OFL.txt`. Andere Schrift: Datei gleichen Namens ersetzen.
 
+## Alltag: Wetter, Jahreszeiten, Feste, Mülltrennung, Nachbarn
+
+- **Kalender**: Jeder Spieltag hat Wochentag und Datum, ein Monat dauert 2 Spieltage (`alltag.json` → `kalender`). Neue Partien starten im Mai. Datum, Wetter und Temperatur stehen oben rechts unter der Quest-Karte.
+- **Wetter nach Jahreszeit**: Sonne, Hitzewelle, Wolken, Niesel, Regen, Gewitter (Blitze), Nebel (kurze Sicht) und Schnee. Regen und Schnee fallen als Partikel um den Spieler, Wolken dämpfen das Licht. Bei Frost nach Regen oder Schnee gibt es **Glatteis**: längere Bremswege, schwammige Lenkung, das Auto zieht zur Seite. Regen und Schnee machen die Straße schon etwas rutschig.
+- **Weihnachtsmarkt** in der Altstadt am Ring (nur im Dezember, 11–22 Uhr): Glühwein, Feuerzangenbowle, Bratwurst, Reibekuchen, gebrannte Mandeln, Kinderpunsch, Räuchermännchen, Schwibbogen. Buden stehen nur in der Saison.
+- **Sommerfest** am Südring (Juni bis August, 12–22 Uhr, fällt bei Gewitter aus): Bierwagen, Kuchenbuffet vom Turnverein und ein Grill. **Grillen**: Wurst auflegen, nach etwa 6 Sekunden mit [E] wenden. Zu früh roh, zu spät verkohlt. Einen Kugelgrill gibt es auch im Vorgarten an der Südallee 7.
+- **Mülltrennung**: Unterwegs liegt Müll herum (Pizzakarton, Joghurtbecher, Kassenbon, kaputtes Trinkglas ...). [E] hebt auf (bis zu 5 Teile), an den Wertstoffinseln an der Südallee und in der Wohnstraße wählt man an der Tonne, was rein soll. Richtig = Alman +1, falsch und gesehen = 35 € Verwarngeld, Alman −2 und ein Zettel im Treppenhaus. Nach jedem Wurf steht da, wo es wirklich hingehört.
+- **Nachbarn**: Mittagsruhe (werktags 13–15 Uhr), Nachtruhe (22–7 Uhr), Sonntagsruhe. Wer dann hupt (H), Rasen mäht, Altglas einwirft oder grillt, bekommt oft einen Zettel. Beschwerden eskalieren: Hausverwaltung, Ordnungsamt (55 €), Anwaltsschreiben (250 €), Hausversammlung (500 €). Am **Schwarzen Brett** der Südallee 7 liest man die Zettel und kann für 15 € Kuchen backen (2 Beschwerden weniger). Rasenmähen außerhalb der Ruhezeit gibt Alman +2. Im Industriehafen stört sich niemand.
+- Spielstand: neues Feld `alltag`, keine Versionsänderung. Ältere Stände starten mit frischem Kalender.
+
 ## Projektstruktur
 
 ```

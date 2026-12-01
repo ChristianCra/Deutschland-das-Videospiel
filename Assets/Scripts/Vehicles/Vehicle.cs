@@ -42,6 +42,8 @@ namespace Deutschland.Vehicles
         public bool AllowReverse = true;
         /// <summary>Zusätzliche Drehung im Stand, z. B. beim Wenden der KI in Sackgassen.</summary>
         public float ExtraYawPerSecond;
+        /// <summary>Glätte durch Wetter, 0 = trocken, 1 = Glatteis. Setzt Alltag.Wetter, wirkt nur auf das Spielerauto.</summary>
+        public static float Glaette;
 
         public bool IsPlayerDriven { get; private set; }
 
@@ -289,6 +291,14 @@ namespace Deutschland.Vehicles
                 accel = 0f;
             }
 
+            // Glätte: längere Bremswege, schwammige Lenkung, Auto zieht leicht zur Seite.
+            float glatt = IsPlayerDriven ? Mathf.Clamp01(Glaette) : 0f;
+            if (glatt > 0f)
+            {
+                brakeDecel *= 1f - 0.65f * glatt;
+                accel *= 1f - 0.3f * glatt;
+            }
+
             speed += accel * dt;
             // Rollwiderstand, wenn niemand Gas gibt, plus Bremse.
             float drop = (brakeDecel + (Mathf.Abs(accel) < 0.001f ? 0.8f : 0f)) * dt;
@@ -298,7 +308,8 @@ namespace Deutschland.Vehicles
             // Lenken: langsam wendig, schnell träge. Im Stand dreht nichts (außer beim KI-Wenden).
             float speedFactor = Mathf.Clamp01(Mathf.Abs(speed) / 4f);
             float steerDegPerSecond = Mathf.Lerp(95f, 35f, Mathf.Clamp01(Mathf.Abs(speed) / 30f));
-            float yaw = Steer * steerDegPerSecond * speedFactor * Mathf.Sign(speed) + ExtraYawPerSecond;
+            float yaw = Steer * steerDegPerSecond * speedFactor * Mathf.Sign(speed) * (1f - 0.45f * glatt) + ExtraYawPerSecond;
+            if (glatt > 0.5f && Mathf.Abs(speed) > 8f) yaw += (Mathf.PerlinNoise(Time.time * 0.7f, 0.3f) - 0.5f) * 30f * glatt;
             if (Mathf.Abs(yaw) > 0.01f)
                 _rb.MoveRotation(_rb.rotation * Quaternion.Euler(0f, yaw * dt, 0f));
 

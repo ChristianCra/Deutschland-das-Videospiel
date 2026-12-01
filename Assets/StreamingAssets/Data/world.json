@@ -550,6 +550,41 @@
       "description": "Du läufst schneller und riechst nach Blaubeere mit Eis.",
       "speedMultiplier": 1.35,
       "duration": 20
+    },
+    {
+      "id": "gluehwein",
+      "name": "Glühwein",
+      "description": "Innen warm, außen klebrig. Du läufst beschwingt.",
+      "speedMultiplier": 1.15,
+      "duration": 90
+    },
+    {
+      "id": "kinderpunsch",
+      "name": "Kinderpunsch",
+      "description": "Wie Glühwein, nur mit Verantwortung.",
+      "speedMultiplier": 1.1,
+      "duration": 60
+    },
+    {
+      "id": "bratwurst",
+      "name": "Bratwurst im Brötchen",
+      "description": "Satt und zufrieden. Senf am Ärmel.",
+      "speedMultiplier": 1.2,
+      "duration": 60
+    },
+    {
+      "id": "gebrannte_mandeln",
+      "name": "Gebrannte Mandeln",
+      "description": "Zuckerschock. Kurz sehr schnell.",
+      "speedMultiplier": 1.4,
+      "duration": 25
+    },
+    {
+      "id": "radler",
+      "name": "Radler",
+      "description": "Halb Bier, halb Limo, ganz Sommer.",
+      "speedMultiplier": 1.1,
+      "duration": 90
     }
   ],
   "jobs": [
