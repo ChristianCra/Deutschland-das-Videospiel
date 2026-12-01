@@ -47,7 +47,7 @@ Zeitbedarf grob: 1 Abend für Konto und Formulare, dann **mindestens 30 Tage War
 ## Phase 4: Store-Seite (Christian)
 
 - [ ] Texte aus [Store-Texte.md](Store-Texte.md) einfügen, Sprachen: nur Deutsch (Oberfläche, Vollvertonung, Untertitel)
-- [ ] Cover aus ElevenLabs in voller Auflösung herunterladen und in alle Capsule-Formate zuschneiden ([Store-Grafiken.md](Store-Grafiken.md))
+- [x] Finales Cover eingebaut, Capsules erzeugt (`Steam/grafiken/`, `Tools/steam_grafiken.py`). Offen: Library Hero ohne Text, Library Logo freigestellt ([Store-Grafiken.md](Store-Grafiken.md))
 - [ ] Mindestens 5 Screenshots (erst mit echten Figuren)
 - [ ] Trailer (optional für Beta)
 - [ ] **Inhaltsfragebogen** und **KI-Angabe** ausfüllen ([Altersfreigabe.md](Altersfreigabe.md))
