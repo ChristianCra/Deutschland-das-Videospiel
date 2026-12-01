@@ -678,28 +678,28 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `lattenarsch/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `lattenarsch/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
-## Bernd das Schrot (`bernd_schrot`)
+## Bernd das Brot (`bernd_brot`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `bernd_schrot/greeting_1.mp3` | Begrüßung | Mist. |
-| `bernd_schrot/greeting_2.mp3` | Begrüßung | Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe. |
-| `bernd_schrot/idle_1.mp3` | Smalltalk | Mist! |
-| `bernd_schrot/idle_2.mp3` | Smalltalk | Mist. Mist. Mist. |
-| `bernd_schrot/idle_3.mp3` | Smalltalk | Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder. |
-| `bernd_schrot/idle_4.mp3` | Smalltalk | Ich bin Schrotbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast. |
-| `bernd_schrot/idle_5.mp3` | Smalltalk | Super. Ganz toll. Noch ein Mensch, der mit mir reden will. |
-| `bernd_schrot/idle_6.mp3` | Smalltalk | Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig. |
-| `bernd_schrot/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `bernd_schrot/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `bernd_schrot/einfach_nur_ruhe_offer_1.mp3` | Einfach nur Ruhe: Angebot | Mist. |
-| `bernd_schrot/einfach_nur_ruhe_offer_2.mp3` | Einfach nur Ruhe: Angebot | Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot. |
-| `bernd_schrot/einfach_nur_ruhe_offer_3.mp3` | Einfach nur Ruhe: Angebot | Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber ich hab keine Beine. Mist. |
-| `bernd_schrot/einfach_nur_ruhe_accept_1.mp3` | Einfach nur Ruhe: angenommen | Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht. |
-| `bernd_schrot/einfach_nur_ruhe_decline_1.mp3` | Einfach nur Ruhe: abgelehnt | Natürlich nicht. Warum sollte heute auch mal was klappen. Mist. |
-| `bernd_schrot/einfach_nur_ruhe_inProgress_1.mp3` | Einfach nur Ruhe: läuft noch | Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich. |
-| `bernd_schrot/einfach_nur_ruhe_complete_1.mp3` | Einfach nur Ruhe: Abschluss | Es ist still. Wirklich still. |
-| `bernd_schrot/einfach_nur_ruhe_complete_2.mp3` | Einfach nur Ruhe: Abschluss | Hier, 150 Euro. Und jetzt geh bitte. Ich will den Moment allein genießen. Mist, jetzt bin ich fast glücklich. |
+| `bernd_brot/greeting_1.mp3` | Begrüßung | Mist. |
+| `bernd_brot/greeting_2.mp3` | Begrüßung | Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe. |
+| `bernd_brot/idle_1.mp3` | Smalltalk | Mist! |
+| `bernd_brot/idle_2.mp3` | Smalltalk | Mist. Mist. Mist. |
+| `bernd_brot/idle_3.mp3` | Smalltalk | Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder. |
+| `bernd_brot/idle_4.mp3` | Smalltalk | Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast. |
+| `bernd_brot/idle_5.mp3` | Smalltalk | Super. Ganz toll. Noch ein Mensch, der mit mir reden will. |
+| `bernd_brot/idle_6.mp3` | Smalltalk | Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig. |
+| `bernd_brot/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `bernd_brot/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `bernd_brot/einfach_nur_ruhe_offer_1.mp3` | Einfach nur Ruhe: Angebot | Mist. |
+| `bernd_brot/einfach_nur_ruhe_offer_2.mp3` | Einfach nur Ruhe: Angebot | Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot. |
+| `bernd_brot/einfach_nur_ruhe_offer_3.mp3` | Einfach nur Ruhe: Angebot | Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber ich hab keine Beine. Mist. |
+| `bernd_brot/einfach_nur_ruhe_accept_1.mp3` | Einfach nur Ruhe: angenommen | Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht. |
+| `bernd_brot/einfach_nur_ruhe_decline_1.mp3` | Einfach nur Ruhe: abgelehnt | Natürlich nicht. Warum sollte heute auch mal was klappen. Mist. |
+| `bernd_brot/einfach_nur_ruhe_inProgress_1.mp3` | Einfach nur Ruhe: läuft noch | Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich. |
+| `bernd_brot/einfach_nur_ruhe_complete_1.mp3` | Einfach nur Ruhe: Abschluss | Es ist still. Wirklich still. |
+| `bernd_brot/einfach_nur_ruhe_complete_2.mp3` | Einfach nur Ruhe: Abschluss | Hier, 150 Euro. Und jetzt geh bitte. Ich will den Moment allein genießen. Mist, jetzt bin ich fast glücklich. |
 
 ## Bernd Benziner (`bernd_benziner`)
 

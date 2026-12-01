@@ -2779,13 +2779,13 @@
     {
       "id": "einfach_nur_ruhe",
       "title": "Einfach nur Ruhe",
-      "giverId": "bernd_schrot",
+      "giverId": "bernd_brot",
       "faction": "streamer",
-      "summary": "Bernd das Schrot will schlafen. Nebenan legt Rewoutside auf. Seit drei Tagen.",
+      "summary": "Bernd das Brot will schlafen. Nebenan legt Rewoutside auf. Seit drei Tagen.",
       "prototype": true,
       "trigger": {
         "type": "talk_to_giver",
-        "target": "bernd_schrot"
+        "target": "bernd_brot"
       },
       "requirements": [],
       "objectives": [
@@ -2798,9 +2798,9 @@
         },
         {
           "id": "zurueck",
-          "description": "Bernd das Schrot Bescheid sagen",
+          "description": "Bernd das Brot Bescheid sagen",
           "type": "talk_to",
-          "targetId": "bernd_schrot",
+          "targetId": "bernd_brot",
           "count": 1
         }
       ],
