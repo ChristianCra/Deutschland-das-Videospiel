@@ -1971,6 +1971,80 @@
       }
     },
     {
+      "id": "festgeklebt",
+      "title": "Festgeklebt",
+      "giverId": "lokfuehrer_klaus",
+      "faction": "bahn",
+      "summary": "Klimakleber haben sich vor den Hauptbahnhof geklebt. Für den Verbrennungsmotor. Rede mit ihnen.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "ersatzverkehr"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kleber",
+          "description": "Mit drei Klimaklebern reden",
+          "type": "talk_to",
+          "targetId": "klimakleber",
+          "count": 3
+        },
+        {
+          "id": "sprecher",
+          "description": "Mit Pressesprecher Bernd Benziner verhandeln",
+          "type": "talk_to",
+          "targetId": "bernd_benziner",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Lokführer Klaus Bescheid sagen",
+          "type": "talk_to",
+          "targetId": "lokfuehrer_klaus",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 400,
+        "almanLevel": 0,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "bahn",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Sehr geehrte Fahrgäste. Wir haben eine neue Störung. Klimakleber vor dem Hauptbahnhof.",
+          "Sie demonstrieren für den Verbrennungsmotor. Sie blockieren nur Züge und Busse. Die Autos winken sie durch.",
+          "Kannst du mit denen reden? Ich hab's mit einer Durchsage versucht. Die haben geklatscht."
+        ],
+        "accept": [
+          "Danke. Nimm Speiseöl mit. Damit kriegt man die angeblich los. Oder sie wollen es tanken."
+        ],
+        "decline": [
+          "Verstehe. Dann sage ich durch: Grund ist eine Kundgebung für Stau."
+        ],
+        "inProgress": [
+          "Drei Kleber und ihr Pressesprecher. Ich warte. Das kann ich gut."
+        ],
+        "complete": [
+          "Sie sind weg? Sie fahren mit dem Auto nach Hause und stehen jetzt im Stau? Herrlich.",
+          "Hier, 400 Euro. Und die Bahn bedankt sich. Mit fünf Minuten Verspätung."
+        ],
+        "acceptAnswer": "Ich red mit denen.",
+        "declineAnswer": "Ich kleb mich dazu."
+      }
+    },
+    {
       "id": "der_puenktliche_ice",
       "title": "Der pünktliche ICE",
       "giverId": "lokfuehrer_klaus",
