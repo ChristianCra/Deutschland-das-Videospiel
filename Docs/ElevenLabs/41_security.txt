@@ -1,5 +1,5 @@
 Security-Sven (security)
-5 Zeilen, Ordner Assets/StreamingAssets/Stimmen/security/
+6 Zeilen, Ordner Assets/StreamingAssets/Stimmen/security/
 
 --- greeting_1.mp3 (Begrüßung)
 Du kommst hier nicht rein.
@@ -9,6 +9,9 @@ Du kommst hier nicht rein.
 
 --- idle_1.mp3 (Smalltalk)
 Ich hab heute schon drei Leute abgewiesen. Einer davon war ich, im Spiegel.
+
+--- idle_2.mp3 (Smalltalk)
+Agatha? Ich steh seit drei Jahren an dieser Tür. Hier ist nie eine Agatha reingekommen. Und auch keine raus.
 
 --- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
 Ah, gut, dass du da bist.

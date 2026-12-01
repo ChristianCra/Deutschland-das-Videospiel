@@ -67,6 +67,7 @@ namespace Deutschland.EditorTools
             {
                 Add(list, c, c.greeting, "greeting", "Begrüßung");
                 for (int i = 0; i < c.idleLines.Length; i++) list.Add(Make(c, $"idle_{i + 1}", "Smalltalk", c.idleLines[i]));
+                for (int i = 0; i < c.ambientLines.Length; i++) list.Add(Make(c, $"ambient_{i + 1}", "Zuruf (Sprechblase in der Welt)", c.ambientLines[i]));
                 list.Add(Make(c, "allgemein_gut_dass_du_da_bist", "Questziel bei ihr/ihm", "Ah, gut, dass du da bist."));
                 list.Add(Make(c, "allgemein_noch_nicht", "Quest noch gesperrt", "Ich hätte da was für dich. Aber noch nicht."));
 

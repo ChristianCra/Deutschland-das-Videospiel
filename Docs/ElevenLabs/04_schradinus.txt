@@ -1,5 +1,5 @@
 Schradinus Habicht (schradinus)
-25 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
+35 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
 
 --- greeting_1.mp3 (Begrüßung)
 Hallo, hallo, und herzlich willkommen!
@@ -21,6 +21,36 @@ Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodygua
 
 --- idle_5.mp3 (Smalltalk)
 Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router.
+
+--- idle_6.mp3 (Smalltalk)
+Das ist kein Rollator. Das ist ein mobiles Sendestudio mit Sitzfläche.
+
+--- idle_7.mp3 (Smalltalk)
+Der Lautsprecher? Den hat mir das Kompetenzteam eingebaut. Ausschalten kann ihn keiner.
+
+--- ambient_1.mp3 (Zuruf (Sprechblase in der Welt))
+Hallo, hallo, liebe Zuschauer! Wir sind live! Vom Gehweg!
+
+--- ambient_2.mp3 (Zuruf (Sprechblase in der Welt))
+Chat, wir fahren gerade sagenhafte neun Stundenkilometer. Neuer Rekord fürs Kompetenzteam!
+
+--- ambient_3.mp3 (Zuruf (Sprechblase in der Welt))
+Der Akku hat noch zwölf Prozent. Das reicht bis zum Bäcker. Oder bis zur Notaufnahme.
+
+--- ambient_4.mp3 (Zuruf (Sprechblase in der Welt))
+Jetzt anrufen, die Leitungen sind frei! Ach nee, das war bei 9Live. Heute schreibt ihr einfach in den Chat.
+
+--- ambient_5.mp3 (Zuruf (Sprechblase in der Welt))
+Achtung, Bordstein! Kompetenzteam, festhalten!
+
+--- ambient_6.mp3 (Zuruf (Sprechblase in der Welt))
+Wer hat schon wieder den Lautsprecher angemacht? Ich find den Knopf nicht.
+
+--- ambient_7.mp3 (Zuruf (Sprechblase in der Welt))
+Rentner-Tour, Etappe eins: einmal um den Block. Die Bodyguards auf den E-Bikes haben wir leider abgehängt.
+
+--- ambient_8.mp3 (Zuruf (Sprechblase in der Welt))
+Bei 9Live hatte ich ein Studio. Heute hab ich einen Rollator. Ist auch ein Studio. Mit Bremse.
 
 --- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
 Ah, gut, dass du da bist.

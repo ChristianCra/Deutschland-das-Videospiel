@@ -32,7 +32,8 @@
       "role": "Glücksspielkönig",
       "location": "casino",
       "greeting": ["Bruder. Digga. Bruder!", "Solange das Finanzamt nicht kommt, läuft alles hervorragend, Bruder."],
-      "idleLines": ["Digga, das ist kein Glücksspiel. Das ist ein Geschäftsmodell, Bruder.", "Bruder, Buxtehude hat mich zu dem gemacht, der ich bin. Und Buxtehude bereut nix, Digga.", "Digga, ich hab mir wieder ein Auto gekauft. Aus Versehen, Bruder. Ich werd von allem süchtig.", "Ganz ehrlich, Bruder: Zockt nicht, Digga. Außer hier. Hier ist es Kunst, Bruder."],
+      "idleLines": ["Digga, das ist kein Glücksspiel. Das ist ein Geschäftsmodell, Bruder.", "Bruder, Buxtehude hat mich zu dem gemacht, der ich bin. Und Buxtehude bereut nix, Digga.", "Digga, ich hab mir wieder ein Auto gekauft. Aus Versehen, Bruder. Ich werd von allem süchtig.", "Ganz ehrlich, Bruder: Zockt nicht, Digga. Außer hier. Hier ist es Kunst, Bruder.", "Bruder, Agatha sagt, du sollst nicht an ihren Schreibtisch, Digga. Hat sie mir gesagt. Ganz sicher.", "Digga, du hast Agatha knapp verpasst. Die war gerade noch da, Bruder. Wirklich. Frag den Stuhl.", "Agatha ist Teilzeit, Bruder. Sehr Teilzeit. So Teilzeit, dass sie nie da ist, Digga.", "Bruder, Agatha hat nur kein Instagram, keinen Ausweis und kein Gesicht, das ich beschreiben kann. Ganz normale Frau, Digga."],
+      "ambientLines": ["AGATHAAA! Bruder, hat einer Agatha gesehen? Digga, die war eben noch da.", "Agatha, mach mal Kaffee, Bruder! ... Agatha? Digga, die hört wieder nix.", "Digga, Agatha hat heute Homeoffice. Seit drei Jahren, Bruder.", "Bruder, Agatha macht bei mir die Buchhaltung. Deswegen findet das Finanzamt auch nix, Digga.", "Agatha! Ruf mal den Autohändler an, Bruder! Ich brauch wieder ein Auto, Digga!", "Digga, Agatha ist meine beste Mitarbeiterin, Bruder. Meine einzige. Und die unsichtbarste."],
       "abilities": [],
       "questIds": ["der_sponsor", "das_turnier"]
     },
@@ -44,7 +45,8 @@
       "role": "Chaos-Streamer",
       "location": "wohnviertel",
       "greeting": ["Hallo, hallo, und herzlich willkommen!", "Ich habe alles im Griff. Zumindest glaube ich das."],
-      "idleLines": ["Chat, ist das gerade live?", "Jetzt anrufen! Die Leitungen sind frei! Ach so, das war bei 9Live.", "Rentner? Ich bin nicht alt. Ich bin vintage.", "Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes.", "Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router."],
+      "idleLines": ["Chat, ist das gerade live?", "Jetzt anrufen! Die Leitungen sind frei! Ach so, das war bei 9Live.", "Rentner? Ich bin nicht alt. Ich bin vintage.", "Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes.", "Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router.", "Das ist kein Rollator. Das ist ein mobiles Sendestudio mit Sitzfläche.", "Der Lautsprecher? Den hat mir das Kompetenzteam eingebaut. Ausschalten kann ihn keiner."],
+      "ambientLines": ["Hallo, hallo, liebe Zuschauer! Wir sind live! Vom Gehweg!", "Chat, wir fahren gerade sagenhafte neun Stundenkilometer. Neuer Rekord fürs Kompetenzteam!", "Der Akku hat noch zwölf Prozent. Das reicht bis zum Bäcker. Oder bis zur Notaufnahme.", "Jetzt anrufen, die Leitungen sind frei! Ach nee, das war bei 9Live. Heute schreibt ihr einfach in den Chat.", "Achtung, Bordstein! Kompetenzteam, festhalten!", "Wer hat schon wieder den Lautsprecher angemacht? Ich find den Knopf nicht.", "Rentner-Tour, Etappe eins: einmal um den Block. Die Bodyguards auf den E-Bikes haben wir leider abgehängt.", "Bei 9Live hatte ich ein Studio. Heute hab ich einen Rollator. Ist auch ein Studio. Mit Bremse."],
       "abilities": [],
       "questIds": ["technikproblem", "vierundzwanzig_stunden_chaos"]
     },
@@ -488,7 +490,7 @@
       "role": "Türsteher",
       "location": "casino",
       "greeting": ["Du kommst hier nicht rein.", "...ach, du stehst auf der Liste. Trotzdem nicht."],
-      "idleLines": ["Ich hab heute schon drei Leute abgewiesen. Einer davon war ich, im Spiegel."],
+      "idleLines": ["Ich hab heute schon drei Leute abgewiesen. Einer davon war ich, im Spiegel.", "Agatha? Ich steh seit drei Jahren an dieser Tür. Hier ist nie eine Agatha reingekommen. Und auch keine raus."],
       "abilities": [],
       "questIds": []
     },
@@ -512,7 +514,7 @@
       "role": "Stammgast",
       "location": "casino",
       "greeting": ["Ich hab ein System. Das System heißt Hoffnung."],
-      "idleLines": ["Rot. Immer Rot. Außer wenn Schwarz kommt.", "Ich bin nur wegen dem Knaller hier. Und wegen dem Buffet."],
+      "idleLines": ["Rot. Immer Rot. Außer wenn Schwarz kommt.", "Ich bin nur wegen dem Knaller hier. Und wegen dem Buffet.", "Monti hat mir mal Agatha vorgestellt. Da stand keiner. Ich hab trotzdem Hallo gesagt."],
       "abilities": [],
       "questIds": []
     }

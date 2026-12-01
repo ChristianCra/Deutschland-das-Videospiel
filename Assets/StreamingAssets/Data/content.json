@@ -2015,6 +2015,97 @@
       "positions": [],
       "repeat": true,
       "hideAfterUse": false
+    },
+    {
+      "id": "agathas_platz",
+      "kind": "leerer_platz",
+      "eventId": "",
+      "grantItemId": "",
+      "prompt": "Agathas Platz ansehen",
+      "message": "",
+      "label": "AGATHA – Assistenz der Geschäftsführung",
+      "shape": "cube",
+      "color": "#A0704A",
+      "x": 392,
+      "z": -448,
+      "sx": 1.6,
+      "sy": 1,
+      "sz": 1.6,
+      "rotY": 180,
+      "questId": "",
+      "copies": 1,
+      "spread": 4,
+      "positions": [],
+      "meldungen": [
+        "Ein leerer Bürostuhl. Er ist kalt. Laut Monti ist er noch warm.",
+        "Ein Post-it am Bildschirm: \"Bin gleich zurück – A.\" Die Handschrift sieht genauso aus wie Montis.",
+        "Eine Tasse: \"Beste Mitarbeiterin des Monats\". Jeden Monat seit 2019. Nie benutzt.",
+        "Der Bildschirm ist aus. Der Stecker auch. Und der Computer ist aus Pappe.",
+        "Ein Dienstplan an der Wand: \"Agatha – immer.\" Darunter, kleiner: \"außer heute\".",
+        "In der Schublade liegt ein Lebenslauf. Name: Agatha. Erfahrung: ja. Foto: nicht vorhanden.",
+        "Auf dem Namensschild klebt noch das Preisschild. 3,99 Euro, Baumarkt."
+      ],
+      "repeat": true,
+      "hideAfterUse": false
+    }
+  ],
+  "rollatorFahrten": [
+    {
+      "characterId": "schradinus",
+      "tempoKmh": 9,
+      "radius": 450,
+      "strassenarten": [
+        "innerorts"
+      ],
+      "anhalteAbstand": 4.5,
+      "schild": "KOMPETENZTEAM MOBIL",
+      "sound": "krater",
+      "soundBlase": "KRATER!",
+      "soundPauseMin": 25,
+      "soundPauseMax": 50,
+      "zuschauer": 1337,
+      "chatNamen": [
+        "Rentnerfan58",
+        "OmaHilde_live",
+        "xX_Kompetenz_Xx",
+        "Hueftgold99",
+        "BuzzerBernd",
+        "Neunlive4ever",
+        "Sparfuchs_NRW",
+        "Rollator_Ronny",
+        "Leitungsfrei",
+        "Trollinger"
+      ],
+      "chat": [
+        "Opa, Kamera!!",
+        "ist das live?",
+        "der fährt schneller als die Bahn",
+        "BREMSE!!!",
+        "Gruß aus Buxtehude",
+        "LEITUNGEN SIND FREI",
+        "Hot Button!!!",
+        "wo ist das Kompetenzteam?",
+        "Akku 12 % xD",
+        "der Rollator hat mehr PS als mein Golf",
+        "Ehrenmann",
+        "Rentner-Tour 2027 wann?",
+        "Mr. Geil schaut auch zu oder was",
+        "Monti sagt, Agatha lässt grüßen",
+        "Rentner on tour",
+        "links ist ein Bordstein!!",
+        "nicht in die Hecke fahren",
+        "kann man den Lautsprecher leiser machen?",
+        "Brille ist modern, lasst ihn"
+      ],
+      "soundChat": [
+        "KRATER!!!",
+        "KRAAAAATER",
+        "nicht schon wieder der Krater xD",
+        "KRATER KRATER KRATER",
+        "Lautstärke 100 % Krater",
+        "der Lautsprecher hat wieder Krater gesagt",
+        "Clip des Jahres"
+      ]
     }
   ]
 }

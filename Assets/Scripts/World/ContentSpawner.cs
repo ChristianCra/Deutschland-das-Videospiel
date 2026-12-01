@@ -21,7 +21,32 @@ namespace Deutschland.World
 
             var npcRoot = new GameObject("Figuren").transform;
             npcRoot.SetParent(root, false);
-            foreach (var n in content.npcs) SpawnNpc(npcRoot, n);
+            foreach (var n in content.npcs)
+            {
+                var npc = SpawnNpc(npcRoot, n);
+                // Zurufe als Sprechblase (ambientLines), z. B. Monti ruft nach Agatha.
+                var data = gm.Database.GetCharacter(n.characterId);
+                if (data != null && data.ambientLines != null && data.ambientLines.Length > 0 && npc.GetComponent<Zurufe>() == null)
+                {
+                    var z = npc.AddComponent<Zurufe>();
+                    z.characterId = n.characterId;
+                    z.zeilen = data.ambientLines;
+                }
+                // E-Rollator mit Livestream (Schradinus).
+                foreach (var r in content.rollatorFahrten)
+                {
+                    if (r.characterId != n.characterId || npc.GetComponent<ERollator>() != null) continue;
+                    npc.AddComponent<ERollator>().daten = r;
+                    var zr = npc.GetComponent<Zurufe>();
+                    // Beim Streamen redet er mehr und man hört ihn weiter.
+                    if (zr != null)
+                    {
+                        zr.reichweite = 30f;
+                        zr.pauseMin = 9f;
+                        zr.pauseMax = 18f;
+                    }
+                }
+            }
 
             var areaRoot = new GameObject("Zonen").transform;
             areaRoot.SetParent(root, false);
@@ -36,7 +61,7 @@ namespace Deutschland.World
             Stadt.StadtSpawner.Build(gm.Database);
         }
 
-        static void SpawnNpc(Transform parent, NpcPlacement n)
+        static GameObject SpawnNpc(Transform parent, NpcPlacement n)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             go.name = "NPC " + n.characterId;
@@ -51,6 +76,7 @@ namespace Deutschland.World
             go.AddComponent<NPC>().characterId = n.characterId;
             // Eigenes Modell aus Resources/Figuren, sonst wackelnde Kapsel.
             Characters.FigurRig.Attach(go, n.characterId, false);
+            return go;
         }
 
         static void SpawnArea(Transform parent, AreaPlacement a)
@@ -68,6 +94,19 @@ namespace Deutschland.World
 
         static void SpawnObject(Transform parent, ObjectPlacement o, Vector2 p)
         {
+            // Agathas Schreibtisch: eigenes Modell, kein Questobjekt.
+            if (o.kind == "leerer_platz")
+            {
+                LeererPlatz.Baue(parent, o, p);
+                if (!string.IsNullOrEmpty(o.label))
+                {
+                    var schild = new GameObject("Schild " + o.id);
+                    schild.transform.SetParent(parent, false);
+                    schild.transform.position = new Vector3(p.x, 0f, p.y);
+                    VehicleFactory.Label(schild, o.label, 1.9f, new Color(1f, 0.9f, 0.55f));
+                }
+                return;
+            }
             var type = o.shape == "cylinder" ? PrimitiveType.Cylinder : o.shape == "sphere" ? PrimitiveType.Sphere : o.shape == "capsule" ? PrimitiveType.Capsule : PrimitiveType.Cube;
             var go = GameObject.CreatePrimitive(type);
             go.name = o.id;

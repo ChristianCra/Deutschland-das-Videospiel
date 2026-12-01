@@ -27,6 +27,7 @@ def add(c, texts, key, zweck):
 for c in chars:
     add(c, c.get("greeting"), "greeting", "Begrüßung")
     add(c, c.get("idleLines"), "idle", "Smalltalk")
+    add(c, c.get("ambientLines"), "ambient", "Zuruf (Sprechblase in der Welt)")
     rows.append((c, "allgemein_gut_dass_du_da_bist", "Questziel bei der Figur", "Ah, gut, dass du da bist."))
     rows.append((c, "allgemein_noch_nicht", "Quest noch gesperrt", "Ich hätte da was für dich. Aber noch nicht."))
     for q in quests:

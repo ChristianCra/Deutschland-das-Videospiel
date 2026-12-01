@@ -25,7 +25,9 @@ namespace Deutschland.Audio
         {
             "ui_klick", "ui_hover", "meldung", "geld", "bussgeld", "blitzer", "quest_fertig", "alman_aufstieg",
             "motor", "hupe", "tuer", "tanken", "reparatur", "schritte", "vape", "sirene", "telefon", "crash",
-            "casino_rad", "karte"
+            "casino_rad", "karte",
+            // Lautsprecher an Schradinus' E-Rollator. Eigene Aufnahme von Christian, Varianten _2/_3 optional.
+            "krater", "krater_2", "krater_3"
         };
 
         static Sfx _instance;
