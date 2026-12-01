@@ -1,0 +1,1169 @@
+{
+  "kalender": {
+    "tageProMonat": 2,
+    "startMonat": 5,
+    "monate": [
+      "Januar",
+      "Februar",
+      "März",
+      "April",
+      "Mai",
+      "Juni",
+      "Juli",
+      "August",
+      "September",
+      "Oktober",
+      "November",
+      "Dezember"
+    ],
+    "wochentage": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag",
+      "Samstag",
+      "Sonntag"
+    ],
+    "jahreszeiten": [
+      {
+        "id": "fruehling",
+        "name": "Frühling",
+        "monate": [
+          3,
+          4,
+          5
+        ],
+        "tempMin": 5,
+        "tempMax": 18,
+        "wetter": [
+          {
+            "id": "sonnig",
+            "gewicht": 3
+          },
+          {
+            "id": "bewoelkt",
+            "gewicht": 3
+          },
+          {
+            "id": "nieselregen",
+            "gewicht": 2
+          },
+          {
+            "id": "regen",
+            "gewicht": 2
+          },
+          {
+            "id": "gewitter",
+            "gewicht": 0.5
+          }
+        ]
+      },
+      {
+        "id": "sommer",
+        "name": "Sommer",
+        "monate": [
+          6,
+          7,
+          8
+        ],
+        "tempMin": 18,
+        "tempMax": 30,
+        "wetter": [
+          {
+            "id": "sonnig",
+            "gewicht": 5
+          },
+          {
+            "id": "hitze",
+            "gewicht": 2
+          },
+          {
+            "id": "bewoelkt",
+            "gewicht": 2
+          },
+          {
+            "id": "gewitter",
+            "gewicht": 1.5
+          },
+          {
+            "id": "regen",
+            "gewicht": 1
+          }
+        ]
+      },
+      {
+        "id": "herbst",
+        "name": "Herbst",
+        "monate": [
+          9,
+          10,
+          11
+        ],
+        "tempMin": 2,
+        "tempMax": 15,
+        "wetter": [
+          {
+            "id": "bewoelkt",
+            "gewicht": 3
+          },
+          {
+            "id": "regen",
+            "gewicht": 3
+          },
+          {
+            "id": "nebel",
+            "gewicht": 2
+          },
+          {
+            "id": "nieselregen",
+            "gewicht": 2
+          },
+          {
+            "id": "sonnig",
+            "gewicht": 1.5
+          }
+        ]
+      },
+      {
+        "id": "winter",
+        "name": "Winter",
+        "monate": [
+          12,
+          1,
+          2
+        ],
+        "tempMin": -8,
+        "tempMax": 5,
+        "wetter": [
+          {
+            "id": "bewoelkt",
+            "gewicht": 3
+          },
+          {
+            "id": "schnee",
+            "gewicht": 3
+          },
+          {
+            "id": "nebel",
+            "gewicht": 2
+          },
+          {
+            "id": "nieselregen",
+            "gewicht": 1.5
+          },
+          {
+            "id": "sonnig",
+            "gewicht": 1
+          }
+        ]
+      }
+    ]
+  },
+  "wetter": {
+    "wechselMin": 180,
+    "wechselMax": 420,
+    "glatteisAbGrad": 0,
+    "glatteisMeldungen": [
+      "Glatteis! Der Winterdienst kommt laut Plan um 11:30. Es ist 7 Uhr.",
+      "Glatteis. Wer jetzt bremst, betet.",
+      "Achtung Glätte: Hausbesitzer müssen bis 7 Uhr streuen. Keiner hat gestreut."
+    ],
+    "arten": [
+      {
+        "id": "sonnig",
+        "name": "Sonnig",
+        "licht": 1.0,
+        "sicht": 1.0,
+        "meldungen": [
+          "Sonne! Alle sitzen sofort draußen und beschweren sich über die Hitze.",
+          "Schönes Wetter. Der Grillanzünder-Absatz steigt."
+        ]
+      },
+      {
+        "id": "hitze",
+        "name": "Hitzewelle",
+        "licht": 1.1,
+        "sicht": 0.9,
+        "tempOffset": 5,
+        "meldungen": [
+          "Hitzewelle. Ventilatoren ausverkauft, Freibad überfüllt.",
+          "Es ist so heiß, dass die Bahn hitzefrei hat."
+        ]
+      },
+      {
+        "id": "bewoelkt",
+        "name": "Bewölkt",
+        "licht": 0.75,
+        "sicht": 0.9,
+        "meldungen": [
+          "Grau in grau. Typisch.",
+          "Bewölkt. Also normales deutsches Wetter."
+        ]
+      },
+      {
+        "id": "nieselregen",
+        "name": "Nieselregen",
+        "niederschlag": "regen",
+        "staerke": 0.25,
+        "licht": 0.7,
+        "sicht": 0.8,
+        "tempOffset": -1,
+        "meldungen": [
+          "Nieselregen. Zu wenig für den Schirm, zu viel für die Frisur."
+        ]
+      },
+      {
+        "id": "regen",
+        "name": "Regen",
+        "niederschlag": "regen",
+        "staerke": 0.7,
+        "licht": 0.55,
+        "sicht": 0.6,
+        "tempOffset": -2,
+        "meldungen": [
+          "Regen. Fahrradfahrer tragen jetzt Funktionskleidung für 400 €.",
+          "Es regnet. Die Wäsche hängt natürlich noch draußen."
+        ]
+      },
+      {
+        "id": "gewitter",
+        "name": "Gewitter",
+        "niederschlag": "regen",
+        "staerke": 1.0,
+        "licht": 0.4,
+        "sicht": 0.5,
+        "gewitter": true,
+        "festeFallenAus": true,
+        "tempOffset": -3,
+        "meldungen": [
+          "Unwetterwarnung Stufe Orange. Gartenmöbel fliegen.",
+          "Gewitter! Stecker raus, sagt Oma."
+        ]
+      },
+      {
+        "id": "nebel",
+        "name": "Nebel",
+        "licht": 0.7,
+        "sicht": 0.2,
+        "meldungen": [
+          "Nebel. Man sieht die Hand vor Augen nicht. Den Blitzer schon gar nicht."
+        ]
+      },
+      {
+        "id": "schnee",
+        "name": "Schnee",
+        "niederschlag": "schnee",
+        "staerke": 0.7,
+        "licht": 0.75,
+        "sicht": 0.55,
+        "tempOffset": -2,
+        "meldungen": [
+          "Schnee! Drei Zentimeter. Das Land steht still.",
+          "Es schneit. Der Winterdienst ist überrascht. Wie jedes Jahr."
+        ]
+      }
+    ]
+  },
+  "feste": {
+    "feste": [
+      {
+        "id": "weihnachtsmarkt",
+        "name": "Weihnachtsmarkt",
+        "monate": [
+          12
+        ],
+        "vonUhr": 11,
+        "bisUhr": 22,
+        "eroeffnung": "Der Weihnachtsmarkt in der Altstadt hat geöffnet! Glühwein-Tassen mit Pfand.",
+        "angebote": [
+          {
+            "ort": "wm_gluehwein",
+            "name": "Glühwein",
+            "preis": 5,
+            "buff": "gluehwein",
+            "text": "Glühwein mit Schuss. Die Tasse kostet 3 € Pfand, du behältst sie natürlich."
+          },
+          {
+            "ort": "wm_gluehwein",
+            "name": "Feuerzangenbowle",
+            "preis": 7,
+            "buff": "gluehwein",
+            "ruf": 1,
+            "text": "Feuerzangenbowle. Heinz Rühmann wäre stolz."
+          },
+          {
+            "ort": "wm_bratwurst",
+            "name": "Thüringer im Brötchen",
+            "preis": 4,
+            "buff": "bratwurst",
+            "text": "Bratwurst. Senf: mittelscharf. Ärmel: jetzt auch."
+          },
+          {
+            "ort": "wm_bratwurst",
+            "name": "Reibekuchen mit Apfelmus",
+            "preis": 5,
+            "buff": "bratwurst",
+            "alman": 1,
+            "text": "Reibekuchen mit Apfelmus. Fettfleck im Mantel inklusive."
+          },
+          {
+            "ort": "wm_mandeln",
+            "name": "Gebrannte Mandeln",
+            "preis": 4,
+            "buff": "gebrannte_mandeln",
+            "text": "Eine Tüte gebrannte Mandeln. Die Zähne kleben zusammen."
+          },
+          {
+            "ort": "wm_punsch",
+            "name": "Kinderpunsch",
+            "preis": 3,
+            "buff": "kinderpunsch",
+            "alman": 1,
+            "text": "Kinderpunsch. Verantwortungsvoll. Alman +1."
+          },
+          {
+            "ort": "wm_holz",
+            "name": "Räuchermännchen",
+            "preis": 35,
+            "alman": 3,
+            "text": "Ein Räuchermännchen für die Schrankwand. Alman +3."
+          },
+          {
+            "ort": "wm_holz",
+            "name": "Schwibbogen",
+            "preis": 60,
+            "alman": 5,
+            "ruf": 1,
+            "text": "Ein Schwibbogen fürs Fenster. Die Nachbarn sehen es. Alman +5."
+          }
+        ]
+      },
+      {
+        "id": "sommerfest",
+        "name": "Sommerfest",
+        "monate": [
+          6,
+          7,
+          8
+        ],
+        "vonUhr": 12,
+        "bisUhr": 22,
+        "eroeffnung": "Sommerfest am Südring! Grill an, Bierbänke raus.",
+        "angebote": [
+          {
+            "ort": "sf_bierwagen",
+            "name": "Radler",
+            "preis": 4,
+            "buff": "radler",
+            "text": "Ein Radler. Halb Bier, halb Limo, ganz Sommer."
+          },
+          {
+            "ort": "sf_bierwagen",
+            "name": "Apfelschorle",
+            "preis": 3,
+            "alman": 1,
+            "text": "Apfelschorle, gespritzt im Verhältnis 1:1. Wie es sich gehört."
+          },
+          {
+            "ort": "sf_kuchen",
+            "name": "Stück Bienenstich",
+            "preis": 2,
+            "alman": 1,
+            "text": "Bienenstich vom Turnverein. Wespe gratis."
+          },
+          {
+            "ort": "sf_kuchen",
+            "name": "Kartoffelsalat (mit Mayo)",
+            "preis": 3,
+            "ruf": 1,
+            "text": "Kartoffelsalat mit Mayo. Die Fraktion ohne Mayo schaut weg."
+          }
+        ]
+      }
+    ],
+    "grill": {
+      "garzeit": 6,
+      "fenster": 2.5,
+      "preis": 4,
+      "buff": "bratwurst",
+      "gut": [
+        "Perfekt gegrillt. Goldbraun. Der Grillmeister nickt anerkennend.",
+        "Rundum braun, platzt nicht. Ein Meisterwerk.",
+        "So muss das. Ketchup ist trotzdem verboten."
+      ],
+      "verkohlt": [
+        "Verkohlt. Die Wurst ist jetzt Grillkohle.",
+        "Schwarz wie die Nacht. Der Hund will sie auch nicht.",
+        "Verbrannt. Irgendwo weint ein Thüringer."
+      ]
+    }
+  },
+  "muell": {
+    "tragenMax": 5,
+    "maxImUmkreis": 4,
+    "spawnRadius": 45,
+    "spawnAlle": 25,
+    "richtigAlman": 1,
+    "gesehenChance": 0.6,
+    "falschBussgeld": 35,
+    "falschAlman": -2,
+    "tonnen": [
+      {
+        "id": "gelb",
+        "name": "Gelbe Tonne",
+        "farbe": "#E8C21F",
+        "laut": false
+      },
+      {
+        "id": "papier",
+        "name": "Blaue Tonne (Papier)",
+        "farbe": "#2F5FB3",
+        "laut": false
+      },
+      {
+        "id": "bio",
+        "name": "Biotonne",
+        "farbe": "#6B4A2B",
+        "laut": false
+      },
+      {
+        "id": "rest",
+        "name": "Restmüll",
+        "farbe": "#3A3A3A",
+        "laut": false
+      },
+      {
+        "id": "altglas_weiss",
+        "name": "Altglas Weiß",
+        "farbe": "#E8E8E8",
+        "laut": true
+      },
+      {
+        "id": "altglas_gruen",
+        "name": "Altglas Grün",
+        "farbe": "#2E7D32",
+        "laut": true
+      },
+      {
+        "id": "altglas_braun",
+        "name": "Altglas Braun",
+        "farbe": "#7A5230",
+        "laut": true
+      },
+      {
+        "id": "batterie",
+        "name": "Batteriebox",
+        "farbe": "#C62828",
+        "laut": false
+      }
+    ],
+    "teile": [
+      {
+        "id": "pizzakarton",
+        "name": "Pizzakarton (fettig)",
+        "tonne": "rest",
+        "farbe": "#C9A66B",
+        "chance": 1,
+        "erklaerung": "Fettige Pizzakartons gehören in den Restmüll, saubere Teile ins Altpapier."
+      },
+      {
+        "id": "joghurtbecher",
+        "name": "Joghurtbecher",
+        "tonne": "gelb",
+        "farbe": "#F5F5F5",
+        "chance": 1,
+        "erklaerung": "Verpackung = Gelbe Tonne. Den Aludeckel vorher abziehen, sonst sortiert die Anlage falsch."
+      },
+      {
+        "id": "bananenschale",
+        "name": "Bananenschale",
+        "tonne": "bio",
+        "farbe": "#F2D43D",
+        "chance": 1,
+        "erklaerung": "Obstreste kommen in die Biotonne."
+      },
+      {
+        "id": "zeitung",
+        "name": "Alte Zeitung",
+        "tonne": "papier",
+        "farbe": "#DADADA",
+        "chance": 1,
+        "erklaerung": "Papier gehört in die Blaue Tonne."
+      },
+      {
+        "id": "kassenbon",
+        "name": "Kassenbon",
+        "tonne": "rest",
+        "farbe": "#FFFFFF",
+        "chance": 0.7,
+        "erklaerung": "Kassenbons sind Thermopapier: Restmüll, nicht Altpapier."
+      },
+      {
+        "id": "tetrapak",
+        "name": "Milchkarton",
+        "tonne": "gelb",
+        "farbe": "#4FC3F7",
+        "chance": 1,
+        "erklaerung": "Getränkekartons sind Verbundverpackung: Gelbe Tonne."
+      },
+      {
+        "id": "eierschachtel",
+        "name": "Eierschachtel aus Pappe",
+        "tonne": "papier",
+        "farbe": "#B8A07E",
+        "chance": 0.8,
+        "erklaerung": "Pappe = Altpapier."
+      },
+      {
+        "id": "teebeutel",
+        "name": "Benutzter Teebeutel",
+        "tonne": "bio",
+        "farbe": "#8D6E63",
+        "chance": 0.7,
+        "erklaerung": "Teebeutel dürfen in die Biotonne (Klammer vorher ab)."
+      },
+      {
+        "id": "kaffeekapsel",
+        "name": "Kaffeekapsel (Alu)",
+        "tonne": "gelb",
+        "farbe": "#B0BEC5",
+        "chance": 0.7,
+        "erklaerung": "Alu-Kapseln sind Verpackung: Gelbe Tonne."
+      },
+      {
+        "id": "weinflasche",
+        "name": "Weinflasche (grün)",
+        "tonne": "altglas_gruen",
+        "farbe": "#2E7D32",
+        "chance": 0.8,
+        "erklaerung": "Grünes Glas in den Grünglas-Container. Blaues Glas übrigens auch."
+      },
+      {
+        "id": "marmeladenglas",
+        "name": "Leeres Marmeladenglas",
+        "tonne": "altglas_weiss",
+        "farbe": "#E0F7FA",
+        "chance": 0.8,
+        "erklaerung": "Weißglas in den Weißglas-Container, Deckel in die Gelbe Tonne."
+      },
+      {
+        "id": "braunglas",
+        "name": "Bierflasche ohne Pfand",
+        "tonne": "altglas_braun",
+        "farbe": "#795548",
+        "chance": 0.7,
+        "erklaerung": "Braunes Einwegglas in den Braunglas-Container."
+      },
+      {
+        "id": "trinkglas",
+        "name": "Kaputtes Trinkglas",
+        "tonne": "rest",
+        "farbe": "#B3E5FC",
+        "chance": 0.5,
+        "erklaerung": "Trinkgläser schmelzen anders als Flaschenglas: Restmüll, nicht Altglas!"
+      },
+      {
+        "id": "staubsaugerbeutel",
+        "name": "Staubsaugerbeutel",
+        "tonne": "rest",
+        "farbe": "#9E9E9E",
+        "chance": 0.5,
+        "erklaerung": "Staubsaugerbeutel sind Restmüll."
+      },
+      {
+        "id": "batterie",
+        "name": "Alte Batterie",
+        "tonne": "batterie",
+        "farbe": "#C62828",
+        "chance": 0.5,
+        "erklaerung": "Batterien gehören in die Batteriebox, nie in den Hausmüll."
+      },
+      {
+        "id": "plastiktuete",
+        "name": "Plastiktüte",
+        "tonne": "gelb",
+        "farbe": "#FFFFFF",
+        "chance": 0.8,
+        "erklaerung": "Plastikverpackung: Gelbe Tonne."
+      },
+      {
+        "id": "backpapier",
+        "name": "Benutztes Backpapier",
+        "tonne": "rest",
+        "farbe": "#EFEBE9",
+        "chance": 0.5,
+        "erklaerung": "Backpapier ist beschichtet: Restmüll."
+      },
+      {
+        "id": "eierschalen",
+        "name": "Eierschalen",
+        "tonne": "bio",
+        "farbe": "#FFF3E0",
+        "chance": 0.6,
+        "erklaerung": "Eierschalen kommen in die Biotonne."
+      }
+    ],
+    "richtigSprueche": [
+      "Richtig getrennt!",
+      "Vorbildlich.",
+      "Die Recycling-Anlage dankt.",
+      "Korrekt. Der Hausmeister nickt."
+    ],
+    "falschSprueche": [
+      "Frau Pingel hat es gesehen!",
+      "Herr Ruhland steht hinter der Gardine und notiert.",
+      "Ein Rentner fotografiert dich für das Ordnungsamt."
+    ]
+  },
+  "nachbarn": {
+    "beschwerdeChance": 0.7,
+    "ohneNachbarn": [
+      "industriehafen"
+    ],
+    "kuchenPreis": 15,
+    "kuchenAbbau": 2,
+    "rasenAlman": 2,
+    "rasenWaechst": 600,
+    "ruhezeiten": [
+      {
+        "name": "Sonntagsruhe",
+        "tage": [
+          6
+        ],
+        "von": 0,
+        "bis": 24
+      },
+      {
+        "name": "Nachtruhe",
+        "tage": [],
+        "von": 22,
+        "bis": 7
+      },
+      {
+        "name": "Mittagsruhe",
+        "tage": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "von": 13,
+        "bis": 15
+      }
+    ],
+    "eskalation": [
+      {
+        "abBeschwerden": 3,
+        "titel": "Hausverwaltung Ruhig & Partner",
+        "text": "Wir weisen Sie freundlich, aber bestimmt auf die Hausordnung hin (Anlage 1, 14 Seiten).",
+        "bussgeld": 0,
+        "alman": -1
+      },
+      {
+        "abBeschwerden": 5,
+        "titel": "Ordnungsamt",
+        "text": "Verwarngeld wegen ruhestörenden Lärms. Rechtsbehelfsbelehrung auf der Rückseite.",
+        "bussgeld": 55,
+        "alman": -3
+      },
+      {
+        "abBeschwerden": 8,
+        "titel": "Kanzlei Dr. Ruhland",
+        "text": "Abmahnung mit strafbewehrter Unterlassungserklärung. Gebühren: wie immer zu hoch.",
+        "bussgeld": 250,
+        "alman": -5
+      },
+      {
+        "abBeschwerden": 12,
+        "titel": "Hausversammlung",
+        "text": "Tagesordnungspunkt 1: Du. Tagesordnungspunkt 2: Auch du. Kosten für den Schiedsmann trägst du.",
+        "bussgeld": 500,
+        "alman": -8
+      }
+    ],
+    "nachbarn": [
+      {
+        "name": "Frau Pingel",
+        "unterschrift": "G. Pingel, 2. OG (seit 1979 im Haus)"
+      },
+      {
+        "name": "Herr Dr. Ruhland",
+        "unterschrift": "Dr. jur. K. Ruhland, EG"
+      },
+      {
+        "name": "Familie Ordentlich",
+        "unterschrift": "Familie Ordentlich (die mit den Kindern, die schlafen MÜSSEN)"
+      },
+      {
+        "name": "Herr Kehrwoche",
+        "unterschrift": "H. Kehrwoche, Hausmeister i. R."
+      }
+    ],
+    "zettel": [
+      {
+        "grund": "hupe",
+        "text": "An den Herrn mit dem Auto: Hupen ist kein Grußwort. Schon gar nicht während der Ruhezeit."
+      },
+      {
+        "grund": "hupe",
+        "text": "Wir haben Ihr Kennzeichen notiert. Nur damit Sie es wissen."
+      },
+      {
+        "grund": "rasen",
+        "text": "Rasenmähen in der Ruhezeit ist laut Hausordnung §7 Abs. 3 untersagt. Ich habe die Hausordnung beigelegt. Markiert."
+      },
+      {
+        "grund": "rasen",
+        "text": "Manche Menschen arbeiten Schicht. Danke für NICHTS."
+      },
+      {
+        "grund": "altglas",
+        "text": "Altglas-Einwurfzeiten: werktags 8–20 Uhr. Die stehen auf dem Container. In Großbuchstaben."
+      },
+      {
+        "grund": "altglas",
+        "text": "Wer um diese Zeit Flaschen einwirft, hat entweder ein Problem oder keinen Anstand. Vermutlich beides."
+      },
+      {
+        "grund": "grill",
+        "text": "Ihr Grillrauch zieht direkt in meine frisch gewaschene Wäsche. Ich erwarte eine Erklärung."
+      },
+      {
+        "grund": "grill",
+        "text": "Holzkohle?! Wir sind hier nicht im Wilden Westen. Elektrogrill oder gar nicht."
+      },
+      {
+        "grund": "muell",
+        "text": "Der Pizzakarton gehört NICHT in diese Tonne. Ich habe ihn wieder rausgeholt und vor Ihre Tür gelegt."
+      },
+      {
+        "grund": "muell",
+        "text": "Mülltrennung ist keine Meinung, sondern Pflicht. Ein Flyer der Stadt liegt bei."
+      },
+      {
+        "grund": "dackel",
+        "text": "Ihr Hund bellt. Laut. Lange. Bitte unterbinden Sie das. Danke."
+      },
+      {
+        "grund": "kegeln",
+        "text": "Das Poltern aus dem Keller ist um diese Zeit unzumutbar."
+      },
+      {
+        "grund": "allgemein",
+        "text": "Es reicht. Wirklich. Die Hausgemeinschaft."
+      },
+      {
+        "grund": "allgemein",
+        "text": "Wir sind ein ruhiges Haus. Wir WAREN ein ruhiges Haus."
+      }
+    ]
+  },
+  "orte": [
+    {
+      "id": "insel_suedallee_gelb",
+      "kind": "tonne",
+      "x": -58.5,
+      "z": -118.0,
+      "rotY": 0,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#E8C21F",
+      "label": "Gelbe Tonne",
+      "param": "gelb"
+    },
+    {
+      "id": "insel_suedallee_papier",
+      "kind": "tonne",
+      "x": -58.5,
+      "z": -120.4,
+      "rotY": 0,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#2F5FB3",
+      "label": "Blaue Tonne (Papier)",
+      "param": "papier"
+    },
+    {
+      "id": "insel_suedallee_bio",
+      "kind": "tonne",
+      "x": -58.5,
+      "z": -122.8,
+      "rotY": 0,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#6B4A2B",
+      "label": "Biotonne",
+      "param": "bio"
+    },
+    {
+      "id": "insel_suedallee_rest",
+      "kind": "tonne",
+      "x": -58.5,
+      "z": -125.2,
+      "rotY": 0,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#3A3A3A",
+      "label": "Restmüll",
+      "param": "rest"
+    },
+    {
+      "id": "insel_suedallee_altglas_weiss",
+      "kind": "tonne",
+      "x": -58.5,
+      "z": -127.6,
+      "rotY": 0,
+      "sx": 1.6,
+      "sy": 1.7,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#E8E8E8",
+      "label": "Altglas Weiß",
+      "param": "altglas_weiss"
+    },
+    {
+      "id": "insel_suedallee_altglas_gruen",
+      "kind": "tonne",
+      "x": -58.5,
+      "z": -130.0,
+      "rotY": 0,
+      "sx": 1.6,
+      "sy": 1.7,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#2E7D32",
+      "label": "Altglas Grün",
+      "param": "altglas_gruen"
+    },
+    {
+      "id": "insel_suedallee_altglas_braun",
+      "kind": "tonne",
+      "x": -58.5,
+      "z": -132.4,
+      "rotY": 0,
+      "sx": 1.6,
+      "sy": 1.7,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#7A5230",
+      "label": "Altglas Braun",
+      "param": "altglas_braun"
+    },
+    {
+      "id": "insel_suedallee_batterie",
+      "kind": "tonne",
+      "x": -58.5,
+      "z": -134.8,
+      "rotY": 0,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#C62828",
+      "label": "Batteriebox",
+      "param": "batterie"
+    },
+    {
+      "id": "insel_wohnviertel_gelb",
+      "kind": "tonne",
+      "x": 561.6,
+      "z": -538.6,
+      "rotY": 82,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#E8C21F",
+      "label": "Gelbe Tonne",
+      "param": "gelb"
+    },
+    {
+      "id": "insel_wohnviertel_papier",
+      "kind": "tonne",
+      "x": 564.0,
+      "z": -538.2,
+      "rotY": 82,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#2F5FB3",
+      "label": "Blaue Tonne (Papier)",
+      "param": "papier"
+    },
+    {
+      "id": "insel_wohnviertel_bio",
+      "kind": "tonne",
+      "x": 566.4,
+      "z": -537.9,
+      "rotY": 82,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#6B4A2B",
+      "label": "Biotonne",
+      "param": "bio"
+    },
+    {
+      "id": "insel_wohnviertel_rest",
+      "kind": "tonne",
+      "x": 568.8,
+      "z": -537.6,
+      "rotY": 82,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#3A3A3A",
+      "label": "Restmüll",
+      "param": "rest"
+    },
+    {
+      "id": "insel_wohnviertel_altglas_weiss",
+      "kind": "tonne",
+      "x": 571.2,
+      "z": -537.3,
+      "rotY": 82,
+      "sx": 1.6,
+      "sy": 1.7,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#E8E8E8",
+      "label": "Altglas Weiß",
+      "param": "altglas_weiss"
+    },
+    {
+      "id": "insel_wohnviertel_altglas_gruen",
+      "kind": "tonne",
+      "x": 573.5,
+      "z": -537.0,
+      "rotY": 82,
+      "sx": 1.6,
+      "sy": 1.7,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#2E7D32",
+      "label": "Altglas Grün",
+      "param": "altglas_gruen"
+    },
+    {
+      "id": "insel_wohnviertel_altglas_braun",
+      "kind": "tonne",
+      "x": 575.9,
+      "z": -536.7,
+      "rotY": 82,
+      "sx": 1.6,
+      "sy": 1.7,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#7A5230",
+      "label": "Altglas Braun",
+      "param": "altglas_braun"
+    },
+    {
+      "id": "insel_wohnviertel_batterie",
+      "kind": "tonne",
+      "x": 578.3,
+      "z": -536.3,
+      "rotY": 82,
+      "sx": 1.1,
+      "sy": 1.2,
+      "sz": 1.1,
+      "shape": "cube",
+      "farbe": "#C62828",
+      "label": "Batteriebox",
+      "param": "batterie"
+    },
+    {
+      "id": "brett_suedallee",
+      "kind": "brett",
+      "x": -58.5,
+      "z": -140,
+      "rotY": 0,
+      "sx": 0.2,
+      "sy": 2.0,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#8D6E63",
+      "label": "Südallee 7 – Schwarzes Brett"
+    },
+    {
+      "id": "rasen_suedallee",
+      "kind": "rasen",
+      "x": -58.5,
+      "z": -150,
+      "rotY": 0,
+      "sx": 3.0,
+      "sy": 0.12,
+      "sz": 8.0,
+      "shape": "cube",
+      "farbe": "#5FA640",
+      "label": "Vorgarten Südallee 7"
+    },
+    {
+      "id": "grill_suedallee",
+      "kind": "grill",
+      "x": -58.5,
+      "z": -158,
+      "rotY": 0,
+      "sx": 0.9,
+      "sy": 1.0,
+      "sz": 0.9,
+      "shape": "cylinder",
+      "farbe": "#222222",
+      "label": "Kugelgrill"
+    },
+    {
+      "id": "wm_gluehwein",
+      "kind": "bude",
+      "x": -513.5,
+      "z": 150,
+      "rotY": 0,
+      "sx": 3,
+      "sy": 2.6,
+      "sz": 3,
+      "shape": "cube",
+      "farbe": "#8B2E2E",
+      "label": "Glühweinbude",
+      "param": "weihnachtsmarkt"
+    },
+    {
+      "id": "wm_bratwurst",
+      "kind": "bude",
+      "x": -513.5,
+      "z": 160,
+      "rotY": 0,
+      "sx": 3,
+      "sy": 2.6,
+      "sz": 3,
+      "shape": "cube",
+      "farbe": "#7A4B2A",
+      "label": "Bratwurst-Hütte",
+      "param": "weihnachtsmarkt"
+    },
+    {
+      "id": "wm_mandeln",
+      "kind": "bude",
+      "x": -513.5,
+      "z": 170,
+      "rotY": 0,
+      "sx": 3,
+      "sy": 2.6,
+      "sz": 3,
+      "shape": "cube",
+      "farbe": "#A0522D",
+      "label": "Gebrannte Mandeln",
+      "param": "weihnachtsmarkt"
+    },
+    {
+      "id": "wm_punsch",
+      "kind": "bude",
+      "x": -526.5,
+      "z": 145,
+      "rotY": 0,
+      "sx": 3,
+      "sy": 2.6,
+      "sz": 3,
+      "shape": "cube",
+      "farbe": "#B0413E",
+      "label": "Kinderpunsch",
+      "param": "weihnachtsmarkt"
+    },
+    {
+      "id": "wm_holz",
+      "kind": "bude",
+      "x": -526.5,
+      "z": 177,
+      "rotY": 0,
+      "sx": 3,
+      "sy": 2.6,
+      "sz": 3,
+      "shape": "cube",
+      "farbe": "#6D4C41",
+      "label": "Erzgebirgische Holzkunst",
+      "param": "weihnachtsmarkt"
+    },
+    {
+      "id": "wm_baum",
+      "kind": "festdeko",
+      "x": -526.5,
+      "z": 188,
+      "rotY": 0,
+      "sx": 2.6,
+      "sy": 7,
+      "sz": 2.6,
+      "shape": "cylinder",
+      "farbe": "#1B5E20",
+      "label": "Weihnachtsbaum",
+      "param": "weihnachtsmarkt"
+    },
+    {
+      "id": "sf_grill",
+      "kind": "grill",
+      "x": -305,
+      "z": -393.5,
+      "rotY": 0,
+      "sx": 2.2,
+      "sy": 1.0,
+      "sz": 1.0,
+      "shape": "cube",
+      "farbe": "#333333",
+      "label": "Sommerfest-Grill",
+      "param": "sommerfest"
+    },
+    {
+      "id": "sf_bierwagen",
+      "kind": "bude",
+      "x": -314,
+      "z": -393.5,
+      "rotY": 0,
+      "sx": 3.5,
+      "sy": 2.6,
+      "sz": 2.4,
+      "shape": "cube",
+      "farbe": "#C9A227",
+      "label": "Bierwagen",
+      "param": "sommerfest"
+    },
+    {
+      "id": "sf_kuchen",
+      "kind": "bude",
+      "x": -323,
+      "z": -393.5,
+      "rotY": 0,
+      "sx": 3,
+      "sy": 1.0,
+      "sz": 1.4,
+      "shape": "cube",
+      "farbe": "#F3E5AB",
+      "label": "Kuchenbuffet vom Turnverein",
+      "param": "sommerfest"
+    },
+    {
+      "id": "sf_baenke",
+      "kind": "festdeko",
+      "x": -332,
+      "z": -393.5,
+      "rotY": 0,
+      "sx": 4,
+      "sy": 0.75,
+      "sz": 1.6,
+      "shape": "cube",
+      "farbe": "#9C7A4B",
+      "label": "Bierzeltgarnitur",
+      "param": "sommerfest"
+    }
+  ]
+}

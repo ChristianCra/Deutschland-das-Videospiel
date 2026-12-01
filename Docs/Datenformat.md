@@ -251,3 +251,14 @@ Optional. Fehlt die Datei, gelten die Standardwerte aus `GrafikData.cs`.
 | `strassenDeko` | `laternenAbstand` in Metern, `laternenAn` (Straßentypen), `moebelChance` für Bank oder Mülleimer an einer Laterne. Landstraße und Autobahn bekommen Leitpfosten |
 | `modelle` | Ersatzmodelle: `id`, `resource` (Pfad unter `Assets/Resources` ohne Endung), `skala`, `drehungY`, `einpassen`. IDs: `baum_laub`, `baum_nadel`, `laterne`, `bank`, `muelleimer`, `leitpfosten`, `container`, `fahrzeug_{id}` |
 | `pakete` | Asset-Pakete mit `name`, `autor`, `lizenz`, `url`, `aktiv`. Aktive stehen in den Credits |
+
+## alltag.json (Alltag)
+
+Wird von `Alltag/AlltagSystem.cs` selbst geladen, nicht über die GameDatabase.
+
+- `kalender`: `tageProMonat`, `startMonat` (1–12), Namen der Monate und Wochentage, `jahreszeiten` mit Monaten, Temperaturbereich (`tempMin`, `tempMax`) und Wettergewichten (`wetter`: `id`, `gewicht`).
+- `wetter`: `wechselMin`/`wechselMax` in Sekunden, `glatteisAbGrad`, `glatteisMeldungen`, `arten` mit `niederschlag` (`regen`, `schnee` oder leer), `staerke` 0–1, `licht` (Faktor fürs Sonnenlicht), `sicht` (Faktor für die Nebelweite), `gewitter`, `tempOffset`, `festeFallenAus`, `meldungen`.
+- `feste.feste`: `monate`, `vonUhr`, `bisUhr`, `eroeffnung`, `angebote` (`ort` = ID der Bude, `preis`, `buff` aus world.json, `alman`, `ruf`, `text`). `feste.grill`: `garzeit`, `fenster`, `preis`, `buff`, Sprüche.
+- `muell`: `tonnen` (`id`, `name`, `farbe`, `laut` = Einwerfen ist Lärm), `teile` (`tonne` = richtige Tonne, `chance`, `erklaerung`), Mengen und Strafen.
+- `nachbarn`: `ruhezeiten` (`tage` 0 = Montag, leer = täglich; `von`/`bis` dürfen über Mitternacht gehen), `eskalation` (ab n Beschwerden), `nachbarn` (Unterschriften), `zettel` (`grund`: hupe, rasen, altglas, grill, muell, dackel, kegeln, allgemein).
+- `orte`: Objekte in der Welt. `kind`: `tonne` (`param` = Tonnen-ID), `bude`/`festdeko`/`grill` (`param` = Fest-ID, beim Grill leer = immer), `brett`, `rasen`, `deko`. Position `x`/`z`, Maße `sx`/`sy`/`sz`, `shape`, `farbe`, `label`. Die Orte liegen 6–7 m neben Straßen, dort baut der Stadtgenerator keine Häuser.
