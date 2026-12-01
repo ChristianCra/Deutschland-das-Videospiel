@@ -550,6 +550,27 @@
       "description": "Du läufst schneller und riechst nach Blaubeere mit Eis.",
       "speedMultiplier": 1.35,
       "duration": 20
+    },
+    {
+      "id": "ruecken",
+      "name": "Rücken",
+      "description": "Schlecht geschlafen. Du läufst wie ein Rentner nach der Gartenarbeit.",
+      "speedMultiplier": 0.85,
+      "duration": 90
+    },
+    {
+      "id": "ausgeschlafen",
+      "name": "Ausgeschlafen",
+      "description": "Gut geschlafen. Du läufst ein bisschen schneller.",
+      "speedMultiplier": 1.15,
+      "duration": 180
+    },
+    {
+      "id": "wie_ein_baby",
+      "name": "Wie ein Baby geschlafen",
+      "description": "Topfit. Du läufst deutlich schneller.",
+      "speedMultiplier": 1.3,
+      "duration": 240
     }
   ],
   "jobs": [

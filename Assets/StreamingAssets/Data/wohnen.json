@@ -1,0 +1,1809 @@
+{
+  "schlafenAb": 20,
+  "schlafenBis": 5,
+  "aufwachStunde": 7,
+  "nickerchenStunden": 2,
+  "innenHoehe": 400,
+  "kleinanzeigenAnteil": 0.4,
+  "wohnungen": [
+    {
+      "immobilie": "wohnung_bahnhof",
+      "grundriss": "klein",
+      "tapete": "#D9CFA8",
+      "boden": "#8C7B6B",
+      "umgebung": "treppenhaus",
+      "mieter": "Herr Krawutschke",
+      "mieterSprueche": [
+        "Miete? Die hab ich doch letzten Monat schon überwiesen. Gefühlt.",
+        "Der Bahnhof ist so laut, ich hör dich gar nicht. Komm Montag wieder."
+      ],
+      "einzugText": "18 m² Freiheit. Die Tapete hat die Farbe von 30 Jahren Kettenrauchen. Der Vormieter hat seine Isomatte dagelassen."
+    },
+    {
+      "immobilie": "altbau_dom",
+      "grundriss": "mittel",
+      "tapete": "#F1E9D8",
+      "boden": "#A9784B",
+      "umgebung": "treppenhaus",
+      "mieter": "Frau Dr. Hagedorn-Pfeiffer",
+      "mieterSprueche": [
+        "Ich habe die Stuckdecke selbst restauriert. Mit einer Zahnbürste.",
+        "Wenn Sie wegen der Mülltrennung kommen: Der Gelbe Sack war nicht von mir."
+      ],
+      "einzugText": "Altbau! 3,20 m Deckenhöhe, Dielenboden. Die Heizung macht Geräusche wie ein Walfisch."
+    },
+    {
+      "immobilie": "reihenhaus",
+      "grundriss": "haus",
+      "tapete": "#E6D9B8",
+      "boden": "#B08A5A",
+      "umgebung": "garten",
+      "mieter": "Familie Schulte-Brömmelkamp",
+      "mieterSprueche": [
+        "Wir haben extra einen Jägerzaun gebaut. Nur damit Sie es wissen.",
+        "Der Rasen ist auf exakt vier Zentimeter gemäht. Bitte nicht betreten."
+      ],
+      "einzugText": "Reihenhaus! Endlich Nachbarn links UND rechts, die alles hören. Im Garten ist Platz für Gartenzwerge."
+    },
+    {
+      "immobilie": "penthouse",
+      "grundriss": "luxus",
+      "tapete": "#F4F4F0",
+      "boden": "#2E2E33",
+      "umgebung": "treppenhaus",
+      "mieter": "Start-up-Gründer Finn-Luca",
+      "mieterSprueche": [
+        "Bro, wir disrupten gerade das Konzept Miete. Also zahlen wir keine.",
+        "Das hier ist ein Co-Living-Space. Du müsstest dich erst bewerben."
+      ],
+      "einzugText": "Penthouse mit Blick auf alle, die sich das nicht leisten können. Der Kühlschrank hat WLAN und ein schlechtes Gewissen."
+    },
+    {
+      "immobilie": "bauernhof",
+      "grundriss": "haus",
+      "tapete": "#EADBC0",
+      "boden": "#8B5E34",
+      "umgebung": "garten",
+      "mieter": "Landwirt Sepp",
+      "mieterSprueche": [
+        "Um fünf kräht der Hahn. Um halb sechs kräht der Sepp.",
+        "D'Küah san im Stall, i bin im Haus. Passt scho."
+      ],
+      "einzugText": "Bauernhof Bayerndorf. Es riecht nach Landluft. Die Landluft riecht nach Kuh."
+    },
+    {
+      "immobilie": "ferienhaus",
+      "grundriss": "haus",
+      "tapete": "#F0E2C8",
+      "boden": "#9C7048",
+      "umgebung": "garten",
+      "mieter": "Feriengäste aus dem Pott",
+      "mieterSprueche": [
+        "Wir ham hier Urlaub, woll? Kommse nächste Woche wieder.",
+        "Dat WLAN geht nich. Schreiben wir gleich ins Gästebuch."
+      ],
+      "einzugText": "Ferienhaus. Im Gästebuch stehen 400 Einträge, 398 davon über das WLAN."
+    },
+    {
+      "immobilie": "schrebergarten",
+      "grundriss": "laube",
+      "tapete": "#C9B48A",
+      "boden": "#7A5B3A",
+      "umgebung": "garten",
+      "mieter": "Vereinsvorstand Horst",
+      "mieterSprueche": [
+        "Parzelle 12? Die Hecke ist drei Zentimeter zu hoch. Ich schreibe das ins Protokoll.",
+        "Dauerwohnen in der Laube ist laut Satzung verboten. Ich habe nichts gesehen."
+      ],
+      "einzugText": "Gartenlaube, 9 m². Laut Vereinssatzung darfst du hier nicht wohnen. Laut dir schon."
+    }
+  ],
+  "grundrisse": [
+    {
+      "id": "klein",
+      "breite": 7,
+      "tiefe": 5,
+      "wandHoehe": 2.6,
+      "plaetze": [
+        {
+          "id": "bett",
+          "art": "bett",
+          "x": -2.6,
+          "z": 1.45,
+          "rotY": 0,
+          "start": "isomatte"
+        },
+        {
+          "id": "sofa",
+          "art": "sitz",
+          "x": 0.3,
+          "z": 2.05,
+          "rotY": 0,
+          "start": "campingstuhl"
+        },
+        {
+          "id": "tisch",
+          "art": "tisch",
+          "x": 0.3,
+          "z": 0.45,
+          "rotY": 0
+        },
+        {
+          "id": "schrank",
+          "art": "schrank",
+          "x": 2.3,
+          "z": 2.15,
+          "rotY": 0,
+          "start": "umzugskartons"
+        },
+        {
+          "id": "deko",
+          "art": "deko",
+          "x": 3.15,
+          "z": -0.4,
+          "rotY": 90
+        }
+      ]
+    },
+    {
+      "id": "mittel",
+      "breite": 9,
+      "tiefe": 7,
+      "wandHoehe": 3.2,
+      "plaetze": [
+        {
+          "id": "bett",
+          "art": "bett",
+          "x": -3.4,
+          "z": 2.45,
+          "rotY": 0,
+          "start": "isomatte"
+        },
+        {
+          "id": "sofa",
+          "art": "sitz",
+          "x": -0.3,
+          "z": 3.05,
+          "rotY": 0,
+          "start": "campingstuhl"
+        },
+        {
+          "id": "tisch",
+          "art": "tisch",
+          "x": -0.3,
+          "z": 1.5,
+          "rotY": 0
+        },
+        {
+          "id": "schrank",
+          "art": "schrank",
+          "x": 2.9,
+          "z": 3.15,
+          "rotY": 0,
+          "start": "umzugskartons"
+        },
+        {
+          "id": "deko_rechts",
+          "art": "deko",
+          "x": 4.15,
+          "z": 0.8,
+          "rotY": 90
+        },
+        {
+          "id": "deko_links",
+          "art": "deko",
+          "x": -4.15,
+          "z": -0.6,
+          "rotY": -90
+        }
+      ]
+    },
+    {
+      "id": "haus",
+      "breite": 10,
+      "tiefe": 7,
+      "wandHoehe": 2.6,
+      "garten": 6,
+      "gartenBreite": 12,
+      "plaetze": [
+        {
+          "id": "bett",
+          "art": "bett",
+          "x": -3.9,
+          "z": 2.45,
+          "rotY": 0,
+          "start": "isomatte"
+        },
+        {
+          "id": "sofa",
+          "art": "sitz",
+          "x": -0.8,
+          "z": 3.05,
+          "rotY": 0,
+          "start": "campingstuhl"
+        },
+        {
+          "id": "tisch",
+          "art": "tisch",
+          "x": -0.8,
+          "z": 1.5,
+          "rotY": 0
+        },
+        {
+          "id": "schrank",
+          "art": "schrank",
+          "x": 2.6,
+          "z": 3.15,
+          "rotY": 0,
+          "start": "umzugskartons"
+        },
+        {
+          "id": "deko_rechts",
+          "art": "deko",
+          "x": 4.65,
+          "z": 0.8,
+          "rotY": 90
+        },
+        {
+          "id": "deko_links",
+          "art": "deko",
+          "x": -4.65,
+          "z": -0.6,
+          "rotY": -90
+        },
+        {
+          "id": "garten_1",
+          "art": "garten",
+          "x": -4.0,
+          "z": -5.2,
+          "rotY": 0
+        },
+        {
+          "id": "garten_2",
+          "art": "garten",
+          "x": -1.2,
+          "z": -8.0,
+          "rotY": 0
+        },
+        {
+          "id": "garten_3",
+          "art": "garten",
+          "x": 1.2,
+          "z": -5.3,
+          "rotY": 0
+        },
+        {
+          "id": "garten_4",
+          "art": "garten",
+          "x": -4.0,
+          "z": -8.3,
+          "rotY": 0
+        }
+      ]
+    },
+    {
+      "id": "luxus",
+      "breite": 14,
+      "tiefe": 9,
+      "wandHoehe": 3.4,
+      "plaetze": [
+        {
+          "id": "bett",
+          "art": "bett",
+          "x": -5.6,
+          "z": 3.45,
+          "rotY": 0,
+          "start": "isomatte"
+        },
+        {
+          "id": "sofa",
+          "art": "sitz",
+          "x": -1.5,
+          "z": 4.05,
+          "rotY": 0,
+          "start": "campingstuhl"
+        },
+        {
+          "id": "tisch",
+          "art": "tisch",
+          "x": -1.5,
+          "z": 2.5,
+          "rotY": 0
+        },
+        {
+          "id": "sessel",
+          "art": "sitz",
+          "x": 2.4,
+          "z": 0.6,
+          "rotY": 0
+        },
+        {
+          "id": "schrank",
+          "art": "schrank",
+          "x": 2.5,
+          "z": 4.15,
+          "rotY": 0,
+          "start": "umzugskartons"
+        },
+        {
+          "id": "deko_rechts",
+          "art": "deko",
+          "x": 6.65,
+          "z": 1.5,
+          "rotY": 90
+        },
+        {
+          "id": "deko_links",
+          "art": "deko",
+          "x": -6.65,
+          "z": -1.0,
+          "rotY": -90
+        },
+        {
+          "id": "deko_tuer",
+          "art": "deko",
+          "x": 6.65,
+          "z": -1.9,
+          "rotY": 90
+        }
+      ]
+    },
+    {
+      "id": "laube",
+      "breite": 5,
+      "tiefe": 4,
+      "wandHoehe": 2.3,
+      "garten": 6,
+      "gartenBreite": 10,
+      "plaetze": [
+        {
+          "id": "bett",
+          "art": "bett",
+          "x": -1.6,
+          "z": 0.95,
+          "rotY": 0,
+          "start": "isomatte"
+        },
+        {
+          "id": "tisch",
+          "art": "tisch",
+          "x": 1.0,
+          "z": 1.3,
+          "rotY": 0
+        },
+        {
+          "id": "stuhl",
+          "art": "sitz",
+          "x": -0.2,
+          "z": -0.9,
+          "rotY": 0,
+          "start": "campingstuhl"
+        },
+        {
+          "id": "deko",
+          "art": "deko",
+          "x": 2.15,
+          "z": -0.6,
+          "rotY": 90
+        },
+        {
+          "id": "garten_1",
+          "art": "garten",
+          "x": -3.5,
+          "z": -3.8,
+          "rotY": 0
+        },
+        {
+          "id": "garten_2",
+          "art": "garten",
+          "x": -1.0,
+          "z": -6.5,
+          "rotY": 0
+        },
+        {
+          "id": "garten_3",
+          "art": "garten",
+          "x": 3.5,
+          "z": -4.2,
+          "rotY": 0
+        }
+      ]
+    }
+  ],
+  "moebel": [
+    {
+      "id": "isomatte",
+      "name": "Isomatte vom Vormieter",
+      "art": "bett",
+      "preis": 0,
+      "gemuetlichkeit": 0,
+      "alman": 0,
+      "text": "Riecht nach Festival 2009.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.03,
+          "z": 0,
+          "sx": 0.7,
+          "sy": 0.06,
+          "sz": 1.9,
+          "farbe": "#3D7CC9"
+        }
+      ]
+    },
+    {
+      "id": "sperrmuell_sofa",
+      "name": "Klappsofa vom Sperrmüll",
+      "art": "bett",
+      "preis": 150,
+      "gemuetlichkeit": 1,
+      "alman": 0,
+      "text": "Der Fleck war schon dran. Ehrlich.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.2,
+          "z": 0,
+          "sx": 1.0,
+          "sy": 0.4,
+          "sz": 1.9,
+          "farbe": "#8A6E4B"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.45,
+          "z": 0.75,
+          "sx": 0.8,
+          "sy": 0.12,
+          "sz": 0.35,
+          "farbe": "#C9B79C"
+        },
+        {
+          "form": "box",
+          "x": 0.15,
+          "y": 0.41,
+          "z": -0.2,
+          "sx": 0.35,
+          "sy": 0.02,
+          "sz": 0.3,
+          "farbe": "#5C4A36"
+        }
+      ]
+    },
+    {
+      "id": "eiche_ehebett",
+      "name": "Ehebett Eiche rustikal",
+      "art": "bett",
+      "preis": 1200,
+      "gemuetlichkeit": 3,
+      "alman": 1,
+      "text": "Hält 80 Jahre. Mindestens.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.2,
+          "z": 0,
+          "sx": 1.4,
+          "sy": 0.4,
+          "sz": 2.1,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.55,
+          "z": 1.0,
+          "sx": 1.4,
+          "sy": 1.1,
+          "sz": 0.12,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.47,
+          "z": 0.05,
+          "sx": 1.3,
+          "sy": 0.15,
+          "sz": 1.9,
+          "farbe": "#F2EEE2"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.57,
+          "z": -0.3,
+          "sx": 1.3,
+          "sy": 0.06,
+          "sz": 1.2,
+          "farbe": "#C94C4C"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.6,
+          "z": 0.7,
+          "sx": 1.0,
+          "sy": 0.12,
+          "sz": 0.35,
+          "farbe": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "wasserbett",
+      "name": "Wasserbett mit Leomuster",
+      "art": "bett",
+      "preis": 4000,
+      "gemuetlichkeit": 5,
+      "alman": 0,
+      "text": "Schwappt bei jeder Bewegung. Sehr 90er.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.15,
+          "z": 0,
+          "sx": 1.6,
+          "sy": 0.3,
+          "sz": 2.1,
+          "farbe": "#1E1E1E"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.42,
+          "z": 0,
+          "sx": 1.5,
+          "sy": 0.25,
+          "sz": 2.0,
+          "farbe": "#D9A441"
+        },
+        {
+          "form": "kugel",
+          "x": 0,
+          "y": 0.6,
+          "z": 0.75,
+          "sx": 0.5,
+          "sy": 0.25,
+          "sz": 0.25,
+          "farbe": "#D62839"
+        }
+      ]
+    },
+    {
+      "id": "campingstuhl",
+      "name": "Campingstuhl mit Becherhalter",
+      "art": "sitz",
+      "preis": 0,
+      "gemuetlichkeit": 0,
+      "alman": 0,
+      "text": "Vom letzten Angelurlaub. Der Becherhalter ist das Beste daran.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.45,
+          "z": 0,
+          "sx": 0.55,
+          "sy": 0.05,
+          "sz": 0.5,
+          "farbe": "#2F7D4A"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.72,
+          "z": 0.24,
+          "sx": 0.55,
+          "sy": 0.55,
+          "sz": 0.04,
+          "farbe": "#2F7D4A"
+        },
+        {
+          "form": "box",
+          "x": 0.32,
+          "y": 0.6,
+          "z": 0,
+          "sx": 0.08,
+          "sy": 0.06,
+          "sz": 0.12,
+          "farbe": "#1E1E1E"
+        }
+      ]
+    },
+    {
+      "id": "cordsofa",
+      "name": "Cordsofa in Senfgelb",
+      "art": "sitz",
+      "preis": 600,
+      "gemuetlichkeit": 2,
+      "alman": 0,
+      "text": "Riecht ein bisschen nach Oma. Im guten Sinn.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.22,
+          "z": 0,
+          "sx": 1.8,
+          "sy": 0.44,
+          "sz": 0.8,
+          "farbe": "#D4A62A"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.7,
+          "z": 0.3,
+          "sx": 1.8,
+          "sy": 0.55,
+          "sz": 0.2,
+          "farbe": "#C4961E"
+        },
+        {
+          "form": "box",
+          "x": -0.85,
+          "y": 0.5,
+          "z": 0,
+          "sx": 0.12,
+          "sy": 0.25,
+          "sz": 0.8,
+          "farbe": "#C4961E"
+        },
+        {
+          "form": "box",
+          "x": 0.85,
+          "y": 0.5,
+          "z": 0,
+          "sx": 0.12,
+          "sy": 0.25,
+          "sz": 0.8,
+          "farbe": "#C4961E"
+        }
+      ]
+    },
+    {
+      "id": "fernsehsessel",
+      "name": "Fernsehsessel \"Opas Thron\"",
+      "art": "sitz",
+      "preis": 1500,
+      "gemuetlichkeit": 3,
+      "alman": 1,
+      "text": "Mit Fußteil. Wer hier sitzt, steht nicht mehr auf.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.25,
+          "z": 0,
+          "sx": 0.9,
+          "sy": 0.5,
+          "sz": 0.9,
+          "farbe": "#6B4A3A"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.85,
+          "z": 0.35,
+          "sx": 0.9,
+          "sy": 0.8,
+          "sz": 0.25,
+          "farbe": "#6B4A3A"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.2,
+          "z": -0.7,
+          "sx": 0.7,
+          "sy": 0.25,
+          "sz": 0.5,
+          "farbe": "#5A3D30"
+        },
+        {
+          "form": "box",
+          "x": -0.42,
+          "y": 0.6,
+          "z": 0,
+          "sx": 0.08,
+          "sy": 0.2,
+          "sz": 0.8,
+          "farbe": "#5A3D30"
+        },
+        {
+          "form": "box",
+          "x": 0.42,
+          "y": 0.6,
+          "z": 0,
+          "sx": 0.08,
+          "sy": 0.2,
+          "sz": 0.8,
+          "farbe": "#5A3D30"
+        }
+      ]
+    },
+    {
+      "id": "massagesessel",
+      "name": "Massagesessel mit 47 Programmen",
+      "art": "sitz",
+      "preis": 5000,
+      "gemuetlichkeit": 4,
+      "alman": 0,
+      "text": "Programm 32 heißt \"Finanzamt\". Es tut weh.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.3,
+          "z": 0,
+          "sx": 0.9,
+          "sy": 0.6,
+          "sz": 1.0,
+          "farbe": "#222222"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.95,
+          "z": 0.38,
+          "sx": 0.85,
+          "sy": 0.9,
+          "sz": 0.25,
+          "farbe": "#2A2A2A"
+        },
+        {
+          "form": "box",
+          "x": 0.45,
+          "y": 0.7,
+          "z": -0.2,
+          "sx": 0.1,
+          "sy": 0.15,
+          "sz": 0.3,
+          "farbe": "#3FD0FF",
+          "leuchtet": true
+        }
+      ]
+    },
+    {
+      "id": "bierzeltgarnitur",
+      "name": "Bierzeltgarnitur vom Vereinsfest",
+      "art": "tisch",
+      "preis": 80,
+      "gemuetlichkeit": 1,
+      "alman": 0,
+      "text": "Klappt manchmal von selbst zusammen. Wie der Besitzer.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.75,
+          "z": 0,
+          "sx": 1.8,
+          "sy": 0.05,
+          "sz": 0.5,
+          "farbe": "#C79A5B"
+        },
+        {
+          "form": "box",
+          "x": -0.75,
+          "y": 0.37,
+          "z": 0,
+          "sx": 0.06,
+          "sy": 0.74,
+          "sz": 0.4,
+          "farbe": "#555555"
+        },
+        {
+          "form": "box",
+          "x": 0.75,
+          "y": 0.37,
+          "z": 0,
+          "sx": 0.06,
+          "sy": 0.74,
+          "sz": 0.4,
+          "farbe": "#555555"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.45,
+          "z": -0.5,
+          "sx": 1.8,
+          "sy": 0.05,
+          "sz": 0.25,
+          "farbe": "#C79A5B"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.45,
+          "z": 0.5,
+          "sx": 1.8,
+          "sy": 0.05,
+          "sz": 0.25,
+          "farbe": "#C79A5B"
+        }
+      ]
+    },
+    {
+      "id": "couchtisch",
+      "name": "Couchtisch mit Häkeldeckchen",
+      "art": "tisch",
+      "preis": 250,
+      "gemuetlichkeit": 1,
+      "alman": 1,
+      "text": "Das Deckchen darf nicht verrutschen. Niemals.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.22,
+          "z": 0,
+          "sx": 0.9,
+          "sy": 0.4,
+          "sz": 0.5,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.44,
+          "z": 0,
+          "sx": 1.0,
+          "sy": 0.05,
+          "sz": 0.6,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "kugel",
+          "x": 0,
+          "y": 0.47,
+          "z": 0,
+          "sx": 0.45,
+          "sy": 0.01,
+          "sz": 0.45,
+          "farbe": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "eckbank",
+      "name": "Eckbank Eiche mit Kissen",
+      "art": "tisch",
+      "preis": 900,
+      "gemuetlichkeit": 2,
+      "alman": 1,
+      "text": "Hier wird sonntags um 15 Uhr Kuchen gegessen. Pünktlich.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.75,
+          "z": 0,
+          "sx": 1.2,
+          "sy": 0.06,
+          "sz": 0.8,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.37,
+          "z": 0,
+          "sx": 0.15,
+          "sy": 0.74,
+          "sz": 0.15,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.45,
+          "z": 0.65,
+          "sx": 1.6,
+          "sy": 0.45,
+          "sz": 0.4,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.7,
+          "z": 0.65,
+          "sx": 1.5,
+          "sy": 0.08,
+          "sz": 0.35,
+          "farbe": "#3E6E3A"
+        }
+      ]
+    },
+    {
+      "id": "umzugskartons",
+      "name": "Umzugskartons (unbeschriftet)",
+      "art": "schrank",
+      "preis": 0,
+      "gemuetlichkeit": 0,
+      "alman": 0,
+      "text": "In einem davon ist der Wasserkocher. In welchem, weiß keiner.",
+      "teile": [
+        {
+          "form": "box",
+          "x": -0.35,
+          "y": 0.25,
+          "z": 0,
+          "sx": 0.6,
+          "sy": 0.5,
+          "sz": 0.5,
+          "farbe": "#C8A26B"
+        },
+        {
+          "form": "box",
+          "x": 0.35,
+          "y": 0.2,
+          "z": 0.05,
+          "sx": 0.55,
+          "sy": 0.4,
+          "sz": 0.45,
+          "farbe": "#BF9A60"
+        },
+        {
+          "form": "box",
+          "x": -0.2,
+          "y": 0.7,
+          "z": 0,
+          "sx": 0.5,
+          "sy": 0.4,
+          "sz": 0.45,
+          "farbe": "#D1AC74"
+        }
+      ]
+    },
+    {
+      "id": "schwedenregal",
+      "name": "Regal \"Björn\" zum Selberbauen",
+      "art": "schrank",
+      "preis": 90,
+      "gemuetlichkeit": 1,
+      "alman": 0,
+      "text": "Eine Schraube ist übrig. Steht trotzdem. Noch.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.95,
+          "z": 0,
+          "sx": 0.8,
+          "sy": 1.9,
+          "sz": 0.35,
+          "farbe": "#F2F0EA"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.5,
+          "z": -0.05,
+          "sx": 0.7,
+          "sy": 0.25,
+          "sz": 0.25,
+          "farbe": "#8C3B3B"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.2,
+          "z": -0.05,
+          "sx": 0.7,
+          "sy": 0.25,
+          "sz": 0.25,
+          "farbe": "#3B5C8C"
+        }
+      ]
+    },
+    {
+      "id": "glasvitrine",
+      "name": "Glasvitrine mit Sammeltassen",
+      "art": "schrank",
+      "preis": 1100,
+      "gemuetlichkeit": 2,
+      "alman": 1,
+      "text": "Die Tassen benutzt niemand. Die sind zum Angucken.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.95,
+          "z": 0,
+          "sx": 1.0,
+          "sy": 1.9,
+          "sz": 0.45,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.3,
+          "z": -0.2,
+          "sx": 0.85,
+          "sy": 0.9,
+          "sz": 0.05,
+          "farbe": "#BFE3F2",
+          "leuchtet": true
+        },
+        {
+          "form": "zylinder",
+          "x": -0.2,
+          "y": 1.2,
+          "z": -0.1,
+          "sx": 0.15,
+          "sy": 0.12,
+          "sz": 0.15,
+          "farbe": "#FFFFFF"
+        },
+        {
+          "form": "zylinder",
+          "x": 0.2,
+          "y": 1.2,
+          "z": -0.1,
+          "sx": 0.15,
+          "sy": 0.12,
+          "sz": 0.15,
+          "farbe": "#F2C1D1"
+        }
+      ]
+    },
+    {
+      "id": "schrankwand",
+      "name": "Schrankwand Eiche rustikal",
+      "art": "schrank",
+      "preis": 2500,
+      "gemuetlichkeit": 3,
+      "alman": 2,
+      "text": "Das Herzstück jedes deutschen Wohnzimmers. Mit Barfach.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.05,
+          "z": 0,
+          "sx": 2.0,
+          "sy": 2.1,
+          "sz": 0.5,
+          "farbe": "#6E4626"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.2,
+          "z": -0.26,
+          "sx": 0.6,
+          "sy": 0.5,
+          "sz": 0.03,
+          "farbe": "#BFE3F2"
+        },
+        {
+          "form": "box",
+          "x": -0.65,
+          "y": 0.6,
+          "z": -0.26,
+          "sx": 0.5,
+          "sy": 0.9,
+          "sz": 0.03,
+          "farbe": "#5A381E"
+        },
+        {
+          "form": "box",
+          "x": 0.65,
+          "y": 0.6,
+          "z": -0.26,
+          "sx": 0.5,
+          "sy": 0.9,
+          "sz": 0.03,
+          "farbe": "#5A381E"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.75,
+          "z": -0.27,
+          "sx": 0.5,
+          "sy": 0.3,
+          "sz": 0.03,
+          "farbe": "#2B2B2B",
+          "leuchtet": true
+        }
+      ]
+    },
+    {
+      "id": "gummibaum",
+      "name": "Gummibaum",
+      "art": "deko",
+      "preis": 60,
+      "gemuetlichkeit": 1,
+      "alman": 0,
+      "text": "Muss alle zwei Wochen gegossen werden. Wird er nicht.",
+      "teile": [
+        {
+          "form": "zylinder",
+          "x": 0,
+          "y": 0.2,
+          "z": 0,
+          "sx": 0.4,
+          "sy": 0.4,
+          "sz": 0.4,
+          "farbe": "#B5532F"
+        },
+        {
+          "form": "kugel",
+          "x": 0,
+          "y": 0.9,
+          "z": 0,
+          "sx": 0.7,
+          "sy": 1.1,
+          "sz": 0.7,
+          "farbe": "#2E7D32"
+        }
+      ]
+    },
+    {
+      "id": "roehrenfernseher",
+      "name": "Röhrenfernseher mit Zimmerantenne",
+      "art": "deko",
+      "preis": 200,
+      "gemuetlichkeit": 1,
+      "alman": 0,
+      "text": "Drei Programme. Alle zeigen Volksmusik.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.3,
+          "z": 0,
+          "sx": 0.8,
+          "sy": 0.6,
+          "sz": 0.5,
+          "farbe": "#7A5230"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.85,
+          "z": 0,
+          "sx": 0.7,
+          "sy": 0.55,
+          "sz": 0.55,
+          "farbe": "#2B2B2B"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.85,
+          "z": -0.28,
+          "sx": 0.55,
+          "sy": 0.4,
+          "sz": 0.02,
+          "farbe": "#7FD3E8",
+          "leuchtet": true
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.2,
+          "z": 0.05,
+          "sx": 0.4,
+          "sy": 0.15,
+          "sz": 0.04,
+          "farbe": "#999999"
+        }
+      ]
+    },
+    {
+      "id": "kuckucksuhr",
+      "name": "Kuckucksuhr aus dem Schwarzwald",
+      "art": "deko",
+      "preis": 350,
+      "gemuetlichkeit": 1,
+      "alman": 1,
+      "text": "Kuckuckt jede Stunde. Auch nachts. Gerade nachts.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.9,
+          "z": 0.2,
+          "sx": 0.4,
+          "sy": 0.45,
+          "sz": 0.18,
+          "farbe": "#5A381E"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 2.18,
+          "z": 0.2,
+          "sx": 0.5,
+          "sy": 0.1,
+          "sz": 0.25,
+          "farbe": "#3E2614"
+        },
+        {
+          "form": "zylinder",
+          "x": 0,
+          "y": 1.95,
+          "z": 0.1,
+          "sx": 0.18,
+          "sy": 0.18,
+          "sz": 0.02,
+          "farbe": "#F2EEE2"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.45,
+          "z": 0.22,
+          "sx": 0.04,
+          "sy": 0.45,
+          "sz": 0.04,
+          "farbe": "#C9A227"
+        }
+      ]
+    },
+    {
+      "id": "hirschbild",
+      "name": "Wandbild \"Röhrender Hirsch\"",
+      "art": "deko",
+      "preis": 400,
+      "gemuetlichkeit": 2,
+      "alman": 1,
+      "text": "Der Hirsch röhrt. Du röhrst zurück. Ihr versteht euch.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.6,
+          "z": 0.22,
+          "sx": 1.3,
+          "sy": 0.9,
+          "sz": 0.05,
+          "farbe": "#C9A227"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.6,
+          "z": 0.19,
+          "sx": 1.15,
+          "sy": 0.75,
+          "sz": 0.03,
+          "farbe": "#5B7D4A"
+        }
+      ]
+    },
+    {
+      "id": "stehlampe",
+      "name": "Stehlampe mit Fransen",
+      "art": "deko",
+      "preis": 150,
+      "gemuetlichkeit": 1,
+      "alman": 0,
+      "text": "Macht gemütliches Licht. Und Fransen.",
+      "teile": [
+        {
+          "form": "zylinder",
+          "x": 0,
+          "y": 0.03,
+          "z": 0,
+          "sx": 0.4,
+          "sy": 0.06,
+          "sz": 0.4,
+          "farbe": "#3E2614"
+        },
+        {
+          "form": "zylinder",
+          "x": 0,
+          "y": 0.8,
+          "z": 0,
+          "sx": 0.05,
+          "sy": 1.5,
+          "sz": 0.05,
+          "farbe": "#3E2614"
+        },
+        {
+          "form": "zylinder",
+          "x": 0,
+          "y": 1.6,
+          "z": 0,
+          "sx": 0.5,
+          "sy": 0.35,
+          "sz": 0.5,
+          "farbe": "#F7D58B",
+          "leuchtet": true
+        }
+      ]
+    },
+    {
+      "id": "gartenzwerge",
+      "name": "Gartenzwerg-Armee (7 Stück)",
+      "art": "garten",
+      "preis": 300,
+      "gemuetlichkeit": 1,
+      "alman": 2,
+      "text": "Sie bewachen den Rasen. Sie sehen alles.",
+      "teile": [
+        {
+          "form": "zylinder",
+          "x": -0.9,
+          "y": 0.18,
+          "z": 0.0,
+          "sx": 0.16,
+          "sy": 0.36,
+          "sz": 0.16,
+          "farbe": "#2F6FC9"
+        },
+        {
+          "form": "kugel",
+          "x": -0.9,
+          "y": 0.42,
+          "z": 0.0,
+          "sx": 0.14,
+          "sy": 0.14,
+          "sz": 0.14,
+          "farbe": "#F2C9A0"
+        },
+        {
+          "form": "kugel",
+          "x": -0.9,
+          "y": 0.53,
+          "z": 0.0,
+          "sx": 0.12,
+          "sy": 0.14,
+          "sz": 0.12,
+          "farbe": "#D62839"
+        },
+        {
+          "form": "zylinder",
+          "x": -0.6000000000000001,
+          "y": 0.18,
+          "z": 0.3,
+          "sx": 0.16,
+          "sy": 0.36,
+          "sz": 0.16,
+          "farbe": "#2F6FC9"
+        },
+        {
+          "form": "kugel",
+          "x": -0.6000000000000001,
+          "y": 0.42,
+          "z": 0.3,
+          "sx": 0.14,
+          "sy": 0.14,
+          "sz": 0.14,
+          "farbe": "#F2C9A0"
+        },
+        {
+          "form": "kugel",
+          "x": -0.6000000000000001,
+          "y": 0.53,
+          "z": 0.3,
+          "sx": 0.12,
+          "sy": 0.14,
+          "sz": 0.12,
+          "farbe": "#D62839"
+        },
+        {
+          "form": "zylinder",
+          "x": -0.30000000000000004,
+          "y": 0.18,
+          "z": 0.0,
+          "sx": 0.16,
+          "sy": 0.36,
+          "sz": 0.16,
+          "farbe": "#2F6FC9"
+        },
+        {
+          "form": "kugel",
+          "x": -0.30000000000000004,
+          "y": 0.42,
+          "z": 0.0,
+          "sx": 0.14,
+          "sy": 0.14,
+          "sz": 0.14,
+          "farbe": "#F2C9A0"
+        },
+        {
+          "form": "kugel",
+          "x": -0.30000000000000004,
+          "y": 0.53,
+          "z": 0.0,
+          "sx": 0.12,
+          "sy": 0.14,
+          "sz": 0.12,
+          "farbe": "#D62839"
+        },
+        {
+          "form": "zylinder",
+          "x": -1.1102230246251565e-16,
+          "y": 0.18,
+          "z": 0.3,
+          "sx": 0.16,
+          "sy": 0.36,
+          "sz": 0.16,
+          "farbe": "#2F6FC9"
+        },
+        {
+          "form": "kugel",
+          "x": -1.1102230246251565e-16,
+          "y": 0.42,
+          "z": 0.3,
+          "sx": 0.14,
+          "sy": 0.14,
+          "sz": 0.14,
+          "farbe": "#F2C9A0"
+        },
+        {
+          "form": "kugel",
+          "x": -1.1102230246251565e-16,
+          "y": 0.53,
+          "z": 0.3,
+          "sx": 0.12,
+          "sy": 0.14,
+          "sz": 0.12,
+          "farbe": "#D62839"
+        },
+        {
+          "form": "zylinder",
+          "x": 0.29999999999999993,
+          "y": 0.18,
+          "z": 0.0,
+          "sx": 0.16,
+          "sy": 0.36,
+          "sz": 0.16,
+          "farbe": "#2F6FC9"
+        },
+        {
+          "form": "kugel",
+          "x": 0.29999999999999993,
+          "y": 0.42,
+          "z": 0.0,
+          "sx": 0.14,
+          "sy": 0.14,
+          "sz": 0.14,
+          "farbe": "#F2C9A0"
+        },
+        {
+          "form": "kugel",
+          "x": 0.29999999999999993,
+          "y": 0.53,
+          "z": 0.0,
+          "sx": 0.12,
+          "sy": 0.14,
+          "sz": 0.12,
+          "farbe": "#D62839"
+        },
+        {
+          "form": "zylinder",
+          "x": 0.6,
+          "y": 0.18,
+          "z": 0.3,
+          "sx": 0.16,
+          "sy": 0.36,
+          "sz": 0.16,
+          "farbe": "#2F6FC9"
+        },
+        {
+          "form": "kugel",
+          "x": 0.6,
+          "y": 0.42,
+          "z": 0.3,
+          "sx": 0.14,
+          "sy": 0.14,
+          "sz": 0.14,
+          "farbe": "#F2C9A0"
+        },
+        {
+          "form": "kugel",
+          "x": 0.6,
+          "y": 0.53,
+          "z": 0.3,
+          "sx": 0.12,
+          "sy": 0.14,
+          "sz": 0.12,
+          "farbe": "#D62839"
+        },
+        {
+          "form": "zylinder",
+          "x": 0.8999999999999998,
+          "y": 0.18,
+          "z": 0.0,
+          "sx": 0.16,
+          "sy": 0.36,
+          "sz": 0.16,
+          "farbe": "#2F6FC9"
+        },
+        {
+          "form": "kugel",
+          "x": 0.8999999999999998,
+          "y": 0.42,
+          "z": 0.0,
+          "sx": 0.14,
+          "sy": 0.14,
+          "sz": 0.14,
+          "farbe": "#F2C9A0"
+        },
+        {
+          "form": "kugel",
+          "x": 0.8999999999999998,
+          "y": 0.53,
+          "z": 0.0,
+          "sx": 0.12,
+          "sy": 0.14,
+          "sz": 0.12,
+          "farbe": "#D62839"
+        }
+      ]
+    },
+    {
+      "id": "jaegerzaun",
+      "name": "Jägerzaun mit Schild \"Betreten verboten\"",
+      "art": "garten",
+      "preis": 400,
+      "gemuetlichkeit": 1,
+      "alman": 1,
+      "text": "Grenze ist Grenze.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.4,
+          "z": 0,
+          "sx": 2.0,
+          "sy": 0.08,
+          "sz": 0.06,
+          "farbe": "#9C7A4E"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.7,
+          "z": 0,
+          "sx": 2.0,
+          "sy": 0.08,
+          "sz": 0.06,
+          "farbe": "#9C7A4E"
+        },
+        {
+          "form": "box",
+          "x": -0.9,
+          "y": 0.5,
+          "z": 0,
+          "sx": 0.08,
+          "sy": 1.0,
+          "sz": 0.08,
+          "farbe": "#8A6A40"
+        },
+        {
+          "form": "box",
+          "x": 0.9,
+          "y": 0.5,
+          "z": 0,
+          "sx": 0.08,
+          "sy": 1.0,
+          "sz": 0.08,
+          "farbe": "#8A6A40"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.95,
+          "z": -0.05,
+          "sx": 0.6,
+          "sy": 0.3,
+          "sz": 0.03,
+          "farbe": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "grill",
+      "name": "Grillstation \"Wurstkönig 3000\"",
+      "art": "garten",
+      "preis": 1200,
+      "gemuetlichkeit": 2,
+      "alman": 0,
+      "text": "Gas, Holzkohle und ein Thermometer mit Bluetooth. Die Wurst platzt trotzdem.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.45,
+          "z": 0,
+          "sx": 1.0,
+          "sy": 0.9,
+          "sz": 0.6,
+          "farbe": "#2B2B2B"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.0,
+          "z": 0,
+          "sx": 1.0,
+          "sy": 0.25,
+          "sz": 0.6,
+          "farbe": "#3A3A3A"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.92,
+          "z": -0.32,
+          "sx": 0.6,
+          "sy": 0.08,
+          "sz": 0.05,
+          "farbe": "#FF7A1A",
+          "leuchtet": true
+        },
+        {
+          "form": "box",
+          "x": 0.65,
+          "y": 0.8,
+          "z": 0,
+          "sx": 0.3,
+          "sy": 0.04,
+          "sz": 0.5,
+          "farbe": "#9E9E9E"
+        }
+      ]
+    },
+    {
+      "id": "hollywoodschaukel",
+      "name": "Hollywoodschaukel",
+      "art": "garten",
+      "preis": 700,
+      "gemuetlichkeit": 2,
+      "alman": 0,
+      "text": "Quietscht. Gehört so.",
+      "teile": [
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.5,
+          "z": 0,
+          "sx": 1.8,
+          "sy": 0.08,
+          "sz": 0.6,
+          "farbe": "#E9E3D3"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 0.8,
+          "z": 0.25,
+          "sx": 1.8,
+          "sy": 0.5,
+          "sz": 0.08,
+          "farbe": "#E9E3D3"
+        },
+        {
+          "form": "box",
+          "x": -0.95,
+          "y": 0.9,
+          "z": 0,
+          "sx": 0.08,
+          "sy": 1.8,
+          "sz": 0.08,
+          "farbe": "#7C8A8C"
+        },
+        {
+          "form": "box",
+          "x": 0.95,
+          "y": 0.9,
+          "z": 0,
+          "sx": 0.08,
+          "sy": 1.8,
+          "sz": 0.08,
+          "farbe": "#7C8A8C"
+        },
+        {
+          "form": "box",
+          "x": 0,
+          "y": 1.8,
+          "z": 0,
+          "sx": 2.0,
+          "sy": 0.08,
+          "sz": 0.7,
+          "farbe": "#4F8C6A"
+        }
+      ]
+    },
+    {
+      "id": "planschbecken",
+      "name": "Planschbecken mit Flamingo",
+      "art": "garten",
+      "preis": 150,
+      "gemuetlichkeit": 1,
+      "alman": 0,
+      "text": "Für die Füße. Und für den Flamingo.",
+      "teile": [
+        {
+          "form": "zylinder",
+          "x": 0,
+          "y": 0.15,
+          "z": 0,
+          "sx": 1.6,
+          "sy": 0.3,
+          "sz": 1.6,
+          "farbe": "#3FA9F5"
+        },
+        {
+          "form": "kugel",
+          "x": 0.3,
+          "y": 0.4,
+          "z": 0.2,
+          "sx": 0.4,
+          "sy": 0.3,
+          "sz": 0.25,
+          "farbe": "#F27BA8"
+        }
+      ]
+    }
+  ],
+  "stufen": [
+    {
+      "ab": 0,
+      "name": "Wie im Rohbau",
+      "buff": "ruecken",
+      "text": "Dein Rücken hat eine Meinung. Eine laute."
+    },
+    {
+      "ab": 3,
+      "name": "Studentenbude",
+      "buff": "ausgeschlafen",
+      "text": "Geht so. Aber du hast geschlafen."
+    },
+    {
+      "ab": 7,
+      "name": "Gemütlich",
+      "buff": "ausgeschlafen",
+      "text": "Richtig erholt. Fast wie Urlaub, nur ohne Stau."
+    },
+    {
+      "ab": 11,
+      "name": "Spießig deluxe",
+      "buff": "wie_ein_baby",
+      "text": "Geschlafen wie ein Baby. Ein Baby mit Bausparvertrag."
+    },
+    {
+      "ab": 16,
+      "name": "Eiche-rustikal-Olymp",
+      "buff": "wie_ein_baby",
+      "text": "Die Schrankwand wacht über deinen Schlaf. Du bist angekommen."
+    }
+  ],
+  "texte": {
+    "einziehen": "Selbst einziehen",
+    "umzug": "Umzug! Deine alten Möbel stehen jetzt in Kartons im Lager. Beschriftet hat sie natürlich niemand.",
+    "anmeldung": "Eingezogen! Nicht vergessen: Innerhalb von 14 Tagen beim Bürgeramt ummelden. Termine gibt es ab März.",
+    "rundfunk": "Der Beitragsservice hat deine neue Adresse übrigens schon. Woher auch immer.",
+    "nickerchen": "Kurzes Nickerchen. Die Mittagsruhe von 13 bis 15 Uhr wird selbstverständlich eingehalten.",
+    "traeume": [
+      "Du träumst, die Bahn war pünktlich. Dann wachst du schweißgebadet auf.",
+      "Im Traum hat dich der Beitragsservice vergessen. Schöner Traum.",
+      "Du träumst von einem freien Termin beim Bürgeramt. Er war um 6:30 Uhr, am anderen Ende der Stadt.",
+      "Du träumst vom Wurstkönig 3000. Er spricht zu dir. Er sagt: Mehr Kohle.",
+      "Traumlos. Wie ein Stein. Wie ein sehr deutscher Stein.",
+      "Du träumst, der Nachbar hätte die Mülltonnen rausgestellt. Hat er nicht. Du auch nicht."
+    ],
+    "kleinanzeigen": [
+      "Kleinanzeigen: \"Was letzte Preis?\" Nach 14 Nachrichten und zwei No-Shows:",
+      "Kleinanzeigen: \"Ist noch da?\" \"Ja.\" \"Ok.\" Drei Tage später:",
+      "Kleinanzeigen: Abholung nur gegen bar, Tausch gegen Playstation abgelehnt."
+    ],
+    "ordner": "Leitz-Ordner \"Wichtige Unterlagen\""
+  }
+}

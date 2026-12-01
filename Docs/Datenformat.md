@@ -204,6 +204,20 @@ Abgerechnet wird einmal pro Spielmonat (`monatSekunden`, 0 = wie `ordnung.json`,
 
 Gemeinsame Felder für Immobilien und Unternehmen: `id`, `name`, `district`, `beschreibung`, Gebäudemitte `x`, `z`, Größe `sx`, `sy`, `sz`, `rotY`, `schildRichtung` (Seite des Makler-Schilds in Grad, 180 = Süden), `color`, `kaufpreis` und Voraussetzungen `brauchtItem`, `brauchtUnlock` (aus `quests.json → reward.unlocks`), `brauchtFraktion` mit `brauchtRuf`.
 
+## wohnen.json (Eigenes Zuhause)
+
+Optional. Fehlt die Datei, gibt es keine Haustüren.
+
+- `schlafenAb`, `schlafenBis`, `aufwachStunde`: Ab `schlafenAb` Uhr (oder vor `schlafenBis`) schläft man bis `aufwachStunde`, sonst Nickerchen von `nickerchenStunden`.
+- `innenHoehe`: Die Innenräume entstehen beim Betreten so viele Meter über dem Gebäude.
+- `kleinanzeigenAnteil`: Anteil des Kaufpreises beim Verkauf eines Möbelstücks.
+- `wohnungen[]`: `immobilie` (ID aus wirtschaft.json), `grundriss`, `tapete`, `boden` (Hex-Farben), `umgebung` (`garten` oder `treppenhaus`), `mieter`, `mieterSprueche[]`, `einzugText`.
+- `grundrisse[]`: `id`, `breite`, `tiefe`, `wandHoehe`, optional `garten` (Tiefe) und `gartenBreite`. `plaetze[]` mit `id`, `art` (`bett`, `sitz`, `tisch`, `schrank`, `deko`, `garten`), `x`, `z` relativ zur Raummitte (z positiv = hintere Wand, die Tür ist vorne rechts), `rotY` (90 = an der rechten Wand, -90 = links) und optional `start` (Möbel beim Einzug).
+- `moebel[]`: `id`, `name`, `art`, `preis` (0 = Gratis-Kram, wird beim Wegräumen weggeworfen), `gemuetlichkeit`, `alman` (nur beim ersten Kauf), `text`, `teile[]` aus Grundformen (`form`: `box`, `zylinder`, `kugel`; Mitte `x`, `y`, `z`, Größe `sx`, `sy`, `sz`, `farbe`, `leuchtet`). Die Vorderseite zeigt nach -z. Ein Modell in grafik.json mit der ID `moebel_<id>` ersetzt die Teile.
+- `stufen[]`: `ab` (Gemütlichkeit), `name`, `buff` (ID aus world.json, nach einer ganzen Nacht), `text`.
+
+Gespeichert wird das Zuhause im Spielstand unter `zuhause` (Wohnsitz, Belegung der Plätze, Lager). Ältere Spielstände starten ohne Zuhause.
+
 ## grafik.json (Grafik)
 
 Optional. Fehlt die Datei, gelten die Standardwerte aus `GrafikData.cs`.
