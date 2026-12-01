@@ -27,6 +27,8 @@ namespace Deutschland.Save
         public Garage garage;
         public DriverRecord fahrer;
         public Economy.WirtschaftState wirtschaft;
+        /// <summary>Eigenes Zuhause (wohnen.json). Fehlt in älteren Spielständen, dann leer.</summary>
+        public Wohnen.ZuhauseState zuhause;
         /// <summary>Für die Speicherplatz-Liste: Name der Figur und Spielzeit in Sekunden (ab den Menüs).</summary>
         public string figur;
         public float spielzeit;

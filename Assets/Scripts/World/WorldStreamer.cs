@@ -77,7 +77,12 @@ namespace Deutschland.World
                 enabled = false;
                 return;
             }
-            _generator = new TileGenerator(_map, gm.Database.Traffic, gm.Database.Content, BesitzFlaechen(gm.Database.Wirtschaft), gm.Database.Grafik);
+            var reserviert = BesitzFlaechen(gm.Database.Wirtschaft);
+            // Werkstätten, Haltestellen, Läden, Pfandflaschen (stadt.json) und Tankstellen brauchen auch Platz.
+            if (gm.Database.Stadt != null) reserviert.AddRange(gm.Database.Stadt.Footprints());
+            foreach (var g in gm.Database.Traffic.gasStations) reserviert.Add(new Rect(g.x - 13f, g.z - 13f, 26f, 26f));
+            foreach (var p in gm.Database.Traffic.parkedVehicles) reserviert.Add(new Rect(p.x - 4f, p.z - 4f, 8f, 8f));
+            _generator = new TileGenerator(_map, gm.Database.Traffic, gm.Database.Content, reserviert, gm.Database.Grafik);
             AssetPacks.Init(gm.Database.Grafik);
             _root = new GameObject("Stadt (gestreamt)").transform;
 

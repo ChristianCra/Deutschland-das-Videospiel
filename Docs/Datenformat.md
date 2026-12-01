@@ -31,6 +31,8 @@ Alle Spieldaten liegen in `Assets/StreamingAssets/Data` und werden mit Unitys `J
 
 `dialogue.acceptAnswer` und `dialogue.declineAnswer` sind die Texte der zwei klickbaren Antwort-Felder beim Quest-Angebot (leer = „Annehmen“/„Ablehnen“). Die Spielfigur spricht nicht, die Antworten sind nur Text.
 
+Eine Dialogzeile, die nur aus `*rülps*` besteht, ist ein Rülpser: Das Spiel spielt dann zufällig `<figur>/ruelpser_1.mp3` bis `_3.mp3` statt einer Sprachzeile.
+
 Ziele werden der Reihe nach erledigt. `count` gibt an, wie oft ein Ziel ausgelöst werden muss (z. B. 5 Falschparker). Ist ein Dialog-Array leer, nutzt das Spiel einen Standardsatz.
 
 ## characters.json
@@ -77,7 +79,7 @@ Alle Positionen sind Weltkoordinaten in Metern (`x`, `z`), unabhängig von einer
 | `constructionSites` | Baustelle auf `edgeId`. `mode`: `closed` (gesperrt) oder `narrowed` (Tempolimit `speedLimit`) |
 | `fuelPrices`, `fuelFluctuation` | Grundpreis pro Kraftstoff, Schwankung (`amplitude` in €, `periodSeconds`) |
 | `gasStations` | Tankstellen mit `priceOffset` (Autohof teurer) und `slogan` |
-| `parkedVehicles` | Geparkte Autos: `mode` `for_sale` (kaufbar), `locked` (nur ansehen) oder `quest` (Quest-Auto, siehe unten) |
+| `parkedVehicles` | Geparkte Autos: `mode` `for_sale` (kaufbar), `locked` (nur ansehen) oder `quest` (Quest-Auto, siehe unten). Bei `for_sale` optional `preis` (0 = Listenpreis) und `verkaufZustand` (Standard 90, Gebrauchtwagen weniger) |
 | `aiMix` | Gewichtete Fahrzeugklassen für den KI-Verkehr |
 | `texts` | Meldungen. In `stau` steht `{0}` für den Straßennamen und `{1}` für den Grund |
 
@@ -203,6 +205,37 @@ Abgerechnet wird einmal pro Spielmonat (`monatSekunden`, 0 = wie `ordnung.json`,
 | `texte` | Bezeichnungen und `maklerSprueche` |
 
 Gemeinsame Felder für Immobilien und Unternehmen: `id`, `name`, `district`, `beschreibung`, Gebäudemitte `x`, `z`, Größe `sx`, `sy`, `sz`, `rotY`, `schildRichtung` (Seite des Makler-Schilds in Grad, 180 = Süden), `color`, `kaufpreis` und Voraussetzungen `brauchtItem`, `brauchtUnlock` (aus `quests.json → reward.unlocks`), `brauchtFraktion` mit `brauchtRuf`.
+
+## stadt.json (Stadtorte)
+
+Was man in der Stadt erledigen kann. Die Gebäude (Bäckerei, Supermarkt, Autohaus, Krankenhaus, Feuerwache, Schule, Park ...) sind Wahrzeichen in `map.json`, jeweils mit eigener Zone für spätere Quests. Der `StadtSpawner` baut alles beim Start, der Bezirks-Generator lässt dort Platz.
+
+| Bereich | Inhalt |
+| --- | --- |
+| `werkstaetten` | Autowerkstatt: `id`, `name`, `meister`, Hofmitte `x`, `z`, `rotY` (Halle liegt hinter dem Hof). Mit dem eigenen Auto auf den Hof, anhalten, [T]. `preisProProzent` je Prozentpunkt Zustand. Mit Rechnung: 100 %, Alman +1. Ohne Rechnung: `ohneRechnungRabatt` billiger, nur bis `ohneRechnungZiel`, Alman −1. Unter `notduerftigZiel` gibt es „Nur das Nötigste“. Bei vollem Zustand: Inspektion für `inspektionPreis`. Sprüche: `begruessung`, `fertig`, `ohneRechnung`, `nichtsKaputt` |
+| `haltestellen` | Bushaltestelle: `id`, `name`, `x`, `z`, `rotY` (lokales +Z zeigt von der Straße weg). [E] am Fahrkartenautomaten |
+| `buslinien` | `id`, `name` („Linie 1 …“), `farbe`, `haltestellen` (IDs). Man fährt ohne Umsteigen zu jeder Haltestelle einer Linie, die hier hält |
+| `bus` | Preise (`einzelfahrt`, `deutschlandticketPreis`, `ticketItemId`), Wartezeit `warteMin`/`warteMax` (Sekunden), `verspaetungChance`/`verspaetungSekunden`, `ausfallChance`/`ausfallSekunden`, `kontrolleChance`, `schwarzfahrStrafe` (kommt zu den offenen Bußgeldern), `abbruchRadius` (wer weiter wegläuft, verpasst den Bus), Sprecher `automat`, `fahrer`, `kontrolleur` und Sprüche |
+| `laeden` | Theke: `id`, `name`, `verkaeufer`, `label`, Position, Form wie bei Quest-Objekten, `begruessung` und `angebote` |
+| `pfand` | Pfandflaschen am Straßenrand (`positionen`), `itemId`, `centProFlasche`, `ablehnChance`, `respawnSekunden`, `ablehnSprueche`. Abgabe im Laden mit der Aktion `pfand_abgeben` |
+
+Ein Angebot hat `name`, `preis`, optional `itemId` (Gegenstand), `buffId` (Tempo-Buff), `alman`, `ruf`, `nurEinmal` (nur solange man `itemId` nicht hat), `text` (Antwort des Verkäufers) und `aktion`: `pfand_abgeben`, `bussgelder_zahlen` oder `auto_verkaufen` (Händler kauft ein eigenes Auto: Listenpreis × `faktor` × Zustandsabschlag, geliehene und das gerade gefahrene Auto nicht).
+
+Für Quests (Ziel-Typ `interact`, beliebig oft): `bus:<haltestelle>` beim Aussteigen, `werkstatt:<id>` nach jeder Reparatur, `laden:<id>` nach jedem Kauf, `pfand_abgegeben`, `auto_verkauft`. Werkstätten melden bei Quest-Autos außerdem `repariert:<parkedId>`, genau wie der TÖV.
+
+## wohnen.json (Eigenes Zuhause)
+
+Optional. Fehlt die Datei, gibt es keine Haustüren.
+
+- `schlafenAb`, `schlafenBis`, `aufwachStunde`: Ab `schlafenAb` Uhr (oder vor `schlafenBis`) schläft man bis `aufwachStunde`, sonst Nickerchen von `nickerchenStunden`.
+- `innenHoehe`: Die Innenräume entstehen beim Betreten so viele Meter über dem Gebäude.
+- `kleinanzeigenAnteil`: Anteil des Kaufpreises beim Verkauf eines Möbelstücks.
+- `wohnungen[]`: `immobilie` (ID aus wirtschaft.json), `grundriss`, `tapete`, `boden` (Hex-Farben), `umgebung` (`garten` oder `treppenhaus`), `mieter`, `mieterSprueche[]`, `einzugText`.
+- `grundrisse[]`: `id`, `breite`, `tiefe`, `wandHoehe`, optional `garten` (Tiefe) und `gartenBreite`. `plaetze[]` mit `id`, `art` (`bett`, `sitz`, `tisch`, `schrank`, `deko`, `garten`), `x`, `z` relativ zur Raummitte (z positiv = hintere Wand, die Tür ist vorne rechts), `rotY` (90 = an der rechten Wand, -90 = links) und optional `start` (Möbel beim Einzug).
+- `moebel[]`: `id`, `name`, `art`, `preis` (0 = Gratis-Kram, wird beim Wegräumen weggeworfen), `gemuetlichkeit`, `alman` (nur beim ersten Kauf), `text`, `teile[]` aus Grundformen (`form`: `box`, `zylinder`, `kugel`; Mitte `x`, `y`, `z`, Größe `sx`, `sy`, `sz`, `farbe`, `leuchtet`). Die Vorderseite zeigt nach -z. Ein Modell in grafik.json mit der ID `moebel_<id>` ersetzt die Teile.
+- `stufen[]`: `ab` (Gemütlichkeit), `name`, `buff` (ID aus world.json, nach einer ganzen Nacht), `text`.
+
+Gespeichert wird das Zuhause im Spielstand unter `zuhause` (Wohnsitz, Belegung der Plätze, Lager). Ältere Spielstände starten ohne Zuhause.
 
 ## grafik.json (Grafik)
 

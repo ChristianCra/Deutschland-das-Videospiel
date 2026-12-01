@@ -36,7 +36,10 @@ namespace Deutschland.World
                 case "interact":
                     // Quest-Autos: zum TÖV oder zur nächsten Tankstelle. Das Auto selbst muss man suchen.
                     if (obj.targetId.StartsWith(QuestVehicleEvents.Repariert))
+                    {
                         foreach (var t in Law.ToevStation.All) if (t != null) Consider(t.transform.position);
+                        foreach (var w in Stadt.Werkstatt.All) if (w != null) Consider(w.transform.position);
+                    }
                     if (obj.targetId.StartsWith(QuestVehicleEvents.Vollgetankt))
                         foreach (var g in Traffic.GasStation.All) if (g != null) Consider(g.transform.position);
                     if (obj.targetId == "gluecksrad")

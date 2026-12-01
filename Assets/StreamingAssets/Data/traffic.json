@@ -718,6 +718,24 @@
       "rotY": 0,
       "priceOffset": 0.2,
       "slogan": "Autobahnzuschlag. Dafür gibt es die Toilette für nur 1 €."
+    },
+    {
+      "id": "tanke_hafen",
+      "name": "Freie Tankstelle Hafen",
+      "x": 1154.6,
+      "z": 518.7,
+      "rotY": 163.8,
+      "priceOffset": 0.12,
+      "slogan": "Freie Tankstelle. Frei von Markennamen, nicht von Preisen."
+    },
+    {
+      "id": "tanke_bayern",
+      "name": "Dorftanke Huber",
+      "x": 1340.6,
+      "z": -1294.1,
+      "rotY": 61.7,
+      "priceOffset": -0.05,
+      "slogan": "Mit Brezn an der Kasse und Diesel für den Bulldog."
     }
   ],
   "parkedVehicles": [
@@ -791,6 +809,86 @@
       "z": -2,
       "rotY": 90,
       "mode": "locked"
+    },
+    {
+      "id": "autohaus_limousine",
+      "vehicleId": "limousine",
+      "x": 149.3,
+      "z": 152.2,
+      "rotY": 90.0,
+      "mode": "for_sale",
+      "preis": 0,
+      "verkaufZustand": 100
+    },
+    {
+      "id": "autohaus_suv",
+      "vehicleId": "suv",
+      "x": 149.3,
+      "z": 164.2,
+      "rotY": 90.0,
+      "mode": "for_sale",
+      "preis": 0,
+      "verkaufZustand": 100
+    },
+    {
+      "id": "autohaus_lieferwagen",
+      "vehicleId": "lieferwagen",
+      "x": 149.3,
+      "z": 175.2,
+      "rotY": 90.0,
+      "mode": "for_sale",
+      "preis": 0,
+      "verkaufZustand": 100
+    },
+    {
+      "id": "ede_kleinwagen",
+      "vehicleId": "kleinwagen",
+      "x": 512.0,
+      "z": -217.3,
+      "rotY": 37.9,
+      "mode": "for_sale",
+      "preis": 2900,
+      "verkaufZustand": 55
+    },
+    {
+      "id": "ede_limousine",
+      "vehicleId": "limousine",
+      "x": 504.9,
+      "z": -211.7,
+      "rotY": 37.9,
+      "mode": "for_sale",
+      "preis": 6900,
+      "verkaufZustand": 40
+    },
+    {
+      "id": "ede_lieferwagen",
+      "vehicleId": "lieferwagen",
+      "x": 497.8,
+      "z": -206.2,
+      "rotY": 37.9,
+      "mode": "for_sale",
+      "preis": 5400,
+      "verkaufZustand": 48
+    },
+    {
+      "id": "ede_taxi",
+      "vehicleId": "taxi",
+      "x": 501.9,
+      "z": -222.1,
+      "rotY": 37.9,
+      "mode": "for_sale",
+      "preis": 4200,
+      "verkaufZustand": 35
+    },
+    {
+      "id": "huber_traktor",
+      "vehicleId": "traktor",
+      "x": 1290.6,
+      "z": -1258.3,
+      "rotY": 61.7,
+      "mode": "for_sale",
+      "preis": 9500,
+      "verkaufZustand": 70
     }
   ],
   "aiMix": [

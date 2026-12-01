@@ -24,6 +24,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | 1, 2, … | Antwort im Dialog wählen |
 | P | Offene Bußgelder bezahlen |
 | F5 / F9 | Schnellspeichern / Schnellladen |
+| F8 | Fehler melden |
 | Esc | Pausenmenü, im Menü zurück |
 | E (am eigenen Auto) | Einsteigen, im Stand aussteigen |
 | W / S | Gas / Bremse, im Stand rückwärts |
@@ -117,6 +118,17 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **Besitzübersicht** auf B mit Vermögen, geschätztem Monatsgewinn und der letzten Abrechnung.
 - Spielstand Version 4 mit Besitz. Ältere Spielstände starten ohne Besitz.
 
+## Eigenes Zuhause
+
+- **Einziehen**: Jede gekaufte Wohnung oder jedes Haus (außer der Lagerhalle) hat eine **Haustür** neben dem Makler-Schild. Solange du nicht selbst drin wohnst, wohnt dort ein Mieter (Herr Krawutschke, Familie Schulte-Brömmelkamp, Vereinsvorstand Horst ...). Klingeln, „Selbst einziehen“, und schon bist du drin. Die Miete fällt dann weg, die Nebenkosten bleiben (steht so auch in der Monatsabrechnung). Billigster Einstieg: Schrebergarten Parzelle 12 für 3.000 €, Wohnen in der Laube ist laut Satzung natürlich verboten.
+- **Innenraum** mit niedriger Vorderwand, damit die Kamera reinschaut. Fünf Grundrisse: Einzimmer, Altbau, Haus mit Garten, Penthouse, Gartenlaube. Beim Einzug liegen da nur Isomatte, Campingstuhl und unbeschriftete Umzugskartons.
+- **Einrichten**: [E] an einem Stellplatz (Bett, Sitzplatz, Tisch, Schrank, Deko, Garten) öffnet den Möbelkatalog. 25 Möbel von Klappsofa vom Sperrmüll über Schrankwand Eiche rustikal, Kuckucksuhr, Röhrender Hirsch und Röhrenfernseher bis zu Gartenzwerg-Armee, Jägerzaun und Grillstation „Wurstkönig 3000“. Austauschen, ins Lager räumen oder bei Kleinanzeigen verkaufen („Was letzte Preis?“, 40 % vom Kaufpreis). Spießige Möbel geben beim ersten Kauf Alman-Level.
+- **Gemütlichkeit**: Summe aller Möbel, Stufen von „Wie im Rohbau“ bis „Eiche-rustikal-Olymp“.
+- **Schlafen** am Bett: ab 20 Uhr bis 7 Uhr morgens, tagsüber ein Nickerchen von 2 Stunden. Die Zeit wird vorgespult (Monatsabrechnung, Mahnungen und Fahrzeugkosten laufen mit), nach einer ganzen Nacht wird automatisch gespeichert und es gibt je nach Gemütlichkeit einen Buff: „Rücken“ (langsamer), „Ausgeschlafen“ oder „Wie ein Baby geschlafen“.
+- **Leitz-Ordner** „Wichtige Unterlagen“ neben der Tür: Abheften = speichern (Schnellspeicher oder Platz 1 bis 3), Überblick über Gemütlichkeit und Lager, Ausziehen.
+- Umzug: Die Möbel aus dem alten Zuhause wandern ins Lager und lassen sich im neuen wieder aufstellen. Wird das Zuhause verkauft, landen sie ebenfalls im Lager. Wer drinnen speichert, steht nach dem Laden vor der Haustür.
+- Daten in **`wohnen.json`**, eigene Möbelmodelle über grafik.json mit der ID `moebel_<id>` (sonst Platzhalter aus Grundformen).
+
 ## Menüs (vor Phase 7)
 
 - **Hauptmenü** beim Start, über der Stadt: Fortsetzen (letzter Spielstand), Neues Spiel, Spiel laden, Optionen, Credits, Beenden.
@@ -165,6 +177,14 @@ Eigene Modelle nach `Assets/Resources/Figuren/<id>.fbx` legen, dann ersetzen sie
 
 An vier Bahnhöfen (Hauptbahnhof, Altstadt, Regionalbahnhof, Dorfbahnhof) steht ein roter Fahrkartenautomat der Deutschen Bummelbahn. Zu Fuß mit **E**: Ziel wählen, der Preis richtet sich nach der Entfernung. Jede Fahrt würfelt: pünktlich, verspätet (mit Grund von der Anzeigetafel), Zugausfall (25 % zurück) oder Schienenersatzverkehr. Jede Fahrt bringt +1 Ruf bei der Bahn. Quests können auf `bahnfahrt`, `bahnfahrt:<ziel>` und `bahnausfall` warten. Daten: `traffic.json → bahn`.
 
+## Fehler melden
+
+**Optionen → Fehler melden** oder **F8** (auch mitten im Spiel). Zuerst entsteht ein Bildschirmfoto ohne Menü, dann ein Formular: Art des Fehlers, Beschreibung, Bildschirmfoto und Spielstand an/aus.
+
+- **Bericht speichern** legt einen Ordner unter `<persistentDataPath>/Fehlerberichte/<Datum_Uhrzeit>/` an: `bericht.txt` (Beschreibung, Ort, Figur, aktive Quests, System), `konsole.txt` (letzte 300 Konsolenzeilen mit Stacktraces), `bildschirm.png` und der neueste Spielstand.
+- **Auf GitHub melden** speichert genauso und öffnet ein vorausgefülltes Issue im Repo (`UI/BugReporter.cs → IssueUrl`), dazu den Ordner, damit man das Bild hineinziehen kann.
+- Während man tippt, lösen Tasten keine Spielaktionen aus. Esc verlässt erst das Textfeld, das Getippte bleibt.
+
 ## Sound
 
 - **Soundeffekte** (mit ElevenLabs erzeugt) für Knöpfe, Meldungen, Geld, Bußgeld, Blitzer, Quest-Abschluss, Alman-Level, Motor (Tonhöhe nach Tempo), Hupe (H), Türen, Tanken, TÖV, Schritte, Vape, Sirene, Anrufe, Unfälle, Glücksrad und Karte. Liste: `Docs/Sounds.md`, Dateien unter `Assets/StreamingAssets/Sounds/`.
@@ -202,6 +222,7 @@ Assets/
     Quests/     QuestManager (reines C#, ohne MonoBehaviour)
     Factions/   FactionSystem (Ränge, Vorteile, Rivalen)
     Economy/    Wirtschaft (Kauf, Verkauf, Monatsabrechnung), BesitzSchild, GewerbeamtSchalter, WirtschaftSpawner
+    Wohnen/     Zuhause (Einziehen, Möbel, Gemütlichkeit), ZuhauseWelt (Haustüren, Innenraum, Schlafen), Haustuer, InnenTuer, MoebelPlatz, Leitzordner
     Law/        Bussgeldstelle (Katalog, Punkte, Führerschein, Mahnungen), DriverRecord, Fahrschule, Pruefungsfahrt, Quiz, ToevStation
     Traffic/    RoadGraph, TrafficManager, TrafficCar (KI), TrafficLight, SpeedCamera, PoliceCheck, ConstructionSite, GasStation
     Vehicles/   Vehicle (Fahrphysik), VehicleFactory, Garage
@@ -222,6 +243,7 @@ Assets/
     map.json          Karte: Kacheln, Streaming, Bezirke, Bau-Stile, Rhein, Wahrzeichen
     content.json      Figuren, Quest-Zonen und Quest-Objekte in der Welt
     wirtschaft.json   Immobilien, Unternehmen, Ausbauten, Ereignisse, Steuern, Dividenden, Zinsen
+    wohnen.json       Bewohnbare Immobilien, Grundrisse, Möbel, Gemütlichkeit, Schlafen
 Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ```
 

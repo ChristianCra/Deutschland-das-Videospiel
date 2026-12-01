@@ -62,6 +62,68 @@ namespace Deutschland.UI
             return (RectTransform)go.transform;
         }
 
+        /// <summary>Waagerechte Reihe in einer Spalte, die Knöpfe darin teilen sich die Breite.</summary>
+        public static RectTransform Row(Transform parent, string name, float height, float spacing = 10f)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+            go.transform.SetParent(parent, false);
+            var le = go.GetComponent<LayoutElement>();
+            le.minHeight = height;
+            le.preferredHeight = height;
+            var layout = go.GetComponent<HorizontalLayoutGroup>();
+            layout.spacing = spacing;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = true;
+            return (RectTransform)go.transform;
+        }
+
+        /// <summary>
+        /// Mehrzeiliges Textfeld als Papierkarte mit Tintenrand. <paramref name="onEndEdit"/> bekommt true,
+        /// wenn mit Esc abgebrochen wurde (Unity setzt den Text dann zurück, das fängt der Aufrufer ab).
+        /// </summary>
+        public static InputField TextBox(Transform parent, string placeholder, string value, float height, int limit, Action<string> changed, Action<bool> onEndEdit)
+        {
+            var go = new GameObject("Textfeld", typeof(RectTransform), typeof(Image), typeof(InputField), typeof(LayoutElement));
+            go.transform.SetParent(parent, false);
+            var le = go.GetComponent<LayoutElement>();
+            le.minHeight = height;
+            le.preferredHeight = height;
+            var bg = UiStyle.Shape(go.GetComponent<Image>(), UiStyle.Rounded, Color.white);
+            UiStyle.Pop(bg, 4f);
+
+            var text = UIFactory.Label(go.transform, "Text", 24, TextAnchor.UpperLeft, UiStyle.Text, 18f);
+            text.supportRichText = false;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+            var hint = UIFactory.Label(go.transform, "Hinweis", 24, TextAnchor.UpperLeft, Muted, 18f);
+            hint.supportRichText = false;
+            hint.fontStyle = FontStyle.Italic;
+            hint.text = placeholder;
+
+            var field = go.GetComponent<InputField>();
+            field.textComponent = text;
+            field.placeholder = hint;
+            field.targetGraphic = bg;
+            field.lineType = InputField.LineType.MultiLineNewline;
+            field.characterLimit = limit;
+            field.caretColor = UiStyle.Ink;
+            field.caretWidth = 2;
+            field.customCaretColor = true;
+            field.selectionColor = new Color(UiStyle.Accent.r, UiStyle.Accent.g, UiStyle.Accent.b, 0.35f);
+            var colors = field.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(1f, 0.98f, 0.9f);
+            colors.selectedColor = new Color(1f, 0.97f, 0.85f);
+            colors.pressedColor = colors.selectedColor;
+            field.colors = colors;
+            field.navigation = new Navigation { mode = Navigation.Mode.Vertical };
+            field.SetTextWithoutNotify(value ?? "");
+            field.onValueChanged.AddListener(v => { if (!field.wasCanceled) changed?.Invoke(v); });
+            field.onEndEdit.AddListener(_ => onEndEdit?.Invoke(field.wasCanceled));
+            return field;
+        }
+
         /// <summary>Rechteck mit festen Rändern zum Eltern-Rechteck.</summary>
         public static RectTransform Stretch(RectTransform rt, float left, float top, float right, float bottom)
         {

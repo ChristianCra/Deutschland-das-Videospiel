@@ -1,0 +1,26 @@
+Wal-Demonstrant (wal_demonstrant)
+8 Zeilen, Ordner Assets/StreamingAssets/Stimmen/wal_demonstrant/
+
+--- greeting_1.mp3 (Begrüßung)
+Der Wal muss weg! Und zwar mit Knall!
+
+--- idle_1.mp3 (Smalltalk)
+Was hat der Wal je für Deutschland getan? Eben.
+
+--- idle_2.mp3 (Smalltalk)
+Ich hab mein Schild selbst gemalt. Der Wal sieht aus wie eine Gurke, ist aber Absicht.
+
+--- idle_3.mp3 (Smalltalk)
+Wieso wegschleppen? Sprengen ist schneller. Und lustiger.
+
+--- idle_4.mp3 (Smalltalk)
+In Oregon haben sie das auch gemacht. Hat super geklappt. Glaub ich.
+
+--- idle_5.mp3 (Smalltalk)
+Wir sind keine Wal-Gegner. Wir sind Sprengstoff-Befürworter.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

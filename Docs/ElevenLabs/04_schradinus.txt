@@ -1,4 +1,4 @@
-Schradinus (schradinus)
+Schradinus Habicht (schradinus)
 25 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
 
 --- greeting_1.mp3 (Begrüßung)
