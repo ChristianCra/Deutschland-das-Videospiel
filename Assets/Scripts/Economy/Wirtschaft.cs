@@ -57,6 +57,14 @@ namespace Deutschland.Economy
         /// <summary>Wird nach jeder Abrechnung und jedem Kauf ausgelöst (UI aktualisieren).</summary>
         public event Action Changed;
 
+        /// <summary>Wohnt der Spieler selbst in dieser Immobilie? Dann gibt es keine Miete (setzt das Zuhause).</summary>
+        public Func<string, bool> SelbstGenutzt;
+
+        bool Selbst(string id) => SelbstGenutzt != null && SelbstGenutzt(id);
+
+        /// <summary>Für andere Systeme, die den Besitz betreffen (z. B. Einziehen): UI aktualisieren.</summary>
+        public void MeldeAenderung() => Changed?.Invoke();
+
         public Wirtschaft(GameDatabase db, PlayerStats stats, Inventory inventory, WirtschaftState state = null)
         {
             _db = db;
@@ -99,7 +107,7 @@ namespace Deutschland.Economy
             foreach (var b in State.immobilien)
             {
                 var d = Data.Immobilie(b.id);
-                if (d != null) sum += d.miete - d.nebenkosten;
+                if (d != null) sum += (Selbst(b.id) ? 0 : d.miete) - d.nebenkosten;
             }
             foreach (var b in State.unternehmen)
             {
@@ -254,12 +262,15 @@ namespace Deutschland.Economy
                 var d = Data.Immobilie(b.id);
                 if (d == null) continue;
                 b.wert = Mathf.Max(0f, b.wert * (1f + d.wertsteigerung));
-                bool ausfall = UnityEngine.Random.value < d.ausfallChance;
-                int miete = ausfall ? 0 : d.miete;
+                bool selbst = Selbst(b.id);
+                bool ausfall = !selbst && UnityEngine.Random.value < d.ausfallChance;
+                int miete = ausfall || selbst ? 0 : d.miete;
                 int ergebnis = miete - d.nebenkosten;
                 summe += ergebnis;
                 if (ergebnis > 0) steuerpflichtig += ergebnis;
-                zeilen.Add(ausfall
+                zeilen.Add(selbst
+                    ? $"{d.name}: selbst bewohnt, Nebenkosten -{d.nebenkosten:N0} €"
+                    : ausfall
                     ? $"{d.name}: {Data.texte.mietausfall}, Nebenkosten -{d.nebenkosten:N0} €"
                     : $"{d.name}: Miete {miete:N0} €, Nebenkosten -{d.nebenkosten:N0} €");
             }

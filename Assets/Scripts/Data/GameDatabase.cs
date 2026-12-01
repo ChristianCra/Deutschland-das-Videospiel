@@ -22,6 +22,8 @@ namespace Deutschland.Data
         public WirtschaftDatabase Wirtschaft { get; private set; } = new WirtschaftDatabase();
         /// <summary>Tageszeit, Licht, Deko und Ersatzmodelle (optional, grafik.json).</summary>
         public GrafikDatabase Grafik { get; private set; } = new GrafikDatabase();
+        /// <summary>Eigenes Zuhause: Wohnungen, Grundrisse, Möbel (optional, wohnen.json).</summary>
+        public WohnenDatabase Wohnen { get; private set; } = new WohnenDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -46,6 +48,7 @@ namespace Deutschland.Data
             db.Content = Load<ContentDatabase>("content.json") ?? new ContentDatabase();
             db.Wirtschaft = Load<WirtschaftDatabase>("wirtschaft.json") ?? new WirtschaftDatabase();
             db.Grafik = Load<GrafikDatabase>("grafik.json", optional: true) ?? new GrafikDatabase();
+            db.Wohnen = Load<WohnenDatabase>("wohnen.json", optional: true) ?? new WohnenDatabase();
             db.BuildIndex();
             return db;
         }

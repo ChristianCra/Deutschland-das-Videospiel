@@ -118,6 +118,17 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **Besitzübersicht** auf B mit Vermögen, geschätztem Monatsgewinn und der letzten Abrechnung.
 - Spielstand Version 4 mit Besitz. Ältere Spielstände starten ohne Besitz.
 
+## Eigenes Zuhause
+
+- **Einziehen**: Jede gekaufte Wohnung oder jedes Haus (außer der Lagerhalle) hat eine **Haustür** neben dem Makler-Schild. Solange du nicht selbst drin wohnst, wohnt dort ein Mieter (Herr Krawutschke, Familie Schulte-Brömmelkamp, Vereinsvorstand Horst ...). Klingeln, „Selbst einziehen“, und schon bist du drin. Die Miete fällt dann weg, die Nebenkosten bleiben (steht so auch in der Monatsabrechnung). Billigster Einstieg: Schrebergarten Parzelle 12 für 3.000 €, Wohnen in der Laube ist laut Satzung natürlich verboten.
+- **Innenraum** mit niedriger Vorderwand, damit die Kamera reinschaut. Fünf Grundrisse: Einzimmer, Altbau, Haus mit Garten, Penthouse, Gartenlaube. Beim Einzug liegen da nur Isomatte, Campingstuhl und unbeschriftete Umzugskartons.
+- **Einrichten**: [E] an einem Stellplatz (Bett, Sitzplatz, Tisch, Schrank, Deko, Garten) öffnet den Möbelkatalog. 25 Möbel von Klappsofa vom Sperrmüll über Schrankwand Eiche rustikal, Kuckucksuhr, Röhrender Hirsch und Röhrenfernseher bis zu Gartenzwerg-Armee, Jägerzaun und Grillstation „Wurstkönig 3000“. Austauschen, ins Lager räumen oder bei Kleinanzeigen verkaufen („Was letzte Preis?“, 40 % vom Kaufpreis). Spießige Möbel geben beim ersten Kauf Alman-Level.
+- **Gemütlichkeit**: Summe aller Möbel, Stufen von „Wie im Rohbau“ bis „Eiche-rustikal-Olymp“.
+- **Schlafen** am Bett: ab 20 Uhr bis 7 Uhr morgens, tagsüber ein Nickerchen von 2 Stunden. Die Zeit wird vorgespult (Monatsabrechnung, Mahnungen und Fahrzeugkosten laufen mit), nach einer ganzen Nacht wird automatisch gespeichert und es gibt je nach Gemütlichkeit einen Buff: „Rücken“ (langsamer), „Ausgeschlafen“ oder „Wie ein Baby geschlafen“.
+- **Leitz-Ordner** „Wichtige Unterlagen“ neben der Tür: Abheften = speichern (Schnellspeicher oder Platz 1 bis 3), Überblick über Gemütlichkeit und Lager, Ausziehen.
+- Umzug: Die Möbel aus dem alten Zuhause wandern ins Lager und lassen sich im neuen wieder aufstellen. Wird das Zuhause verkauft, landen sie ebenfalls im Lager. Wer drinnen speichert, steht nach dem Laden vor der Haustür.
+- Daten in **`wohnen.json`**, eigene Möbelmodelle über grafik.json mit der ID `moebel_<id>` (sonst Platzhalter aus Grundformen).
+
 ## Menüs (vor Phase 7)
 
 - **Hauptmenü** beim Start, über der Stadt: Fortsetzen (letzter Spielstand), Neues Spiel, Spiel laden, Optionen, Credits, Beenden.
@@ -201,6 +212,7 @@ Assets/
     Quests/     QuestManager (reines C#, ohne MonoBehaviour)
     Factions/   FactionSystem (Ränge, Vorteile, Rivalen)
     Economy/    Wirtschaft (Kauf, Verkauf, Monatsabrechnung), BesitzSchild, GewerbeamtSchalter, WirtschaftSpawner
+    Wohnen/     Zuhause (Einziehen, Möbel, Gemütlichkeit), ZuhauseWelt (Haustüren, Innenraum, Schlafen), Haustuer, InnenTuer, MoebelPlatz, Leitzordner
     Law/        Bussgeldstelle (Katalog, Punkte, Führerschein, Mahnungen), DriverRecord, Fahrschule, Pruefungsfahrt, Quiz, ToevStation
     Traffic/    RoadGraph, TrafficManager, TrafficCar (KI), TrafficLight, SpeedCamera, PoliceCheck, ConstructionSite, GasStation
     Vehicles/   Vehicle (Fahrphysik), VehicleFactory, Garage
@@ -221,6 +233,7 @@ Assets/
     map.json          Karte: Kacheln, Streaming, Bezirke, Bau-Stile, Rhein, Wahrzeichen
     content.json      Figuren, Quest-Zonen und Quest-Objekte in der Welt
     wirtschaft.json   Immobilien, Unternehmen, Ausbauten, Ereignisse, Steuern, Dividenden, Zinsen
+    wohnen.json       Bewohnbare Immobilien, Grundrisse, Möbel, Gemütlichkeit, Schlafen
 Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ```
 

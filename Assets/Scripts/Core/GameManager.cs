@@ -32,6 +32,8 @@ namespace Deutschland.Core
         public Deutschland.Factions.FactionSystem Factions { get; private set; }
         /// <summary>Immobilien, Unternehmen und Monatsabrechnung (Phase 6).</summary>
         public Deutschland.Economy.Wirtschaft Wirtschaft { get; private set; }
+        /// <summary>Eigenes Zuhause: Wohnsitz, Möbel, Gemütlichkeit (wohnen.json).</summary>
+        public Deutschland.Wohnen.Zuhause Zuhause { get; private set; }
         public PlayerStats Stats { get; private set; }
         public Inventory Inventory { get; private set; }
         public QuestManager Quests { get; private set; }
@@ -78,6 +80,8 @@ namespace Deutschland.Core
             if (FindFirstObjectByType<UI.MenuSystem>() == null) gameObject.AddComponent<UI.MenuSystem>();
             // Dasselbe für den Tag-Nacht-Wechsel aus der Grafik-Phase.
             if (FindFirstObjectByType<World.DayNightCycle>() == null) gameObject.AddComponent<World.DayNightCycle>();
+            // Haustüren und Innenräume fürs eigene Zuhause.
+            if (FindFirstObjectByType<Deutschland.Wohnen.ZuhauseWelt>() == null) gameObject.AddComponent<Deutschland.Wohnen.ZuhauseWelt>();
         }
 
         void Start()
@@ -151,6 +155,7 @@ namespace Deutschland.Core
             Quests.Bind();
             SetFactions();
             Wirtschaft = new Deutschland.Economy.Wirtschaft(Database, Stats, Inventory);
+            Zuhause = new Deutschland.Wohnen.Zuhause(Database, Stats, Wirtschaft);
             _metCharacters.Clear();
             PlayTime = 0f;
             _autosaveTimer = 0f;
@@ -236,6 +241,9 @@ namespace Deutschland.Core
             Vector3 position = player != null ? player.transform.position : Vector3.zero;
             // Im Auto gespeichert: nach dem Laden steht man neben dem Auto.
             if (driver != null && driver.IsDriving) position = driver.ExitPosition();
+            // Im eigenen Zuhause gespeichert: nach dem Laden steht man vor der Haustür.
+            var heim = Deutschland.Wohnen.ZuhauseWelt.Instance;
+            if (heim != null && heim.Drinnen) position = heim.AussenPosition;
             var data = new SaveData
             {
                 stats = Stats,
@@ -246,6 +254,7 @@ namespace Deutschland.Core
                 garage = Garage,
                 fahrer = Ordnung != null ? Ordnung.Record : null,
                 wirtschaft = Wirtschaft != null ? Wirtschaft.State : null,
+                zuhause = Zuhause != null ? Zuhause.State : null,
                 figur = PlayerCharacter != null ? PlayerCharacter.name : Stats.playerCharacterId,
                 spielzeit = PlayTime
             };
@@ -283,6 +292,8 @@ namespace Deutschland.Core
             SetFactions();
             // Spielstände vor Phase 6 haben noch keinen Besitz.
             Wirtschaft = new Deutschland.Economy.Wirtschaft(Database, Stats, Inventory, data.version >= 4 ? data.wirtschaft : null);
+            // Ältere Spielstände haben noch kein Zuhause: dann leer.
+            Zuhause = new Deutschland.Wohnen.Zuhause(Database, Stats, Wirtschaft, data.zuhause);
             PlayerCharacter = Database.GetPlayable(Stats.playerCharacterId);
             _metCharacters.Clear();
             foreach (var id in data.metCharacters) _metCharacters.Add(id);
