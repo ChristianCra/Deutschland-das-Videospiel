@@ -155,15 +155,14 @@ namespace Deutschland.UI
         /// <summary>Linke Spalte über der Welt, mit Schwarz-Rot-Gold-Kante. Für Hauptmenü und Unterseiten davon.</summary>
         RectTransform SideFrame(string title, string subtitle, float width = 700f, float spacing = 12f)
         {
-            var shade = UIFactory.Panel(_root, "Abdunkeln", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.35f));
-            var side = UIFactory.Panel(shade, "Spalte", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(width, 0f), new Color(0.04f, 0.045f, 0.055f, 0.93f));
-            Color[] stripes = { new Color(0.08f, 0.08f, 0.08f), UIFactory.Red, UIFactory.Gold };
-            for (int i = 0; i < 3; i++)
-                    UIFactory.Panel(side, "Kante" + i, new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 0.5f), new Vector2(i * 8f, 0f), new Vector2(8f, 0f), stripes[i]);
+            var shade = UIFactory.Panel(_root, "Abdunkeln", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.2f), false);
+            // Schwebende Karte mit Abstand zum Rand, die Stadt bleibt sichtbar.
+            var side = UIFactory.Panel(shade, "Spalte", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(28f, 0f), new Vector2(width, -56f), UiStyle.CardStrong);
             _side = side;
+            bool main = subtitle != null;
+            UiStyle.FlagAccent(side, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(70f, main ? -60f : -26f));
 
             var col = MenuKit.Column(side, "Inhalt", spacing);
-            bool main = subtitle != null;
             MenuKit.Stretch(col, 70f, main ? 90f : 44f, 70f, 40f);
             var t = MenuKit.Heading(col, title, main ? 72 : 46, Color.white, main ? 90f : 64f);
             t.fontStyle = FontStyle.Bold;
@@ -178,11 +177,9 @@ namespace Deutschland.UI
         /// <summary>Kasten in der Mitte über abgedunkelter Welt, für das Pausenmenü und seine Unterseiten.</summary>
         RectTransform CenterFrame(string title, float width, float height, float spacing = 10f)
         {
-            var shade = UIFactory.Panel(_root, "Abdunkeln", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.6f));
-            var box = UIFactory.Panel(shade, "Kasten", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(width, height), new Color(0.05f, 0.055f, 0.065f, 0.97f));
-            Color[] stripes = { new Color(0.08f, 0.08f, 0.08f), UIFactory.Red, UIFactory.Gold };
-            for (int i = 0; i < 3; i++)
-                UIFactory.Panel(box, "Streifen" + i, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -i * 6f), new Vector2(0f, 6f), stripes[i]);
+            var shade = UIFactory.Panel(_root, "Abdunkeln", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.45f), false);
+            var box = UIFactory.Panel(shade, "Kasten", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(width, height), UiStyle.CardStrong);
+            UiStyle.FlagAccent(box, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -20f));
             var col = MenuKit.Column(box, "Inhalt", spacing);
             MenuKit.Stretch(col, 50f, 36f, 50f, 30f);
             var t = MenuKit.Heading(col, title, 44, Color.white, 64f);
@@ -440,7 +437,7 @@ namespace Deutschland.UI
 
         void BuildCredits()
         {
-            var shade = UIFactory.Panel(_root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.03f, 0.03f, 0.04f, 0.97f));
+            var shade = UIFactory.Panel(_root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.08f, 0.1f, 0.13f, 0.96f), false);
             var mask = UIFactory.Panel(shade, "Fenster", new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(1100f, -180f), new Color(0f, 0f, 0f, 0f));
             mask.gameObject.AddComponent<RectMask2D>();
 

@@ -70,12 +70,10 @@ namespace Deutschland.UI
             _canvas.transform.SetParent(transform, false);
             var root = _canvas.transform;
 
-            var bg = UIFactory.Panel(root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.04f, 0.04f, 0.05f, 0.9f));
+            var bg = UIFactory.Panel(root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.08f, 0.1f, 0.13f, 0.82f), false);
 
-            // Schwarz-Rot-Gold-Streifen oben
-            Color[] stripes = { new Color(0.08f, 0.08f, 0.08f), UIFactory.Red, UIFactory.Gold };
-            for (int i = 0; i < 3; i++)
-                UIFactory.Panel(bg, "Streifen" + i, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(0, -i * 10), new Vector2(0, 10), stripes[i]);
+            // Kleiner Schwarz-Rot-Gold-Akzent über dem Titel.
+            UiStyle.FlagAccent(bg, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -34));
 
             var titleBox = UIFactory.Panel(bg, "Titel", new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(0, -50), new Vector2(0, 120), new Color(0, 0, 0, 0));
             var title = UIFactory.Label(titleBox, "TitelText", 56, TextAnchor.MiddleCenter, Color.white, 0);
@@ -83,7 +81,7 @@ namespace Deutschland.UI
             title.text = "WÄHLE DEINE FIGUR\n<size=28><color=#" + UIFactory.Hex(UIFactory.Gold) + ">Deine Fraktion. Dein Schicksal. Dein Bußgeldbescheid.</color></size>";
 
             // Liste links: anklickbare Einträge.
-            var listPanel = UIFactory.Panel(bg, "Liste", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1, 0.5f), new Vector2(-380, -20), new Vector2(420, 600), new Color(0.09f, 0.09f, 0.1f, 1f));
+            var listPanel = UIFactory.Panel(bg, "Liste", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1, 0.5f), new Vector2(-380, -20), new Vector2(420, 600), UiStyle.CardStrong);
             var col = MenuKit.Column(listPanel, "Einträge", 6f, 14);
             MenuKit.Stretch(col, 0, 0, 0, 0);
             for (int i = 0; i < _characters.Length; i++)
@@ -96,7 +94,7 @@ namespace Deutschland.UI
             }
 
             // Porträt: Farbfläche mit Initialen, bis es echte Bilder gibt.
-            var portraitBox = UIFactory.Panel(bg, "Porträt", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-170, 40), new Vector2(380, 480), new Color(0.12f, 0.12f, 0.14f, 1f));
+            var portraitBox = UIFactory.Panel(bg, "Porträt", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-170, 40), new Vector2(380, 480), UiStyle.CardStrong);
             _portrait = UIFactory.Panel(portraitBox, "Farbe", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -30), new Vector2(320, 320), Color.white).GetComponent<Image>();
             _initials = UIFactory.Label(_portrait.transform, "Initialen", 140, TextAnchor.MiddleCenter, new Color(0, 0, 0, 0.75f), 0);
             _initials.fontStyle = FontStyle.Bold;
@@ -104,7 +102,7 @@ namespace Deutschland.UI
             _portraitFaction = UIFactory.Label(factionBox, "Text", 26, TextAnchor.MiddleCenter, Color.white, 0);
 
             // Karte rechts: Beschreibung und Boni.
-            var card = UIFactory.Panel(bg, "Karte", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0.5f), new Vector2(40, -20), new Vector2(760, 600), new Color(0.12f, 0.12f, 0.14f, 1f));
+            var card = UIFactory.Panel(bg, "Karte", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0.5f), new Vector2(40, -20), new Vector2(760, 600), UiStyle.CardStrong);
             _colorBar = UIFactory.Panel(card, "Farbe", new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, new Vector2(18, 0), Color.white).GetComponent<Image>();
             _cardText = UIFactory.Label(card, "KartenText", 28, TextAnchor.UpperLeft, Color.white, 40);
 

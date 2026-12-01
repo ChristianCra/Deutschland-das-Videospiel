@@ -12,12 +12,12 @@ namespace Deutschland.UI
     /// </summary>
     public static class MenuKit
     {
-        public static readonly Color ButtonNormal = new Color(0.13f, 0.14f, 0.17f, 0.95f);
-        public static readonly Color ButtonHover = new Color(0.32f, 0.12f, 0.12f, 1f);
-        public static readonly Color ButtonSelected = new Color(0.72f, 0.52f, 0.08f, 1f);
-        public static readonly Color ButtonPressed = new Color(0.86f, 0.2f, 0.2f, 1f);
-        public static readonly Color ButtonDisabled = new Color(0.1f, 0.1f, 0.11f, 0.6f);
-        public static readonly Color Muted = new Color(0.62f, 0.65f, 0.7f);
+        public static readonly Color ButtonNormal = UiStyle.ButtonNormal;
+        public static readonly Color ButtonHover = UiStyle.ButtonHover;
+        public static readonly Color ButtonSelected = UiStyle.ButtonSelected;
+        public static readonly Color ButtonPressed = UiStyle.ButtonPressed;
+        public static readonly Color ButtonDisabled = UiStyle.ButtonDisabled;
+        public static readonly Color Muted = UiStyle.TextMuted;
 
         /// <summary>Ohne EventSystem reagieren Knöpfe nicht. Ältere Szenen haben keins, also wird es hier angelegt.</summary>
         public static void EnsureEventSystem()
@@ -93,7 +93,8 @@ namespace Deutschland.UI
             var le = go.GetComponent<LayoutElement>();
             le.minHeight = height;
             le.preferredHeight = height;
-            go.GetComponent<Image>().color = Color.white;
+            // Weiß, damit die Farben des Knopfs (ColorBlock) unverfälscht ankommen.
+            UiStyle.Shape(go.GetComponent<Image>(), UiStyle.Rounded, Color.white);
 
             var b = go.GetComponent<Button>();
             var colors = b.colors;
@@ -103,7 +104,7 @@ namespace Deutschland.UI
             colors.pressedColor = ButtonPressed;
             colors.disabledColor = ButtonDisabled;
             colors.colorMultiplier = 1f;
-            colors.fadeDuration = 0.06f;
+            colors.fadeDuration = 0.08f;
             b.colors = colors;
             b.navigation = new Navigation { mode = Navigation.Mode.Vertical };
             if (onClick != null) b.onClick.AddListener(() => onClick());

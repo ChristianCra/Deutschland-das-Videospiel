@@ -34,6 +34,13 @@ namespace Deutschland.Player
         float _buffMultiplier = 1f;
         float _buffUntil;
         float _nextVape;
+        float _buffDuration;
+        string _buffName;
+
+        /// <summary>Für das HUD: Name des aktiven Tempo-Buffs, sonst null.</summary>
+        public string ActiveBuffName => Time.time < _buffUntil && _buffMultiplier != 1f ? _buffName : null;
+        /// <summary>Für das HUD: Restzeit des Buffs von 1 (frisch) bis 0.</summary>
+        public float BuffRemaining01 => _buffDuration > 0f ? Mathf.Clamp01((_buffUntil - Time.time) / _buffDuration) : 0f;
         int _vapeCount;
 
         static readonly string[] VapeSprueche =
@@ -94,6 +101,8 @@ namespace Deutschland.Player
             if (buff == null) return;
             _buffMultiplier = buff.speedMultiplier;
             _buffUntil = Time.time + buff.duration;
+            _buffDuration = buff.duration;
+            _buffName = buff.name;
             GameEvents.RaiseToast($"{buff.name}: {buff.description} ({buff.duration:0} s)");
         }
 

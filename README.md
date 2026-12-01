@@ -153,6 +153,14 @@ Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Upd
 - Die Liste aller Zeilen mit Dateinamen steht in [Docs/Sprachzeilen.md](Docs/Sprachzeilen.md) (auch als `.csv` für Excel). Nach Textänderungen neu erzeugen: **Deutschland → Sprachzeilen-Liste erzeugen** oder `python Tools/sprachzeilen.py`. Schon vorhandene MP3s bekommen dort einen Haken.
 - Lautstärke der Stimmen: **Optionen → Stimmen**.
 
+## Oberfläche
+
+Flacher, runder Stil ohne schwere Rahmen (`UI/UiStyle.cs`): durchscheinende dunkle Karten, weiße Schrift mit leichtem Schatten, kräftige Outdoor-Farben und flache Symbole, die beim Start im Code entstehen.
+
+- **HUD**: oben links Ressourcen als kleine Pillen mit Symbol (Geld, Alman-Level, Ruf, Flensburg-Punkte und Bußgelder nur wenn nötig, Uhrzeit), darunter Figur, Fraktion und Führerschein. Oben Mitte Balken: im Auto grünes Schild für den Zustand und blauer Tank, zu Fuß ein gelber Balken für Espresso, Vape und Co. Oben rechts die Quest-Karte. Unten links die Tasten als Tastenkappen, unten rechts der Tacho mit Tempolimit-Schild.
+- **Menüs, Dialoge, Karte, Fraktionen, Besitz** nutzen dieselben Karten, Pillen-Knöpfe und Farben. Schwarz-Rot-Gold bleibt als kleiner Akzent.
+- **Schrift**: Liegt eine Schrift unter `Assets/Resources/Grafik/Schrift.ttf` (z. B. Nunito oder Fredoka, beide unter der freien OFL-Lizenz), nimmt das Spiel sie. Sonst eine runde Systemschrift, sonst die eingebaute.
+
 ## Projektstruktur
 
 ```

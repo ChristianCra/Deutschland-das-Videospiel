@@ -64,7 +64,7 @@ namespace Deutschland.UI
             _canvas = UIFactory.CreateCanvas("Stadtkarte", 50);
             _canvas.transform.SetParent(transform, false);
 
-            var frame = UIFactory.Panel(_canvas.transform, "Rahmen", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(MapPixels + 40f, MapPixels + 100f), UIFactory.PanelColor);
+            var frame = UIFactory.Panel(_canvas.transform, "Rahmen", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(MapPixels + 40f, MapPixels + 100f), UiStyle.CardStrong);
             var headerRect = UIFactory.Panel(frame, "Kopf", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, 60f), new Color(0f, 0f, 0f, 0f));
             _header = UIFactory.Label(headerRect, "Titel", 24, TextAnchor.MiddleLeft, Color.white, 20f);
 
@@ -113,6 +113,6 @@ namespace Deutschland.UI
         }
 
         RectTransform Box(Transform parent, string name, float worldX, float worldZ, float width, float height, Color color) =>
-            UIFactory.Panel(parent, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), ToMap(worldX, worldZ), new Vector2(width, height), color);
+            UIFactory.Panel(parent, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), ToMap(worldX, worldZ), new Vector2(width, height), color, false);
     }
 }

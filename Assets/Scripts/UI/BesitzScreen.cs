@@ -17,7 +17,7 @@ namespace Deutschland.UI
         {
             _canvas = UIFactory.CreateCanvas("Besitz", 48);
             _canvas.transform.SetParent(transform, false);
-            var panel = UIFactory.Panel(_canvas.transform, "Fenster", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1000f, 820f), UIFactory.PanelColor);
+            var panel = UIFactory.Panel(_canvas.transform, "Fenster", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1000f, 820f), UiStyle.CardStrong);
             _text = UIFactory.Label(panel, "Text", 19, TextAnchor.UpperLeft, Color.white, 28f);
             _canvas.gameObject.SetActive(false);
         }
