@@ -1,0 +1,53 @@
+Reh_Live (reh_live)
+17 Zeilen, Ordner Assets/StreamingAssets/Stimmen/reh_live/
+
+--- greeting_1.mp3 (Begrüßung)
+Hey, hallo! Pssst. Ich bin gerade in einem Horrorspiel.
+
+--- greeting_2.mp3 (Begrüßung)
+Wenn ich gleich schreie, ist das kein Notfall. Das ist Content.
+
+--- idle_1.mp3 (Smalltalk)
+Du schaffst das nicht! Hat man mir auch immer gesagt. Tja.
+
+--- idle_2.mp3 (Smalltalk)
+Ich weine nicht. Das ist nur die Story. Okay, ich weine.
+
+--- idle_3.mp3 (Smalltalk)
+Jumpscare Nummer 47 heute. Ich hab mitgezählt. Mein Puls auch.
+
+--- idle_4.mp3 (Smalltalk)
+Erst eine Ausbildung machen, dann streamen. Das sag ich jedem.
+
+--- idle_5.mp3 (Smalltalk)
+Wenn ich lache, klingt das wie ein Wasserkocher. Ich weiß.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- horror_nacht_offer_1.mp3 (Horror-Nacht: Angebot)
+Okay, Chat, das hier ist echt. Kein Spiel. Unter dem Casino gibt es einen Keller. Ohne Licht.
+
+--- horror_nacht_offer_2.mp3 (Horror-Nacht: Angebot)
+Ich will da live durchgehen. Aber nicht allein. Alle sagen: Du schaffst das nicht!
+
+--- horror_nacht_offer_3.mp3 (Horror-Nacht: Angebot)
+Gehst du vor? Ich bleib direkt hinter dir. Sehr direkt.
+
+--- horror_nacht_accept_1.mp3 (Horror-Nacht: angenommen)
+Danke! Wenn ich schreie, lauf einfach weiter. Ich schrei immer.
+
+--- horror_nacht_decline_1.mp3 (Horror-Nacht: abgelehnt)
+Okay. Dann spiel ich wieder Horrorspiele. Da kann man wenigstens auf Pause drücken.
+
+--- horror_nacht_inProgress_1.mp3 (Horror-Nacht: läuft noch)
+Casino-Keller. Ganz unten. Ich warte hier. Mit Taschenlampe. Für mich.
+
+--- horror_nacht_complete_1.mp3 (Horror-Nacht: Abschluss)
+Du warst wirklich da unten? Und? Nur Kisten? Ich hab trotzdem dreimal geschrien.
+
+--- horror_nacht_complete_2.mp3 (Horror-Nacht: Abschluss)
+Der Chat ist komplett eskaliert. Hier, 300 Euro. Und ich hab ein bisschen geweint. Wegen der Story.
