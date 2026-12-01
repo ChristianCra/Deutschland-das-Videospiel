@@ -13,11 +13,11 @@ namespace Deutschland.UI
     /// Jeder Bildschirm wird beim Öffnen neu gebaut, damit Speicherplätze und Werte immer stimmen.
     /// Esc / Gamepad-B geht eine Ebene zurück.
     /// </summary>
-    public class MenuSystem : MonoBehaviour
+    public partial class MenuSystem : MonoBehaviour
     {
         public static MenuSystem Instance { get; private set; }
 
-        enum Screen { None, Main, Pause, Options, Controls, Slots, Credits }
+        enum Screen { None, Main, Pause, Options, Controls, Slots, Credits, BugReport }
 
         Canvas _canvas;
         RectTransform _root;
@@ -56,6 +56,13 @@ namespace Deutschland.UI
             var gm = GameManager.Instance;
             if (gm == null) return;
 
+            // F8: Fehler melden, im Spiel und in allen Menüs (nicht in der Charakterauswahl, die hat ihren eigenen Bildschirm).
+            if (InputReader.BugReportPressed && _screen != Screen.BugReport && !_capturing && (_screen != Screen.None || !gm.InCharacterSelect))
+            {
+                OpenBugReport();
+                return;
+            }
+
             if (_screen == Screen.None)
             {
                 // Esc im laufenden Spiel öffnet die Pause. Während der Charakterauswahl kümmert die sich selbst um Esc.
@@ -73,6 +80,8 @@ namespace Deutschland.UI
             }
 
             if (Time.frameCount == _openedFrame) return;
+            // Esc beendet zuerst nur das Tippen im Textfeld, erst der nächste Druck geht zurück.
+            if (Time.frameCount - _editEndedFrame <= 1) return;
             if (InputReader.BackPressed) Back();
         }
 
@@ -93,6 +102,7 @@ namespace Deutschland.UI
                 case Screen.Controls: BuildControls(); break;
                 case Screen.Slots: BuildSlots(); break;
                 case Screen.Credits: BuildCredits(); break;
+                case Screen.BugReport: BuildBugReport(); break;
             }
         }
 
@@ -370,7 +380,9 @@ namespace Deutschland.UI
                 d => GameSettings.CameraDistance = GameSettings.Step(GameSettings.CameraSteps, GameSettings.CameraDistance, d));
             MenuKit.Option(col, "Tastenhinweise im HUD", () => MenuKit.OnOff(GameSettings.ShowControlHints), d => GameSettings.ShowControlHints = !GameSettings.ShowControlHints);
             MenuKit.Option(col, "Tutorial bei neuem Spiel", () => MenuKit.OnOff(GameSettings.Tutorial), d => GameSettings.Tutorial = !GameSettings.Tutorial);
-            MenuKit.AddButton(col, "Tastenbelegung ansehen", () => Open(Screen.Controls), 40f, 24);
+            var reihe = MenuKit.Row(col, "Weitere", 40f, 12f);
+            MenuKit.AddButton(reihe, "Tastenbelegung ansehen", () => Open(Screen.Controls), 40f, 24);
+            MenuKit.AddButton(reihe, "Fehler melden", OpenBugReport, 40f, 24);
 
             MenuKit.Heading(col, "", 10, UiStyle.Text, 8f);
             MenuKit.ConfirmButton(col, "Standard wiederherstellen", "Alles zurücksetzen? Nochmal drücken", () =>
@@ -417,6 +429,7 @@ namespace Deutschland.UI
             { "F", "Fraktionen" },
             { "B", "Besitz: Immobilien und Unternehmen" },
             { "F5 / F9", "Schnellspeichern / Schnellladen" },
+            { "F8", "Fehler melden (mit Bildschirmfoto)" },
             { "Esc", "Pause, im Menü zurück" },
             { "Gamepad", "Linker Stick laufen, A interagieren, B Handbremse/zurück, Start Pause" },
         };

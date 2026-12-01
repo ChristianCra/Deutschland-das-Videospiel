@@ -24,6 +24,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | 1, 2, … | Antwort im Dialog wählen |
 | P | Offene Bußgelder bezahlen |
 | F5 / F9 | Schnellspeichern / Schnellladen |
+| F8 | Fehler melden |
 | Esc | Pausenmenü, im Menü zurück |
 | E (am eigenen Auto) | Einsteigen, im Stand aussteigen |
 | W / S | Gas / Bremse, im Stand rückwärts |
@@ -164,6 +165,14 @@ Eigene Modelle nach `Assets/Resources/Figuren/<id>.fbx` legen, dann ersetzen sie
 ## Bahn
 
 An vier Bahnhöfen (Hauptbahnhof, Altstadt, Regionalbahnhof, Dorfbahnhof) steht ein roter Fahrkartenautomat der Deutschen Bummelbahn. Zu Fuß mit **E**: Ziel wählen, der Preis richtet sich nach der Entfernung. Jede Fahrt würfelt: pünktlich, verspätet (mit Grund von der Anzeigetafel), Zugausfall (25 % zurück) oder Schienenersatzverkehr. Jede Fahrt bringt +1 Ruf bei der Bahn. Quests können auf `bahnfahrt`, `bahnfahrt:<ziel>` und `bahnausfall` warten. Daten: `traffic.json → bahn`.
+
+## Fehler melden
+
+**Optionen → Fehler melden** oder **F8** (auch mitten im Spiel). Zuerst entsteht ein Bildschirmfoto ohne Menü, dann ein Formular: Art des Fehlers, Beschreibung, Bildschirmfoto und Spielstand an/aus.
+
+- **Bericht speichern** legt einen Ordner unter `<persistentDataPath>/Fehlerberichte/<Datum_Uhrzeit>/` an: `bericht.txt` (Beschreibung, Ort, Figur, aktive Quests, System), `konsole.txt` (letzte 300 Konsolenzeilen mit Stacktraces), `bildschirm.png` und der neueste Spielstand.
+- **Auf GitHub melden** speichert genauso und öffnet ein vorausgefülltes Issue im Repo (`UI/BugReporter.cs → IssueUrl`), dazu den Ordner, damit man das Bild hineinziehen kann.
+- Während man tippt, lösen Tasten keine Spielaktionen aus. Esc verlässt erst das Textfeld, das Getippte bleibt.
 
 ## Sound
 
