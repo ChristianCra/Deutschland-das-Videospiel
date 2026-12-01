@@ -263,6 +263,55 @@
       "z": 1100,
       "rotY": 90,
       "color": "#1C2833"
+    },
+    {
+      "characterId": "reh_live",
+      "x": 140,
+      "z": -70,
+      "rotY": 180,
+      "color": "#E67E22"
+    },
+    {
+      "characterId": "honigkot",
+      "x": 100,
+      "z": -70,
+      "rotY": 180,
+      "color": "#F7C948"
+    },
+    {
+      "characterId": "bernd_benziner",
+      "x": 85,
+      "z": -660,
+      "rotY": 90,
+      "color": "#5D6D7E"
+    },
+    {
+      "characterId": "klimakleber",
+      "x": 96,
+      "z": -632,
+      "rotY": 180,
+      "color": "#E74C3C"
+    },
+    {
+      "characterId": "klimakleber",
+      "x": 104,
+      "z": -632,
+      "rotY": 180,
+      "color": "#F39C12"
+    },
+    {
+      "characterId": "klimakleber",
+      "x": 112,
+      "z": -632,
+      "rotY": 180,
+      "color": "#7F8C8D"
+    },
+    {
+      "characterId": "klimakleber",
+      "x": 120,
+      "z": -632,
+      "rotY": 180,
+      "color": "#2C3E50"
     }
   ],
   "areas": [

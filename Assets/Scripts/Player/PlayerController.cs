@@ -86,6 +86,7 @@ namespace Deutschland.Player
 
             Vector3 velocity = move * speed + Vector3.up * _verticalVelocity;
             _cc.Move(velocity * Time.deltaTime);
+            HorizontalSpeed = (move * speed).magnitude;
 
             if (move.sqrMagnitude > 0.01f)
             {
@@ -122,9 +123,13 @@ namespace Deutschland.Player
             }
             _nextVape = Time.time + vapeCooldown;
             VapeCloud.Spawn(transform.position + Vector3.up * 1.6f + transform.forward * 0.4f);
+            Audio.Sfx.Play("vape");
             GameEvents.RaiseToast(VapeSprueche[_vapeCount++ % VapeSprueche.Length]);
             GameEvents.RaiseBuffGranted(vapeBuffId);
         }
+
+        /// <summary>Tempo am Boden in m/s (für Schritt-Geräusche und später Animationen).</summary>
+        public float HorizontalSpeed { get; private set; }
 
         public void Teleport(Vector3 position)
         {
@@ -135,7 +140,10 @@ namespace Deutschland.Player
 
         public void ApplyAppearance(PlayableCharacterData character)
         {
-            if (character == null || bodyRenderer == null) return;
+            if (character == null) return;
+            // Eigenes Modell aus Resources/Figuren, sonst Kapsel mit Comic-Wackeln.
+            Characters.FigurRig.Attach(gameObject, character.id, true);
+            if (bodyRenderer == null) return;
             if (ColorUtility.TryParseHtmlString(character.color, out var color))
             {
                 // .material erzeugt eine Instanz, damit das geteilte Material unverändert bleibt.

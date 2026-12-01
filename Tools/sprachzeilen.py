@@ -69,3 +69,22 @@ for c, key, zweck, text in rows:
 with open(os.path.join(ROOT, "Docs", "Sprachzeilen.csv"), "w", encoding="utf-8-sig", newline="") as f:
     f.write(buf.getvalue())
 print(len(rows), "Zeilen")
+
+# ElevenLabs: eine Textdatei pro Figur, Texte unverändert. Jede Zeile: Dateiname, darunter der Text zum Einfügen.
+EL = os.path.join(ROOT, "Docs", "ElevenLabs")
+os.makedirs(EL, exist_ok=True)
+for f in os.listdir(EL):
+    if f.endswith(".txt"):
+        os.remove(os.path.join(EL, f))
+nr = 0
+for c in chars:
+    eigene = [r for r in rows if r[0]["id"] == c["id"]]
+    if not eigene:
+        continue
+    nr += 1
+    out = [f"{c['name']} ({c['id']})", f"{len(eigene)} Zeilen, Ordner Assets/StreamingAssets/Stimmen/{c['id']}/", ""]
+    for _, key, zweck, text in eigene:
+        out += [f"--- {key}.mp3 ({zweck})", text, ""]
+    with open(os.path.join(EL, f"{nr:02d}_{c['id']}.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out))
+print(nr, "ElevenLabs-Dateien")

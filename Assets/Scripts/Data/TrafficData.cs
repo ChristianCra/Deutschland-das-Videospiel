@@ -21,6 +21,56 @@ namespace Deutschland.Data
         public ParkedVehicleData[] parkedVehicles = new ParkedVehicleData[0];
         public WeightedVehicle[] aiMix = new WeightedVehicle[0];
         public TrafficTexts texts = new TrafficTexts();
+        /// <summary>Bahn: Fahrkartenautomaten an den Bahnhöfen, Fahrten mit Verspätung und Ausfall.</summary>
+        public BahnData bahn = new BahnData();
+    }
+
+    [Serializable]
+    public class BahnData
+    {
+        public string name = "Bahn";
+        /// <summary>Fraktion, die bei jeder Fahrt +1 Ruf gibt (leer = keine).</summary>
+        public string fraktion = "";
+        public int preisGrund = 4;
+        public float preisProKm = 2.5f;
+        /// <summary>Wahrscheinlichkeiten. Was übrig bleibt, ist Schienenersatzverkehr.</summary>
+        public float puenktlich = 0.45f;
+        public float verspaetung = 0.38f;
+        public float ausfall = 0.1f;
+        /// <summary>Verspätung in Minuten (Anzeige). Echte Wartezeit: Minuten / 10 Sekunden.</summary>
+        public int verspaetungMin = 5;
+        public int verspaetungMax = 55;
+        public int erstattungProzent = 25;
+        public BahnStationData[] stationen = new BahnStationData[0];
+        public string[] gruende = new string[0];
+        public BahnTexte texte = new BahnTexte();
+
+        public BahnStationData Station(string id)
+        {
+            foreach (var s in stationen) if (s != null && s.id == id) return s;
+            return null;
+        }
+    }
+
+    [Serializable]
+    public class BahnStationData
+    {
+        public string id;
+        public string name;
+        /// <summary>Fahrkartenautomat.</summary>
+        public float x, z, rotY;
+        /// <summary>Hier steht man nach der Fahrt.</summary>
+        public float ankunftX, ankunftZ;
+    }
+
+    [Serializable]
+    public class BahnTexte
+    {
+        public string automat = "Fahrkartenautomat.";
+        public string puenktlich = "Pünktlich!";
+        public string ausfall = "Zug fällt aus. {erstattung} € zurück.";
+        public string imAuto = "Erst aussteigen.";
+        public string keinGeld = "Zu wenig Geld.";
     }
 
     [Serializable]

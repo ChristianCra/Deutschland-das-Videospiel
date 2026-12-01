@@ -334,7 +334,7 @@ namespace Deutschland.UI
 
         void BuildOptions()
         {
-            var col = SubFrame("Optionen", 900f, 1040f, 5f);
+            var col = SubFrame("Optionen", 900f, 1040f, 3f);
             var gold = UIFactory.Hex(UIFactory.Gold);
 
             MenuKit.Heading(col, "Audio", 24, UIFactory.Gold, 30f);
@@ -369,6 +369,7 @@ namespace Deutschland.UI
             MenuKit.Option(col, "Kameraabstand", () => GameSettings.CameraDistance <= 80 ? "Nah" : GameSettings.CameraDistance >= 130 ? "Weit" : "Normal",
                 d => GameSettings.CameraDistance = GameSettings.Step(GameSettings.CameraSteps, GameSettings.CameraDistance, d));
             MenuKit.Option(col, "Tastenhinweise im HUD", () => MenuKit.OnOff(GameSettings.ShowControlHints), d => GameSettings.ShowControlHints = !GameSettings.ShowControlHints);
+            MenuKit.Option(col, "Tutorial bei neuem Spiel", () => MenuKit.OnOff(GameSettings.Tutorial), d => GameSettings.Tutorial = !GameSettings.Tutorial);
             MenuKit.AddButton(col, "Tastenbelegung ansehen", () => Open(Screen.Controls), 40f, 24);
 
             MenuKit.Heading(col, "", 10, UiStyle.Text, 8f);
@@ -410,6 +411,7 @@ namespace Deutschland.UI
             { "T", "Tanken, beim TÖV Hauptuntersuchung" },
             { "R", "Pannenhilfe bei leerem Tank" },
             { "V", "Zug von der Vape: kurz schneller laufen" },
+            { "H", "Hupen (im Auto)" },
             { "P", "Offene Bußgelder bezahlen" },
             { "M", "Stadtkarte" },
             { "F", "Fraktionen" },

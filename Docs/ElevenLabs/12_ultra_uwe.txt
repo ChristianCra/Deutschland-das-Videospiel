@@ -1,0 +1,86 @@
+Ultra Uwe (ultra_uwe)
+28 Zeilen, Ordner Assets/StreamingAssets/Stimmen/ultra_uwe/
+
+--- greeting_1.mp3 (Begrüßung)
+Heute ist Derby.
+
+--- greeting_2.mp3 (Begrüßung)
+Die Produktivität liegt bei Null.
+
+--- idle_1.mp3 (Smalltalk)
+Montagsspiele sind ein Verbrechen.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- choreografie_offer_1.mp3 (Choreografie: Angebot)
+Heute ist Derby. Die Produktivität liegt bei Null. Und die Südkurve hat keine Choreo.
+
+--- choreografie_offer_2.mp3 (Choreografie: Angebot)
+Fahnen, Papptafeln, Schwenker. Alles besorgen und auf der Tribüne verteilen. Jeder Platz kriegt eine Tafel.
+
+--- choreografie_offer_3.mp3 (Choreografie: Angebot)
+Und wehe, jemand hält sie verkehrt rum. Letztes Jahr stand da „NEDIEW“.
+
+--- choreografie_accept_1.mp3 (Choreografie: angenommen)
+Ehre! Du bist jetzt Teil der Kurve. Für immer. Auch montags.
+
+--- choreografie_decline_1.mp3 (Choreografie: abgelehnt)
+Gegen den modernen Fußball, und offensichtlich auch gegen dich.
+
+--- choreografie_inProgress_1.mp3 (Choreografie: läuft noch)
+Material holen, Tribüne bestücken. Zwanzigtausend Tafeln. Das ist keine Bastelstunde, das ist Kunst.
+
+--- choreografie_complete_1.mp3 (Choreografie: Abschluss (Anruf))
+Die Kurve leuchtet! Das ganze Stadion guckt rüber! Sogar der Schiri hat geklatscht.
+
+--- choreografie_complete_2.mp3 (Choreografie: Abschluss (Anruf))
+Das ist Liebe. Für den Verein. Und ein bisschen für dich.
+
+--- auswaertsfahrt_offer_1.mp3 (Auswärtsfahrt: Angebot)
+Auswärtsfahrt! Mit dem Regionalexpress. Was soll schon schiefgehen.
+
+--- auswaertsfahrt_offer_2.mp3 (Auswärtsfahrt: Angebot)
+Zug erwischen, im Gästeblock ankommen. Dazwischen: dreimal umsteigen, einmal Schienenersatzverkehr, zweimal Polizei.
+
+--- auswaertsfahrt_offer_3.mp3 (Auswärtsfahrt: Angebot)
+Wir fahren überall hin. Auch nach Bayerndorf. Auch wenn's wehtut.
+
+--- auswaertsfahrt_accept_1.mp3 (Auswärtsfahrt: angenommen)
+Schal um, Bier im Rucksack, ab! Auswärts ist man nie allein.
+
+--- auswaertsfahrt_decline_1.mp3 (Auswärtsfahrt: abgelehnt)
+Erfolgsfan. Hab ich gleich gewusst.
+
+--- auswaertsfahrt_inProgress_1.mp3 (Auswärtsfahrt: läuft noch)
+Regionalbahnhof, dann Gästeblock. Und keiner fragt den Schaffner nach der Verspätung. Der weint sonst.
+
+--- auswaertsfahrt_complete_1.mp3 (Auswärtsfahrt: Abschluss (Anruf))
+Wir sind da! Gästeblock voll, Stimme weg, Verein verloren. Perfekter Tag.
+
+--- auswaertsfahrt_complete_2.mp3 (Auswärtsfahrt: Abschluss (Anruf))
+Du hast dir Respekt in der Kurve verdient. Der ist mehr wert als Punkte.
+
+--- derbytag_offer_1.mp3 (Derbytag: Angebot)
+DERBY! Heute entscheidet sich, wer die Stadt regiert. Nicht der Bürgermeister. Wir.
+
+--- derbytag_offer_2.mp3 (Derbytag: Angebot)
+Schnapp dir das Megafon und heiz der Kurve ein. Und dann: 90 Minuten durchstehen. Plus Nachspielzeit. Plus Elfmeterschießen in meinem Kopf.
+
+--- derbytag_accept_1.mp3 (Derbytag: angenommen)
+Das ist dein Tag. Ultra für immer!
+
+--- derbytag_decline_1.mp3 (Derbytag: abgelehnt)
+Am Derbytag nein sagen? Das ist wie Weihnachten absagen.
+
+--- derbytag_inProgress_1.mp3 (Derbytag: läuft noch)
+Megafon an, dann Stadion. Und Finger weg von der Bengalo. Pyrotechnik ist kein Verbrechen, aber teuer.
+
+--- derbytag_complete_1.mp3 (Derbytag: Abschluss (Anruf))
+Wir haben gewonnen! Oder unentschieden! Egal, wir waren lauter!
+
+--- derbytag_complete_2.mp3 (Derbytag: Abschluss (Anruf))
+Ab heute bist du eine Ultra-Legende. In der Kurve singen sie schon dein Lied.

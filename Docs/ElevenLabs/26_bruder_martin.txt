@@ -1,0 +1,11 @@
+Bruder Martin (Der erste Shitposter) (bruder_martin)
+3 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bruder_martin/
+
+--- greeting_1.mp3 (Begrüßung)
+Hast du einen Hammer? Ich habe 95 Memes.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

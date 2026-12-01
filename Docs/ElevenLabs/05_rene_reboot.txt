@@ -1,0 +1,146 @@
+René Reboot (rene_reboot)
+48 Zeilen, Ordner Assets/StreamingAssets/Stimmen/rene_reboot/
+
+--- greeting_1.mp3 (Begrüßung)
+GIG! Gastro ist geil!
+
+--- greeting_2.mp3 (Begrüßung)
+Der Kühlschrank brennt. Die Suppe lebt. Alles läuft nach Plan.
+
+--- idle_1.mp3 (Smalltalk)
+Wer Knoblauch fürchtet, hat in meiner Küche nichts verloren.
+
+--- idle_2.mp3 (Smalltalk)
+Gastro ist geil! Das ist kein Slogan. Das ist mein Leben.
+
+--- idle_3.mp3 (Smalltalk)
+Ich bin zwar laut. Aber ich kann auch lieb sein. Manchmal. Dienstags.
+
+--- idle_4.mp3 (Smalltalk)
+Früher eine Imbissbude, heute ein XXL-Imperium. Und morgen? Noch geiler.
+
+--- idle_5.mp3 (Smalltalk)
+GIG heißt auch: Glück ist geil!
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- die_lebende_currywurst_offer_1.mp3 (Die lebende Currywurst: Angebot)
+GIG! Gastro ist geil! Hallo, hallo! Komm rein, hier ist alles XXL, sogar das Chaos!
+
+--- die_lebende_currywurst_offer_2.mp3 (Die lebende Currywurst: Angebot)
+In meiner Küche ist eine Currywurst abgehauen. Die Wurst lebt. Die ist so geil, die will nicht gegessen werden.
+
+--- die_lebende_currywurst_offer_3.mp3 (Die lebende Currywurst: Angebot)
+Durchsuch die Küche, check das Kühlhaus, bring mir die Wurst. Vollgas, Attacke!
+
+--- die_lebende_currywurst_accept_1.mp3 (Die lebende Currywurst: angenommen)
+Geil! Gastro ist geil, und du bist auch geil!
+
+--- die_lebende_currywurst_decline_1.mp3 (Die lebende Currywurst: abgelehnt)
+Ich bin zwar laut, aber ich kann auch lieb sein. Jetzt gerade nicht. Raus!
+
+--- die_lebende_currywurst_inProgress_1.mp3 (Die lebende Currywurst: läuft noch)
+Küche, Kühlhaus, Wurst! Das ist kein Hexenwerk, das ist Gastro!
+
+--- die_lebende_currywurst_complete_1.mp3 (Die lebende Currywurst: Abschluss (Anruf))
+DA IST SIE! Die geilste Wurst Deutschlands. Mit XXL-Soße.
+
+--- die_lebende_currywurst_complete_2.mp3 (Die lebende Currywurst: Abschluss (Anruf))
+250 Euro für dich. Gastro ist geil! Sag es mir nach: Gastro ist geil!
+
+--- fuenfhundert_liter_knoblauchsosse_offer_1.mp3 (500 Liter Knoblauchsoße: Angebot)
+500 Liter Knoblauchsoße! Großbestellung! Deutschlands günstigstes Essen fährt sich nicht von alleine!
+
+--- fuenfhundert_liter_knoblauchsosse_offer_2.mp3 (500 Liter Knoblauchsoße: Angebot)
+Hol den Lieferwagen, fahr in die Lieferzone und beliefer vier Kunden. Die Soße wartet nicht, die gärt!
+
+--- fuenfhundert_liter_knoblauchsosse_accept_1.mp3 (500 Liter Knoblauchsoße: angenommen)
+Geil! Und Fenster runter beim Fahren. Das ist kein Tipp, das ist Überleben.
+
+--- fuenfhundert_liter_knoblauchsosse_decline_1.mp3 (500 Liter Knoblauchsoße: abgelehnt)
+Dann fahr ich selber! Mit dem Lambo! Der riecht danach zwar wie ein Döner, aber egal, Gastro ist geil!
+
+--- fuenfhundert_liter_knoblauchsosse_inProgress_1.mp3 (500 Liter Knoblauchsoße: läuft noch)
+Vier Kunden! Vier! Ich hab früher mit nix angefangen, und du schaffst nicht mal vier Kunden?
+
+--- fuenfhundert_liter_knoblauchsosse_complete_1.mp3 (500 Liter Knoblauchsoße: Abschluss (Anruf))
+Alle beliefert? Das ist so geil, ich krieg Gänsehaut. Oder das ist der Knoblauch.
+
+--- fuenfhundert_liter_knoblauchsosse_complete_2.mp3 (500 Liter Knoblauchsoße: Abschluss (Anruf))
+750 Euro! Weil du geil bist! GIG!
+
+--- doenerkrieg_offer_1.mp3 (Dönerkrieg: Angebot)
+Krieg am Bahnhof! Der Döner-Sultan und der Döner-Kaiser zerfleischen sich um den Vorplatz!
+
+--- doenerkrieg_offer_2.mp3 (Dönerkrieg: Angebot)
+Das ist schlecht fürs Geschäft. Für ALLE Geschäfte. Auch für meins. Vor allem für meins.
+
+--- doenerkrieg_offer_3.mp3 (Dönerkrieg: Angebot)
+Rede mit beiden und bring ihnen meinen Friedensdöner. XXL. Mit alles. Damit regel ich jeden Streit.
+
+--- doenerkrieg_accept_1.mp3 (Dönerkrieg: angenommen)
+Geil! Du bist jetzt Diplomat. Gastro-Diplomat. Das ist geiler als Bundestag.
+
+--- doenerkrieg_decline_1.mp3 (Dönerkrieg: abgelehnt)
+Dann sollen die sich halt kloppen. Ich verkauf am Rand Pommes.
+
+--- doenerkrieg_inProgress_1.mp3 (Dönerkrieg: läuft noch)
+Sultan, Kaiser, Friedensdöner. In der Reihenfolge, sonst gibt's Soße auf die Schuhe.
+
+--- doenerkrieg_complete_1.mp3 (Dönerkrieg: Abschluss (Anruf))
+Frieden am Bahnhof! Sultan und Kaiser teilen sich jetzt die Zwiebeln. Gastro ist geil!
+
+--- doenerkrieg_complete_2.mp3 (Dönerkrieg: Abschluss (Anruf))
+1.000 Euro für dich. Und ein Döner aufs Haus. Mit alles.
+
+--- kuecheninferno_offer_1.mp3 (Kücheninferno: Angebot)
+Es brennt! Diesmal wirklich! Das Chez Reboot brennt!
+
+--- kuecheninferno_offer_2.mp3 (Kücheninferno: Angebot)
+Vier Brandherde, drei offene Bestellungen, und mein Lambo steht im Halteverbot! Hilfe!
+
+--- kuecheninferno_offer_3.mp3 (Kücheninferno: Angebot)
+Lösch das Feuer und hau die Bestellungen raus. Der Gast merkt nix. Der Gast merkt nie was.
+
+--- kuecheninferno_accept_1.mp3 (Kücheninferno: angenommen)
+Attacke! Gastro ist geil, auch wenn sie brennt!
+
+--- kuecheninferno_decline_1.mp3 (Kücheninferno: abgelehnt)
+Du lässt mich hier brennen? Ich bin zwar laut, aber jetzt bin ich auch traurig.
+
+--- kuecheninferno_inProgress_1.mp3 (Kücheninferno: läuft noch)
+Vier Feuer, drei Teller! Und nicht in die Fritteuse gucken, die guckt zurück!
+
+--- kuecheninferno_complete_1.mp3 (Kücheninferno: Abschluss (Anruf))
+Gerettet! Das Chez Reboot lebt! Ein bisschen schwarz, aber das ist jetzt Industrial-Style.
+
+--- kuecheninferno_complete_2.mp3 (Kücheninferno: Abschluss (Anruf))
+Du kriegst Ruf in der ganzen Gastroszene. Alle reden über dich. GIG!
+
+--- das_alman_menue_offer_1.mp3 (Das Alman-Menü: Angebot)
+Jetzt kommt das Größte. Das Alman-Menü. Für den Stern. Für Deutschland. Für Gastro!
+
+--- das_alman_menue_offer_2.mp3 (Das Alman-Menü: Angebot)
+Kartoffelsalat, Currywurst, Döner, Fischbrötchen. Bring mir alles, dann präsentieren wir.
+
+--- das_alman_menue_offer_3.mp3 (Das Alman-Menü: Angebot)
+Wenn das klappt, kriegst du dein eigenes Restaurant. Und ich steh am Eingang und schrei: Gastro ist geil!
+
+--- das_alman_menue_accept_1.mp3 (Das Alman-Menü: angenommen)
+GIG! Ich hab Gänsehaut! XXL-Gänsehaut!
+
+--- das_alman_menue_decline_1.mp3 (Das Alman-Menü: abgelehnt)
+Okay. Dann bleibt der Stern halt bei den Franzosen. Die wissen nicht mal, was Currywurst ist.
+
+--- das_alman_menue_inProgress_1.mp3 (Das Alman-Menü: läuft noch)
+Vier Gerichte! Kartoffelsalat mit Mayo, nicht mit Essig, wir sind hier nicht in Schwaben!
+
+--- das_alman_menue_complete_1.mp3 (Das Alman-Menü: Abschluss)
+Kartoffelsalat. Currywurst. Döner. Fischbrötchen. Das ist... das ist Deutschland auf einem Teller.
+
+--- das_alman_menue_complete_2.mp3 (Das Alman-Menü: Abschluss)
+Du bist jetzt Sternekoch. Das Restaurant gehört dir. Gastro ist geil, und du bist geil!

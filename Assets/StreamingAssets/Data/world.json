@@ -94,7 +94,9 @@
       "name": "Bahn",
       "endTitle": "Ehrenlokführer",
       "perks": [],
-      "rivalen": []
+      "rivalen": [
+        "klimakleber"
+      ]
     },
     {
       "id": "fussball",
@@ -166,6 +168,22 @@
       "endTitle": "",
       "perks": [],
       "rivalen": []
+    },
+    {
+      "id": "klimakleber",
+      "name": "Klimakleber für Verbrenner",
+      "endTitle": "Ehren-Kolben",
+      "perks": [
+        {
+          "ab": 25,
+          "id": "tanken_rabatt",
+          "wert": 0.05,
+          "text": "5 Cent Rabatt pro Liter (Solidaritätssprit)"
+        }
+      ],
+      "rivalen": [
+        "bahn"
+      ]
     }
   ],
   "districts": [
@@ -628,7 +646,8 @@
     "Notarzteinsatz",
     "Streik",
     "Personen im Gleis",
-    "Zugausfall"
+    "Zugausfall",
+    "Klimakleber auf den Gleisen"
   ],
   "ratings": [
     "Nicht schlecht",

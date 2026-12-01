@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-440 Zeilen von 33 Figuren.
+498 Zeilen von 37 Figuren.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -30,43 +30,43 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `mr_geil/greeting_1.mp3` | Begrüßung | Bist do geil? Ich bin Mr. Geil. |
-| `mr_geil/greeting_2.mp3` | Begrüßung | Die Regierong öberwacht ons. Die Konzerne öberwachen ons. |
-| `mr_geil/greeting_3.mp3` | Begrüßung | Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles. |
+| `mr_geil/greeting_1.mp3` | Begrüßung | Bist do geil? Ich bin Mr. Geil, oder was? |
+| `mr_geil/greeting_2.mp3` | Begrüßung | Die Regierong öberwacht ons. *rülps* Die Konzerne öberwachen ons. |
+| `mr_geil/greeting_3.mp3` | Begrüßung | Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was? |
 | `mr_geil/idle_1.mp3` | Smalltalk | Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch. |
-| `mr_geil/idle_2.mp3` | Smalltalk | Ich hab Kopfweh. Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir. |
+| `mr_geil/idle_2.mp3` | Smalltalk | Ich hab Kopfweh. *rülps* Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was? |
 | `mr_geil/idle_3.mp3` | Smalltalk | Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa. |
-| `mr_geil/idle_4.mp3` | Smalltalk | Bleibt geil, Leute. Tschöss, ciao! |
+| `mr_geil/idle_4.mp3` | Smalltalk | Bleibt geil, Leute. Tschöss, ciao, oder was? |
 | `mr_geil/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `mr_geil/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `mr_geil/datenleck_offer_1.mp3` | Datenleck: Angebot | Broder. Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles. |
-| `mr_geil/datenleck_offer_2.mp3` | Datenleck: Angebot | Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin. |
+| `mr_geil/datenleck_offer_1.mp3` | Datenleck: Angebot | Broder. *rülps* Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles. |
+| `mr_geil/datenleck_offer_2.mp3` | Datenleck: Angebot | Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin, oder was? |
 | `mr_geil/datenleck_offer_3.mp3` | Datenleck: Angebot | Bin ich auch. Next Level, Broder. Aber das geht keinen was an. |
-| `mr_geil/datenleck_offer_4.mp3` | Datenleck: Angebot | Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. Ganz geil, ganz leise. |
+| `mr_geil/datenleck_offer_4.mp3` | Datenleck: Angebot | Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. *rülps* Ganz geil, ganz leise, oder was? |
 | `mr_geil/datenleck_accept_1.mp3` | Datenleck: angenommen | Geil. Do bist jetzt offiziell Mr. Geil Jonior. Nor ohne Röckenschmerzen. |
-| `mr_geil/datenleck_decline_1.mp3` | Datenleck: abgelehnt | Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß. |
-| `mr_geil/datenleck_inProgress_1.mp3` | Datenleck: läuft noch | Karte, Rechenzentrom, Server, Bonker. Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch. |
-| `mr_geil/datenleck_complete_1.mp3` | Datenleck: Abschluss (Anruf) | Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab. |
+| `mr_geil/datenleck_decline_1.mp3` | Datenleck: abgelehnt | Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß, oder was? |
+| `mr_geil/datenleck_inProgress_1.mp3` | Datenleck: läuft noch | Karte, Rechenzentrom, Server, Bonker. *rülps* Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch. |
+| `mr_geil/datenleck_complete_1.mp3` | Datenleck: Abschluss (Anruf) | Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab, oder was? |
 | `mr_geil/datenleck_complete_2.mp3` | Datenleck: Abschluss (Anruf) | Hier, 1.200 Euro. Ond ich schalt dir den Polizeifonk frei. Bleib geil, Broder. |
-| `mr_geil/glasfaser_endgegner_offer_1.mp3` | Glasfaser-Endgegner: Angebot | Digga, Notfall. Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren. |
+| `mr_geil/glasfaser_endgegner_offer_1.mp3` | Glasfaser-Endgegner: Angebot | Digga, Notfall. *rülps* Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren, oder was? |
 | `mr_geil/glasfaser_endgegner_offer_2.mp3` | Glasfaser-Endgegner: Angebot | Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt. |
-| `mr_geil/glasfaser_endgegner_offer_3.mp3` | Glasfaser-Endgegner: Angebot | Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät. |
-| `mr_geil/glasfaser_endgegner_accept_1.mp3` | Glasfaser-Endgegner: angenommen | Geil! Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst. |
-| `mr_geil/glasfaser_endgegner_decline_1.mp3` | Glasfaser-Endgegner: abgelehnt | Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland. |
+| `mr_geil/glasfaser_endgegner_offer_3.mp3` | Glasfaser-Endgegner: Angebot | Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät, oder was? |
+| `mr_geil/glasfaser_endgegner_accept_1.mp3` | Glasfaser-Endgegner: angenommen | Geil! *rülps* Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst. |
+| `mr_geil/glasfaser_endgegner_decline_1.mp3` | Glasfaser-Endgegner: abgelehnt | Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland, oder was? |
 | `mr_geil/glasfaser_endgegner_inProgress_1.mp3` | Glasfaser-Endgegner: läuft noch | Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock. |
-| `mr_geil/glasfaser_endgegner_complete_1.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Internet ist wieder da! Mein Pols ist ronter. Ich bin wieder Mr. Geil. |
+| `mr_geil/glasfaser_endgegner_complete_1.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Internet ist wieder da! *rülps* Mein Pols ist ronter. Ich bin wieder Mr. Geil, oder was? |
 | `mr_geil/glasfaser_endgegner_complete_2.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute! |
-| `mr_geil/geklaut_aber_geil_offer_1.mp3` | Geklaut, aber geil: Angebot | Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1. |
-| `mr_geil/geklaut_aber_geil_offer_2.mp3` | Geklaut, aber geil: Angebot | Geklaut! Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da. |
-| `mr_geil/geklaut_aber_geil_offer_3.mp3` | Geklaut, aber geil: Angebot | Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides. |
+| `mr_geil/geklaut_aber_geil_offer_1.mp3` | Geklaut, aber geil: Angebot | Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1, oder was? |
+| `mr_geil/geklaut_aber_geil_offer_2.mp3` | Geklaut, aber geil: Angebot | Geklaut! *rülps* Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da. |
+| `mr_geil/geklaut_aber_geil_offer_3.mp3` | Geklaut, aber geil: Angebot | Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides, oder was? |
 | `mr_geil/geklaut_aber_geil_offer_4.mp3` | Geklaut, aber geil: Angebot | Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog. |
-| `mr_geil/geklaut_aber_geil_accept_1.mp3` | Geklaut, aber geil: angenommen | Geil. Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie. |
+| `mr_geil/geklaut_aber_geil_accept_1.mp3` | Geklaut, aber geil: angenommen | Geil. *rülps* Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie, oder was? |
 | `mr_geil/geklaut_aber_geil_accept_2.mp3` | Geklaut, aber geil: angenommen | Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag. |
-| `mr_geil/geklaut_aber_geil_decline_1.mp3` | Geklaut, aber geil: abgelehnt | Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray. |
-| `mr_geil/geklaut_aber_geil_inProgress_1.mp3` | Geklaut, aber geil: läuft noch | Blauer Wagen, weiße Streifen. Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich. |
-| `mr_geil/geklaut_aber_geil_complete_1.mp3` | Geklaut, aber geil: Abschluss | Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil. |
+| `mr_geil/geklaut_aber_geil_decline_1.mp3` | Geklaut, aber geil: abgelehnt | Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray, oder was? |
+| `mr_geil/geklaut_aber_geil_inProgress_1.mp3` | Geklaut, aber geil: läuft noch | Blauer Wagen, weiße Streifen. *rülps* Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich. |
+| `mr_geil/geklaut_aber_geil_complete_1.mp3` | Geklaut, aber geil: Abschluss | Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil, oder was? |
 | `mr_geil/geklaut_aber_geil_complete_2.mp3` | Geklaut, aber geil: Abschluss | Repariert ond vollgetankt? Bist do geil? Do bist geil! |
-| `mr_geil/geklaut_aber_geil_complete_3.mp3` | Geklaut, aber geil: Abschluss | Hier, 1.500 Euro, bar. Ond wie immer: Bleibt geil! |
+| `mr_geil/geklaut_aber_geil_complete_3.mp3` | Geklaut, aber geil: Abschluss | Hier, 1.500 Euro, bar. *rülps* Ond wie immer: Bleibt geil, oder was? |
 
 ## Monti (`monti`)
 
@@ -105,26 +105,27 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/greeting_1.mp3` | Begrüßung | Hallo, hallo, und herzlich willkommen! |
 | `schradinus/greeting_2.mp3` | Begrüßung | Ich habe alles im Griff. Zumindest glaube ich das. |
 | `schradinus/idle_1.mp3` | Smalltalk | Chat, ist das gerade live? |
-| `schradinus/idle_2.mp3` | Smalltalk | Jetzt anrufen! Die Leitungen sind frei! Ach so, das war früher. |
+| `schradinus/idle_2.mp3` | Smalltalk | Jetzt anrufen! Die Leitungen sind frei! Ach so, das war bei 9Live. |
 | `schradinus/idle_3.mp3` | Smalltalk | Rentner? Ich bin nicht alt. Ich bin vintage. |
 | `schradinus/idle_4.mp3` | Smalltalk | Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes. |
+| `schradinus/idle_5.mp3` | Smalltalk | Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router. |
 | `schradinus/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `schradinus/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 | `schradinus/technikproblem_offer_1.mp3` | Technikproblem: Angebot | Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder. |
-| `schradinus/technikproblem_offer_2.mp3` | Technikproblem: Angebot | Früher beim Fernsehen hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom. |
-| `schradinus/technikproblem_offer_3.mp3` | Technikproblem: Angebot | Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit. |
+| `schradinus/technikproblem_offer_2.mp3` | Technikproblem: Angebot | Früher bei 9Live hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom. |
+| `schradinus/technikproblem_offer_3.mp3` | Technikproblem: Angebot | Mein Kompetenzteam ist ratlos. Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit. |
 | `schradinus/technikproblem_accept_1.mp3` | Technikproblem: angenommen | Wunderbar! Wir haben uns gerade kennen und lieben gelernt. |
 | `schradinus/technikproblem_decline_1.mp3` | Technikproblem: abgelehnt | Okay. Dann ruf ich den Jungspund an. Der sagt dann wieder Rentner zu mir. Frechheit. |
 | `schradinus/technikproblem_inProgress_1.mp3` | Technikproblem: läuft noch | Ersatzteile, einbauen, auf den Knopf. Der Knopf ist der rote. Glaub ich. Ich hab alles im Griff. |
 | `schradinus/technikproblem_complete_1.mp3` | Technikproblem: Abschluss (Anruf) | Wir sind live! Chat, hört ihr mich? Chat? Ah, da. Hallo! |
-| `schradinus/technikproblem_complete_2.mp3` | Technikproblem: Abschluss (Anruf) | 300 Euro für dich. Und ein Platz auf meiner nächsten Rentner-Tour. Mit Seniorenmobil. |
+| `schradinus/technikproblem_complete_2.mp3` | Technikproblem: Abschluss (Anruf) | 300 Euro für dich. Ab heute bist du Ehrenmitglied im Kompetenzteam. Und dabei auf meiner nächsten Rentner-Tour. |
 | `schradinus/vierundzwanzig_stunden_chaos_offer_1.mp3` | 24 Stunden Chaos: Angebot | 24 Stunden live. Am Stück. In meinem Alter. Das ist kein Stream, das ist ein Lebenswerk. |
 | `schradinus/vierundzwanzig_stunden_chaos_offer_2.mp3` | 24 Stunden Chaos: Angebot | Problem: Die Sicherung fliegt alle zwei Stunden raus, und im Chat sind Trolle, die schreiben, ich soll ins Bett. |
-| `schradinus/vierundzwanzig_stunden_chaos_offer_3.mp3` | 24 Stunden Chaos: Angebot | Router sichern, Sicherungen drücken, Trolle rausschmeißen. Der Hot Button ist heute auf dich gerichtet! |
+| `schradinus/vierundzwanzig_stunden_chaos_offer_3.mp3` | 24 Stunden Chaos: Angebot | Router sichern, Sicherungen drücken, Trolle rausschmeißen. Das Kompetenzteam schläft schon. Der Hot Button ist heute auf dich gerichtet! |
 | `schradinus/vierundzwanzig_stunden_chaos_accept_1.mp3` | 24 Stunden Chaos: angenommen | Toll! Und wenn ich einschlafe: nicht wecken. Einfach Kamera auf die Seniorenrampe schwenken. |
 | `schradinus/vierundzwanzig_stunden_chaos_decline_1.mp3` | 24 Stunden Chaos: abgelehnt | Schade. Dann streame ich halt nur 23 Stunden. Die letzte ist sowieso Mittagsschlaf. |
 | `schradinus/vierundzwanzig_stunden_chaos_inProgress_1.mp3` | 24 Stunden Chaos: läuft noch | Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern. |
-| `schradinus/vierundzwanzig_stunden_chaos_complete_1.mp3` | 24 Stunden Chaos: Abschluss (Anruf) | 24 Stunden! Geschafft! Ich bin müde, aber ich fühl mich jung wie mit 50. |
+| `schradinus/vierundzwanzig_stunden_chaos_complete_1.mp3` | 24 Stunden Chaos: Abschluss (Anruf) | 24 Stunden! Geschafft! Das hab ich nicht mal bei 9Live durchgehalten. Ich fühl mich jung wie mit 50. |
 | `schradinus/vierundzwanzig_stunden_chaos_complete_2.mp3` | 24 Stunden Chaos: Abschluss (Anruf) | Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin. |
 
 ## René Reboot (`rene_reboot`)
@@ -346,6 +347,14 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `lokfuehrer_klaus/ersatzverkehr_inProgress_1.mp3` | Ersatzverkehr: läuft noch | Sechs Fahrgäste. Einer davon hat ein Fahrrad. Fahrräder sind im Ersatzverkehr verboten. Und erlaubt. Je nachdem. |
 | `lokfuehrer_klaus/ersatzverkehr_complete_1.mp3` | Ersatzverkehr: Abschluss (Anruf) | Alle sind angekommen. Mit nur 45 Minuten Verspätung. Das ist für uns pünktlich. |
 | `lokfuehrer_klaus/ersatzverkehr_complete_2.mp3` | Ersatzverkehr: Abschluss (Anruf) | Die Bahn ist stolz auf dich. Ich bin es auch. Vor allem die Bahn. |
+| `lokfuehrer_klaus/festgeklebt_offer_1.mp3` | Festgeklebt: Angebot | Sehr geehrte Fahrgäste. Wir haben eine neue Störung. Klimakleber vor dem Hauptbahnhof. |
+| `lokfuehrer_klaus/festgeklebt_offer_2.mp3` | Festgeklebt: Angebot | Sie demonstrieren für den Verbrennungsmotor. Sie blockieren nur Züge und Busse. Die Autos winken sie durch. |
+| `lokfuehrer_klaus/festgeklebt_offer_3.mp3` | Festgeklebt: Angebot | Kannst du mit denen reden? Ich hab's mit einer Durchsage versucht. Die haben geklatscht. |
+| `lokfuehrer_klaus/festgeklebt_accept_1.mp3` | Festgeklebt: angenommen | Danke. Nimm Speiseöl mit. Damit kriegt man die angeblich los. Oder sie wollen es tanken. |
+| `lokfuehrer_klaus/festgeklebt_decline_1.mp3` | Festgeklebt: abgelehnt | Verstehe. Dann sage ich durch: Grund ist eine Kundgebung für Stau. |
+| `lokfuehrer_klaus/festgeklebt_inProgress_1.mp3` | Festgeklebt: läuft noch | Drei Kleber und ihr Pressesprecher. Ich warte. Das kann ich gut. |
+| `lokfuehrer_klaus/festgeklebt_complete_1.mp3` | Festgeklebt: Abschluss | Sie sind weg? Sie fahren mit dem Auto nach Hause und stehen jetzt im Stau? Herrlich. |
+| `lokfuehrer_klaus/festgeklebt_complete_2.mp3` | Festgeklebt: Abschluss | Hier, 400 Euro. Und die Bahn bedankt sich. Mit fünf Minuten Verspätung. |
 | `lokfuehrer_klaus/der_puenktliche_ice_offer_1.mp3` | Der pünktliche ICE: Angebot | Ich hab einen Traum. Einen ICE, der pünktlich ankommt. |
 | `lokfuehrer_klaus/der_puenktliche_ice_offer_2.mp3` | Der pünktliche ICE: Angebot | Die Alten erzählen davon. 1998 soll es einmal passiert sein. Keiner hat Fotos. |
 | `lokfuehrer_klaus/der_puenktliche_ice_offer_3.mp3` | Der pünktliche ICE: Angebot | Bring ihn ins Ziel. Auf die Minute. Keine Weiche, kein Personen im Gleis, keine Kuh. |
@@ -558,6 +567,75 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `der_knaller/knaller_charity_inProgress_1.mp3` | Das Charity-Turnier: läuft noch | Fünf Dosen. Innenstadt, Altstadt, die Allee. Folg einfach dem Klimpern. |
 | `der_knaller/knaller_charity_complete_1.mp3` | Das Charity-Turnier: Abschluss | Spendenrekord! Ich muss kurz weinen. Nicht gucken. |
 | `der_knaller/knaller_charity_complete_2.mp3` | Das Charity-Turnier: Abschluss | Ab heute bist du offiziell Ehrenknaller. Das steht so in keinem Gesetz, aber in meinem Herzen. |
+
+## Reh_Live (`reh_live`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `reh_live/greeting_1.mp3` | Begrüßung | Hey, hallo! Pssst. Ich bin gerade in einem Horrorspiel. |
+| `reh_live/greeting_2.mp3` | Begrüßung | Wenn ich gleich schreie, ist das kein Notfall. Das ist Content. |
+| `reh_live/idle_1.mp3` | Smalltalk | Du schaffst das nicht! Hat man mir auch immer gesagt. Tja. |
+| `reh_live/idle_2.mp3` | Smalltalk | Ich weine nicht. Das ist nur die Story. Okay, ich weine. |
+| `reh_live/idle_3.mp3` | Smalltalk | Jumpscare Nummer 47 heute. Ich hab mitgezählt. Mein Puls auch. |
+| `reh_live/idle_4.mp3` | Smalltalk | Erst eine Ausbildung machen, dann streamen. Das sag ich jedem. |
+| `reh_live/idle_5.mp3` | Smalltalk | Wenn ich lache, klingt das wie ein Wasserkocher. Ich weiß. |
+| `reh_live/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `reh_live/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `reh_live/horror_nacht_offer_1.mp3` | Horror-Nacht: Angebot | Okay, Chat, das hier ist echt. Kein Spiel. Unter dem Casino gibt es einen Keller. Ohne Licht. |
+| `reh_live/horror_nacht_offer_2.mp3` | Horror-Nacht: Angebot | Ich will da live durchgehen. Aber nicht allein. Alle sagen: Du schaffst das nicht! |
+| `reh_live/horror_nacht_offer_3.mp3` | Horror-Nacht: Angebot | Gehst du vor? Ich bleib direkt hinter dir. Sehr direkt. |
+| `reh_live/horror_nacht_accept_1.mp3` | Horror-Nacht: angenommen | Danke! Wenn ich schreie, lauf einfach weiter. Ich schrei immer. |
+| `reh_live/horror_nacht_decline_1.mp3` | Horror-Nacht: abgelehnt | Okay. Dann spiel ich wieder Horrorspiele. Da kann man wenigstens auf Pause drücken. |
+| `reh_live/horror_nacht_inProgress_1.mp3` | Horror-Nacht: läuft noch | Casino-Keller. Ganz unten. Ich warte hier. Mit Taschenlampe. Für mich. |
+| `reh_live/horror_nacht_complete_1.mp3` | Horror-Nacht: Abschluss | Du warst wirklich da unten? Und? Nur Kisten? Ich hab trotzdem dreimal geschrien. |
+| `reh_live/horror_nacht_complete_2.mp3` | Horror-Nacht: Abschluss | Der Chat ist komplett eskaliert. Hier, 300 Euro. Und ich hab ein bisschen geweint. Wegen der Story. |
+
+## Honigkot (`honigkot`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `honigkot/greeting_1.mp3` | Begrüßung | Hiii! Warte, warte. Ist da eine Spinne hinter dir? |
+| `honigkot/greeting_2.mp3` | Begrüßung | Nein? Okay. Gut. Hallo! |
+| `honigkot/idle_1.mp3` | Smalltalk | Ich hab manchmal Angst, dass ich eine Spinne im Ohr hab. Ganz normal, oder? |
+| `honigkot/idle_2.mp3` | Smalltalk | Der Chat erzählt mir wieder Spinnengeschichten. Ich les das nicht. Ich les das doch. |
+| `honigkot/idle_3.mp3` | Smalltalk | Wer hat Lust auf eine Runde Galgen-Malen? Ich mal eine Biene. Wird wieder eine Kartoffel. |
+| `honigkot/idle_4.mp3` | Smalltalk | Chips? Nein danke. Seit der Chat-Geschichte ess ich keine Chips mehr. |
+| `honigkot/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `honigkot/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `honigkot/spinnenalarm_offer_1.mp3` | Spinnenalarm: Angebot | Okay, nicht lachen. Ich glaube, in meinem Ohr wohnt eine Spinne. |
+| `honigkot/spinnenalarm_offer_2.mp3` | Spinnenalarm: Angebot | Der Chat sagt, das passiert ständig. Der Chat lügt. Glaub ich. Hoffentlich. |
+| `honigkot/spinnenalarm_offer_3.mp3` | Spinnenalarm: Angebot | Mr. Geil hat so eine Ohren-Kamera. Der googelt doch immer alles. Holst du sie mir? |
+| `honigkot/spinnenalarm_accept_1.mp3` | Spinnenalarm: angenommen | Danke! Und lauf schnell. Die Spinne wird nicht kleiner. |
+| `honigkot/spinnenalarm_decline_1.mp3` | Spinnenalarm: abgelehnt | Okay. Dann steck ich mir einfach Watte rein. Für immer. |
+| `honigkot/spinnenalarm_inProgress_1.mp3` | Spinnenalarm: läuft noch | Tech-Bunker, Mr. Geil, Ohren-Kamera. Und bitte keine Spinnenfotos im Chat. |
+| `honigkot/spinnenalarm_complete_1.mp3` | Spinnenalarm: Abschluss | Und? Ist da was? Nur Ohr? Wirklich nur Ohr? |
+| `honigkot/spinnenalarm_complete_2.mp3` | Spinnenalarm: Abschluss | Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben. |
+
+## Bernd Benziner (`bernd_benziner`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `bernd_benziner/greeting_1.mp3` | Begrüßung | Guten Tag. Wir kleben hier für den Verbrennungsmotor. |
+| `bernd_benziner/greeting_2.mp3` | Begrüßung | Busse und Züge blockieren wir. Autos dürfen natürlich durch. Wir sind ja keine Unmenschen. |
+| `bernd_benziner/idle_1.mp3` | Smalltalk | Wir müssen technologieoffen bleiben. Solange die Technologie ein Auspuff ist. |
+| `bernd_benziner/idle_2.mp3` | Smalltalk | Nur der Verbrenner kann den Industriestandort Deutschland retten. Das steht so in meinem Gefühl. |
+| `bernd_benziner/idle_3.mp3` | Smalltalk | Der Zug ist das eigentliche Problem. Fährt einfach an Staus vorbei. Unsolidarisch. |
+| `bernd_benziner/idle_4.mp3` | Smalltalk | Unser Kleber ist auf Erdölbasis. Aus Prinzip. |
+| `bernd_benziner/idle_5.mp3` | Smalltalk | Wir kleben nur an Schienen und Bushaltestellen. Auf der Straße wäre ja Verkehr. |
+| `bernd_benziner/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `bernd_benziner/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+
+## Klimakleber (`klimakleber`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `klimakleber/greeting_1.mp3` | Begrüßung | Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner. |
+| `klimakleber/idle_1.mp3` | Smalltalk | Technologieoffenheit! Also Diesel. |
+| `klimakleber/idle_2.mp3` | Smalltalk | Rettet den Industriestandort! Hupt, wenn ihr Benzin liebt! |
+| `klimakleber/idle_3.mp3` | Smalltalk | Ich bin mit dem SUV hergekommen. Mit dem Zug hätte ich ja selber im Stau... ach nee. |
+| `klimakleber/idle_4.mp3` | Smalltalk | Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder. |
+| `klimakleber/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `klimakleber/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Laufkundschaft (`kunde`)
 

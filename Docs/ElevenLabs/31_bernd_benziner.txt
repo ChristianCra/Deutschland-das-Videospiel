@@ -1,0 +1,29 @@
+Bernd Benziner (bernd_benziner)
+9 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bernd_benziner/
+
+--- greeting_1.mp3 (Begrüßung)
+Guten Tag. Wir kleben hier für den Verbrennungsmotor.
+
+--- greeting_2.mp3 (Begrüßung)
+Busse und Züge blockieren wir. Autos dürfen natürlich durch. Wir sind ja keine Unmenschen.
+
+--- idle_1.mp3 (Smalltalk)
+Wir müssen technologieoffen bleiben. Solange die Technologie ein Auspuff ist.
+
+--- idle_2.mp3 (Smalltalk)
+Nur der Verbrenner kann den Industriestandort Deutschland retten. Das steht so in meinem Gefühl.
+
+--- idle_3.mp3 (Smalltalk)
+Der Zug ist das eigentliche Problem. Fährt einfach an Staus vorbei. Unsolidarisch.
+
+--- idle_4.mp3 (Smalltalk)
+Unser Kleber ist auf Erdölbasis. Aus Prinzip.
+
+--- idle_5.mp3 (Smalltalk)
+Wir kleben nur an Schienen und Bushaltestellen. Auf der Straße wäre ja Verkehr.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

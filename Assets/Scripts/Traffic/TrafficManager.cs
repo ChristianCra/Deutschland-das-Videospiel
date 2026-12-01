@@ -93,6 +93,11 @@ namespace Deutschland.Traffic
             foreach (var s in Data.gasStations)
                 NewChild<GasStation>(s.name).Init(s);
 
+            // Bahn: ein Fahrkartenautomat pro Bahnhof.
+            if (Data.bahn != null && Data.bahn.stationen != null && Data.bahn.stationen.Length > 1)
+                foreach (var st in Data.bahn.stationen)
+                    if (st != null) NewChild<BahnAutomat>("Fahrkartenautomat " + st.name).Init(Data.bahn, st);
+
             // Phase 3: Fahrschule und TÖV aus ordnung.json.
             var ordnung = gm.Database.Ordnung;
             NewChild<Law.Fahrschule>(ordnung.fahrschule.name).Init(ordnung.fahrschule);
@@ -401,6 +406,7 @@ namespace Deutschland.Traffic
             if (impactKmh < Data.settings.accidentMinImpactKmh) return;
 
             playerCar.Zustand -= impactKmh * 0.5f;
+            Audio.Sfx.Play("crash", Mathf.Clamp01(0.4f + impactKmh / 60f), 0.4f);
             var other = collision.collider.GetComponentInParent<Vehicle>();
             var gm = GameManager.Instance;
 

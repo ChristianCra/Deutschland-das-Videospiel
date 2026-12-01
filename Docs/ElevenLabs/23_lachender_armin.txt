@@ -1,0 +1,14 @@
+Lachender Armin (lachender_armin)
+4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lachender_armin/
+
+--- greeting_1.mp3 (Begrüßung)
+Mein Vater war Bergmann.
+
+--- idle_1.mp3 (Smalltalk)
+Hab ich schon erzählt, dass mein Vater Bergmann war?
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

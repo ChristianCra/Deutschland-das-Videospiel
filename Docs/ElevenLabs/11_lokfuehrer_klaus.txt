@@ -1,0 +1,113 @@
+Lokführer Klaus (lokfuehrer_klaus)
+37 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lokfuehrer_klaus/
+
+--- greeting_1.mp3 (Begrüßung)
+Der Zug ist pünktlich.
+
+--- greeting_2.mp3 (Begrüßung)
+Das macht mir Angst.
+
+--- idle_1.mp3 (Smalltalk)
+Verzögerungen im Betriebsablauf. Wie jeden Tag.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- signalstoerung_offer_1.mp3 (Signalstörung: Angebot)
+Sehr geehrte Fahrgäste. Ich bin's, Klaus. Wir haben eine Signalstörung.
+
+--- signalstoerung_offer_2.mp3 (Signalstörung: Angebot)
+Das Signal am Stellwerk spinnt. Darum fallen heute alle Züge aus. Und morgen auch, aus Tradition.
+
+--- signalstoerung_offer_3.mp3 (Signalstörung: Angebot)
+Reparierst du das? Ich darf nicht. Ich hab nur eine Ausbildung für Durchsagen.
+
+--- signalstoerung_accept_1.mp3 (Signalstörung: angenommen)
+Danke. Wir bitten um Ihr Verständnis. Also du um meins.
+
+--- signalstoerung_decline_1.mp3 (Signalstörung: abgelehnt)
+Verstehe. Dann sage ich durch: Grund dafür ist eine Verzögerung im Betriebsablauf. Stimmt ja immer.
+
+--- signalstoerung_inProgress_1.mp3 (Signalstörung: läuft noch)
+Stellwerk, Signal, fertig. Bitte nicht in der Wagenreihung verlaufen. Die ist heute umgekehrt.
+
+--- signalstoerung_complete_1.mp3 (Signalstörung: Abschluss (Anruf))
+Das Signal ist grün. Ich hab Gänsehaut. Oder Zug. Bei uns zieht's immer.
+
+--- signalstoerung_complete_2.mp3 (Signalstörung: Abschluss (Anruf))
+Hier, ein Deutschlandticket. Für alle Züge, die fahren. Also für manche.
+
+--- ersatzverkehr_offer_1.mp3 (Ersatzverkehr: Angebot)
+Dieser Zug endet hier. Bitte alle aussteigen. Es folgt: Schienenersatzverkehr.
+
+--- ersatzverkehr_offer_2.mp3 (Ersatzverkehr: Angebot)
+Der Busfahrer hat sich krankgemeldet. Wegen Schienenersatzverkehr.
+
+--- ersatzverkehr_offer_3.mp3 (Ersatzverkehr: Angebot)
+Du fährst den Bus. Sammle sechs Fahrgäste ein. Sie stehen da, wo kein Schild ist.
+
+--- ersatzverkehr_accept_1.mp3 (Ersatzverkehr: angenommen)
+Danke. Ich mache die Durchsagen. Bitte nicht in den Türen stehen bleiben. Das sind Bustüren, die sind unberechenbar.
+
+--- ersatzverkehr_decline_1.mp3 (Ersatzverkehr: abgelehnt)
+Gut. Dann laufen die Fahrgäste. Das ist gesund. Das sagt die Bahn auch immer.
+
+--- ersatzverkehr_inProgress_1.mp3 (Ersatzverkehr: läuft noch)
+Sechs Fahrgäste. Einer davon hat ein Fahrrad. Fahrräder sind im Ersatzverkehr verboten. Und erlaubt. Je nachdem.
+
+--- ersatzverkehr_complete_1.mp3 (Ersatzverkehr: Abschluss (Anruf))
+Alle sind angekommen. Mit nur 45 Minuten Verspätung. Das ist für uns pünktlich.
+
+--- ersatzverkehr_complete_2.mp3 (Ersatzverkehr: Abschluss (Anruf))
+Die Bahn ist stolz auf dich. Ich bin es auch. Vor allem die Bahn.
+
+--- festgeklebt_offer_1.mp3 (Festgeklebt: Angebot)
+Sehr geehrte Fahrgäste. Wir haben eine neue Störung. Klimakleber vor dem Hauptbahnhof.
+
+--- festgeklebt_offer_2.mp3 (Festgeklebt: Angebot)
+Sie demonstrieren für den Verbrennungsmotor. Sie blockieren nur Züge und Busse. Die Autos winken sie durch.
+
+--- festgeklebt_offer_3.mp3 (Festgeklebt: Angebot)
+Kannst du mit denen reden? Ich hab's mit einer Durchsage versucht. Die haben geklatscht.
+
+--- festgeklebt_accept_1.mp3 (Festgeklebt: angenommen)
+Danke. Nimm Speiseöl mit. Damit kriegt man die angeblich los. Oder sie wollen es tanken.
+
+--- festgeklebt_decline_1.mp3 (Festgeklebt: abgelehnt)
+Verstehe. Dann sage ich durch: Grund ist eine Kundgebung für Stau.
+
+--- festgeklebt_inProgress_1.mp3 (Festgeklebt: läuft noch)
+Drei Kleber und ihr Pressesprecher. Ich warte. Das kann ich gut.
+
+--- festgeklebt_complete_1.mp3 (Festgeklebt: Abschluss)
+Sie sind weg? Sie fahren mit dem Auto nach Hause und stehen jetzt im Stau? Herrlich.
+
+--- festgeklebt_complete_2.mp3 (Festgeklebt: Abschluss)
+Hier, 400 Euro. Und die Bahn bedankt sich. Mit fünf Minuten Verspätung.
+
+--- der_puenktliche_ice_offer_1.mp3 (Der pünktliche ICE: Angebot)
+Ich hab einen Traum. Einen ICE, der pünktlich ankommt.
+
+--- der_puenktliche_ice_offer_2.mp3 (Der pünktliche ICE: Angebot)
+Die Alten erzählen davon. 1998 soll es einmal passiert sein. Keiner hat Fotos.
+
+--- der_puenktliche_ice_offer_3.mp3 (Der pünktliche ICE: Angebot)
+Bring ihn ins Ziel. Auf die Minute. Keine Weiche, kein Personen im Gleis, keine Kuh.
+
+--- der_puenktliche_ice_accept_1.mp3 (Der pünktliche ICE: angenommen)
+Wenn das klappt, lass ich mich pensionieren. Dann hab ich alles gesehen.
+
+--- der_puenktliche_ice_decline_1.mp3 (Der pünktliche ICE: abgelehnt)
+Ich versteh dich. Pünktlichkeit macht mir auch Angst.
+
+--- der_puenktliche_ice_inProgress_1.mp3 (Der pünktliche ICE: läuft noch)
+Bitte nicht rausschauen. Wenn du ein Signal siehst, siehst du nichts. Weiterfahren.
+
+--- der_puenktliche_ice_complete_1.mp3 (Der pünktliche ICE: Abschluss (Anruf))
+Sehr geehrte Fahrgäste. Wir erreichen den Zielbahnhof. Pünktlich.
+
+--- der_puenktliche_ice_complete_2.mp3 (Der pünktliche ICE: Abschluss (Anruf))
+Ich... ich muss kurz weinen. Das war UNMÖGLICH. Und du hast es geschafft.

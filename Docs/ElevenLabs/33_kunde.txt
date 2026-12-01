@@ -1,0 +1,20 @@
+Laufkundschaft (kunde)
+6 Zeilen, Ordner Assets/StreamingAssets/Stimmen/kunde/
+
+--- greeting_1.mp3 (Begrüßung)
+Ich will nur gucken.
+
+--- greeting_2.mp3 (Begrüßung)
+Haben Sie das auch mit Hafermilch?
+
+--- idle_1.mp3 (Smalltalk)
+Früher war der Kaffee billiger. Und besser. Und heißer.
+
+--- idle_2.mp3 (Smalltalk)
+Ich komm wieder. Vielleicht.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.

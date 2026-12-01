@@ -139,6 +139,7 @@ namespace Deutschland.Core
         /// <summary>Wird von der Charakterauswahl aufgerufen.</summary>
         public void StartNewGame(PlayableCharacterData character)
         {
+            Audio.Sfx.ResetTracking();
             PlayerCharacter = character;
             ExitVehicleNow();
             Quests?.Unbind();
@@ -156,6 +157,7 @@ namespace Deutschland.Core
             BeginPlay();
             if (character != null)
                 GameEvents.RaiseToast($"Du spielst {character.name} ({Database.FactionName(character.faction)}).");
+            UI.Tutorial.BeginIfWanted();
         }
 
         void BeginPlay()
@@ -206,6 +208,7 @@ namespace Deutschland.Core
         public void ReturnToMainMenu()
         {
             if (Dialogue.DialogueManager.Instance != null) Dialogue.DialogueManager.Instance.Abort();
+            UI.Tutorial.Stop();
             ExitVehicleNow();
             SetPaused(false);
             InCharacterSelect = true;
@@ -254,6 +257,8 @@ namespace Deutschland.Core
 
         public bool LoadGame(int slot)
         {
+            Audio.Sfx.ResetTracking();
+            UI.Tutorial.Stop();
             var data = SaveSystem.Read(slot);
             if (data == null || data.stats == null)
             {

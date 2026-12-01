@@ -49,6 +49,8 @@ namespace Deutschland.World
             nose.transform.localPosition = new Vector3(0f, 0.5f, 0.45f);
             nose.transform.localRotation = Quaternion.identity;
             go.AddComponent<NPC>().characterId = n.characterId;
+            // Eigenes Modell aus Resources/Figuren, sonst wackelnde Kapsel.
+            Characters.FigurRig.Attach(go, n.characterId, false);
         }
 
         static void SpawnArea(Transform parent, AreaPlacement a)

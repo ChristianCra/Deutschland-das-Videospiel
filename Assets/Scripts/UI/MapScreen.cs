@@ -43,6 +43,7 @@ namespace Deutschland.UI
             bool dialog = gm.Paused || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput);
             if (InputReader.MapPressed && !dialog)
                 _canvas.gameObject.SetActive(!_canvas.gameObject.activeSelf);
+                Audio.Sfx.Play("karte", 0.8f, 0.3f, 1.2f);
             if (!_canvas.gameObject.activeSelf) return;
 
             var pos = WorldStreamer.FocusPosition();

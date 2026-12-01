@@ -961,5 +961,72 @@
     "liegengeblieben": [
       "Tank leer. Du stehst. Die anderen hupen. [R] Pannenhilfe rufen."
     ]
+  },
+  "bahn": {
+    "name": "Deutsche Bummelbahn",
+    "fraktion": "bahn",
+    "preisGrund": 4,
+    "preisProKm": 2.5,
+    "puenktlich": 0.45,
+    "verspaetung": 0.38,
+    "ausfall": 0.1,
+    "verspaetungMin": 5,
+    "verspaetungMax": 55,
+    "erstattungProzent": 25,
+    "stationen": [
+      {
+        "id": "hauptbahnhof",
+        "name": "Hauptbahnhof",
+        "x": 150,
+        "z": -735,
+        "rotY": 0,
+        "ankunftX": 150,
+        "ankunftZ": -741
+      },
+      {
+        "id": "altstadt",
+        "name": "Haltepunkt Altstadt",
+        "x": -600,
+        "z": -748,
+        "rotY": 0,
+        "ankunftX": -596,
+        "ankunftZ": -751
+      },
+      {
+        "id": "regionalbahnhof",
+        "name": "Regionalbahnhof",
+        "x": 905,
+        "z": -748,
+        "rotY": 0,
+        "ankunftX": 900,
+        "ankunftZ": -750
+      },
+      {
+        "id": "dorfbahnhof",
+        "name": "Dorfbahnhof Schanzendorf",
+        "x": -1450,
+        "z": 1470,
+        "rotY": 180,
+        "ankunftX": -1446,
+        "ankunftZ": 1467
+      }
+    ],
+    "gruende": [
+      "Verzögerung im Betriebsablauf.",
+      "Signalstörung. Das Signal ist auch nur ein Mensch.",
+      "Weichenstörung bei Kilometer 12.",
+      "Eine Kuh steht auf dem Gleis und guckt.",
+      "Der Lokführer sucht noch seinen Kaffee.",
+      "Bauarbeiten. Seit 2019.",
+      "Reparatur am Zug. Er hat sich geweigert.",
+      "Wagenreihung umgekehrt. Alle zurück zum anderen Ende des Bahnsteigs."
+    ],
+    "texte": {
+      "automat": "Fahrkartenautomat. Bitte wählen Sie Ihr Ziel. Oder versuchen Sie es mit einer anderen Taste.",
+      "puenktlich": "Pünktlich! Die Fahrgäste klatschen. Einer filmt.",
+      "ausfall": "Zug fällt aus. Fahrgastrechte: {erstattung} € zurück. Der Rest ist Lebenserfahrung.",
+      "imAuto": "Erst aussteigen. Das hier ist ein Fahrkartenautomat, kein Autozug.",
+      "keinGeld": "Karte abgelehnt. Bargeld nimmt der Automat nur in Münzen von 1987."
+    }
   }
 }
