@@ -51,6 +51,17 @@ namespace Deutschland.Vehicles
         /// <summary>Quest-Auto (traffic.json, mode "quest"): die Quest, in der man es findet.</summary>
         public string QuestId { get; set; }
 
+        int _preisOverride;
+        /// <summary>Händlerpreis aus traffic.json (parkedVehicles.preis). 0 = Listenpreis aus world.json.</summary>
+        public int PreisOverride
+        {
+            get => _preisOverride;
+            set { _preisOverride = value; UpdateTag(); }
+        }
+
+        /// <summary>Was das Auto beim Händler kostet.</summary>
+        public int Kaufpreis => _preisOverride > 0 ? _preisOverride : (Data != null ? Data.kaufpreis : 0);
+
         /// <summary>Eigener Schildtext statt "Dein ..." oder "Zu verkaufen".</summary>
         public string LabelOverride
         {
@@ -112,7 +123,7 @@ namespace Deutschland.Vehicles
         {
             string text = null;
             if (!string.IsNullOrEmpty(_labelOverride)) text = IsPlayerDriven ? "" : _labelOverride;
-            else if (Mode == VehicleMode.ForSale && Data != null) text = $"Zu verkaufen\n{Data.name}: {Data.kaufpreis:N0} €";
+            else if (Mode == VehicleMode.ForSale && Data != null) text = $"Zu verkaufen\n{Data.name}: {Kaufpreis:N0} €\nZustand {Zustand:0} %";
             else if (Mode == VehicleMode.Owned && Data != null && !IsPlayerDriven) text = Record != null && Record.leihgabe ? $"Geliehen: {Data.name}" : $"Dein {Data.name}";
 
             if (string.IsNullOrEmpty(text))
@@ -156,7 +167,7 @@ namespace Deutschland.Vehicles
                 switch (Mode)
                 {
                     case VehicleMode.Owned: return $"Einsteigen ({Data.name})";
-                    case VehicleMode.ForSale: return $"{Data.name} kaufen für {Data.kaufpreis:N0} €";
+                    case VehicleMode.ForSale: return $"{Data.name} kaufen für {Kaufpreis:N0} € (Zustand {Zustand:0} %)";
                     default: return WaitingToBeFound ? $"{Data.name} sicherstellen" : $"{Data.name} ansehen";
                 }
             }
@@ -234,12 +245,13 @@ namespace Deutschland.Vehicles
         {
             var gm = GameManager.Instance;
             if (gm == null || gm.Stats == null || gm.Garage == null) return;
-            if (gm.Stats.kontostand < Data.kaufpreis)
+            int preis = Kaufpreis;
+            if (gm.Stats.kontostand < preis)
             {
-                GameEvents.RaiseToast($"Zu teuer. Dir fehlen {Data.kaufpreis - gm.Stats.kontostand:N0} €. Vielleicht erst mal Kleinanzeigen?");
+                GameEvents.RaiseToast($"Zu teuer. Dir fehlen {preis - gm.Stats.kontostand:N0} €. Vielleicht erst mal Kleinanzeigen?");
                 return;
             }
-            gm.Stats.AddMoney(-Data.kaufpreis);
+            gm.Stats.AddMoney(-preis);
             var record = new OwnedVehicle
             {
                 instanceId = Garage.NewId(),

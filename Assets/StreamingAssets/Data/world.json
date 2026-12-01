@@ -532,6 +532,56 @@
       "id": "eier",
       "name": "10 Eier, Größe XL",
       "description": "Bodenhaltung. Herr von Eierkopf sagt, Freilandhaltung sei Sozialismus."
+    },
+    {
+      "id": "pfandflasche",
+      "name": "Pfandflasche",
+      "description": "Leer, leicht verbeult, 25 Cent wert. Am Automaten im Knausermarkt abgeben."
+    },
+    {
+      "id": "apotheken_rundschau",
+      "name": "Apotheken-Rundschau",
+      "description": "Gratis, voller Wissen über Rücken. Das Kreuzworträtsel ist schon gelöst."
+    },
+    {
+      "id": "aktenzeichen",
+      "name": "Aktenzeichen",
+      "description": "Anzeige gegen Unbekannt. Unbekannt hat noch nicht reagiert."
+    },
+    {
+      "id": "beschwerdeprotokoll",
+      "name": "Beschwerdeprotokoll",
+      "description": "Ruhestörung um 19:04 Uhr, ordnungsgemäß gemeldet. Der Nachbar grüßt nicht mehr."
+    },
+    {
+      "id": "gelber_schein",
+      "name": "Gelber Schein",
+      "description": "Krankgeschrieben. Diagnose: Montag."
+    },
+    {
+      "id": "rueckschein",
+      "name": "Rückschein",
+      "description": "Beweis, dass dein Brief angekommen ist. Wird gerahmt."
+    },
+    {
+      "id": "gartenzwerg",
+      "name": "Gartenzwerg Gerhard",
+      "description": "Mit Angel und Zipfelmütze. Schaut dich vorwurfsvoll an, wenn du nicht mähst."
+    },
+    {
+      "id": "muelltrennungsdiplom",
+      "name": "Mülltrennungs-Diplom",
+      "description": "Vom Platzwart persönlich abgezeichnet. Blau ist grün."
+    },
+    {
+      "id": "seepferdchen",
+      "name": "Seepferdchen-Abzeichen",
+      "description": "Zum Aufnähen auf die Badehose. Der Stolz eines jeden Almans."
+    },
+    {
+      "id": "duftbaum",
+      "name": "Duftbaum 'Neuwagen'",
+      "description": "Hängt am Rückspiegel. Riecht nach Autohaus und Ratenkredit."
     }
   ],
   "buffs": [
@@ -576,6 +626,27 @@
       "description": "Topfit. Du läufst deutlich schneller.",
       "speedMultiplier": 1.3,
       "duration": 240
+    },
+    {
+      "id": "mett",
+      "name": "Mett-Power",
+      "description": "Zwiebeln, Mett, Brötchen. Du fühlst dich unaufhaltsam.",
+      "speedMultiplier": 1.25,
+      "duration": 60
+    },
+    {
+      "id": "zuckerschock",
+      "name": "Zuckerschock",
+      "description": "Dein Herz klopft im Viervierteltakt. Du rennst.",
+      "speedMultiplier": 1.4,
+      "duration": 30
+    },
+    {
+      "id": "traubenzucker",
+      "name": "Traubenzucker",
+      "description": "Kurzer Energieschub. Klebriger Daumen.",
+      "speedMultiplier": 1.15,
+      "duration": 45
     }
   ],
   "jobs": [

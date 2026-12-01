@@ -229,6 +229,12 @@ namespace Deutschland.Data
         /// <summary>locked (nur ansehen), for_sale (beim Händler) oder quest (gehört zu einer Quest).</summary>
         public string mode = "locked";
 
+        // Nur für mode "for_sale":
+        /// <summary>Preis beim Händler. 0 = Listenpreis (kaufpreis aus world.json).</summary>
+        public int preis;
+        /// <summary>Zustand (0–100), in dem das Auto beim Händler steht.</summary>
+        public float verkaufZustand = 90f;
+
         // Nur für mode "quest":
         /// <summary>Quest, in der das Auto gesucht wird. Vorher und nachher ist es abgeschlossen.</summary>
         public string questId;

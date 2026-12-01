@@ -1,0 +1,1141 @@
+{
+  "werkstaetten": [
+    {
+      "id": "schraubgott",
+      "name": "Kfz-Meisterbetrieb Schraubgott",
+      "meister": "Kfz-Meister Schraubgott",
+      "x": -53.0,
+      "z": -197.2,
+      "rotY": 90.0,
+      "preisProProzent": 12,
+      "ohneRechnungRabatt": 0.35,
+      "ohneRechnungZiel": 90,
+      "notduerftigZiel": 60,
+      "inspektionPreis": 89,
+      "begruessung": [
+        "Ui, ui, ui. Wer hat denn da dran rumgepfuscht? Das wird teuer.",
+        "Na, da schauen wir mal drunter. Oh. Oh nein.",
+        "Mit Termin wär's in drei Wochen. Ohne Termin: jetzt. Aber teurer."
+      ],
+      "fertig": [
+        "Fertig. Läuft wie neu. Fast. Die Rechnung kommt mit der Post.",
+        "Erledigt. Ich hab noch das Scheibenwischwasser aufgefüllt. Steht auch auf der Rechnung."
+      ],
+      "ohneRechnung": [
+        "Ohne Rechnung? Hab ich nicht gehört. Aber gemacht.",
+        "Bar auf die Hand, kein Papierkram. Das bleibt unter uns und dem Auto."
+      ],
+      "nichtsKaputt": [
+        "Da ist nix kaputt. Aber ich find schon was, wenn Sie wollen.",
+        "Tipptopp. Fast schon verdächtig. Sind Sie sicher, dass das Ihr Auto ist?"
+      ]
+    },
+    {
+      "id": "kalle",
+      "name": "Hinterhof-Werkstatt bei Kalle",
+      "meister": "Kalle",
+      "x": 951.4,
+      "z": 458.6,
+      "rotY": 163.8,
+      "preisProProzent": 9,
+      "ohneRechnungRabatt": 0.5,
+      "ohneRechnungZiel": 90,
+      "notduerftigZiel": 60,
+      "inspektionPreis": 89,
+      "begruessung": [
+        "Ey, komm rein. Fragen stellt hier keiner. Antworten gibt's auch keine.",
+        "Was hast du mit der Karre gemacht? Egal, will ich nicht wissen.",
+        "Ich hab noch Teile da. Von irgendwem. Passt schon."
+      ],
+      "fertig": [
+        "Läuft. Frag nicht, wo der Auspuff her ist.",
+        "Fertig. Wenn was klappert, dreh das Radio lauter."
+      ],
+      "ohneRechnung": [
+        "Ohne Rechnung, logisch. Was anderes mach ich gar nicht.",
+        "Bar, Kumpel. Quittung gibt's beim Finanzamt. Haha. Nein."
+      ],
+      "nichtsKaputt": [
+        "Die Karre ist top. Soll ich trotzdem was dranschrauben? Ich hab da so einen Spoiler.",
+        "Nix kaputt. Komm wieder, wenn du was kaputt gemacht hast."
+      ]
+    },
+    {
+      "id": "huber",
+      "name": "Landmaschinen & Kfz Huber",
+      "meister": "Schorsch Huber",
+      "x": 1298.5,
+      "z": -1268.8,
+      "rotY": -118.3,
+      "preisProProzent": 11,
+      "ohneRechnungRabatt": 0.3,
+      "ohneRechnungZiel": 90,
+      "notduerftigZiel": 60,
+      "inspektionPreis": 89,
+      "begruessung": [
+        "Servus. Was hat er denn, der Wagen? Klingt wie ein Bulldog mit Schnupfen.",
+        "Grüß Gott. Bei uns wird erst eine Brotzeit gemacht, dann geschraubt.",
+        "Des schau ma uns an. Des kriag ma scho hi."
+      ],
+      "fertig": [
+        "Fertig is. Und a Weißwurscht hab i dir aufs Armaturenbrett glegt.",
+        "Passt scho. Läuft wieder wie ein Traktor. Also langsam, aber ewig."
+      ],
+      "ohneRechnung": [
+        "Ohne Rechnung? Ja mei. Sag's halt keinem.",
+        "Bar is a Wahrheit. Der Rest is Papier."
+      ],
+      "nichtsKaputt": [
+        "Do is nix. Gar nix. Fahr weiter und grüß mir die Kühe.",
+        "Der Wagen is gsund. Mehr als ma von mir sagen kann."
+      ]
+    }
+  ],
+  "bus": {
+    "einzelfahrt": 3,
+    "deutschlandticketPreis": 58,
+    "ticketItemId": "deutschlandticket",
+    "warteMin": 3,
+    "warteMax": 6,
+    "verspaetungChance": 0.35,
+    "verspaetungSekunden": 4,
+    "ausfallChance": 0.08,
+    "ausfallSekunden": 7,
+    "kontrolleChance": 0.3,
+    "schwarzfahrStrafe": 60,
+    "abbruchRadius": 14,
+    "automat": "Fahrkartenautomat",
+    "fahrer": "Busfahrer Günther",
+    "kontrolleur": "Kontrolleurin Frau Strenge",
+    "automatSprueche": [
+      "Bitte Ziel wählen. Der Automat nimmt Münzen, Scheine und Geduld. Karten nur dienstags.",
+      "Willkommen. Dieser Automat spricht fünf Sprachen. Keine davon versteht man.",
+      "Bitte wählen Sie Ihr Ziel. Tarifzone, Wabe und Sternzeichen ermitteln wir automatisch."
+    ],
+    "ansagen": [
+      "Laut Anzeige kommt der Bus in zwei Minuten. Die Anzeige sagt das seit zehn Minuten.",
+      "Der Fahrplan hängt schief. Der Bus vermutlich auch.",
+      "Du wartest an der Haltestelle. Ein Rentner erklärt dir, dass früher alles pünktlicher war."
+    ],
+    "verspaetungen": [
+      "Verspätung wegen Verzögerungen im Betriebsablauf.",
+      "Verspätung: Der Busfahrer holt sich noch ein Mettbrötchen.",
+      "Verspätung wegen einer Baustelle, die eine Umleitung für eine andere Baustelle ist."
+    ],
+    "ausfaelle": [
+      "Dieser Bus fällt heute aus. Personalmangel. Der Ersatzbus kommt. Irgendwann.",
+      "Fahrt fällt aus: Streik. Ein Ersatzbus aus dem Nachbarlandkreis übernimmt.",
+      "Bus fällt aus. Grund: ist so."
+    ],
+    "einfahrt": [
+      "Der Bus kommt. Er hält zwei Meter hinter der Haltestelle, wie immer.",
+      "Da ist er! Die Tür geht auf. Die Tür geht zu. Die Tür geht wieder auf. Rein da."
+    ],
+    "ankunft": [
+      "Endstation für dich. Alle aussteigen, auch der Typ mit dem Döner.",
+      "Angekommen. Die Fahrt dauerte länger als Laufen. Aber man saß.",
+      "Nächster Halt: hier. Ausstieg in Fahrtrichtung links. Oder rechts. Egal."
+    ],
+    "kontrolle": [
+      "Fahrscheinkontrolle! Die Fahrkarten bitte. Alle. Auch Sie da hinten."
+    ],
+    "kontrolleOk": [
+      "Gültig. Schade eigentlich.",
+      "Alles in Ordnung. Gute Fahrt. Ich steige an der nächsten wieder ein."
+    ],
+    "schwarzErwischt": [
+      "Kein Fahrschein? Das macht ein erhöhtes Beförderungsentgelt. Und einen strengen Blick. Den gibt's gratis."
+    ],
+    "schwarzDurch": [
+      "Keine Kontrolle heute. Dein Gewissen fährt trotzdem mit.",
+      "Durchgekommen. Ein Rentner hat dich die ganze Fahrt angestarrt. Er weiß es."
+    ],
+    "verpasst": [
+      "Der Bus ist ohne dich gefahren. Das Geld ist trotzdem weg. Willkommen im Nahverkehr."
+    ]
+  },
+  "buslinien": [
+    {
+      "id": "linie_1",
+      "name": "Linie 1 Stadtring",
+      "farbe": "#C23B3B",
+      "haltestellen": [
+        "h_hauptbahnhof",
+        "h_suedallee",
+        "h_weststrasse",
+        "h_dom",
+        "h_regierung",
+        "h_bankenkreuz",
+        "h_techviertel"
+      ]
+    },
+    {
+      "id": "linie_2",
+      "name": "Linie 2 Hafen",
+      "farbe": "#3A5FA8",
+      "haltestellen": [
+        "h_hauptbahnhof",
+        "h_wohnviertel",
+        "h_hafen",
+        "h_kai",
+        "h_stadion"
+      ]
+    },
+    {
+      "id": "linie_3",
+      "name": "Linie 3 Überland (fährt, wenn er fährt)",
+      "farbe": "#3E8C3A",
+      "haltestellen": [
+        "h_hauptbahnhof",
+        "h_dom",
+        "h_rheinufer",
+        "h_schanzendorf",
+        "h_wohnviertel",
+        "h_bayerndorf"
+      ]
+    }
+  ],
+  "haltestellen": [
+    {
+      "id": "h_weststrasse",
+      "name": "Weststraße",
+      "x": -158.0,
+      "z": -3.5,
+      "rotY": 0.0
+    },
+    {
+      "id": "h_dom",
+      "name": "Dom / Altstadtring",
+      "x": -526.5,
+      "z": 162.2,
+      "rotY": -90.0
+    },
+    {
+      "id": "h_rheinufer",
+      "name": "Rheinufer",
+      "x": -718.0,
+      "z": -16.5,
+      "rotY": -180.0
+    },
+    {
+      "id": "h_regierung",
+      "name": "Platz der Republikparodie",
+      "x": -671.0,
+      "z": 757.2,
+      "rotY": -111.8
+    },
+    {
+      "id": "h_bankenkreuz",
+      "name": "Bankenkreuz",
+      "x": -73.5,
+      "z": 445.3,
+      "rotY": -90.0
+    },
+    {
+      "id": "h_techviertel",
+      "name": "Tech-Viertel",
+      "x": 190.3,
+      "z": 493.5,
+      "rotY": 180.0
+    },
+    {
+      "id": "h_hauptbahnhof",
+      "name": "Hauptbahnhof",
+      "x": 132.8,
+      "z": -575.2,
+      "rotY": 42.8
+    },
+    {
+      "id": "h_suedallee",
+      "name": "Südallee / Knausermarkt",
+      "x": -59.5,
+      "z": -275.2,
+      "rotY": 90.0
+    },
+    {
+      "id": "h_wohnviertel",
+      "name": "Wohnviertel Mitte",
+      "x": 795.9,
+      "z": -520.4,
+      "rotY": 172.4
+    },
+    {
+      "id": "h_hafen",
+      "name": "Hafentor",
+      "x": 566.2,
+      "z": 393.0,
+      "rotY": 180.0
+    },
+    {
+      "id": "h_kai",
+      "name": "Kaistraße",
+      "x": 1110.4,
+      "z": 527.2,
+      "rotY": -16.2
+    },
+    {
+      "id": "h_stadion",
+      "name": "Stadion",
+      "x": 1513.6,
+      "z": 110.0,
+      "rotY": 149.0
+    },
+    {
+      "id": "h_bayerndorf",
+      "name": "Bayerndorf Ortsmitte",
+      "x": 1370.7,
+      "z": -1361.8,
+      "rotY": 61.7
+    },
+    {
+      "id": "h_schanzendorf",
+      "name": "Schanzendorf",
+      "x": -1538.4,
+      "z": 1314.0,
+      "rotY": -102.0
+    }
+  ],
+  "laeden": [
+    {
+      "id": "baeckerei",
+      "name": "Bäckerei Kruste & Krümel",
+      "verkaeufer": "Bäckereifachverkäuferin Gisela",
+      "label": "Bäckerei\nTheke",
+      "x": -336.4,
+      "z": 1.0,
+      "rotY": 0.0,
+      "shape": "cube",
+      "color": "#D9B07A",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Wat darf's sein? Die Brötchen sind von heute früh. Also sehr früh.",
+        "Noch was dazu? Wir haben auch Kuchen von gestern. Halber Preis, volle Liebe.",
+        "Schrippe, Semmel, Weckle oder Brötchen? Hier sagen wir einfach: Nimm, was da ist."
+      ],
+      "angebote": [
+        {
+          "name": "Mettbrötchen mit Zwiebeln",
+          "preis": 3,
+          "itemId": "",
+          "buffId": "mett",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Ein Mettbrötchen. Mit Zwiebeln. Du fühlst dich unaufhaltsam."
+        },
+        {
+          "name": "Kaffee, schwarz, groß",
+          "preis": 3,
+          "itemId": "",
+          "buffId": "espresso",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Filterkaffee aus der Thermoskanne. Seit sechs Uhr warm gehalten."
+        },
+        {
+          "name": "Laugenbrezel",
+          "preis": 2,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Eine Brezel. Das Salz fällt komplett in deinen Ausschnitt."
+        },
+        {
+          "name": "Eine Tüte Brötchen für die ganze Familie",
+          "preis": 6,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 1,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Zwölf Brötchen, eine Tüte, null Plastik. Die Nachbarn nicken anerkennend."
+        }
+      ]
+    },
+    {
+      "id": "supermarkt",
+      "name": "Discounter Knausermarkt",
+      "verkaeufer": "Kassiererin Jacqueline",
+      "label": "Kasse\n(nur Kasse 1 offen)",
+      "x": -91.8,
+      "z": -302.5,
+      "rotY": -90.0,
+      "shape": "cube",
+      "color": "#3A5FA8",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Haben Sie eine Kundenkarte? Wollen Sie eine? Nein? Sind Sie sicher?",
+        "Kasse zwei bitte! Kasse zwei! ... Na gut, dann eben ich.",
+        "Legen Sie die Sachen bitte aufs Band. Schneller. Hinter Ihnen warten Leute mit einem Joghurt."
+      ],
+      "angebote": [
+        {
+          "name": "Pfandflaschen abgeben",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "pfand_abgeben",
+          "nurEinmal": false,
+          "text": ""
+        },
+        {
+          "name": "Kartoffelsalat mit Mayo",
+          "preis": 3,
+          "itemId": "kartoffelsalat",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Kartoffelsalat, Familienpackung. Die Diskussion ist damit beendet."
+        },
+        {
+          "name": "Energydose 'Bulle'",
+          "preis": 2,
+          "itemId": "",
+          "buffId": "zuckerschock",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Schmeckt wie flüssige Gummibärchen. Dein Herz klopft im Viervierteltakt."
+        },
+        {
+          "name": "Grillgut-Sparpaket",
+          "preis": 12,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 1,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "800 Gramm Nackensteaks in Marinade. Grillsaison ist immer."
+        }
+      ]
+    },
+    {
+      "id": "apotheke",
+      "name": "Apotheke am Altstadtring",
+      "verkaeufer": "Apothekerin Dr. Pillmann",
+      "label": "Apotheke\nKundenkarte?",
+      "x": -509.0,
+      "z": -224.5,
+      "rotY": 90.0,
+      "shape": "cube",
+      "color": "#C23B3B",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Haben Sie eine Kundenkarte bei uns? Dann gibt es heute ein Gratis-Taschentuch.",
+        "Das gibt es nur auf Rezept. Ja, auch das. Und das auch.",
+        "Bitte Abstand halten. Diskretionszone. Steht auf dem Boden. Seit 2020."
+      ],
+      "angebote": [
+        {
+          "name": "Traubenzucker",
+          "preis": 1,
+          "itemId": "",
+          "buffId": "traubenzucker",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Traubenzucker. Ein kurzer Energieschub und ein klebriger Daumen."
+        },
+        {
+          "name": "Kopfschmerztabletten",
+          "preis": 5,
+          "itemId": "",
+          "buffId": "tja",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Gegen Kopfschmerzen. Wirken nicht gegen Behörden."
+        },
+        {
+          "name": "Apotheken-Rundschau mitnehmen",
+          "preis": 0,
+          "itemId": "apotheken_rundschau",
+          "buffId": "",
+          "alman": 2,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Die Apotheken-Rundschau. Gratis. Du liest sie von vorne bis hinten. Inklusive Kreuzworträtsel."
+        },
+        {
+          "name": "Hustenbonbons aus der Glasdose",
+          "preis": 4,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Salbei-Bonbons. Schmecken wie Omas Handtasche, wirken wie Omas Handtasche."
+        }
+      ]
+    },
+    {
+      "id": "polizeiwache",
+      "name": "Polizeirevier Mitte",
+      "verkaeufer": "Polizeiobermeister Paragraf",
+      "label": "Wache\nAnzeigen, Fundsachen, Bußgelder",
+      "x": -56.2,
+      "z": 203.6,
+      "rotY": 90.0,
+      "shape": "cube",
+      "color": "#2E5C8A",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Polizeirevier Mitte, Sie wünschen? Und bitte nicht wieder wegen der Mülltonnen.",
+        "Ziehen Sie eine Nummer. Ach so, der Automat ist kaputt. Dann sind Sie die Eins.",
+        "Wenn es um den Blitzer geht: Der hat recht. Der hat immer recht."
+      ],
+      "angebote": [
+        {
+          "name": "Offene Bußgelder bezahlen",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "bussgelder_zahlen",
+          "nurEinmal": false,
+          "text": ""
+        },
+        {
+          "name": "Anzeige gegen Unbekannt erstatten",
+          "preis": 0,
+          "itemId": "aktenzeichen",
+          "buffId": "",
+          "alman": 2,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Anzeige aufgenommen. Aktenzeichen bekommen Sie per Post. In acht bis zwölf Wochen."
+        },
+        {
+          "name": "Fundbüro: Ist mein Fahrrad abgegeben worden?",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Wir haben 400 Fahrräder. Ihres ist nicht dabei. Es ist nie dabei."
+        },
+        {
+          "name": "Nachbarn wegen Ruhestörung melden",
+          "preis": 0,
+          "itemId": "beschwerdeprotokoll",
+          "buffId": "",
+          "alman": 1,
+          "ruf": -1,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Ruhestörung notiert. Es ist zwar erst 19 Uhr, aber Regeln sind Regeln."
+        }
+      ]
+    },
+    {
+      "id": "krankenhaus",
+      "name": "Klinikum St. Wartezimmer",
+      "verkaeufer": "Schwester Ursula",
+      "label": "Notaufnahme\nBitte Nummer ziehen",
+      "x": -282.0,
+      "z": 443.4,
+      "rotY": 167.6,
+      "shape": "cube",
+      "color": "#EDEDE8",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Name, Geburtsdatum, Versichertenkarte. Und dann bitte Platz nehmen. Lange.",
+        "Ist es ein Notfall? Ein echter? Mit Blut? Nein? Dann setzen Sie sich bitte.",
+        "Der Doktor kommt gleich. Gleich heißt hier: Dienstag."
+      ],
+      "angebote": [
+        {
+          "name": "In der Notaufnahme warten",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "tja",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Du wartest. Und wartest. Ein Mann mit einem Toaster am Finger wird vorgezogen. Am Ende: Tja."
+        },
+        {
+          "name": "Gelben Schein holen",
+          "preis": 10,
+          "itemId": "gelber_schein",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Krankgeschrieben für drei Tage. Diagnose: Montag."
+        },
+        {
+          "name": "Kaffee aus dem Automaten",
+          "preis": 2,
+          "itemId": "",
+          "buffId": "espresso",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Krankenhauskaffee. Er schmeckt nach Desinfektionsmittel und Hoffnung."
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "name": "Post- und Paketfiliale",
+      "verkaeufer": "Postbeamter Herr Stempel",
+      "label": "Post\nSchalter 1 von 4 offen",
+      "x": 17.2,
+      "z": -492.1,
+      "rotY": -137.2,
+      "shape": "cube",
+      "color": "#F2D04B",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Der Nächste bitte. Ach, Sie sind es. Ihr Paket ist bei Ihrem Nachbarn. Welcher Nachbar? Gute Frage.",
+        "Wir haben heute nur einen Schalter offen. Dafür einen richtig guten.",
+        "Haben Sie die Abholkarte? Nein? Dann haben wir auch kein Paket."
+      ],
+      "angebote": [
+        {
+          "name": "Paket abholen",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Das Paket ist in Zustellung. Seit drei Wochen. Bitte kommen Sie morgen wieder. Oder nie."
+        },
+        {
+          "name": "Briefmarke kaufen",
+          "preis": 1,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Eine Briefmarke. Für den Brief ans Finanzamt. Ein echter Alman schreibt noch Briefe."
+        },
+        {
+          "name": "Einschreiben mit Rückschein schicken",
+          "preis": 6,
+          "itemId": "rueckschein",
+          "buffId": "",
+          "alman": 2,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Einschreiben mit Rückschein. Das sicherste Gefühl der Welt."
+        }
+      ]
+    },
+    {
+      "id": "baumarkt",
+      "name": "Baumarkt Schraube & Dübel",
+      "verkaeufer": "Fachberater Horst",
+      "label": "Baumarkt\nKasse und Beratung",
+      "x": 1155.8,
+      "z": -44.3,
+      "rotY": 180.0,
+      "shape": "cube",
+      "color": "#D97F1A",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Kann ich Ihnen helfen? Nein? Gut, ich hätte eh keine Ahnung von Schrauben.",
+        "Gang 17, ganz hinten links, hinter den Dübeln. Oder vorne. Ich frag mal nach.",
+        "Wir haben alles. Außer das, was Sie suchen."
+      ],
+      "angebote": [
+        {
+          "name": "Gartenzwerg 'Gerhard'",
+          "preis": 9,
+          "itemId": "gartenzwerg",
+          "buffId": "",
+          "alman": 2,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Ein Gartenzwerg mit Angel. Er heißt jetzt Gerhard. Das ist nicht verhandelbar."
+        },
+        {
+          "name": "Sack Grillkohle",
+          "preis": 6,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Zehn Kilo Grillkohle. Der Sommer kann kommen. Oder auch nicht, gegrillt wird trotzdem."
+        },
+        {
+          "name": "Akkuschrauber ansehen und wieder hinlegen",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Du hältst den Akkuschrauber. Er hält dich. Du legst ihn zurück. Nächstes Wochenende."
+        },
+        {
+          "name": "Hotdog am Ausgang",
+          "preis": 2,
+          "itemId": "",
+          "buffId": "mett",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Baumarkt-Hotdog. Samstagsritual. Die Gurke fällt runter, wie immer."
+        }
+      ]
+    },
+    {
+      "id": "wertstoffhof",
+      "name": "Wertstoffhof",
+      "verkaeufer": "Platzwart Herr Sortiermann",
+      "label": "Wertstoffhof\nAnmeldung",
+      "x": 537.4,
+      "z": 462.1,
+      "rotY": 18.4,
+      "shape": "cube",
+      "color": "#5E6B66",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Was haben Sie denn da? Das ist kein Elektroschrott, das ist ein Toaster. Toaster ist Elektroschrott. Na gut.",
+        "Container drei, aber nur Kartonagen. Flach gefaltet. Das ist nicht flach.",
+        "Mittagspause. Steht doch dran. Also gut, für Sie mache ich eine Ausnahme."
+      ],
+      "angebote": [
+        {
+          "name": "Sperrmüll abgeben",
+          "preis": 5,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Sperrmüll abgegeben. Der Platzwart prüft jedes Teil einzeln. Das Sofa besteht. Knapp."
+        },
+        {
+          "name": "Altglas nach Farben trennen",
+          "preis": 0,
+          "itemId": "muelltrennungsdiplom",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Weiß, grün, braun. Und die blaue Flasche? Grün. Das steht so in der Satzung."
+        },
+        {
+          "name": "Fragen, wo der Joghurtbecher hingehört",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Der Platzwart atmet tief durch und hält einen zwanzigminütigen Vortrag. Du gehst klüger, aber älter."
+        }
+      ]
+    },
+    {
+      "id": "kneipe",
+      "name": "Kneipe Zum Durstigen Dackel",
+      "verkaeufer": "Wirtin Moni",
+      "label": "Tresen\nDeckel wird gemacht",
+      "x": 613.5,
+      "z": -527.1,
+      "rotY": -7.6,
+      "shape": "cube",
+      "color": "#5B3F2A",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Was trinkste? Und sag jetzt nicht Wasser.",
+        "Setz dich. Das ist zwar Horsts Platz, aber Horst kommt erst um sechs.",
+        "Bei uns wird noch auf Deckel getrunken. Bezahlt wird trotzdem. Sofort."
+      ],
+      "angebote": [
+        {
+          "name": "Ein kleines Pils",
+          "preis": 3,
+          "itemId": "",
+          "buffId": "tja",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Ein kleines Pils. Der Stammtisch nickt dir zu. Du gehörst jetzt fast dazu."
+        },
+        {
+          "name": "Lokalrunde schmeißen",
+          "preis": 40,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 3,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Lokalrunde! Der ganze Laden jubelt. Morgen weiß es das ganze Viertel."
+        },
+        {
+          "name": "Am Stammtisch über die Politik meckern",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Du meckerst über die da oben. Der Stammtisch stimmt dir zu. Niemand weiß genau, wer die da oben sind."
+        },
+        {
+          "name": "Frikadelle mit Senf",
+          "preis": 3,
+          "itemId": "",
+          "buffId": "mett",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Eine Frikadelle von der Theke. Seit Mittag unter der Glashaube. Perfekt."
+        }
+      ]
+    },
+    {
+      "id": "freibad",
+      "name": "Freibad Sonnenbrand",
+      "verkaeufer": "Bademeister Klaus-Dieter",
+      "label": "Kiosk & Kasse\nPommes rot-weiß",
+      "x": 644.9,
+      "z": -282.0,
+      "rotY": 37.9,
+      "shape": "cube",
+      "color": "#E8C040",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Nicht rennen am Beckenrand! Du auch nicht!",
+        "Erst duschen, dann ins Becken. Ich sehe alles. Ich sehe wirklich alles.",
+        "Arschbomben nur nach Ansage. Und die Ansage mache ich. Heute nicht."
+      ],
+      "angebote": [
+        {
+          "name": "Pommes rot-weiß",
+          "preis": 3,
+          "itemId": "",
+          "buffId": "mett",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Pommes rot-weiß in der Pappschale. Eine Wespe isst mit."
+        },
+        {
+          "name": "Seepferdchen machen",
+          "preis": 5,
+          "itemId": "seepferdchen",
+          "buffId": "",
+          "alman": 2,
+          "ruf": 1,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Einmal vom Beckenrand springen, 25 Meter schwimmen, einen Ring hochholen. Das Seepferdchen gehört dir."
+        },
+        {
+          "name": "Vom Fünfer springen",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 1,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Du stehst oben. Alle schauen. Du springst. Bauchklatscher. Applaus trotzdem."
+        },
+        {
+          "name": "Liegeplatz mit Handtuch reservieren",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Handtuch ausgebreitet, Platz gesichert. Um sieben Uhr morgens. Wie es sich gehört."
+        }
+      ]
+    },
+    {
+      "id": "autohaus",
+      "name": "Autohaus Blechle & Söhne",
+      "verkaeufer": "Verkaufsberater Herr Blechle jun.",
+      "label": "Autohaus\nBeratung & Ankauf",
+      "x": 140.8,
+      "z": 148.2,
+      "rotY": -90.0,
+      "shape": "cube",
+      "color": "#C23B3B",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Schauen Sie sich ruhig um. Ich schau mir dafür Ihr Konto an.",
+        "Das Modell? Sehr beliebt. Lieferzeit: elf Monate. Oder sofort, wenn Sie den da nehmen.",
+        "Darf ich Ihnen einen Kaffee anbieten? Und eine Garantieverlängerung?"
+      ],
+      "angebote": [
+        {
+          "name": "Mein Auto in Zahlung geben",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "auto_verkaufen",
+          "nurEinmal": false,
+          "text": "",
+          "faktor": 0.55
+        },
+        {
+          "name": "Finanzierung anfragen",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Null Prozent Zinsen, 84 Monate, Schlussrate so hoch wie das Auto. Unterschreiben Sie hier. Und hier. Und hier."
+        },
+        {
+          "name": "Probefahrt-Kaffee trinken",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "espresso",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Gratis-Kaffee im Autohaus. Er schmeckt nach Leasingvertrag."
+        },
+        {
+          "name": "Duftbaum 'Neuwagen' kaufen",
+          "preis": 3,
+          "itemId": "duftbaum",
+          "buffId": "",
+          "alman": 1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": true,
+          "text": "Ein Duftbaum mit Neuwagengeruch. Billiger als ein Neuwagen. Riecht genauso."
+        }
+      ]
+    },
+    {
+      "id": "gebrauchtwagen",
+      "name": "Gebrauchtwagen Ehrlicher Ede",
+      "verkaeufer": "Ehrlicher Ede",
+      "label": "Ede\nAnkauf sofort, bar",
+      "x": 481.5,
+      "z": -205.9,
+      "rotY": -142.1,
+      "shape": "cube",
+      "color": "#F2C94C",
+      "sx": 2.6,
+      "sy": 1.1,
+      "sz": 0.9,
+      "begruessung": [
+        "Na, Chef? Suchst du was Solides? Ich hab nur Solides. Fast nur.",
+        "Der da? Rentnerfahrzeug. Nur sonntags zur Kirche. Und samstags zum Rennen.",
+        "Bar oder bar? Ich nehm auch bar."
+      ],
+      "angebote": [
+        {
+          "name": "Mein Auto an Ede verkaufen",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "auto_verkaufen",
+          "nurEinmal": false,
+          "text": "",
+          "faktor": 0.35
+        },
+        {
+          "name": "Fragen, ob das Auto unfallfrei ist",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Unfallfrei? Natürlich! Also, fast. Der Kotflügel ist neu. Und die Tür. Und das Dach. Aber unfallfrei."
+        },
+        {
+          "name": "Was ist letzte Preis?",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": 0,
+          "ruf": 1,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Letzte Preis ist der da auf dem Schild. Für dich: auch der da auf dem Schild. Aber mit Handschlag."
+        },
+        {
+          "name": "Tüv-Plakette 'gebraucht' bestaunen",
+          "preis": 0,
+          "itemId": "",
+          "buffId": "",
+          "alman": -1,
+          "ruf": 0,
+          "aktion": "",
+          "nurEinmal": false,
+          "text": "Ede zeigt dir eine Plakette, die definitiv irgendwann mal an einem Auto war."
+        }
+      ]
+    }
+  ],
+  "pfand": {
+    "itemId": "pfandflasche",
+    "centProFlasche": 25,
+    "ablehnChance": 0.12,
+    "respawnSekunden": 300,
+    "positionen": [
+      {
+        "x": -102.8,
+        "z": -15.6
+      },
+      {
+        "x": -412.0,
+        "z": -15.6
+      },
+      {
+        "x": -525.6,
+        "z": -88.0
+      },
+      {
+        "x": -567.9,
+        "z": 537.5
+      },
+      {
+        "x": -72.6,
+        "z": 317.6
+      },
+      {
+        "x": 27.2,
+        "z": 505.6
+      },
+      {
+        "x": 78.2,
+        "z": -525.9
+      },
+      {
+        "x": 450.7,
+        "z": -565.6
+      },
+      {
+        "x": 455.6,
+        "z": -161.4
+      },
+      {
+        "x": 325.5,
+        "z": 406.1
+      },
+      {
+        "x": 808.2,
+        "z": 438.3
+      },
+      {
+        "x": 1256.6,
+        "z": 730.0
+      },
+      {
+        "x": 1401.9,
+        "z": 58.2
+      },
+      {
+        "x": -293.0,
+        "z": -394.4
+      },
+      {
+        "x": -158.0,
+        "z": 485.5
+      },
+      {
+        "x": 638.2,
+        "z": 414.7
+      },
+      {
+        "x": 1380.1,
+        "z": -1404.8
+      },
+      {
+        "x": -628.0,
+        "z": -4.4
+      },
+      {
+        "x": -71.6,
+        "z": -127.0
+      },
+      {
+        "x": 1279.4,
+        "z": -3.9
+      }
+    ],
+    "ablehnSprueche": [
+      "Flasche wird nicht angenommen. Sie ist zu verbeult. Wie du.",
+      "Der Automat piept und spuckt eine Flasche wieder aus. Er mag dich nicht."
+    ]
+  }
+}
