@@ -54,6 +54,7 @@ namespace Deutschland.Law
             var record = new OwnedVehicle { vehicleId = fahrzeug.id, fuel = fahrzeug.tankLiter, zustand = 100f, toevBis = float.MaxValue };
             p.Fahrzeug = VehicleFactory.Create(fahrzeug, record, VehicleMode.Owned, pos, Quaternion.LookRotation(edge.direction).eulerAngles.y);
             p.Fahrzeug.IsExamVehicle = true;
+            VehicleFactory.Dachschild(p.Fahrzeug, "FAHRSCHULE", new Color(0.1f, 0.3f, 0.75f));
             p.Fahrzeug.LabelOverride = "FAHRSCHULE\nPrüfungswagen";
 
             gm.Ordnung.PruefungAbfangen = p.Abfangen;

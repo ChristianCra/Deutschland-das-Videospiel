@@ -91,6 +91,18 @@ namespace Deutschland.World
             return m;
         }
 
+        static readonly Dictionary<string, Material> _lack = new Dictionary<string, Material>();
+
+        /// <summary>Glänzende Farbe, z. B. Autolack, Chrom und Scheiben. glanz 0 = matt, 1 = Spiegel.</summary>
+        public static Material Lack(Color color, float glanz = 0.55f)
+        {
+            string key = ColorUtility.ToHtmlStringRGBA(color) + "|" + Mathf.RoundToInt(glanz * 100f);
+            if (_lack.TryGetValue(key, out var m) && m != null) return m;
+            m = NewMaterial("Lack " + key, color, glanz);
+            _lack[key] = m;
+            return m;
+        }
+
         /// <summary>Fassade mit Fensterraster, eingefärbt mit der Wandfarbe. Fenster leuchten nachts.</summary>
         public static Material Facade(string type, Color color)
         {
