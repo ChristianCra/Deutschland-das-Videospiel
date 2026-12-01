@@ -70,15 +70,16 @@ namespace Deutschland.UI
             _canvas.transform.SetParent(transform, false);
             var root = _canvas.transform;
 
-            var bg = UIFactory.Panel(root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.08f, 0.1f, 0.13f, 0.82f), false);
+            var bg = UIFactory.Panel(root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, UiStyle.Backdrop, false);
+            UiStyle.Dots(bg, new Color(1f, 1f, 1f, 0.06f));
 
             // Kleiner Schwarz-Rot-Gold-Akzent über dem Titel.
             UiStyle.FlagAccent(bg, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -34));
 
             var titleBox = UIFactory.Panel(bg, "Titel", new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(0, -50), new Vector2(0, 120), new Color(0, 0, 0, 0));
-            var title = UIFactory.Label(titleBox, "TitelText", 56, TextAnchor.MiddleCenter, Color.white, 0);
-            title.fontStyle = FontStyle.Bold;
-            title.text = "WÄHLE DEINE FIGUR\n<size=28><color=#" + UIFactory.Hex(UIFactory.Gold) + ">Deine Fraktion. Dein Schicksal. Dein Bußgeldbescheid.</color></size>";
+            var title = UIFactory.Label(titleBox, "TitelText", 72, TextAnchor.MiddleCenter, UiStyle.TextOnDark, 0);
+            UiStyle.Title(title, -1f);
+            title.text = "WÄHLE DEINE FIGUR\n<size=30><color=#" + UIFactory.Hex(UiStyle.Sun) + ">Deine Fraktion. Dein Schicksal. Dein Bußgeldbescheid.</color></size>";
 
             // Liste links: anklickbare Einträge.
             var listPanel = UIFactory.Panel(bg, "Liste", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1, 0.5f), new Vector2(-380, -20), new Vector2(420, 600), UiStyle.CardStrong);
@@ -96,15 +97,15 @@ namespace Deutschland.UI
             // Porträt: Farbfläche mit Initialen, bis es echte Bilder gibt.
             var portraitBox = UIFactory.Panel(bg, "Porträt", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-170, 40), new Vector2(380, 480), UiStyle.CardStrong);
             _portrait = UIFactory.Panel(portraitBox, "Farbe", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -30), new Vector2(320, 320), Color.white).GetComponent<Image>();
-            _initials = UIFactory.Label(_portrait.transform, "Initialen", 140, TextAnchor.MiddleCenter, new Color(0, 0, 0, 0.75f), 0);
-            _initials.fontStyle = FontStyle.Bold;
+            _initials = UIFactory.Label(_portrait.transform, "Initialen", 150, TextAnchor.MiddleCenter, UiStyle.Ink, 0);
+            UiStyle.Title(_initials, 0f);
             var factionBox = UIFactory.Panel(portraitBox, "Fraktion", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(-40, 100), new Color(0, 0, 0, 0));
-            _portraitFaction = UIFactory.Label(factionBox, "Text", 26, TextAnchor.MiddleCenter, Color.white, 0);
+            _portraitFaction = UIFactory.Label(factionBox, "Text", 26, TextAnchor.MiddleCenter, UiStyle.Text, 0);
 
             // Karte rechts: Beschreibung und Boni.
             var card = UIFactory.Panel(bg, "Karte", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0.5f), new Vector2(40, -20), new Vector2(760, 600), UiStyle.CardStrong);
-            _colorBar = UIFactory.Panel(card, "Farbe", new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, new Vector2(18, 0), Color.white).GetComponent<Image>();
-            _cardText = UIFactory.Label(card, "KartenText", 28, TextAnchor.UpperLeft, Color.white, 40);
+            _colorBar = UIFactory.Panel(card, "Farbe", new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, new Vector2(18, 0), Color.white, false).GetComponent<Image>();
+            _cardText = UIFactory.Label(card, "KartenText", 28, TextAnchor.UpperLeft, UiStyle.Text, 40);
 
             // Knöpfe unten.
             var buttons = UIFactory.Panel(bg, "Knöpfe", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 64), new Color(0, 0, 0, 0));
@@ -123,7 +124,7 @@ namespace Deutschland.UI
             go.navigation = new Navigation { mode = Navigation.Mode.None };
 
             var footerBox = UIFactory.Panel(bg, "Fußzeile", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 36), new Vector2(0, 50), new Color(0, 0, 0, 0));
-            _footer = UIFactory.Label(footerBox, "FooterText", 22, TextAnchor.MiddleCenter, MenuKit.Muted, 0);
+            _footer = UIFactory.Label(footerBox, "FooterText", 22, TextAnchor.MiddleCenter, UiStyle.TextOnDark, 0);
         }
 
         void Update()

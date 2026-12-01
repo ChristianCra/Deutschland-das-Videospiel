@@ -86,17 +86,34 @@ namespace Deutschland.UI
             return label;
         }
 
+        /// <summary>
+        /// Comic-Knopf mit Tiefe: unten eine dunkle Kante, darauf die Fläche mit Umriss.
+        /// Maus drüber hebt die Fläche an, Klick drückt sie auf die Kante. Text sitzt auf der Fläche.
+        /// </summary>
         public static Button AddButton(Transform parent, string label, Action onClick, float height = 58f, int fontSize = 28)
         {
             var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
             go.transform.SetParent(parent, false);
             var le = go.GetComponent<LayoutElement>();
+            float depth = Mathf.Clamp(height * 0.18f, 7f, 12f);
+            // Die Kante gehört zur Höhe, damit bestehende Layouts nicht wachsen.
             le.minHeight = height;
             le.preferredHeight = height;
+            // Unsichtbare Trefferfläche über den ganzen Knopf, Kante eingeschlossen.
+            var hit = go.GetComponent<Image>();
+            hit.color = new Color(1f, 1f, 1f, 0f);
+
+            var lip = Part(go.transform, "Kante");
+            lip.offsetMin = Vector2.zero;
+            lip.offsetMax = new Vector2(0f, -depth);
+            var lipImage = UiStyle.Shape(lip.GetComponent<Image>(), UiStyle.Rounded, Color.white);
+            UiStyle.Pop(lipImage, 4f);
+            var face = Part(go.transform, "Fläche");
             // Weiß, damit die Farben des Knopfs (ColorBlock) unverfälscht ankommen.
-            UiStyle.Shape(go.GetComponent<Image>(), UiStyle.Rounded, Color.white);
+            var faceImage = UiStyle.Shape(face.GetComponent<Image>(), UiStyle.Rounded, Color.white);
 
             var b = go.GetComponent<Button>();
+            b.targetGraphic = faceImage;
             var colors = b.colors;
             colors.normalColor = ButtonNormal;
             colors.highlightedColor = ButtonHover;
@@ -104,14 +121,44 @@ namespace Deutschland.UI
             colors.pressedColor = ButtonPressed;
             colors.disabledColor = ButtonDisabled;
             colors.colorMultiplier = 1f;
-            colors.fadeDuration = 0.08f;
+            colors.fadeDuration = 0.06f;
             b.colors = colors;
             b.navigation = new Navigation { mode = Navigation.Mode.Vertical };
             if (onClick != null) b.onClick.AddListener(() => onClick());
 
-            var text = UIFactory.Label(go.transform, "Text", fontSize, TextAnchor.MiddleLeft, Color.white, 22f);
+            go.AddComponent<ComicButton>().Init(b, face, faceImage, lipImage, depth);
+
+            var text = UIFactory.Label(face, "Text", fontSize, TextAnchor.MiddleLeft, UiStyle.Text, 22f);
             text.text = label;
             return b;
+        }
+
+        static RectTransform Part(Transform parent, string name)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            go.GetComponent<Image>().raycastTarget = false;
+            return rt;
+        }
+
+        /// <summary>Fläche des Knopfs: hier gehören Texte und Symbole hin, damit sie beim Drücken mitgehen.</summary>
+        public static RectTransform FaceOf(Button b)
+        {
+            var c = b != null ? b.GetComponent<ComicButton>() : null;
+            return c != null ? c.Face : (RectTransform)b.transform;
+        }
+
+        /// <summary>Andere Form für Fläche und Kante, z. B. <see cref="UiStyle.Pill"/> für Antworten im Dialog.</summary>
+        public static void SetShape(Button b, Sprite sprite)
+        {
+            var c = b != null ? b.GetComponent<ComicButton>() : null;
+            if (c == null) return;
+            UiStyle.Shape(c.FaceImage, sprite, c.FaceImage.color);
+            UiStyle.Shape(c.LipImage, sprite, c.LipImage.color);
         }
 
         /// <summary>Text des Knopfs (erstes Text-Kind).</summary>
@@ -124,7 +171,7 @@ namespace Deutschland.UI
         public static MenuOptionRow Option(Transform parent, string name, Func<string> value, Action<int> change, float height = 40f)
         {
             var b = AddButton(parent, name, null, height, 24);
-            var valueText = UIFactory.Label(b.transform, "Wert", 24, TextAnchor.MiddleRight, UIFactory.Gold, 22f);
+            var valueText = UIFactory.Label(FaceOf(b), "Wert", 24, TextAnchor.MiddleRight, UIFactory.Gold, 22f);
             var row = b.gameObject.AddComponent<MenuOptionRow>();
             row.Init(valueText, value, change);
             b.onClick.AddListener(() => row.Change(1));
@@ -147,6 +194,75 @@ namespace Deutschland.UI
         {
             int min = Mathf.FloorToInt(seconds / 60f);
             return min >= 60 ? $"{min / 60} h {min % 60:00} min" : $"{min} min";
+        }
+    }
+
+    /// <summary>
+    /// Bewegt die Fläche eines Comic-Knopfs: normal liegt sie um "depth" über der Kante,
+    /// bei Maus drüber oder Auswahl etwas höher und leicht schief, beim Drücken ganz unten.
+    /// Die Kante nimmt die Farbe der Fläche an, nur dunkler.
+    /// </summary>
+    public class ComicButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler, ISubmitHandler
+    {
+        Button _button;
+        float _depth, _y;
+        bool _down, _hover;
+        float _submitUntil;
+
+        public RectTransform Face { get; private set; }
+        public Image FaceImage { get; private set; }
+        public Image LipImage { get; private set; }
+
+        public void Init(Button button, RectTransform face, Image faceImage, Image lipImage, float depth)
+        {
+            _button = button;
+            Face = face;
+            FaceImage = faceImage;
+            LipImage = lipImage;
+            _depth = depth;
+            _y = depth;
+            Apply();
+        }
+
+        public void OnPointerDown(PointerEventData e) { if (e.button == PointerEventData.InputButton.Left) _down = true; }
+        public void OnPointerUp(PointerEventData e) { _down = false; }
+        public void OnPointerEnter(PointerEventData e) { _hover = true; }
+        public void OnPointerExit(PointerEventData e) { _hover = false; _down = false; }
+        // Enter oder Gamepad-A: kurz sichtbar eindrücken.
+        public void OnSubmit(BaseEventData e) { _submitUntil = Time.unscaledTime + 0.12f; }
+
+        void OnDisable()
+        {
+            _down = _hover = false;
+            _y = _depth;
+            Apply();
+        }
+
+        void Update()
+        {
+            if (Face == null) return;
+            bool interactable = _button == null || _button.IsInteractable();
+            var es = EventSystem.current;
+            bool selected = es != null && es.currentSelectedGameObject == gameObject;
+            bool pressed = interactable && (_down || Time.unscaledTime < _submitUntil);
+            bool lifted = interactable && (_hover || selected);
+            float target = pressed ? 0f : lifted ? _depth + 3f : _depth;
+            _y = Mathf.MoveTowards(_y, target, Time.unscaledDeltaTime * 260f);
+            Apply();
+            Face.localRotation = Quaternion.Euler(0f, 0f, lifted && !pressed ? -1.2f : 0f);
+
+            if (LipImage != null && FaceImage != null)
+            {
+                Color c = FaceImage.color * FaceImage.canvasRenderer.GetColor();
+                LipImage.color = new Color(c.r * 0.68f, c.g * 0.6f, c.b * 0.55f, 1f);
+            }
+        }
+
+        void Apply()
+        {
+            if (Face == null) return;
+            Face.offsetMin = new Vector2(0f, _y);
+            Face.offsetMax = new Vector2(0f, _y - _depth);
         }
     }
 

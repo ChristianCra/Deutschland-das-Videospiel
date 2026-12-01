@@ -12,8 +12,8 @@ namespace Deutschland.UI
         public static Font DefaultFont => UiStyle.Font;
 
         public static readonly Color PanelColor = UiStyle.Card;
-        /// <summary>Akzent für Hervorhebungen (Sonnengelb).</summary>
-        public static readonly Color Gold = UiStyle.Sun;
+        /// <summary>Akzent für Hervorhebungen im Text (kräftiges Orange, auf Papier lesbar).</summary>
+        public static readonly Color Gold = UiStyle.Accent;
         /// <summary>Warnfarbe (Koralle).</summary>
         public static readonly Color Red = UiStyle.Coral;
 
@@ -41,7 +41,9 @@ namespace Deutschland.UI
             rt.pivot = pivot;
             rt.anchoredPosition = position;
             rt.sizeDelta = size;
-            UiStyle.Shape(go.GetComponent<Image>(), rounded ? UiStyle.Rounded : null, color);
+            var img = UiStyle.Shape(go.GetComponent<Image>(), rounded ? UiStyle.Rounded : null, color);
+            // Sichtbare Karten bekommen den harten Comic-Schatten.
+            if (rounded && color.a > 0.5f) UiStyle.Pop(img);
             return rt;
         }
 
@@ -64,7 +66,7 @@ namespace Deutschland.UI
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Overflow;
             text.raycastTarget = false;
-            UiStyle.Soft(text);
+            UiStyle.Lettering(text);
             return text;
         }
 

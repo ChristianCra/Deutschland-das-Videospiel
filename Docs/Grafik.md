@@ -30,7 +30,7 @@ Alle Häuser und Details einer Kachel werden pro Material zu einem Mesh zusammen
 
 ## Oberfläche
 
-`UI/UiStyle.cs` legt Farben, Schrift, Formen und Symbole fest. Karten, Pillen und Kreise sind kleine Texturen aus dem Code (9-Slice), die Symbole (Münze, Schild, Stern, Ticket, Warnung, Führerschein, Uhr, Tropfen, Blitz, Krug, Flagge, Pin, Auto, Haus, Haken) entstehen als Distanzfelder und lassen sich über `Image.color` einfärben. Eigene Schrift: `Assets/Resources/Grafik/Schrift.ttf`.
+`UI/UiStyle.cs` legt den Comic-Stil fest: Farben (Papier, Tinte, Akzente), Schriften, Formen und Symbole. Karten, Pillen und Kreise sind kleine Texturen aus dem Code (9-Slice) mit eingebautem Tinten-Umriss (`UiStyle.Line`), `UiStyle.Pop` gibt den harten Schlagschatten, `UiStyle.Dots` legt Rasterpunkte über Hintergründe. Knöpfe baut `MenuKit.AddButton` aus Kante und Fläche, `ComicButton` bewegt die Fläche. Die Symbole (Münze, Schild, Stern, Ticket, Warnung, Führerschein, Uhr, Tropfen, Blitz, Krug, Flagge, Pin, Auto, Haus, Haken) entstehen als Distanzfelder und lassen sich über `Image.color` einfärben. Schriften: `Assets/Resources/Grafik/Schrift.ttf` (Fließtext) und `Titel.ttf` (Überschriften).
 
 ## Render-Pipeline
 

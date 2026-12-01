@@ -164,12 +164,12 @@ namespace Deutschland.UI
 
             var col = MenuKit.Column(side, "Inhalt", spacing);
             MenuKit.Stretch(col, 70f, main ? 90f : 44f, 70f, 40f);
-            var t = MenuKit.Heading(col, title, main ? 72 : 46, Color.white, main ? 90f : 64f);
-            t.fontStyle = FontStyle.Bold;
+            var t = MenuKit.Heading(col, title, main ? 84 : 54, UiStyle.Text, main ? 96f : 64f);
+            UiStyle.Title(t);
             if (main)
             {
                 MenuKit.Heading(col, subtitle, 30, UIFactory.Gold, 50f);
-                MenuKit.Heading(col, "", 10, Color.white, 40f);
+                MenuKit.Heading(col, "", 10, UiStyle.Text, 40f);
             }
             return col;
         }
@@ -177,13 +177,14 @@ namespace Deutschland.UI
         /// <summary>Kasten in der Mitte über abgedunkelter Welt, für das Pausenmenü und seine Unterseiten.</summary>
         RectTransform CenterFrame(string title, float width, float height, float spacing = 10f)
         {
-            var shade = UIFactory.Panel(_root, "Abdunkeln", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.45f), false);
+            var shade = UIFactory.Panel(_root, "Abdunkeln", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.08f, 0.1f, 0.18f, 0.5f), false);
+            UiStyle.Dots(shade, new Color(0f, 0f, 0f, 0.14f));
             var box = UIFactory.Panel(shade, "Kasten", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(width, height), UiStyle.CardStrong);
             UiStyle.FlagAccent(box, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -20f));
             var col = MenuKit.Column(box, "Inhalt", spacing);
             MenuKit.Stretch(col, 50f, 36f, 50f, 30f);
-            var t = MenuKit.Heading(col, title, 44, Color.white, 64f);
-            t.fontStyle = FontStyle.Bold;
+            var t = MenuKit.Heading(col, title, 52, UiStyle.Text, 64f);
+            UiStyle.Title(t);
             return col;
         }
 
@@ -370,7 +371,7 @@ namespace Deutschland.UI
             MenuKit.Option(col, "Tastenhinweise im HUD", () => MenuKit.OnOff(GameSettings.ShowControlHints), d => GameSettings.ShowControlHints = !GameSettings.ShowControlHints);
             MenuKit.AddButton(col, "Tastenbelegung ansehen", () => Open(Screen.Controls), 40f, 24);
 
-            MenuKit.Heading(col, "", 10, Color.white, 8f);
+            MenuKit.Heading(col, "", 10, UiStyle.Text, 8f);
             MenuKit.ConfirmButton(col, "Standard wiederherstellen", "Alles zurücksetzen? Nochmal drücken", () =>
             {
                 GameSettings.ResetAll();
@@ -428,7 +429,7 @@ namespace Deutschland.UI
             var holder = new GameObject("Liste", typeof(RectTransform), typeof(LayoutElement));
             holder.transform.SetParent(col, false);
             holder.GetComponent<LayoutElement>().preferredHeight = 640f;
-            UIFactory.Label(holder.transform, "Text", 21, TextAnchor.UpperLeft, Color.white, 4f).text = sb.ToString();
+            UIFactory.Label(holder.transform, "Text", 21, TextAnchor.UpperLeft, UiStyle.Text, 4f).text = sb.ToString();
             MenuKit.Heading(col, "Eigene Belegung kommt mit der Steam-Version.", 20, MenuKit.Muted, 30f);
             MenuKit.Select(MenuKit.AddButton(col, "Zurück", Back));
         }
@@ -437,7 +438,8 @@ namespace Deutschland.UI
 
         void BuildCredits()
         {
-            var shade = UIFactory.Panel(_root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.08f, 0.1f, 0.13f, 0.96f), false);
+            var shade = UIFactory.Panel(_root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, UiStyle.Backdrop, false);
+            UiStyle.Dots(shade, new Color(1f, 1f, 1f, 0.06f));
             var mask = UIFactory.Panel(shade, "Fenster", new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(1100f, -180f), new Color(0f, 0f, 0f, 0f));
             mask.gameObject.AddComponent<RectMask2D>();
 
@@ -453,11 +455,13 @@ namespace Deutschland.UI
             text.font = UIFactory.DefaultFont;
             text.fontSize = 28;
             text.alignment = TextAnchor.UpperCenter;
-            text.color = Color.white;
+            text.color = UiStyle.TextOnDark;
+            text.lineSpacing = 0.9f;
             text.supportRichText = true;
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Overflow;
             text.text = CreditsText();
+            UiStyle.Lettering(text);
 
             var bottom = UIFactory.Panel(shade, "Unten", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(360f, 70f), new Color(0f, 0f, 0f, 0f));
             var col = MenuKit.Column(bottom, "Knopf");
@@ -483,7 +487,7 @@ namespace Deutschland.UI
                 if (pakete.Length > 0) raw += "\n## Asset-Pakete\n" + pakete;
             }
             var sb = new System.Text.StringBuilder();
-            string gold = UIFactory.Hex(UIFactory.Gold);
+            string gold = UIFactory.Hex(UiStyle.Sun);
             foreach (var line in raw.Replace("\r", "").Split('\n'))
             {
                 if (line.StartsWith("# ")) sb.Append($"\n<size=44><b>{line.Substring(2)}</b></size>\n");

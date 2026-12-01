@@ -124,7 +124,13 @@ namespace Deutschland.UI
             _punkte = new Counter(row, "warnung", UiStyle.Coral);
             _bussgeld = new Counter(row, "ticket", UiStyle.Coral);
             var idBox = Box(_resources, "Figur", new Vector2(0, 1), new Vector2(6, -56), new Vector2(660, 56));
-            _identity = UIFactory.Label(idBox, "FigurText", 21, TextAnchor.UpperLeft, UiStyle.TextMuted, 0f);
+            // Kleines Papier-Etikett, damit die Zeile vor jedem Hintergrund lesbar bleibt.
+            UiStyle.Pop(UiStyle.Shape(idBox.gameObject.AddComponent<Image>(), UiStyle.RoundedSmall, UiStyle.Card), 4f);
+            idBox.GetComponent<Image>().raycastTarget = false;
+            idBox.sizeDelta = new Vector2(660, 40);
+            _identity = UIFactory.Label(idBox, "FigurText", 21, TextAnchor.MiddleLeft, UiStyle.Text, 0f);
+            ((RectTransform)_identity.transform).offsetMin = new Vector2(14, 0);
+            ((RectTransform)_identity.transform).offsetMax = new Vector2(-14, 0);
 
             // Oben Mitte: Balken.
             _bars = Box(root, "Balken", new Vector2(0.5f, 1), new Vector2(-220, -24), new Vector2(440, 110));
@@ -141,7 +147,7 @@ namespace Deutschland.UI
             clockRow.sizeDelta = new Vector2(0, 46);
             clockRow.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             _clock = clockRow;
-            _uhr = new Counter(clockRow, "uhr", Color.white);
+            _uhr = new Counter(clockRow, "uhr", UiStyle.Sky);
             _questPanel = UIFactory.Panel(root, "Quests", new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -80), new Vector2(480, 230), UiStyle.Card);
             _questText = UIFactory.Label(_questPanel, "QuestText", 22, TextAnchor.UpperLeft, UiStyle.Text, 18);
 
@@ -168,9 +174,10 @@ namespace Deutschland.UI
             _dialoguePanel = UIFactory.Panel(root, "Dialogue", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 36), new Vector2(1160, 230), UiStyle.CardStrong);
             var speakerBox = UIFactory.Panel(_dialoguePanel, "Speaker", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(28, 0), new Vector2(420, 50), UiStyle.Sun);
             UiStyle.Shape(speakerBox.GetComponent<Image>(), UiStyle.Pill, UiStyle.Sun);
-            _dialogueSpeaker = UIFactory.Label(speakerBox, "SpeakerText", 25, TextAnchor.MiddleLeft, UiStyle.Ink, 0f);
+            speakerBox.localRotation = Quaternion.Euler(0f, 0f, 2f);
+            _dialogueSpeaker = UIFactory.Label(speakerBox, "SpeakerText", 30, TextAnchor.MiddleLeft, UiStyle.Ink, 0f);
             ((RectTransform)_dialogueSpeaker.transform).offsetMin = new Vector2(22, 0);
-            _dialogueSpeaker.fontStyle = FontStyle.Bold;
+            UiStyle.Title(_dialogueSpeaker, 0f);
             NoShadow(_dialogueSpeaker);
             _dialogueBody = UIFactory.Label(_dialoguePanel, "Body", 29, TextAnchor.UpperLeft, UiStyle.Text, 30);
             ((RectTransform)_dialogueBody.transform).offsetMax = new Vector2(-30, -40);
@@ -202,8 +209,8 @@ namespace Deutschland.UI
 
             // Unten rechts: Tacho.
             _vehiclePanel = UIFactory.Panel(root, "Fahrzeug", new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(380, 200), UiStyle.Card);
-            _speedText = UIFactory.Label(_vehiclePanel, "Tempo", 64, TextAnchor.UpperLeft, UiStyle.Text, 18);
-            _speedText.fontStyle = FontStyle.Bold;
+            _speedText = UIFactory.Label(_vehiclePanel, "Tempo", 72, TextAnchor.UpperLeft, UiStyle.Text, 18);
+            UiStyle.Title(_speedText, 0f);
             _vehicleInfo = UIFactory.Label(_vehiclePanel, "Info", 20, TextAnchor.LowerLeft, UiStyle.TextMuted, 18);
             // Tempolimit wie ein Verkehrsschild: weißer Kreis mit rotem Rand.
             var sign = new GameObject("Tempolimit", typeof(RectTransform), typeof(Image));
@@ -274,8 +281,9 @@ namespace Deutschland.UI
         {
             var go = new GameObject("Taste " + key, typeof(RectTransform), typeof(Image), typeof(LayoutElement));
             go.transform.SetParent(parent, false);
-            var img = UiStyle.Shape(go.GetComponent<Image>(), UiStyle.RoundedSmall, new Color(0.96f, 0.97f, 0.98f, 0.95f));
+            var img = UiStyle.Shape(go.GetComponent<Image>(), UiStyle.RoundedSmall, UiStyle.ButtonNormal);
             img.raycastTarget = false;
+            UiStyle.Pop(img, 3f);
             float w = Mathf.Max(40f, 16f + key.Length * 13f);
             ((RectTransform)go.transform).sizeDelta = new Vector2(w, 40f);
             var le = go.GetComponent<LayoutElement>();
@@ -301,7 +309,8 @@ namespace Deutschland.UI
                 var r = Row(_controls, key, 10f);
                 r.gameObject.AddComponent<LayoutElement>().preferredHeight = 40f;
                 KeyCap(r, key, out _);
-                var t = UIFactory.Label(r, "Text", 20, TextAnchor.MiddleLeft, UiStyle.Text, 0f);
+                // Steht frei über der Welt: helle Schrift mit Tinten-Umriss wie Comic-Lettern.
+                var t = UIFactory.Label(r, "Text", 22, TextAnchor.MiddleLeft, UiStyle.TextOnDark, 0f);
                 t.text = label;
                 var le = t.gameObject.AddComponent<LayoutElement>();
                 le.preferredWidth = 220f;
@@ -321,7 +330,9 @@ namespace Deutschland.UI
             {
                 _root = new GameObject("Zähler " + iconName, typeof(RectTransform), typeof(Image), typeof(HorizontalLayoutGroup));
                 _root.transform.SetParent(parent, false);
-                UiStyle.Shape(_root.GetComponent<Image>(), UiStyle.Pill, UiStyle.Card).raycastTarget = false;
+                var bg = UiStyle.Shape(_root.GetComponent<Image>(), UiStyle.Pill, UiStyle.Card);
+                bg.raycastTarget = false;
+                UiStyle.Pop(bg, 4f);
                 var h = _root.GetComponent<HorizontalLayoutGroup>();
                 h.padding = new RectOffset(10, 16, 6, 6);
                 h.spacing = 8f;
@@ -373,20 +384,18 @@ namespace Deutschland.UI
                 brt.anchorMax = new Vector2(1, 0.5f);
                 brt.offsetMin = new Vector2(height + 16f, -height / 2f);
                 brt.offsetMax = new Vector2(0, height / 2f);
-                UiStyle.Shape(back.GetComponent<Image>(), UiStyle.Pill, UiStyle.BarBack).raycastTarget = false;
-                // Dünner heller Rand wie bei einem Aufkleber, sonst nichts.
-                var outline = back.AddComponent<Outline>();
-                outline.effectColor = new Color(1f, 1f, 1f, 0.55f);
-                outline.effectDistance = new Vector2(1.5f, -1.5f);
+                var backImage = UiStyle.Shape(back.GetComponent<Image>(), UiStyle.Pill, UiStyle.BarBack);
+                backImage.raycastTarget = false;
+                UiStyle.Pop(backImage, 3f);
 
                 var fill = new GameObject("Füllung", typeof(RectTransform), typeof(Image));
                 fill.transform.SetParent(back.transform, false);
                 _fill = (RectTransform)fill.transform;
                 _fill.anchorMin = Vector2.zero;
                 _fill.anchorMax = Vector2.one;
-                _fill.offsetMin = new Vector2(3, 3);
-                _fill.offsetMax = new Vector2(-3, -3);
-                _fillImage = UiStyle.Shape(fill.GetComponent<Image>(), UiStyle.Pill, color);
+                _fill.offsetMin = new Vector2(UiStyle.Line, UiStyle.Line);
+                _fill.offsetMax = new Vector2(-UiStyle.Line, -UiStyle.Line);
+                _fillImage = UiStyle.Shape(fill.GetComponent<Image>(), UiStyle.PillPlain, color);
                 _fillImage.raycastTarget = false;
 
                 _label = UIFactory.Label(back.transform, "Wert", Mathf.RoundToInt(height * 0.72f), TextAnchor.MiddleCenter, UiStyle.Text, 0f);
@@ -467,7 +476,7 @@ namespace Deutschland.UI
             var gm = GameManager.Instance;
             if (gm == null || gm.Stats == null) return;
             var s = gm.Stats;
-            string sun = UIFactory.Hex(UiStyle.Sun);
+            string sun = UIFactory.Hex(UiStyle.Accent);
             string coral = UIFactory.Hex(UiStyle.Coral);
             string muted = UIFactory.Hex(UiStyle.TextMuted);
 
@@ -574,7 +583,7 @@ namespace Deutschland.UI
                     onChoice?.Invoke(index);
                 }, 54f, 24);
                 b.navigation = new Navigation { mode = Navigation.Mode.None };
-                UiStyle.Shape(b.GetComponent<Image>(), UiStyle.Pill, Color.white);
+                MenuKit.SetShape(b, UiStyle.Pill);
             }
         }
 
