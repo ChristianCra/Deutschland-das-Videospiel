@@ -1,0 +1,302 @@
+diff --git a/Assets/Editor/PrototypeSceneBuilder.cs b/Assets/Editor/PrototypeSceneBuilder.cs
+index dff8d7f..3d35397 100644
+--- a/Assets/Editor/PrototypeSceneBuilder.cs
++++ b/Assets/Editor/PrototypeSceneBuilder.cs
+@@ -1,4 +1,5 @@
+ using System.IO;
++using System.Linq;
+ using Deutschland.Core;
+ using Deutschland.Data;
+ using Deutschland.Dialogue;
+@@ -26,14 +27,17 @@ namespace Deutschland.EditorTools
+     /// </summary>
+     public static class PrototypeSceneBuilder
+     {
+-        const string ScenePath = "Assets/Scenes/Prototyp.unity";
++        internal const string ScenePath = "Assets/Scenes/Prototyp.unity";
+         const string MaterialFolder = "Assets/Generated/Materials";
+ 
+         [MenuItem("Deutschland/Prototyp-Szene bauen", priority = 0)]
+         public static void Build()
+         {
+-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
++            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) GenerateScene();
++        }
+ 
++        internal static bool GenerateScene()
++        {
+             Directory.CreateDirectory("Assets/Scenes");
+             Directory.CreateDirectory(MaterialFolder);
+             AssetDatabase.Refresh();
+@@ -260,10 +264,18 @@ public static void Build()
+             systems.AddComponent<MenuSystem>();
+             systems.AddComponent<DayNightCycle>();
+ 
+-            EditorSceneManager.SaveScene(scene, ScenePath);
+-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
++            if (!EditorSceneManager.SaveScene(scene, ScenePath))
++            {
++                Debug.LogError($"[Deutschland] Prototyp-Szene konnte nicht gespeichert werden: {ScenePath}.");
++                return false;
++            }
++            EditorBuildSettings.scenes = EditorBuildSettings.scenes
++                .Where(eintrag => eintrag.path != ScenePath)
++                .Prepend(new EditorBuildSettingsScene(ScenePath, true))
++                .ToArray();
+             AssetDatabase.SaveAssets();
+-            Debug.Log($"[Deutschland] Prototyp-Szene gebaut: {ScenePath}. Drück Play.");
++            Debug.Log($"[Deutschland] Prototyp-Szene gebaut: {ScenePath}.");
++            return true;
+         }
+ 
+         [MenuItem("Deutschland/Daten prüfen", priority = 20)]
+diff --git a/Assets/Editor/SteamBuild.cs b/Assets/Editor/SteamBuild.cs
+index 1449546..629e6a8 100644
+--- a/Assets/Editor/SteamBuild.cs
++++ b/Assets/Editor/SteamBuild.cs
+@@ -18,7 +18,7 @@ public static class SteamBuild
+         public const string Version = "0.9.0-beta";
+         public const string ExeName = "DeutschlandMemeWorld.exe";
+         public const string Ausgabe = "Builds/Windows";
+-        const string Szene = "Assets/Scenes/Prototyp.unity";
++        const string Szene = PrototypeSceneBuilder.ScenePath;
+         const string Define = "STEAMWORKS_NET";
+         const string SteamPaket = "com.rlabrecque.steamworks.net";
+ 
+@@ -44,17 +44,10 @@ public static void BuildWindowsBatch()
+ 
+         static void Bauen(bool entwicklung, bool batch)
+         {
+-            if (!File.Exists(Szene))
++            if (!File.Exists(Szene) && !PrototypErzeugen(batch))
+             {
+-                if (batch)
+-                {
+-                    Debug.LogError($"[Build] {Szene} fehlt. Einmal im Editor Deutschland → Prototyp-Szene bauen ausführen und speichern.");
+-                    EditorApplication.Exit(2);
+-                    return;
+-                }
+-                if (!EditorUtility.DisplayDialog("Szene fehlt", "Die Prototyp-Szene ist noch nicht gebaut. Jetzt bauen?", "Bauen", "Abbrechen")) return;
+-                PrototypeSceneBuilder.Build();
+-                if (!File.Exists(Szene)) return;
++                if (batch) EditorApplication.Exit(2);
++                return;
+             }
+ 
+             DefineAbgleichen();
+@@ -88,6 +81,15 @@ static void Bauen(bool entwicklung, bool batch)
+             else EditorUtility.DisplayDialog("Build", text, "OK");
+         }
+ 
++        static bool PrototypErzeugen(bool batch)
++        {
++            if (batch) return PrototypeSceneBuilder.GenerateScene();
++
++            if (!EditorUtility.DisplayDialog("Szene fehlt", "Die Prototyp-Szene ist noch nicht gebaut. Jetzt bauen?", "Bauen", "Abbrechen")) return false;
++            PrototypeSceneBuilder.Build();
++            return File.Exists(Szene);
++        }
++
+         static void SpielerEinstellungen()
+         {
+             PlayerSettings.productName = SpielName.Name;
+diff --git a/Assets/Scripts/Core/GameManager.cs b/Assets/Scripts/Core/GameManager.cs
+index 6a5df54..de4f3c3 100644
+--- a/Assets/Scripts/Core/GameManager.cs
++++ b/Assets/Scripts/Core/GameManager.cs
+@@ -262,7 +262,11 @@ public void SaveGame(int slot, bool quiet = false)
+                 spielzeit = PlayTime,
+                 alltag = Alltag.AlltagSystem.Export()
+             };
+-            SaveSystem.Write(data, slot);
++            if (!SaveSystem.Write(data, slot))
++            {
++                if (!quiet) GameEvents.RaiseToast($"Speichern fehlgeschlagen: {SaveSystem.SlotName(slot)}.");
++                return;
++            }
+             if (!quiet) GameEvents.RaiseToast($"Gespeichert: {SaveSystem.SlotName(slot)}.");
+         }
+ 
+@@ -270,15 +274,15 @@ public void SaveGame(int slot, bool quiet = false)
+ 
+         public bool LoadGame(int slot)
+         {
+-            Audio.Sfx.ResetTracking();
+-            UI.Tutorial.Stop();
+             var data = SaveSystem.Read(slot);
+-            if (data == null || data.stats == null)
++            if (data == null)
+             {
+                 GameEvents.RaiseToast("Kein Spielstand gefunden.");
+                 return false;
+             }
+ 
++            Audio.Sfx.ResetTracking();
++            UI.Tutorial.Stop();
+             ExitVehicleNow();
+             Quests?.Unbind();
+             Stats = data.stats;
+diff --git a/Assets/Scripts/Save/SaveSystem.cs b/Assets/Scripts/Save/SaveSystem.cs
+index 39fae3b..36693ca 100644
+--- a/Assets/Scripts/Save/SaveSystem.cs
++++ b/Assets/Scripts/Save/SaveSystem.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.Collections.Generic;
+ using System.IO;
++using System.Text;
+ using Deutschland.Law;
+ using Deutschland.Quests;
+ using Deutschland.Stats;
+@@ -72,19 +73,11 @@ public static string PathFor(int slot) =>
+ 
+         public static bool Exists(int slot) => File.Exists(PathFor(slot));
+ 
+-        public static bool HasSave => Exists(QuickSlot);
++        public static bool HasSave => Read(QuickSlot, logErrors: false) != null;
+ 
+-        public static bool HasAnySave
+-        {
+-            get
+-            {
+-                for (int i = 0; i < SlotCount; i++)
+-                    if (Exists(i)) return true;
+-                return false;
+-            }
+-        }
++        public static bool HasAnySave => LatestSlot >= 0;
+ 
+-        /// <summary>Zuletzt geschriebener Platz, -1 wenn keiner existiert.</summary>
++        /// <summary>Neuester lesbarer Platz, -1 wenn keiner lesbar ist.</summary>
+         public static int LatestSlot
+         {
+             get
+@@ -95,28 +88,61 @@ public static int LatestSlot
+                 {
+                     if (!Exists(i)) continue;
+                     var t = File.GetLastWriteTimeUtc(PathFor(i));
+-                    if (t > bestTime) { bestTime = t; best = i; }
++                    if (t <= bestTime || Read(i, logErrors: false) == null) continue;
++                    bestTime = t;
++                    best = i;
+                 }
+                 return best;
+             }
+         }
+ 
+-        public static void Write(SaveData data, int slot = QuickSlot)
++        public static bool Write(SaveData data, int slot = QuickSlot)
+         {
+-            data.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+-            File.WriteAllText(PathFor(slot), JsonUtility.ToJson(data, true));
++            string path = PathFor(slot);
++            string tempPath = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
++            try
++            {
++                data.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
++                byte[] json = Encoding.UTF8.GetBytes(JsonUtility.ToJson(data, true));
++                Directory.CreateDirectory(Application.persistentDataPath);
++                using (var stream = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
++                {
++                    stream.Write(json, 0, json.Length);
++                    stream.Flush(flushToDisk: true);
++                }
++
++                if (File.Exists(path)) File.Replace(tempPath, path, null);
++                else File.Move(tempPath, path);
++                return true;
++            }
++            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
++            {
++                Debug.LogError($"[SaveSystem] {SlotName(slot)} konnte nicht gespeichert werden: {e.Message}");
++                return false;
++            }
++            finally
++            {
++                try { File.Delete(tempPath); }
++                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
++                {
++                    Debug.LogWarning($"[SaveSystem] Temporäre Datei konnte nicht entfernt werden: {e.Message}");
++                }
++            }
+         }
+ 
+-        public static SaveData Read(int slot = QuickSlot)
++        public static SaveData Read(int slot = QuickSlot) => Read(slot, logErrors: true);
++
++        static SaveData Read(int slot, bool logErrors)
+         {
+             if (!Exists(slot)) return null;
+             try
+             {
+-                return JsonUtility.FromJson<SaveData>(File.ReadAllText(PathFor(slot)));
++                var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(PathFor(slot)));
++                return data?.stats != null ? data : null;
+             }
+             catch (Exception e)
+             {
+-                Debug.LogError($"[SaveSystem] {SlotName(slot)} konnte nicht gelesen werden: {e.Message}");
++                if (logErrors) Debug.LogError($"[SaveSystem] {SlotName(slot)} konnte nicht gelesen werden: {e.Message}");
+                 return null;
+             }
+         }
+@@ -124,8 +150,8 @@ public static SaveData Read(int slot = QuickSlot)
+         public static SaveSlotInfo Info(int slot)
+         {
+             var info = new SaveSlotInfo { slot = slot };
+-            var data = Read(slot);
+-            if (data == null || data.stats == null) return info;
++            var data = Read(slot, logErrors: false);
++            if (data == null) return info;
+             info.exists = true;
+             info.savedAt = data.savedAt;
+             info.figur = !string.IsNullOrEmpty(data.figur) ? data.figur : data.stats.playerCharacterId;
+diff --git a/Assets/Scripts/UI/MenuSystem.cs b/Assets/Scripts/UI/MenuSystem.cs
+index 6d77c6f..bb44a5e 100644
+--- a/Assets/Scripts/UI/MenuSystem.cs
++++ b/Assets/Scripts/UI/MenuSystem.cs
+@@ -223,7 +223,7 @@ void BuildMain()
+             var neu = MenuKit.AddButton(col, "Neues Spiel", NewGame);
+             if (first == null) first = neu;
+             var laden = MenuKit.AddButton(col, "Spiel laden", () => OpenSlots(false));
+-            laden.interactable = SaveSystem.HasAnySave;
++            laden.interactable = latest >= 0;
+             MenuKit.AddButton(col, "Optionen", () => Open(Screen.Options));
+             MenuKit.AddButton(col, "Credits", () => Open(Screen.Credits));
+             MenuKit.ConfirmButton(col, "Beenden", "Wirklich beenden? Nochmal drücken", Quit);
+diff --git a/Docs/Steam/Build-und-Upload.md b/Docs/Steam/Build-und-Upload.md
+index 555e5ef..656b1b6 100644
+--- a/Docs/Steam/Build-und-Upload.md
++++ b/Docs/Steam/Build-und-Upload.md
+@@ -43,6 +43,8 @@ Erfolge werden mit der Test-ID 480 absichtlich nicht gesendet (Spacewar hat ande
+ Tools\build_windows.bat
+ ```
+ 
++Fehlt die Prototyp-Szene in einem frischen Checkout, erzeugt der Batchbuild sie automatisch. Das Build-Protokoll steht unter `Builds/build.log`.
++
+ Mit Entwickler-Konsole (zeigt Fehler im Spiel): `Tools\build_windows.bat dev`. Nur zum Testen, nicht hochladen.
+ 
+ Vor dem Upload den Build einmal selbst starten und 10 Minuten spielen: Hauptmenü, neues Spiel, laufen, fahren, speichern, laden, beenden.
+diff --git a/Tools/build_windows.bat b/Tools/build_windows.bat
+index da8281b..d398e45 100644
+--- a/Tools/build_windows.bat
++++ b/Tools/build_windows.bat
+@@ -19,11 +19,18 @@ if not exist "%UNITY_EXE%" (
+ set "EXTRA="
+ if /i "%1"=="dev" set "EXTRA=-entwicklung"
+ 
++if not exist "%CD%\Builds" mkdir "%CD%\Builds"
++if not exist "%CD%\Builds" exit /b 1
++
+ echo Baue mit %UNITY_EXE% ...
+ "%UNITY_EXE%" -batchmode -quit -projectPath "%CD%" -buildTarget Win64 -executeMethod Deutschland.EditorTools.SteamBuild.BuildWindowsBatch %EXTRA% -logFile "%CD%\Builds\build.log"
+ if errorlevel 1 (
+   echo Build fehlgeschlagen. Siehe Builds\build.log
+   exit /b 1
+ )
++if not exist "%CD%\Builds\Windows\DeutschlandMemeWorld.exe" (
++  echo Build-Datei fehlt. Siehe Builds\build.log
++  exit /b 1
++)
+ echo Fertig: Builds\Windows\DeutschlandMemeWorld.exe
+ endlocal
