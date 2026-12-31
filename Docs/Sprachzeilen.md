@@ -308,8 +308,8 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `rene_reboot/das_alman_menue_inProgress_1.mp3` ✓ | Das Alman-Menü: läuft noch | Vier Gerichte! Kartoffelsalat mit Mayo, nicht mit Essig, wir sind hier nicht in Schwaben! |
 | `rene_reboot/das_alman_menue_complete_1.mp3` ✓ | Das Alman-Menü: Abschluss | Kartoffelsalat. Currywurst. Döner. Fischbrötchen. Das ist... das ist Deutschland auf einem Teller. |
 | `rene_reboot/das_alman_menue_complete_2.mp3` ✓ | Das Alman-Menü: Abschluss | Du bist jetzt Sternekoch. Das Restaurant gehört dir. Gastro ist geil, und du bist geil! |
-| `rene_reboot/vater_war_bergmann_rene_1.mp3` | Mein Vater war Bergmann: Zwischenziel | GIG! Gastro ist geil! Dein Vater war Bergmann? Ach, SEIN Vater! Den kenn ich! Den Vater nicht. Die Geschichte! |
-| `rene_reboot/vater_war_bergmann_rene_2.mp3` | Mein Vater war Bergmann: Zwischenziel | Die hat er hier bei der Vorspeise angefangen. Beim Nachtisch war er noch unter Tage! |
+| `rene_reboot/vater_war_bergmann_rene_1.mp3` ✓ | Mein Vater war Bergmann: Zwischenziel | GIG! Gastro ist geil! Dein Vater war Bergmann? Ach, SEIN Vater! Den kenn ich! Den Vater nicht. Die Geschichte! |
+| `rene_reboot/vater_war_bergmann_rene_2.mp3` ✓ | Mein Vater war Bergmann: Zwischenziel | Die hat er hier bei der Vorspeise angefangen. Beim Nachtisch war er noch unter Tage! |
 
 ## Döner-Sultan (`doener_sultan`)
 
