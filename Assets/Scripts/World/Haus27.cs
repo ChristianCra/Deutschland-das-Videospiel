@@ -2,53 +2,53 @@ using System.Collections.Generic;
 using Deutschland.Core;
 using Deutschland.Dialogue;
 using Deutschland.Npcs;
-using Deutschland.Vehicles;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Rendering;
 
 namespace Deutschland.World
 {
     /// <summary>
-    /// Haus 27: die WG von Bernd und Thorsten neben Rewouts Studio. Grundriss und Laufweg stammen aus dem
-    /// Haus27-Paket (Resources/Haus27/Haus27.json), Dach und Einbau in die Stadt kommen hier dazu.
-    /// Ursprung ist die Haustür, innen liegt +Z, das Obergeschoss beginnt bei 3,40 m.
+    /// Haus 27: die WG von Bernd und Thorsten neben Rewouts Studio. Zu sehen ist Haus27Modell.fbx,
+    /// Haus27.json enthält nur die unsichtbaren Quader für Kollision und Laufwege.
+    /// Ursprung ist die Haustür, innen liegt +Z, das Obergeschoss beginnt bei 4,65 m, die Straße liegt 2,22 m tiefer.
     /// </summary>
     sealed class Haus27 : MonoBehaviour
     {
         public const string Name = "Haus 27";
-        /// <summary>Etwas über dem Rasen, das Podest ist die Eingangsstufe.</summary>
-        static readonly Vector3 Door = new Vector3(165.5f, .12f, -74f);
-        const float WallTop = 6.54f;
+        static readonly Vector3 Door = new Vector3(164.5f, 2.22f, -74f);
 
         /// <summary>Hier wächst nichts und es stehen keine erzeugten Häuser: Haus, Studio und Fußwege.</summary>
-        public static readonly Rect Footprint = new Rect(158f, -77.2f, 15f, 15.6f);
+        public static readonly Rect Footprint = new Rect(156.5f, -78.4f, 17.6f, 17.3f);
         public static readonly Rect StudioFootprint = new Rect(175.3f, -74.3f, 9.4f, 8.6f);
         public static readonly Rect[] Paths =
         {
             new Rect(70f, -82f, 2.5f, 62.5f),      // vom Gehweg der Hauptstraße nach Süden
             new Rect(72.5f, -82f, 141.5f, 2.5f),   // an Haus und Studio vorbei bis zu den Wohnhäusern
-            new Rect(163.75f, -79.5f, 3.5f, 2.5f), // Haustür
+            new Rect(162.4f, -79.5f, 3.9f, 1.4f), // Haustür
             new Rect(178.75f, -79.5f, 2.5f, 5.2f)  // Studio
         };
+
+        const float DoorAngle = -105f;
 
         static Haus27 _instance;
 
         [System.Serializable] sealed class Part
         {
-            public string n, c;
+            public string n;
             public float x, y, z, w, h, d, a, r;
-            /// <summary>f: Etage, s: 1 fest und sichtbar, 2 nur Kollision, k: 0 Quader, 1 Zylinder, 2 Kugel.</summary>
-            public int f, s, k;
+            /// <summary>Etage, 0 oder 1.</summary>
+            public int f;
         }
         [System.Serializable] sealed class Layout { public Part[] parts; }
 
         readonly List<Renderer> _upper = new List<Renderer>();
         readonly List<GameObject> _upperWalls = new List<GameObject>();
-        readonly List<Mesh> _meshes = new List<Mesh>();
         readonly List<Transform> _residents = new List<Transform>();
-        Renderer _roof;
-        GameObject _sign;
+        /// <summary>Dach, Fassade und Giebel: nur von außen zu sehen.</summary>
+        readonly List<Renderer> _shell = new List<Renderer>();
+        GameObject _roof;
+        Transform _doorLeaf;
+        Quaternion _doorClosed;
         NavMeshData _paths;
         NavMeshDataInstance _pathsInstance;
         bool _inside, _above = true;
@@ -70,119 +70,72 @@ namespace Deutschland.World
 
         /// <summary>Questmarker: draußen die Haustür, drinnen die Figur selbst.</summary>
         public static Vector3 QuestPosition(Vector3 npc) =>
-            _instance != null && !_instance._inside ? Door + Vector3.back * 2f : npc;
+            _instance != null && !_instance._inside ? new Vector3(Door.x, 0f, Door.z - 5f) : npc;
 
         void Build()
         {
             var layout = JsonUtility.FromJson<Layout>(Resources.Load<TextAsset>("Haus27/Haus27").text);
-            var primitives = new Mesh[3];
-            for (int i = 0; i < 3; i++)
-            {
-                var go = GameObject.CreatePrimitive(new[] { PrimitiveType.Cube, PrimitiveType.Cylinder, PrimitiveType.Sphere }[i]);
-                primitives[i] = go.GetComponent<MeshFilter>().sharedMesh;
-                go.SetActive(false);
-                Destroy(go);
-            }
-
             var walkable = new List<NavMeshBuildSource>();
-            var batches = new Dictionary<(int floor, string color), List<CombineInstance>>();
             foreach (var p in layout.parts)
             {
                 var position = new Vector3(p.x, p.y, p.z);
                 var size = new Vector3(p.w, p.h, p.d);
                 var rotation = Quaternion.Euler(p.a, 0f, p.r);
-                if (p.s != 0)
+                var block = new GameObject(p.n);
+                block.transform.SetParent(transform, false);
+                block.transform.SetLocalPositionAndRotation(position, rotation);
+                block.AddComponent<BoxCollider>().size = size;
+                // Ebene 2 lässt die Kamera durch, Figuren stoßen trotzdem an. Nur Wände halten sie auf.
+                bool wall = p.n == "Putz" || p.n == "Sturz";
+                block.layer = (wall || p.n == "Keller" || p.n == "Garage") && p.f == 0 ? 0 : 2;
+                if (wall && p.f == 1) _upperWalls.Add(block);
+                walkable.Add(new NavMeshBuildSource
                 {
-                    var block = new GameObject(p.n);
-                    block.transform.SetParent(transform, false);
-                    block.transform.SetLocalPositionAndRotation(position, rotation);
-                    block.AddComponent<BoxCollider>().size = size;
-                    // Ebene 2 lässt die Kamera durch, Figuren stoßen trotzdem an. Nur Wände halten sie auf.
-                    bool wall = p.n == "Putz" || p.n == "Sturz";
-                    block.layer = wall && p.f == 0 ? 0 : 2;
-                    if (wall && p.f == 1) _upperWalls.Add(block);
-                    walkable.Add(new NavMeshBuildSource
-                    {
-                        shape = NavMeshBuildSourceShape.Box,
-                        transform = Matrix4x4.TRS(position, rotation, Vector3.one),
-                        size = size,
-                        area = p.n == "Decke" || p.n == "Podest" || p.n == "Laufflaeche" ? 0 : 1
-                    });
-                }
-                if (p.s == 2) continue;
-                if (p.k == 1) size.y *= .5f;
-                if (!batches.TryGetValue((p.f, p.c), out var batch)) batches[(p.f, p.c)] = batch = new List<CombineInstance>();
-                batch.Add(new CombineInstance { mesh = primitives[p.k], transform = Matrix4x4.TRS(position, rotation, size) });
-                // Das Paket hat Fenster nur innen. An der Wandmitte gespiegelt sitzen sie auch auf der Fassade.
-                if (p.n != "Rahmen" && p.n != "Glas" && p.n != "Fensterbank" || p.z > .5f && p.z < 11.5f) continue;
-                position.z = (p.z < 6f ? 0f : 24f) - position.z;
-                batch.Add(new CombineInstance { mesh = primitives[p.k], transform = Matrix4x4.TRS(position, rotation, size) });
+                    shape = NavMeshBuildSourceShape.Box,
+                    transform = Matrix4x4.TRS(position, rotation, Vector3.one),
+                    size = size,
+                    area = p.n == "Decke" || p.n == "Podest" || p.n == "Laufflaeche" ? 0 : 1
+                });
             }
-
-            foreach (var batch in batches)
-            {
-                ColorUtility.TryParseHtmlString("#" + batch.Key.color, out var tint);
-                var mesh = new Mesh { name = Name, indexFormat = IndexFormat.UInt32 };
-                mesh.CombineMeshes(batch.Value.ToArray());
-                var renderer = Show(batch.Key.floor == 0 ? "Erdgeschoss" : "Obergeschoss", mesh, tint);
-                if (batch.Key.floor == 1) _upper.Add(renderer);
-            }
-            BuildRoof();
-            _sign = new GameObject("Hausschild");
-            _sign.transform.SetParent(transform, false);
-            _sign.transform.localPosition = new Vector3(0f, 0f, -.6f);
-            VehicleFactory.Label(_sign, Name, 3.1f, Color.white);
+            ShowModel();
+            // Hält die Kamera über dem Dach, solange man draußen ist.
+            _roof = new GameObject("Dach");
+            _roof.transform.SetParent(transform, false);
+            _roof.transform.localPosition = new Vector3(.4f, 11.2f, 6f);
+            _roof.AddComponent<BoxCollider>().size = new Vector3(15f, 6.4f, 12.6f);
 
             var agent = NavMesh.GetSettingsByIndex(0);
             agent.overrideVoxelSize = true;
             agent.voxelSize = .06f;
-            agent.agentRadius = .38f;
+            agent.agentRadius = .3f; // Zwischen Topf und Treppenwange sind nur 75 cm frei.
             agent.agentHeight = 1.9f;
             agent.agentClimb = .26f;
             agent.agentSlope = 40f;
-            _paths = NavMeshBuilder.BuildNavMeshData(agent, walkable, new Bounds(new Vector3(0f, 3f, 5f), new Vector3(17f, 10f, 19f)),
+            _paths = NavMeshBuilder.BuildNavMeshData(agent, walkable, new Bounds(new Vector3(0f, 3.5f, 5f), new Vector3(17f, 11f, 19f)),
                 Vector3.zero, Quaternion.identity);
             _pathsInstance = NavMesh.AddNavMeshData(_paths, transform.position, transform.rotation);
         }
 
-        void BuildRoof()
+        void ShowModel()
         {
-            const float x = 7.7f, front = -.7f, back = 12.7f, middle = 6f, ridge = 9.6f, thick = .22f;
-            var roof = new MeshBuilder();
-            Vector3 a = new Vector3(-x, WallTop, front), b = new Vector3(x, WallTop, front), c = new Vector3(x, ridge, middle), d = new Vector3(-x, ridge, middle);
-            Vector3 e = new Vector3(-x, WallTop, back), f = new Vector3(x, WallTop, back), up = Vector3.up * thick;
-            roof.Quad(a + up, b + up, c + up, d + up);
-            roof.Quad(f + up, e + up, d + up, c + up);
-            roof.Quad(b, a, d, c);
-            roof.Quad(e, f, c, d);
-            roof.Quad(a, b, b + up, a + up);
-            roof.Quad(f, e, e + up, f + up);
-            foreach (var (low, high, far) in new[] { (b, c, f), (e, d, a) })
+            var model = Instantiate(Resources.Load<GameObject>("Haus27/Haus27Modell"), transform);
+            model.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.Euler(0f, 180f, 0f));
+            var facade = Resources.Load<Material>("Haus27/Haus27Fassade");
+            foreach (var part in model.GetComponentsInChildren<Renderer>())
             {
-                roof.Quad(low, high, high + up, low + up);
-                roof.Quad(high, far, far + up, high + up);
+                // Die Materialien im Modell heißen wie ihr Farbwert, nur "ref" hat ein Bild.
+                part.sharedMaterials = System.Array.ConvertAll(part.sharedMaterials, m =>
+                    ColorUtility.TryParseHtmlString("#" + m.name.Split(' ', '.')[0], out var tint) ? WorldMaterials.Get(tint) : facade);
+                switch (part.name)
+                {
+                    case "OG": _upper.Add(part); break;
+                    case "Haustuer":
+                        _doorLeaf = part.transform;
+                        _doorClosed = _doorLeaf.localRotation;
+                        break;
+                    case "Giebel": case "Fassade": case "Mansarddach": case "Augengaube": case "Vordach": _shell.Add(part); break;
+                }
             }
-            _roof = Show("Dach", roof.ToMesh("Dach"), new Color32(163, 63, 49, 255));
-
-            var gable = new MeshBuilder();
-            foreach (float side in new[] { -7.1f, 7.1f })
-            {
-                Vector3 l = new Vector3(side, WallTop - .05f, -.1f), r = new Vector3(side, WallTop - .05f, 12.1f), t = new Vector3(side, ridge - .05f, middle);
-                gable.Triangle(l, t, r);
-                gable.Triangle(r, t, l);
-            }
-            _upper.Add(Show("Giebel", gable.ToMesh("Giebel"), new Color32(255, 223, 160, 255)));
-        }
-
-        Renderer Show(string name, Mesh mesh, Color tint)
-        {
-            _meshes.Add(mesh);
-            var part = new GameObject(name);
-            part.transform.SetParent(transform, false);
-            part.AddComponent<MeshFilter>().sharedMesh = mesh;
-            var renderer = part.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = WorldMaterials.Get(tint);
-            return renderer;
         }
 
         void LateUpdate()
@@ -191,12 +144,18 @@ namespace Deutschland.World
             if (player == null) return;
             var at = transform.InverseTransformPoint(player.transform.position);
             float feet = at.y - 1f;
-            _inside = Mathf.Abs(at.x) < 7.1f && at.z > -.1f && at.z < 12.1f && feet < 6.5f;
+            _inside = Mathf.Abs(at.x) < 7.1f && at.z > -.1f && at.z < 12.1f && feet > -.5f && feet < 8f;
             // Auf der Treppe ist ab knapp zwei Dritteln der Höhe das Obergeschoss zu sehen.
-            bool above = !_inside || feet > (_above ? 2.1f : 2.3f);
+            bool above = !_inside || feet > (_above ? 2.9f : 3.1f);
             bool walls = _inside && above;
-            _roof.enabled = !_inside;
-            if (_sign.activeSelf == _inside) _sign.SetActive(!_inside);
+            if (_roof.activeSelf == _inside)
+            {
+                _roof.SetActive(!_inside);
+                foreach (var part in _shell) part.enabled = !_inside;
+            }
+            bool open = Mathf.Abs(at.x) < 2.2f && Mathf.Abs(at.z) < 3.4f && feet < 1f;
+            _doorLeaf.localRotation = Quaternion.RotateTowards(_doorLeaf.localRotation,
+                _doorClosed * Quaternion.Euler(0f, open ? DoorAngle : 0f, 0f), Time.deltaTime * 220f);
             if (above != _above)
             {
                 _above = above;
@@ -207,7 +166,7 @@ namespace Deutschland.World
             foreach (var resident in _residents)
             {
                 var spot = transform.InverseTransformPoint(resident.position);
-                bool upstairs = spot.y - 1f > 2.4f, stairs = spot.x > 4f && spot.z < 9.4f;
+                bool upstairs = spot.y - 1f > 3.3f, stairs = spot.x > 4f && spot.z < 10.3f;
                 bool hide = _inside ? !above && upstairs && !stairs : spot.z > .5f;
                 foreach (var part in resident.GetComponentsInChildren<Renderer>()) part.forceRenderingOff = hide;
             }
@@ -217,7 +176,6 @@ namespace Deutschland.World
         {
             if (_pathsInstance.valid) _pathsInstance.Remove();
             if (_paths != null) Destroy(_paths);
-            foreach (var mesh in _meshes) Destroy(mesh);
         }
     }
 
@@ -228,9 +186,9 @@ namespace Deutschland.World
         static readonly Vector3[] Tour =
         {
             new Vector3(-3.85f, 0f, 3f), new Vector3(-4.6f, 0f, 9f), new Vector3(1.3f, 0f, 5.9f),
-            new Vector3(5.5f, 0f, 1.8f), new Vector3(5.5f, 3.4f, 10.3f), new Vector3(2.4f, 3.4f, 8.4f),
-            new Vector3(-4.4f, 3.4f, 9f), new Vector3(-4.6f, 3.4f, 4f), new Vector3(1.5f, 3.4f, 3.2f),
-            new Vector3(5.5f, 3.4f, 10.3f), new Vector3(5.5f, 0f, 1.8f), new Vector3(0f, 0f, 2f)
+            new Vector3(5.5f, 0f, 1.2f), new Vector3(5.5f, 4.65f, 10.9f), new Vector3(2.4f, 4.65f, 8.4f),
+            new Vector3(-4.4f, 4.65f, 9f), new Vector3(-4.6f, 4.65f, 4f), new Vector3(1.5f, 4.65f, 3.2f),
+            new Vector3(5.5f, 4.65f, 10.9f), new Vector3(5.5f, 0f, 1.2f), new Vector3(0f, 0f, 2f)
         };
 
         Transform _house;

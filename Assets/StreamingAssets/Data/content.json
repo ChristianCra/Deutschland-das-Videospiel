@@ -377,7 +377,7 @@
     },
     {
       "characterId": "bernd_brot",
-      "x": 164.5,
+      "x": 163.5,
       "z": -71,
       "rotY": 180,
       "house": "Haus 27",
@@ -385,7 +385,7 @@
     },
     {
       "characterId": "thorsten_toaster",
-      "x": 160.9,
+      "x": 159.9,
       "z": -65,
       "rotY": 180,
       "house": "Haus 27",
@@ -2242,15 +2242,15 @@
       "rotY": 12,
       "positions": [
         {
-          "x": 160.2,
+          "x": 159.2,
           "z": -75.6
         },
         {
-          "x": 161.4,
+          "x": 160.4,
           "z": -75.3
         },
         {
-          "x": 160.7,
+          "x": 159.7,
           "z": -76.4
         }
       ],
@@ -2264,12 +2264,12 @@
       "prompt": "Umzugskartons abstellen",
       "message": "Drei Kartons, ordentlich gestapelt. Bernd hat hingesehen. Mist.",
       "color": "#E0C050",
-      "x": 162.6,
+      "x": 161.6,
       "z": -72.8,
       "sx": 1,
       "sy": 0.04,
       "sz": 0.9,
-      "heightOffset": 0.12
+      "heightOffset": 2.22
     },
     {
       "id": "wg_putzplan",
@@ -2278,12 +2278,12 @@
       "grantItemId": "wg_putzplan",
       "prompt": "Putzplan mitnehmen",
       "color": "#F4F1E6",
-      "x": 166.8,
+      "x": 165.8,
       "z": -65.65,
       "sx": 0.34,
       "sy": 0.05,
       "sz": 0.46,
-      "heightOffset": 0.95,
+      "heightOffset": 3.05,
       "rotY": 10,
       "hideAfterUse": true
     },
@@ -2297,18 +2297,18 @@
       "sx": 0.6,
       "sy": 0.14,
       "sz": 0.6,
-      "heightOffset": 0.12,
+      "heightOffset": 2.22,
       "positions": [
         {
-          "x": 168.1,
+          "x": 167.1,
           "z": -70.4
         },
         {
-          "x": 162.1,
+          "x": 161.1,
           "z": -68.8
         },
         {
-          "x": 164.3,
+          "x": 163.3,
           "z": -63.6
         }
       ],
@@ -2321,8 +2321,8 @@
       "grantItemId": "postkarte_argentinien",
       "prompt": "Postkarte aus dem Briefkasten nehmen",
       "color": "#E8B923",
-      "x": 163,
-      "z": -76.6,
+      "x": 161.5,
+      "z": -78.3,
       "sx": 0.5,
       "sy": 1.35,
       "sz": 0.38
@@ -2335,12 +2335,12 @@
       "prompt": "Schild „Toastfreier Dienstag“ aufhängen",
       "message": "Toastfreier Dienstag. Mit vier Herzchen.",
       "color": "#F4F1E6",
-      "x": 161.4,
+      "x": 160.4,
       "z": -63.4,
       "sx": 0.6,
       "sy": 0.45,
       "sz": 0.05,
-      "heightOffset": 1.37
+      "heightOffset": 3.47
     },
     {
       "id": "wg_bernd_thorsten",
@@ -2352,8 +2352,8 @@
       "label": "WG Bernd & Thorsten",
       "shape": "cube",
       "color": "#F5CBA7",
-      "x": 169.6,
-      "z": -75.6,
+      "x": 158.6,
+      "z": -78,
       "sx": 2,
       "sy": 1.8,
       "sz": 0.3,

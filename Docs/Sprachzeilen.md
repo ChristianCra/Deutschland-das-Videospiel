@@ -808,23 +808,23 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `bernd_brot/idle_6.mp3` ✓ | Smalltalk | Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig. |
 | `bernd_brot/idle_7.mp3` ✓ | Smalltalk | Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen. |
 | `bernd_brot/idle_8.mp3` ✓ | Smalltalk | WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist. |
-| `bernd_brot/idle_9.mp3` | Smalltalk | Chilli und Briegel sind in Argentinien. Im Urlaub. Sie haben mir einen Toaster dagelassen. Mist. |
+| `bernd_brot/idle_9.mp3` ✓ | Smalltalk | Chilli und Briegel sind in Argentinien. Im Urlaub. Sie haben mir einen Toaster dagelassen. Mist. |
 | `bernd_brot/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `bernd_brot/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `bernd_brot/frisch_eingezogen_bernd_1.mp3` | Frisch eingezogen: Zwischenziel | Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist. |
-| `bernd_brot/frisch_eingezogen_bernd_2.mp3` | Frisch eingezogen: Zwischenziel | Stell sie ins Wohnzimmer. Neben das Sofa. Ich wollte da sowieso nie wieder glücklich sein. |
-| `bernd_brot/der_putzplan_bernd_1.mp3` | Der Putzplan: Zwischenziel | Siebzehn Seiten. Auf jeder steht: Bernd fegt die Krümel weg. Das sind keine Krümel. Das bin ich. |
-| `bernd_brot/der_putzplan_bernd_2.mp3` | Der Putzplan: Zwischenziel | Feg du. Dann unterschreibe ich. Drei Haufen, hier unten. Ich gucke solange die Raufaser an. |
-| `bernd_brot/der_putzplan_unterschrift_1.mp3` | Der Putzplan: Zwischenziel | Es ist sauber. Man sieht jetzt den Boden. Er ist noch trauriger, als ich dachte. |
-| `bernd_brot/der_putzplan_unterschrift_2.mp3` | Der Putzplan: Zwischenziel | Hier. Unterschrieben. Mit Kugelschreiber. Jetzt komme ich da nie wieder raus. Mist. |
-| `bernd_brot/toastfreier_dienstag_vorlesen_1.mp3` | Toastfreier Dienstag: Zwischenziel | Chilli und Briegel bleiben länger. Die Auswanderer haben einen Kegelverein. Chilli ist jetzt Kassenwart. Mist. |
-| `bernd_brot/toastfreier_dienstag_vorlesen_2.mp3` | Toastfreier Dienstag: Zwischenziel | Dann bleibt der Toaster auch länger. Heute früh stand er vorgeheizt neben meinem Bett. Er hat gelächelt. |
-| `bernd_brot/toastfreier_dienstag_vorlesen_3.mp3` | Toastfreier Dienstag: Zwischenziel | Ich will einen Tag in der Woche, an dem mich niemand toastet. Dienstag. Dienstag ist sowieso nichts mehr zu retten. |
-| `bernd_brot/toastfreier_dienstag_zeigen_1.mp3` | Toastfreier Dienstag: Zwischenziel | Toastfreier Dienstag. Mit Herzchen. Er hat Herzchen gemalt. Mist. |
-| `bernd_brot/toastfreier_dienstag_zeigen_2.mp3` | Toastfreier Dienstag: Zwischenziel | Sag ihm, er kann bleiben. Aber leise. Und das hast du nicht von mir. |
+| `bernd_brot/frisch_eingezogen_bernd_1.mp3` ✓ | Frisch eingezogen: Zwischenziel | Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist. |
+| `bernd_brot/frisch_eingezogen_bernd_2.mp3` ✓ | Frisch eingezogen: Zwischenziel | Stell sie ins Wohnzimmer. Neben das Sofa. Ich wollte da sowieso nie wieder glücklich sein. |
+| `bernd_brot/der_putzplan_bernd_1.mp3` ✓ | Der Putzplan: Zwischenziel | Siebzehn Seiten. Auf jeder steht: Bernd fegt die Krümel weg. Das sind keine Krümel. Das bin ich. |
+| `bernd_brot/der_putzplan_bernd_2.mp3` ✓ | Der Putzplan: Zwischenziel | Feg du. Dann unterschreibe ich. Drei Haufen, hier unten. Ich gucke solange die Raufaser an. |
+| `bernd_brot/der_putzplan_unterschrift_1.mp3` ✓ | Der Putzplan: Zwischenziel | Es ist sauber. Man sieht jetzt den Boden. Er ist noch trauriger, als ich dachte. |
+| `bernd_brot/der_putzplan_unterschrift_2.mp3` ✓ | Der Putzplan: Zwischenziel | Hier. Unterschrieben. Mit Kugelschreiber. Jetzt komme ich da nie wieder raus. Mist. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_1.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Chilli und Briegel bleiben länger. Die Auswanderer haben einen Kegelverein. Chilli ist jetzt Kassenwart. Mist. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_2.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Dann bleibt der Toaster auch länger. Heute früh stand er vorgeheizt neben meinem Bett. Er hat gelächelt. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_3.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Ich will einen Tag in der Woche, an dem mich niemand toastet. Dienstag. Dienstag ist sowieso nichts mehr zu retten. |
+| `bernd_brot/toastfreier_dienstag_zeigen_1.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Toastfreier Dienstag. Mit Herzchen. Er hat Herzchen gemalt. Mist. |
+| `bernd_brot/toastfreier_dienstag_zeigen_2.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Sag ihm, er kann bleiben. Aber leise. Und das hast du nicht von mir. |
 | `bernd_brot/einfach_nur_ruhe_offer_1.mp3` ✓ | Einfach nur Ruhe: Angebot | Mist. |
 | `bernd_brot/einfach_nur_ruhe_offer_2.mp3` ✓ | Einfach nur Ruhe: Angebot | Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot. |
-| `bernd_brot/einfach_nur_ruhe_offer_3.mp3` | Einfach nur Ruhe: Angebot | Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber dann müsste ich mit jemandem reden. Mist. |
+| `bernd_brot/einfach_nur_ruhe_offer_3.mp3` ✓ | Einfach nur Ruhe: Angebot | Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber dann müsste ich mit jemandem reden. Mist. |
 | `bernd_brot/einfach_nur_ruhe_accept_1.mp3` ✓ | Einfach nur Ruhe: angenommen | Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht. |
 | `bernd_brot/einfach_nur_ruhe_decline_1.mp3` ✓ | Einfach nur Ruhe: abgelehnt | Natürlich nicht. Warum sollte heute auch mal was klappen. Mist. |
 | `bernd_brot/einfach_nur_ruhe_inProgress_1.mp3` ✓ | Einfach nur Ruhe: läuft noch | Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich. |
@@ -843,32 +843,32 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `thorsten_toaster/idle_4.mp3` ✓ | Smalltalk | Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen. |
 | `thorsten_toaster/idle_5.mp3` ✓ | Smalltalk | Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme. |
 | `thorsten_toaster/idle_6.mp3` ✓ | Smalltalk | Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier. |
-| `thorsten_toaster/idle_7.mp3` | Smalltalk | Ich bin erst seit Kurzem hier. Bernd sagt, es fühlt sich an wie zehn Jahre. So gut verstehen wir uns! |
+| `thorsten_toaster/idle_7.mp3` ✓ | Smalltalk | Ich bin erst seit Kurzem hier. Bernd sagt, es fühlt sich an wie zehn Jahre. So gut verstehen wir uns! |
 | `thorsten_toaster/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `thorsten_toaster/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `thorsten_toaster/frisch_eingezogen_offer_1.mp3` | Frisch eingezogen: Angebot | Hallo, Nachbar! Ich bin ganz frisch bei Bernd eingezogen. Chilli das Schaf und Briegel der Busch machen Urlaub in Argentinien, bei deutschen Auswanderern. Da war plötzlich ein Zimmer frei! |
-| `thorsten_toaster/frisch_eingezogen_offer_2.mp3` | Frisch eingezogen: Angebot | Meine drei Umzugskartons stehen noch vor dem Haus. Bernd wollte beim Tragen helfen. Dann hat er von innen abgeschlossen. |
-| `thorsten_toaster/frisch_eingezogen_accept_1.mp3` | Frisch eingezogen: angenommen | Super! Frag Bernd, wo sie hinsollen. Er freut sich. Man sieht es nur nicht. |
-| `thorsten_toaster/frisch_eingezogen_decline_1.mp3` | Frisch eingezogen: abgelehnt | Kein Problem! Dann wohne ich noch ein bisschen aus dem Karton. Das ist wie Camping! |
-| `thorsten_toaster/frisch_eingezogen_inProgress_1.mp3` | Frisch eingezogen: läuft noch | Drei Kartons, vor dem Haus. Auf einem steht Vorsicht, heiß. Das bin ich! |
-| `thorsten_toaster/frisch_eingezogen_complete_1.mp3` | Frisch eingezogen: Abschluss | Alles drin! Jetzt ist es offiziell: Ich wohne hier! Bernd hat vor Freude die Augen zugemacht. |
-| `thorsten_toaster/frisch_eingezogen_complete_2.mp3` | Frisch eingezogen: Abschluss | Hier sind 120 Euro. Und eine Scheibe Toast. Nein, die war für Bernd. Als Überraschung. |
-| `thorsten_toaster/der_putzplan_offer_1.mp3` | Der Putzplan: Angebot | Eine gute WG braucht einen Putzplan! Ich habe einen geschrieben. Siebzehn Seiten, mit Inhaltsverzeichnis. Er liegt auf dem Esstisch. |
-| `thorsten_toaster/der_putzplan_offer_2.mp3` | Der Putzplan: Angebot | Bernd muss nur noch unterschreiben. Wenn ich ihn frage, stellt er sich tot. Das kann er richtig gut! |
-| `thorsten_toaster/der_putzplan_accept_1.mp3` | Der Putzplan: angenommen | Danke! Frag ihn freundlich. Und nicht vor dem Frühstück. Und nicht danach. |
-| `thorsten_toaster/der_putzplan_decline_1.mp3` | Der Putzplan: abgelehnt | Na gut. Dann mache ich noch Seite achtzehn. Lüften! |
-| `thorsten_toaster/der_putzplan_inProgress_1.mp3` | Der Putzplan: läuft noch | Seite eins: Wer krümelt, der fegt. Da habe ich extra keinen Namen hingeschrieben. Nur ein Bild von Bernd. |
-| `thorsten_toaster/der_putzplan_complete_1.mp3` | Der Putzplan: Abschluss | Er hat unterschrieben! Da steht: Mist, Komma, Bernd. Das rahme ich ein! |
-| `thorsten_toaster/der_putzplan_complete_2.mp3` | Der Putzplan: Abschluss | Hier sind 150 Euro aus der Haushaltskasse. Bernd weiß noch nicht, dass wir eine haben. |
-| `thorsten_toaster/toastfreier_dienstag_offer_1.mp3` | Toastfreier Dienstag: Angebot | Bernd redet nicht mehr mit mir. Also noch weniger als sonst. Dabei wollte ich ihn heute früh nur sanft wecken. Auf Stufe zwei! |
-| `thorsten_toaster/toastfreier_dienstag_offer_2.mp3` | Toastfreier Dienstag: Angebot | Im Briefkasten vor dem Haus liegt Post aus Argentinien. Lies sie ihm vor, ja? Über Chilli und Briegel freut er sich bestimmt. |
-| `thorsten_toaster/toastfreier_dienstag_accept_1.mp3` | Toastfreier Dienstag: angenommen | Du bist ein Schatz! Ich warte hier und kühle so lange ab. |
-| `thorsten_toaster/toastfreier_dienstag_decline_1.mp3` | Toastfreier Dienstag: abgelehnt | Schon gut. Dann schweigen wir eben zusammen. Das ist ja auch ein Hobby. |
-| `thorsten_toaster/toastfreier_dienstag_inProgress_1.mp3` | Toastfreier Dienstag: läuft noch | Hat er was gesagt? Mist zählt auch! |
-| `thorsten_toaster/toastfreier_dienstag_vorschlag_1.mp3` | Toastfreier Dienstag: Zwischenziel | Ein ganzer Tag ohne Toast? Puh. Da wird mir ganz kalt in den Schlitzen. |
-| `thorsten_toaster/toastfreier_dienstag_vorschlag_2.mp3` | Toastfreier Dienstag: Zwischenziel | Aber für Bernd mache ich das! Ich habe sogar schon ein Schild gemalt. Häng es bitte in der Küche an den Kühlschrank. |
-| `thorsten_toaster/toastfreier_dienstag_complete_1.mp3` | Toastfreier Dienstag: Abschluss | Ich darf bleiben? Mir wird ganz warm! Das ist das Heizelement. Aber auch die Freude! |
-| `thorsten_toaster/toastfreier_dienstag_complete_2.mp3` | Toastfreier Dienstag: Abschluss | Hier sind 250 Euro. Und am Mittwoch gibt es Toast. Sag Bernd nichts, das wird eine Überraschung! |
+| `thorsten_toaster/frisch_eingezogen_offer_1.mp3` ✓ | Frisch eingezogen: Angebot | Hallo, Nachbar! Ich bin ganz frisch bei Bernd eingezogen. Chilli das Schaf und Briegel der Busch machen Urlaub in Argentinien, bei deutschen Auswanderern. Da war plötzlich ein Zimmer frei! |
+| `thorsten_toaster/frisch_eingezogen_offer_2.mp3` ✓ | Frisch eingezogen: Angebot | Meine drei Umzugskartons stehen noch vor dem Haus. Bernd wollte beim Tragen helfen. Dann hat er von innen abgeschlossen. |
+| `thorsten_toaster/frisch_eingezogen_accept_1.mp3` ✓ | Frisch eingezogen: angenommen | Super! Frag Bernd, wo sie hinsollen. Er freut sich. Man sieht es nur nicht. |
+| `thorsten_toaster/frisch_eingezogen_decline_1.mp3` ✓ | Frisch eingezogen: abgelehnt | Kein Problem! Dann wohne ich noch ein bisschen aus dem Karton. Das ist wie Camping! |
+| `thorsten_toaster/frisch_eingezogen_inProgress_1.mp3` ✓ | Frisch eingezogen: läuft noch | Drei Kartons, vor dem Haus. Auf einem steht Vorsicht, heiß. Das bin ich! |
+| `thorsten_toaster/frisch_eingezogen_complete_1.mp3` ✓ | Frisch eingezogen: Abschluss | Alles drin! Jetzt ist es offiziell: Ich wohne hier! Bernd hat vor Freude die Augen zugemacht. |
+| `thorsten_toaster/frisch_eingezogen_complete_2.mp3` ✓ | Frisch eingezogen: Abschluss | Hier sind 120 Euro. Und eine Scheibe Toast. Nein, die war für Bernd. Als Überraschung. |
+| `thorsten_toaster/der_putzplan_offer_1.mp3` ✓ | Der Putzplan: Angebot | Eine gute WG braucht einen Putzplan! Ich habe einen geschrieben. Siebzehn Seiten, mit Inhaltsverzeichnis. Er liegt auf dem Esstisch. |
+| `thorsten_toaster/der_putzplan_offer_2.mp3` ✓ | Der Putzplan: Angebot | Bernd muss nur noch unterschreiben. Wenn ich ihn frage, stellt er sich tot. Das kann er richtig gut! |
+| `thorsten_toaster/der_putzplan_accept_1.mp3` ✓ | Der Putzplan: angenommen | Danke! Frag ihn freundlich. Und nicht vor dem Frühstück. Und nicht danach. |
+| `thorsten_toaster/der_putzplan_decline_1.mp3` ✓ | Der Putzplan: abgelehnt | Na gut. Dann mache ich noch Seite achtzehn. Lüften! |
+| `thorsten_toaster/der_putzplan_inProgress_1.mp3` ✓ | Der Putzplan: läuft noch | Seite eins: Wer krümelt, der fegt. Da habe ich extra keinen Namen hingeschrieben. Nur ein Bild von Bernd. |
+| `thorsten_toaster/der_putzplan_complete_1.mp3` ✓ | Der Putzplan: Abschluss | Er hat unterschrieben! Da steht: Mist, Komma, Bernd. Das rahme ich ein! |
+| `thorsten_toaster/der_putzplan_complete_2.mp3` ✓ | Der Putzplan: Abschluss | Hier sind 150 Euro aus der Haushaltskasse. Bernd weiß noch nicht, dass wir eine haben. |
+| `thorsten_toaster/toastfreier_dienstag_offer_1.mp3` ✓ | Toastfreier Dienstag: Angebot | Bernd redet nicht mehr mit mir. Also noch weniger als sonst. Dabei wollte ich ihn heute früh nur sanft wecken. Auf Stufe zwei! |
+| `thorsten_toaster/toastfreier_dienstag_offer_2.mp3` ✓ | Toastfreier Dienstag: Angebot | Im Briefkasten vor dem Haus liegt Post aus Argentinien. Lies sie ihm vor, ja? Über Chilli und Briegel freut er sich bestimmt. |
+| `thorsten_toaster/toastfreier_dienstag_accept_1.mp3` ✓ | Toastfreier Dienstag: angenommen | Du bist ein Schatz! Ich warte hier und kühle so lange ab. |
+| `thorsten_toaster/toastfreier_dienstag_decline_1.mp3` ✓ | Toastfreier Dienstag: abgelehnt | Schon gut. Dann schweigen wir eben zusammen. Das ist ja auch ein Hobby. |
+| `thorsten_toaster/toastfreier_dienstag_inProgress_1.mp3` ✓ | Toastfreier Dienstag: läuft noch | Hat er was gesagt? Mist zählt auch! |
+| `thorsten_toaster/toastfreier_dienstag_vorschlag_1.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Ein ganzer Tag ohne Toast? Puh. Da wird mir ganz kalt in den Schlitzen. |
+| `thorsten_toaster/toastfreier_dienstag_vorschlag_2.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Aber für Bernd mache ich das! Ich habe sogar schon ein Schild gemalt. Häng es bitte in der Küche an den Kühlschrank. |
+| `thorsten_toaster/toastfreier_dienstag_complete_1.mp3` ✓ | Toastfreier Dienstag: Abschluss | Ich darf bleiben? Mir wird ganz warm! Das ist das Heizelement. Aber auch die Freude! |
+| `thorsten_toaster/toastfreier_dienstag_complete_2.mp3` ✓ | Toastfreier Dienstag: Abschluss | Hier sind 250 Euro. Und am Mittwoch gibt es Toast. Sag Bernd nichts, das wird eine Überraschung! |
 
 ## Bernd Benziner (`bernd_benziner`)
 
