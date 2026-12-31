@@ -1,5 +1,5 @@
 Rewoutside (rewoutside)
-9 Zeilen, Ordner Assets/StreamingAssets/Stimmen/rewoutside/
+13 Zeilen, Ordner Assets/StreamingAssets/Stimmen/rewoutside/
 
 --- greeting_1.mp3 (Begrüßung)
 Yo! Rewoutside hier. Streamer, DJ, Künstler.
@@ -27,3 +27,15 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- rendern_ist_hardde_arbeid_uebergabe_1.mp3 (rendern ist hardde arbeid: Zwischenziel)
+Zwei Platten? Okay. Ich zieh die Rohclips rüber und schneid das Wackeln am Anfang raus.
+
+--- rendern_ist_hardde_arbeid_uebergabe_2.mp3 (rendern ist hardde arbeid: Zwischenziel)
+Geh kurz vor die Tür. Wenn du wieder reinkommst, sollte der Export fertig sein.
+
+--- rendern_ist_hardde_arbeid_abholung_1.mp3 (rendern ist hardde arbeid: Zwischenziel)
+Export ist durch. Ich hab die Versprecher rausgenommen. Der Rest war offenbar Absicht.
+
+--- rendern_ist_hardde_arbeid_abholung_2.mp3 (rendern ist hardde arbeid: Zwischenziel)
+Die Festplatte mit den fertigen Clips liegt auf dem Pult. Kannst du mitnehmen.

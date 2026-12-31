@@ -89,7 +89,8 @@ namespace Deutschland.World
                 SpawnTvVan(parent.parent, home);
             if (onMainStreetSidewalk)
                 home.y = .016f;
-            if (n.HasHouse) BuildQuestHouse(parent.parent, home, n);
+            bool haus27 = n.house == Haus27.Name;
+            if (n.HasHouse && !haus27) BuildQuestHouse(parent.parent, home, n);
             var go = new GameObject("NPC " + n.characterId);
             var collider = go.AddComponent<CapsuleCollider>();
             collider.height = 2f;
@@ -100,7 +101,8 @@ namespace Deutschland.World
             npc.characterId = n.characterId;
             npc.HouseName = n.house;
             npc.WanderNearby = n.wander || inGovernment || n.characterId == "koenig_xxl";
-            npc.Stationary = n.stationary;
+            npc.Stationary = n.stationary || haus27;
+            if (haus27) Haus27.MoveIn(npc, parent.parent);
             return go;
         }
 
@@ -289,6 +291,7 @@ namespace Deutschland.World
             go.transform.SetParent(parent, false);
             bool tall = type == PrimitiveType.Cylinder || type == PrimitiveType.Capsule;
             float groundY = o.alignToTerrain ? WorldStreamer.Instance?.Landscape?.Height(p.x, p.y) ?? 0f : 0f;
+            groundY += o.heightOffset;
             go.transform.position = new Vector3(p.x, groundY + o.sy * 0.5f, p.y);
             go.transform.rotation = Quaternion.Euler(0f, o.rotY, 0f);
             go.transform.localScale = new Vector3(o.sx, tall ? o.sy * 0.5f : o.sy, o.sz);
@@ -306,6 +309,13 @@ namespace Deutschland.World
             }
             else
                 objectInteraction = AddWorldInteraction(go, o, renderer);
+            // Teile unter "Danach" erscheinen erst, wenn das Objekt benutzt wurde.
+            var danach = go.transform.Find("Requisite/Danach");
+            if (danach != null && objectInteraction != null)
+            {
+                danach.gameObject.SetActive(false);
+                objectInteraction.ShowAfterUse = danach.gameObject;
+            }
 
             // Schild an einem eigenen, unskalierten Objekt, sonst verzerrt die Schrift.
             if (!string.IsNullOrEmpty(o.label))

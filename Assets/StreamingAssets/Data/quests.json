@@ -2799,6 +2799,287 @@
       }
     },
     {
+      "id": "frisch_eingezogen",
+      "title": "Frisch eingezogen",
+      "giverId": "thorsten_toaster",
+      "faction": "streamer",
+      "summary": "Thorsten ist neu bei Bernd eingezogen. Seine drei Umzugskartons stehen noch vor Haus 27.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "thorsten_toaster"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kartons",
+          "description": "Drei Umzugskartons vor Haus 27 einsammeln",
+          "type": "collect_item",
+          "targetId": "umzugskarton",
+          "count": 3
+        },
+        {
+          "id": "bernd",
+          "description": "Bernd fragen, wo die Kartons hinsollen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Bernd nach einem Platz für die Kartons fragen",
+          "dialogue": [
+            "Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist.",
+            "Stell sie ins Wohnzimmer. Neben das Sofa. Ich wollte da sowieso nie wieder glücklich sein."
+          ]
+        },
+        {
+          "id": "abstellen",
+          "description": "Die Kartons im Wohnzimmer abstellen",
+          "type": "interact",
+          "targetId": "wg_kartons_abstellen",
+          "count": 1,
+          "consumeItemId": "umzugskarton",
+          "consumeItemCount": 3
+        },
+        {
+          "id": "zurueck",
+          "description": "Thorsten Bescheid sagen",
+          "type": "talk_to",
+          "targetId": "thorsten_toaster",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 120,
+        "almanLevel": 1,
+        "ruf": 1,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "der_putzplan",
+      "dialogue": {
+        "offer": [
+          "Hallo, Nachbar! Ich bin ganz frisch bei Bernd eingezogen. Chilli das Schaf und Briegel der Busch machen Urlaub in Argentinien, bei deutschen Auswanderern. Da war plötzlich ein Zimmer frei!",
+          "Meine drei Umzugskartons stehen noch vor dem Haus. Bernd wollte beim Tragen helfen. Dann hat er von innen abgeschlossen."
+        ],
+        "accept": [
+          "Super! Frag Bernd, wo sie hinsollen. Er freut sich. Man sieht es nur nicht."
+        ],
+        "decline": [
+          "Kein Problem! Dann wohne ich noch ein bisschen aus dem Karton. Das ist wie Camping!"
+        ],
+        "inProgress": [
+          "Drei Kartons, vor dem Haus. Auf einem steht Vorsicht, heiß. Das bin ich!"
+        ],
+        "complete": [
+          "Alles drin! Jetzt ist es offiziell: Ich wohne hier! Bernd hat vor Freude die Augen zugemacht.",
+          "Hier sind 120 Euro. Und eine Scheibe Toast. Nein, die war für Bernd. Als Überraschung."
+        ],
+        "acceptAnswer": "Ich trage deine Kartons rein.",
+        "declineAnswer": "Ich hab Rücken."
+      }
+    },
+    {
+      "id": "der_putzplan",
+      "title": "Der Putzplan",
+      "giverId": "thorsten_toaster",
+      "faction": "streamer",
+      "summary": "Thorsten hat für die WG einen Putzplan geschrieben. Bernd soll unterschreiben. Bernd will nicht.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "frisch_eingezogen"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "plan",
+          "description": "Den Putzplan vom Esstisch holen",
+          "type": "collect_item",
+          "targetId": "wg_putzplan",
+          "count": 1
+        },
+        {
+          "id": "bernd",
+          "description": "Bernd um seine Unterschrift bitten",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Bernd den Putzplan zeigen",
+          "dialogue": [
+            "Siebzehn Seiten. Auf jeder steht: Bernd fegt die Krümel weg. Das sind keine Krümel. Das bin ich.",
+            "Feg du. Dann unterschreibe ich. Drei Haufen, hier unten. Ich gucke solange die Raufaser an."
+          ]
+        },
+        {
+          "id": "kruemel",
+          "description": "Drei Krümelhaufen im Erdgeschoss wegfegen",
+          "type": "interact",
+          "targetId": "kruemelhaufen",
+          "count": 3
+        },
+        {
+          "id": "unterschrift",
+          "description": "Bernd den Putzplan unterschreiben lassen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Bernd unterschreiben lassen",
+          "dialogue": [
+            "Es ist sauber. Man sieht jetzt den Boden. Er ist noch trauriger, als ich dachte.",
+            "Hier. Unterschrieben. Mit Kugelschreiber. Jetzt komme ich da nie wieder raus. Mist."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Thorsten den unterschriebenen Plan bringen",
+          "type": "talk_to",
+          "targetId": "thorsten_toaster",
+          "count": 1,
+          "consumeItemId": "wg_putzplan"
+        }
+      ],
+      "reward": {
+        "money": 150,
+        "almanLevel": 1,
+        "ruf": 1,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "toastfreier_dienstag",
+      "dialogue": {
+        "offer": [
+          "Eine gute WG braucht einen Putzplan! Ich habe einen geschrieben. Siebzehn Seiten, mit Inhaltsverzeichnis. Er liegt auf dem Esstisch.",
+          "Bernd muss nur noch unterschreiben. Wenn ich ihn frage, stellt er sich tot. Das kann er richtig gut!"
+        ],
+        "accept": [
+          "Danke! Frag ihn freundlich. Und nicht vor dem Frühstück. Und nicht danach."
+        ],
+        "decline": [
+          "Na gut. Dann mache ich noch Seite achtzehn. Lüften!"
+        ],
+        "inProgress": [
+          "Seite eins: Wer krümelt, der fegt. Da habe ich extra keinen Namen hingeschrieben. Nur ein Bild von Bernd."
+        ],
+        "complete": [
+          "Er hat unterschrieben! Da steht: Mist, Komma, Bernd. Das rahme ich ein!",
+          "Hier sind 150 Euro aus der Haushaltskasse. Bernd weiß noch nicht, dass wir eine haben."
+        ],
+        "acceptAnswer": "Ich hole die Unterschrift.",
+        "declineAnswer": "Siebzehn Seiten? Nein."
+      }
+    },
+    {
+      "id": "toastfreier_dienstag",
+      "title": "Toastfreier Dienstag",
+      "giverId": "thorsten_toaster",
+      "faction": "streamer",
+      "summary": "Bernd spricht nicht mehr mit Thorsten. Vielleicht hilft die Post aus Argentinien.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "der_putzplan"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "karte",
+          "description": "Die Postkarte aus dem Briefkasten vor Haus 27 holen",
+          "type": "collect_item",
+          "targetId": "postkarte_argentinien",
+          "count": 1
+        },
+        {
+          "id": "vorlesen",
+          "description": "Bernd die Postkarte vorlesen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "consumeItemId": "postkarte_argentinien",
+          "interactPrompt": "Bernd die Postkarte vorlesen",
+          "dialogue": [
+            "Chilli und Briegel bleiben länger. Die Auswanderer haben einen Kegelverein. Chilli ist jetzt Kassenwart. Mist.",
+            "Dann bleibt der Toaster auch länger. Heute früh stand er vorgeheizt neben meinem Bett. Er hat gelächelt.",
+            "Ich will einen Tag in der Woche, an dem mich niemand toastet. Dienstag. Dienstag ist sowieso nichts mehr zu retten."
+          ]
+        },
+        {
+          "id": "vorschlag",
+          "description": "Thorsten Bernds Bedingung überbringen",
+          "type": "talk_to",
+          "targetId": "thorsten_toaster",
+          "count": 1,
+          "interactPrompt": "Thorsten vom toastfreien Dienstag erzählen",
+          "dialogue": [
+            "Ein ganzer Tag ohne Toast? Puh. Da wird mir ganz kalt in den Schlitzen.",
+            "Aber für Bernd mache ich das! Ich habe sogar schon ein Schild gemalt. Häng es bitte in der Küche an den Kühlschrank."
+          ]
+        },
+        {
+          "id": "schild",
+          "description": "Das Schild in der Küche aufhängen",
+          "type": "interact",
+          "targetId": "wg_schild_dienstag",
+          "count": 1
+        },
+        {
+          "id": "zeigen",
+          "description": "Bernd das Schild zeigen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Bernd vom Schild erzählen",
+          "dialogue": [
+            "Toastfreier Dienstag. Mit Herzchen. Er hat Herzchen gemalt. Mist.",
+            "Sag ihm, er kann bleiben. Aber leise. Und das hast du nicht von mir."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Thorsten die gute Nachricht bringen",
+          "type": "talk_to",
+          "targetId": "thorsten_toaster",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 250,
+        "almanLevel": 1,
+        "ruf": 2,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Bernd redet nicht mehr mit mir. Also noch weniger als sonst. Dabei wollte ich ihn heute früh nur sanft wecken. Auf Stufe zwei!",
+          "Im Briefkasten vor dem Haus liegt Post aus Argentinien. Lies sie ihm vor, ja? Über Chilli und Briegel freut er sich bestimmt."
+        ],
+        "accept": [
+          "Du bist ein Schatz! Ich warte hier und kühle so lange ab."
+        ],
+        "decline": [
+          "Schon gut. Dann schweigen wir eben zusammen. Das ist ja auch ein Hobby."
+        ],
+        "inProgress": [
+          "Hat er was gesagt? Mist zählt auch!"
+        ],
+        "complete": [
+          "Ich darf bleiben? Mir wird ganz warm! Das ist das Heizelement. Aber auch die Freude!",
+          "Hier sind 250 Euro. Und am Mittwoch gibt es Toast. Sag Bernd nichts, das wird eine Überraschung!"
+        ],
+        "acceptAnswer": "Ich vermittle zwischen euch.",
+        "declineAnswer": "Klärt das unter euch."
+      }
+    },
+    {
       "id": "einfach_nur_ruhe",
       "title": "Einfach nur Ruhe",
       "giverId": "bernd_brot",
@@ -2841,7 +3122,7 @@
         "offer": [
           "Mist.",
           "Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot.",
-          "Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber ich hab keine Beine. Mist."
+          "Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber dann müsste ich mit jemandem reden. Mist."
         ],
         "accept": [
           "Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht."

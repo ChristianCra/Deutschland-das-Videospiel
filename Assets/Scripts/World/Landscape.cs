@@ -247,6 +247,10 @@ namespace Deutschland.World
             foreach (var walk in walks) AddCurb(curbs, walk, walks);
             if (curbs.VertexCount > 0)
                 AddMesh(parent, curbs.ToMesh("Bordsteine"), WorldMaterials.Get(new Color32(153, 145, 128, 255)), false);
+            var footpaths = new MeshBuilder();
+            foreach (var path in Haus27.Paths)
+                LowPoly.Box(footpaths, new Vector3(path.center.x, -0.02f, path.center.y), new Vector3(path.width, 0.04f, path.height));
+            AddMesh(parent, footpaths.ToMesh("Fußwege am Haus 27"), pavement, false);
             var bridge = System.Array.Find(traffic.edges, edge => edge.id == WorldStreamer.GovernmentBridgeId);
             var bridgeFrom = Vector3.zero;
             var bridgeTo = Vector3.zero;

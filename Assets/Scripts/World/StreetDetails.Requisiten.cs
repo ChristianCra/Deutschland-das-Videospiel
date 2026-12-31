@@ -366,6 +366,48 @@ namespace Deutschland.World
                     if (haider) r.localRotation *= Quaternion.Euler(0f, 0f, 9f);
                     return main.GetComponent<Renderer>();
                 }
+                case "umzugskarton": return Karton(r, 0f, 0f, 0f, w, h, d, tint).GetComponent<Renderer>();
+                case "wg_kartonplatz":
+                {
+                    main = Part(r, "Klebeband", 0f, .01f, -d * .5f, w, .02f, .06f, tint);
+                    Part(r, "Klebeband", 0f, .01f, d * .5f, w, .02f, .06f, tint);
+                    foreach (float x in new[] { -w * .5f, w * .5f }) Part(r, "Klebeband", x, .01f, 0f, .06f, .02f, d, tint);
+                    var stapel = Danach(r);
+                    var pappe = new Color32(185, 138, 85, 255);
+                    Karton(stapel, 0f, 0f, 0f, .75f, .55f, .6f, pappe);
+                    Karton(stapel, .04f, .55f, .02f, .7f, .5f, .56f, pappe);
+                    Karton(stapel, -.05f, 1.05f, 0f, .6f, .4f, .5f, pappe);
+                    return main.GetComponent<Renderer>();
+                }
+                case "wg_putzplan":
+                    main = Part(r, "Putzplan", 0f, h * .5f, 0f, w, h, d, tint);
+                    Blatt(r, 0f, h + .012f, 0f, w, d, true);
+                    return main.GetComponent<Renderer>();
+                case "wg_kruemel":
+                    main = Part(r, "Krümel", 0f, .03f, 0f, w * .7f, h, d * .7f, tint, PrimitiveType.Sphere);
+                    for (int i = 0; i < 9; i++)
+                    {
+                        float winkel = i * 2.4f, abstand = w * (.2f + i % 3 * .13f);
+                        Part(r, "Krümel", Mathf.Cos(winkel) * abstand, .03f, Mathf.Sin(winkel) * abstand, .08f, .06f, .07f, tint);
+                    }
+                    return main.GetComponent<Renderer>();
+                case "wg_briefkasten":
+                    main = Part(r, "Briefkasten", 0f, h * .8f, 0f, w, h * .36f, d, tint);
+                    Part(r, "Deckel", 0f, h, 0f, w + .06f, .05f, d + .08f, Ink);
+                    Part(r, "Schlitz", 0f, h * .88f, f - .005f, w * .7f, .04f, .02f, Ink);
+                    Part(r, "Postkarte", .04f, h * .9f, f - .05f, w * .5f, .02f, .14f, Color.white);
+                    Part(r, "Pfosten", 0f, h * .31f, 0f, .08f, h * .62f, .08f, Holz);
+                    return main.GetComponent<Renderer>();
+                case "wg_schild_dienstag":
+                {
+                    main = Part(r, "Magnet", 0f, h * .9f, f, .07f, .07f, .03f, Rot);
+                    var schild = Danach(r);
+                    Part(schild, "Schild", 0f, h * .5f, 0f, w, h, .03f, tint);
+                    for (int i = 0; i < 2; i++) Part(schild, "Schriftzeile", 0f, h * (.68f - i * .2f), -.02f, w * (.76f - i * .2f), h * .1f, .01f, Ink);
+                    foreach (float x in new[] { -.36f, -.12f, .12f, .36f })
+                        Part(schild, "Herzchen", w * x, h * .2f, -.02f, .055f, .055f, .02f, Rot).transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                    return main.GetComponent<Renderer>();
+                }
                 case "buergeramt":
                     main = Part(r, "Bürgeramt", 0f, h * .5f, 0f, w, h, d, tint);
                     Gebaeude(main, new Vector3(w, h, d), "amt", tint);
@@ -383,6 +425,21 @@ namespace Deutschland.World
         {
             Part(r, "Deckplatte", 0f, h, 0f, w + .06f, .05f, d + .06f, Ink);
             return Part(r, "Gehäuse", 0f, h * .5f, 0f, w, h, d, tint);
+        }
+
+        /// <summary>Eltern-Objekt für Teile, die erst nach der Benutzung zu sehen sind.</summary>
+        static Transform Danach(Transform r)
+        {
+            var danach = new GameObject("Danach").transform;
+            danach.SetParent(r, false);
+            return danach;
+        }
+
+        static GameObject Karton(Transform r, float x, float y, float z, float w, float h, float d, Color tint)
+        {
+            Part(r, "Klebeband", x, y + h * .5f, z, .09f, h + .012f, d + .012f, Ivory);
+            Part(r, "Aufkleber", x + w * .28f, y + h * .6f, z - d * .5f - .008f, w * .22f, h * .24f, .01f, Rot);
+            return Part(r, "Karton", x, y + h * .5f, z, w, h, d, tint);
         }
 
         static void Blatt(Transform r, float x, float y, float z, float w, float h, bool liegend)

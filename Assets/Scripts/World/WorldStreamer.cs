@@ -128,6 +128,9 @@ namespace Deutschland.World
             }
             var reserviert = BesitzFlaechen(gm.Database.Wirtschaft);
             reserviert.Add(new Rect(29f, 4f, 8f, 15f));
+            reserviert.Add(Haus27.Footprint);
+            reserviert.Add(Haus27.StudioFootprint);
+            reserviert.AddRange(Haus27.Paths);
             // Werkstätten, Haltestellen, Läden, Pfandflaschen (stadt.json) und Tankstellen brauchen auch Platz.
             if (gm.Database.Stadt != null) reserviert.AddRange(gm.Database.Stadt.Footprints());
             foreach (var g in gm.Database.Traffic.gasStations) reserviert.Add(new Rect(g.x - 13f, g.z - 13f, 26f, 26f));

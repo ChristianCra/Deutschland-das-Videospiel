@@ -520,6 +520,21 @@
       "description": "Eine neue Lesebrille aus dem Knausermarkt."
     },
     {
+      "id": "umzugskarton",
+      "name": "Umzugskarton",
+      "description": "Einer von Thorstens drei Kartons. Es klappert nach Haushaltsgeräten."
+    },
+    {
+      "id": "wg_putzplan",
+      "name": "Putzplan der WG",
+      "description": "Siebzehn Seiten mit Inhaltsverzeichnis. Von Thorsten."
+    },
+    {
+      "id": "postkarte_argentinien",
+      "name": "Postkarte aus Argentinien",
+      "description": "Chilli das Schaf und Briegel der Busch grüßen aus dem Urlaub."
+    },
+    {
       "id": "festplatte_rohclips",
       "name": "Festplatte mit Rohclips",
       "description": "Eine von zwei externen Festplatten mit ungeschnittenen Aufnahmen des Lords."

@@ -36,7 +36,7 @@ namespace Deutschland.Npcs
         public bool WanderNearby { get; set; }
         public bool Stationary { get; set; }
         public bool IsIndoors => !string.IsNullOrEmpty(HouseName);
-        public Vector3 QuestPosition => IsIndoors ? _home + Vector3.back * 4.8f : transform.position;
+        public Vector3 QuestPosition => HouseName == Haus27.Name ? Haus27.QuestPosition(transform.position) : IsIndoors ? _home + Vector3.back * 4.8f : transform.position;
 
         public CharacterData Data
         {

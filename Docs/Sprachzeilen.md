@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-712 Zeilen von 45 Sprechern.
+752 Zeilen von 45 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -25,11 +25,11 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `tassenbaron/die_goldene_bohne_complete_2.mp3` ✓ | Die goldene Bohne: Abschluss | Hier, 500 Euro. Und ein Espresso aufs Haus. |
 | `tassenbaron/kaffeekrieg_offer_1.mp3` ✓ | Kaffeekrieg: Angebot | Drei Cafés in der Innenstadt machen mir die Preise kaputt. |
 | `tassenbaron/kaffeekrieg_offer_2.mp3` ✓ | Kaffeekrieg: Angebot | Finde sie. Ändere ihre Preisschilder. Hol mir ihre Kunden. |
-| `tassenbaron/kaffeekrieg_accept_1.mp3` | Kaffeekrieg: angenommen | Gut. Und denk dran: Wir sabotieren nicht. Wir korrigieren den Markt. |
-| `tassenbaron/kaffeekrieg_decline_1.mp3` | Kaffeekrieg: abgelehnt | Dann trink weiter für 1,20 €. Aus Pappe. Ich verurteile dich nur innerlich. |
-| `tassenbaron/kaffeekrieg_inProgress_1.mp3` | Kaffeekrieg: läuft noch | Drei Cafés, drei Preisschilder, fünf Kunden. Das ist kein Krieg. Das ist Buchhaltung. |
-| `tassenbaron/kaffeekrieg_complete_1.mp3` | Kaffeekrieg: Abschluss | Die Kundschaft trinkt wieder aus Porzellan. Die Ordnung ist wiederhergestellt. |
-| `tassenbaron/kaffeekrieg_complete_2.mp3` | Kaffeekrieg: Abschluss | 1.500 Euro für dich. Und willkommen im Kaffee-Kartell. Offiziell sind wir ein Leseverein. |
+| `tassenbaron/kaffeekrieg_accept_1.mp3` ✓ | Kaffeekrieg: angenommen | Gut. Und denk dran: Wir sabotieren nicht. Wir korrigieren den Markt. |
+| `tassenbaron/kaffeekrieg_decline_1.mp3` ✓ | Kaffeekrieg: abgelehnt | Dann trink weiter für 1,20 €. Aus Pappe. Ich verurteile dich nur innerlich. |
+| `tassenbaron/kaffeekrieg_inProgress_1.mp3` ✓ | Kaffeekrieg: läuft noch | Drei Cafés, drei Preisschilder, fünf Kunden. Das ist kein Krieg. Das ist Buchhaltung. |
+| `tassenbaron/kaffeekrieg_complete_1.mp3` ✓ | Kaffeekrieg: Abschluss | Die Kundschaft trinkt wieder aus Porzellan. Die Ordnung ist wiederhergestellt. |
+| `tassenbaron/kaffeekrieg_complete_2.mp3` ✓ | Kaffeekrieg: Abschluss | 1.500 Euro für dich. Und willkommen im Kaffee-Kartell. Offiziell sind wir ein Leseverein. |
 
 ## Mr. Geil (`mr_geil`)
 
@@ -189,51 +189,51 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `drachenlord/idle_4.mp3` ✓ | Smalltalk | Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe. |
 | `drachenlord/idle_5.mp3` ✓ | Smalltalk | Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben. |
 | `drachenlord/idle_6.mp3` ✓ | Smalltalk | Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze. |
-| `drachenlord/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `drachenlord/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `drachenlord/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `drachenlord/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 | `drachenlord/zaun_auf_halbmast_offer_1.mp3` ✓ | Zaun auf Halbmast: Angebot | Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort! |
-| `drachenlord/zaun_auf_halbmast_offer_2.mp3` | Zaun auf Halbmast: Angebot | Hier vorne hängt ein Zaunfeld schief. Kannst du das wieder festmachen? |
-| `drachenlord/zaun_auf_halbmast_offer_3.mp3` | Zaun auf Halbmast: Angebot | Das Werkzeug steht direkt beim kaputten Stück an der Straßenseite. |
-| `drachenlord/zaun_auf_halbmast_accept_1.mp3` | Zaun auf Halbmast: angenommen | Danke dir. Das verbogene Gitter ist gleich neben der Einfahrt. |
-| `drachenlord/zaun_auf_halbmast_decline_1.mp3` | Zaun auf Halbmast: abgelehnt | Alles klar. Der Zaun läuft mir eh nicht weg. |
-| `drachenlord/zaun_auf_halbmast_inProgress_1.mp3` | Zaun auf Halbmast: läuft noch | Vorne an der Straße, gleich rechts neben dem Eingang hängt das Feld schief. |
-| `drachenlord/zaun_auf_halbmast_complete_1.mp3` | Zaun auf Halbmast: Abschluss (Anruf) | Der Zaun steht wieder. Danke für die Hilfe. Die 120 Euro sind unterwegs. |
+| `drachenlord/zaun_auf_halbmast_offer_2.mp3` ✓ | Zaun auf Halbmast: Angebot | Hier vorne hängt ein Zaunfeld schief. Kannst du das wieder festmachen? |
+| `drachenlord/zaun_auf_halbmast_offer_3.mp3` ✓ | Zaun auf Halbmast: Angebot | Das Werkzeug steht direkt beim kaputten Stück an der Straßenseite. |
+| `drachenlord/zaun_auf_halbmast_accept_1.mp3` ✓ | Zaun auf Halbmast: angenommen | Danke dir. Das verbogene Gitter ist gleich neben der Einfahrt. |
+| `drachenlord/zaun_auf_halbmast_decline_1.mp3` ✓ | Zaun auf Halbmast: abgelehnt | Alles klar. Der Zaun läuft mir eh nicht weg. |
+| `drachenlord/zaun_auf_halbmast_inProgress_1.mp3` ✓ | Zaun auf Halbmast: läuft noch | Vorne an der Straße, gleich rechts neben dem Eingang hängt das Feld schief. |
+| `drachenlord/zaun_auf_halbmast_complete_1.mp3` ✓ | Zaun auf Halbmast: Abschluss (Anruf) | Der Zaun steht wieder. Danke für die Hilfe. Die 120 Euro sind unterwegs. |
 | `drachenlord/rote_haggebuddne_offer_1.mp3` ✓ | Rote Haggebuddne: Angebot | Alda... überall liegen Haggebuddne rum. Sammel die ein, bevor die Haider wieder alles verwüschdn. |
-| `drachenlord/rote_haggebuddne_offer_2.mp3` | Rote Haggebuddne: Angebot | Kannst du mir ein paar rote Haggebuddne pflücken? Am Ortseingang stehen sechs Sträucher an der Landstraße. |
-| `drachenlord/rote_haggebuddne_accept_1.mp3` | Rote Haggebuddne: angenommen | Bring mir von jedem Strauch eine Handvoll. |
-| `drachenlord/rote_haggebuddne_decline_1.mp3` | Rote Haggebuddne: abgelehnt | Alles klar, dann später. |
-| `drachenlord/rote_haggebuddne_inProgress_1.mp3` | Rote Haggebuddne: läuft noch | Schau auf beiden Seiten der Landstraße. Die roten Haggebuddne hängen unter den Blättern. |
-| `drachenlord/rote_haggebuddne_complete_1.mp3` | Rote Haggebuddne: Abschluss | Sechs Handvoll, passt. Danke fürs Pflücken! Hier sind deine 90 Euro. |
+| `drachenlord/rote_haggebuddne_offer_2.mp3` ✓ | Rote Haggebuddne: Angebot | Kannst du mir ein paar rote Haggebuddne pflücken? Am Ortseingang stehen sechs Sträucher an der Landstraße. |
+| `drachenlord/rote_haggebuddne_accept_1.mp3` ✓ | Rote Haggebuddne: angenommen | Bring mir von jedem Strauch eine Handvoll. |
+| `drachenlord/rote_haggebuddne_decline_1.mp3` ✓ | Rote Haggebuddne: abgelehnt | Alles klar, dann später. |
+| `drachenlord/rote_haggebuddne_inProgress_1.mp3` ✓ | Rote Haggebuddne: läuft noch | Schau auf beiden Seiten der Landstraße. Die roten Haggebuddne hängen unter den Blättern. |
+| `drachenlord/rote_haggebuddne_complete_1.mp3` ✓ | Rote Haggebuddne: Abschluss | Sechs Handvoll, passt. Danke fürs Pflücken! Hier sind deine 90 Euro. |
 | `drachenlord/mettigel_rettung_offer_1.mp3` ✓ | Mettigel-Rettung: Angebot | Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum. Sammel die ein und bring sie zur Schanze, bevor noch einer auf dumme Ideen kommt. |
-| `drachenlord/mettigel_rettung_offer_2.mp3` | Mettigel-Rettung: Angebot | Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg. |
-| `drachenlord/mettigel_rettung_accept_1.mp3` | Mettigel-Rettung: angenommen | Danke dir. Heb sie vorsichtig auf, die sind empfindlich. |
-| `drachenlord/mettigel_rettung_decline_1.mp3` | Mettigel-Rettung: abgelehnt | Alles klar. Dann such ich später selber. |
-| `drachenlord/mettigel_rettung_inProgress_1.mp3` | Mettigel-Rettung: läuft noch | Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg. |
-| `drachenlord/mettigel_rettung_complete_1.mp3` | Mettigel-Rettung: Abschluss | Alle drei sind wieder da. Ich pass auf sie auf. |
+| `drachenlord/mettigel_rettung_offer_2.mp3` ✓ | Mettigel-Rettung: Angebot | Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg. |
+| `drachenlord/mettigel_rettung_accept_1.mp3` ✓ | Mettigel-Rettung: angenommen | Danke dir. Heb sie vorsichtig auf, die sind empfindlich. |
+| `drachenlord/mettigel_rettung_decline_1.mp3` ✓ | Mettigel-Rettung: abgelehnt | Alles klar. Dann such ich später selber. |
+| `drachenlord/mettigel_rettung_inProgress_1.mp3` ✓ | Mettigel-Rettung: läuft noch | Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg. |
+| `drachenlord/mettigel_rettung_complete_1.mp3` ✓ | Mettigel-Rettung: Abschluss | Alle drei sind wieder da. Ich pass auf sie auf. |
 | `drachenlord/haider_meldung_offer_1.mp3` ✓ | Haider-Meldung: Angebot | Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen. |
-| `drachenlord/haider_meldung_offer_2.mp3` | Haider-Meldung: Angebot | Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock. |
-| `drachenlord/haider_meldung_accept_1.mp3` | Haider-Meldung: angenommen | Schreib nur die Schäden auf. Den Rest macht der Wachtmeister. |
-| `drachenlord/haider_meldung_decline_1.mp3` | Haider-Meldung: abgelehnt | Passt schon. Die Schilder laufen nicht weg. |
-| `drachenlord/haider_meldung_inProgress_1.mp3` | Haider-Meldung: läuft noch | Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock. |
-| `drachenlord/haider_meldung_complete_1.mp3` | Haider-Meldung: Abschluss | Gut, dann kümmert sich der Wachtmeister drum. |
+| `drachenlord/haider_meldung_offer_2.mp3` ✓ | Haider-Meldung: Angebot | Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock. |
+| `drachenlord/haider_meldung_accept_1.mp3` ✓ | Haider-Meldung: angenommen | Schreib nur die Schäden auf. Den Rest macht der Wachtmeister. |
+| `drachenlord/haider_meldung_decline_1.mp3` ✓ | Haider-Meldung: abgelehnt | Passt schon. Die Schilder laufen nicht weg. |
+| `drachenlord/haider_meldung_inProgress_1.mp3` ✓ | Haider-Meldung: läuft noch | Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock. |
+| `drachenlord/haider_meldung_complete_1.mp3` ✓ | Haider-Meldung: Abschluss | Gut, dann kümmert sich der Wachtmeister drum. |
 | `drachenlord/ofenkaese_notstand_offer_1.mp3` ✓ | Ofenkäse-Notstand: Angebot | Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe. |
-| `drachenlord/ofenkaese_notstand_offer_2.mp3` | Ofenkäse-Notstand: Angebot | Im Knausermarkt steht eine Packung in der Kühltheke. |
-| `drachenlord/ofenkaese_notstand_accept_1.mp3` | Ofenkäse-Notstand: angenommen | Danke. Ich heiz schon mal vor. |
-| `drachenlord/ofenkaese_notstand_decline_1.mp3` | Ofenkäse-Notstand: abgelehnt | Na gut. Dann gibt's heute halt Brot. |
-| `drachenlord/ofenkaese_notstand_inProgress_1.mp3` | Ofenkäse-Notstand: läuft noch | Im Knausermarkt steht eine Packung in der Kühltheke. |
-| `drachenlord/ofenkaese_notstand_complete_1.mp3` | Ofenkäse-Notstand: Abschluss | Da isser ja. Der Ofen kann wieder an. |
+| `drachenlord/ofenkaese_notstand_offer_2.mp3` ✓ | Ofenkäse-Notstand: Angebot | Im Knausermarkt steht eine Packung in der Kühltheke. |
+| `drachenlord/ofenkaese_notstand_accept_1.mp3` ✓ | Ofenkäse-Notstand: angenommen | Danke. Ich heiz schon mal vor. |
+| `drachenlord/ofenkaese_notstand_decline_1.mp3` ✓ | Ofenkäse-Notstand: abgelehnt | Na gut. Dann gibt's heute halt Brot. |
+| `drachenlord/ofenkaese_notstand_inProgress_1.mp3` ✓ | Ofenkäse-Notstand: läuft noch | Im Knausermarkt steht eine Packung in der Kühltheke. |
+| `drachenlord/ofenkaese_notstand_complete_1.mp3` ✓ | Ofenkäse-Notstand: Abschluss | Da isser ja. Der Ofen kann wieder an. |
 | `drachenlord/raenga_abholen_offer_1.mp3` ✓ | Rettet den Ränga: Angebot | Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben. |
-| `drachenlord/raenga_abholen_offer_2.mp3` | Rettet den Ränga: Angebot | Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze. |
-| `drachenlord/raenga_abholen_accept_1.mp3` | Rettet den Ränga: angenommen | Fahr vorsichtig. Der hat schon genug mitgemacht. |
-| `drachenlord/raenga_abholen_decline_1.mp3` | Rettet den Ränga: abgelehnt | Alles klar, der steht da noch länger. |
-| `drachenlord/raenga_abholen_inProgress_1.mp3` | Rettet den Ränga: läuft noch | Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze. |
-| `drachenlord/raenga_abholen_complete_1.mp3` | Rettet den Ränga: Abschluss | Der Ränga steht wieder da. Danke dir. |
+| `drachenlord/raenga_abholen_offer_2.mp3` ✓ | Rettet den Ränga: Angebot | Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze. |
+| `drachenlord/raenga_abholen_accept_1.mp3` ✓ | Rettet den Ränga: angenommen | Fahr vorsichtig. Der hat schon genug mitgemacht. |
+| `drachenlord/raenga_abholen_decline_1.mp3` ✓ | Rettet den Ränga: abgelehnt | Alles klar, der steht da noch länger. |
+| `drachenlord/raenga_abholen_inProgress_1.mp3` ✓ | Rettet den Ränga: läuft noch | Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze. |
+| `drachenlord/raenga_abholen_complete_1.mp3` ✓ | Rettet den Ränga: Abschluss | Der Ränga steht wieder da. Danke dir. |
 | `drachenlord/warnung_fuer_die_schanze_offer_1.mp3` ✓ | Warnung für die Schanze: Angebot | Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze. |
-| `drachenlord/warnung_fuer_die_schanze_offer_2.mp3` | Warnung für die Schanze: Angebot | Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe. |
-| `drachenlord/warnung_fuer_die_schanze_accept_1.mp3` | Warnung für die Schanze: angenommen | Danke. Ruhig bleiben und Bescheid sagen, mehr braucht's nicht. |
-| `drachenlord/warnung_fuer_die_schanze_decline_1.mp3` | Warnung für die Schanze: abgelehnt | Alles klar. Dann häng ich den Zettel später selber auf. |
-| `drachenlord/warnung_fuer_die_schanze_inProgress_1.mp3` | Warnung für die Schanze: läuft noch | Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe. |
-| `drachenlord/warnung_fuer_die_schanze_complete_1.mp3` | Warnung für die Schanze: Abschluss | Der Hinweis hängt. Jetzt lassen wir den Wachtmeister seine Arbeit machen. |
+| `drachenlord/warnung_fuer_die_schanze_offer_2.mp3` ✓ | Warnung für die Schanze: Angebot | Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe. |
+| `drachenlord/warnung_fuer_die_schanze_accept_1.mp3` ✓ | Warnung für die Schanze: angenommen | Danke. Ruhig bleiben und Bescheid sagen, mehr braucht's nicht. |
+| `drachenlord/warnung_fuer_die_schanze_decline_1.mp3` ✓ | Warnung für die Schanze: abgelehnt | Alles klar. Dann häng ich den Zettel später selber auf. |
+| `drachenlord/warnung_fuer_die_schanze_inProgress_1.mp3` ✓ | Warnung für die Schanze: läuft noch | Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe. |
+| `drachenlord/warnung_fuer_die_schanze_complete_1.mp3` ✓ | Warnung für die Schanze: Abschluss | Der Hinweis hängt. Jetzt lassen wir den Wachtmeister seine Arbeit machen. |
 | `drachenlord/dachdegger_offer_1.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: Angebot | Ich hob scho mal als Dachdegger gearbeitet. |
 | `drachenlord/dachdegger_offer_2.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: Angebot | Seit dem letzten Sturm tropft mir das Dach direkt auf den Schreibtisch. Kannst du die kaputten Schindeln ersetzen? |
 | `drachenlord/dachdegger_accept_1.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: angenommen | Der Zimmermannshammer liegt am Eingang und die Ersatzschindeln neben der Leiter. Steig danach bei der Leiter aufs Dach. Die blaue Plane zeigt dir die kaputte Stelle. |
@@ -774,6 +774,10 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `rewoutside/idle_5.mp3` ✓ | Smalltalk | Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser. |
 | `rewoutside/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `rewoutside/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `rewoutside/rendern_ist_hardde_arbeid_uebergabe_1.mp3` ✓ | rendern ist hardde arbeid: Zwischenziel | Zwei Platten? Okay. Ich zieh die Rohclips rüber und schneid das Wackeln am Anfang raus. |
+| `rewoutside/rendern_ist_hardde_arbeid_uebergabe_2.mp3` ✓ | rendern ist hardde arbeid: Zwischenziel | Geh kurz vor die Tür. Wenn du wieder reinkommst, sollte der Export fertig sein. |
+| `rewoutside/rendern_ist_hardde_arbeid_abholung_1.mp3` ✓ | rendern ist hardde arbeid: Zwischenziel | Export ist durch. Ich hab die Versprecher rausgenommen. Der Rest war offenbar Absicht. |
+| `rewoutside/rendern_ist_hardde_arbeid_abholung_2.mp3` ✓ | rendern ist hardde arbeid: Zwischenziel | Die Festplatte mit den fertigen Clips liegt auf dem Pult. Kannst du mitnehmen. |
 
 ## Lattenarsch (`lattenarsch`)
 
@@ -802,13 +806,25 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `bernd_brot/idle_4.mp3` ✓ | Smalltalk | Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast. |
 | `bernd_brot/idle_5.mp3` ✓ | Smalltalk | Super. Ganz toll. Noch ein Mensch, der mit mir reden will. |
 | `bernd_brot/idle_6.mp3` ✓ | Smalltalk | Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig. |
-| `bernd_brot/idle_7.mp3` | Smalltalk | Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen. |
-| `bernd_brot/idle_8.mp3` | Smalltalk | WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist. |
+| `bernd_brot/idle_7.mp3` ✓ | Smalltalk | Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen. |
+| `bernd_brot/idle_8.mp3` ✓ | Smalltalk | WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist. |
+| `bernd_brot/idle_9.mp3` | Smalltalk | Chilli und Briegel sind in Argentinien. Im Urlaub. Sie haben mir einen Toaster dagelassen. Mist. |
 | `bernd_brot/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `bernd_brot/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `bernd_brot/frisch_eingezogen_bernd_1.mp3` | Frisch eingezogen: Zwischenziel | Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist. |
+| `bernd_brot/frisch_eingezogen_bernd_2.mp3` | Frisch eingezogen: Zwischenziel | Stell sie ins Wohnzimmer. Neben das Sofa. Ich wollte da sowieso nie wieder glücklich sein. |
+| `bernd_brot/der_putzplan_bernd_1.mp3` | Der Putzplan: Zwischenziel | Siebzehn Seiten. Auf jeder steht: Bernd fegt die Krümel weg. Das sind keine Krümel. Das bin ich. |
+| `bernd_brot/der_putzplan_bernd_2.mp3` | Der Putzplan: Zwischenziel | Feg du. Dann unterschreibe ich. Drei Haufen, hier unten. Ich gucke solange die Raufaser an. |
+| `bernd_brot/der_putzplan_unterschrift_1.mp3` | Der Putzplan: Zwischenziel | Es ist sauber. Man sieht jetzt den Boden. Er ist noch trauriger, als ich dachte. |
+| `bernd_brot/der_putzplan_unterschrift_2.mp3` | Der Putzplan: Zwischenziel | Hier. Unterschrieben. Mit Kugelschreiber. Jetzt komme ich da nie wieder raus. Mist. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_1.mp3` | Toastfreier Dienstag: Zwischenziel | Chilli und Briegel bleiben länger. Die Auswanderer haben einen Kegelverein. Chilli ist jetzt Kassenwart. Mist. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_2.mp3` | Toastfreier Dienstag: Zwischenziel | Dann bleibt der Toaster auch länger. Heute früh stand er vorgeheizt neben meinem Bett. Er hat gelächelt. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_3.mp3` | Toastfreier Dienstag: Zwischenziel | Ich will einen Tag in der Woche, an dem mich niemand toastet. Dienstag. Dienstag ist sowieso nichts mehr zu retten. |
+| `bernd_brot/toastfreier_dienstag_zeigen_1.mp3` | Toastfreier Dienstag: Zwischenziel | Toastfreier Dienstag. Mit Herzchen. Er hat Herzchen gemalt. Mist. |
+| `bernd_brot/toastfreier_dienstag_zeigen_2.mp3` | Toastfreier Dienstag: Zwischenziel | Sag ihm, er kann bleiben. Aber leise. Und das hast du nicht von mir. |
 | `bernd_brot/einfach_nur_ruhe_offer_1.mp3` ✓ | Einfach nur Ruhe: Angebot | Mist. |
 | `bernd_brot/einfach_nur_ruhe_offer_2.mp3` ✓ | Einfach nur Ruhe: Angebot | Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot. |
-| `bernd_brot/einfach_nur_ruhe_offer_3.mp3` ✓ | Einfach nur Ruhe: Angebot | Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber ich hab keine Beine. Mist. |
+| `bernd_brot/einfach_nur_ruhe_offer_3.mp3` | Einfach nur Ruhe: Angebot | Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber dann müsste ich mit jemandem reden. Mist. |
 | `bernd_brot/einfach_nur_ruhe_accept_1.mp3` ✓ | Einfach nur Ruhe: angenommen | Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht. |
 | `bernd_brot/einfach_nur_ruhe_decline_1.mp3` ✓ | Einfach nur Ruhe: abgelehnt | Natürlich nicht. Warum sollte heute auch mal was klappen. Mist. |
 | `bernd_brot/einfach_nur_ruhe_inProgress_1.mp3` ✓ | Einfach nur Ruhe: läuft noch | Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich. |
@@ -819,16 +835,40 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `thorsten_toaster/greeting_1.mp3` | Begrüßung | Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt! |
-| `thorsten_toaster/greeting_2.mp3` | Begrüßung | Er weiß es nur noch nicht. |
-| `thorsten_toaster/idle_1.mp3` | Smalltalk | Bernd, Frühstück? Ich bin schon vorgeheizt! |
-| `thorsten_toaster/idle_2.mp3` | Smalltalk | Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung. |
-| `thorsten_toaster/idle_3.mp3` | Smalltalk | WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof. |
-| `thorsten_toaster/idle_4.mp3` | Smalltalk | Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen. |
-| `thorsten_toaster/idle_5.mp3` | Smalltalk | Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme. |
-| `thorsten_toaster/idle_6.mp3` | Smalltalk | Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier. |
-| `thorsten_toaster/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `thorsten_toaster/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `thorsten_toaster/greeting_1.mp3` ✓ | Begrüßung | Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt! |
+| `thorsten_toaster/greeting_2.mp3` ✓ | Begrüßung | Er weiß es nur noch nicht. |
+| `thorsten_toaster/idle_1.mp3` ✓ | Smalltalk | Bernd, Frühstück? Ich bin schon vorgeheizt! |
+| `thorsten_toaster/idle_2.mp3` ✓ | Smalltalk | Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung. |
+| `thorsten_toaster/idle_3.mp3` ✓ | Smalltalk | WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof. |
+| `thorsten_toaster/idle_4.mp3` ✓ | Smalltalk | Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen. |
+| `thorsten_toaster/idle_5.mp3` ✓ | Smalltalk | Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme. |
+| `thorsten_toaster/idle_6.mp3` ✓ | Smalltalk | Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier. |
+| `thorsten_toaster/idle_7.mp3` | Smalltalk | Ich bin erst seit Kurzem hier. Bernd sagt, es fühlt sich an wie zehn Jahre. So gut verstehen wir uns! |
+| `thorsten_toaster/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `thorsten_toaster/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `thorsten_toaster/frisch_eingezogen_offer_1.mp3` | Frisch eingezogen: Angebot | Hallo, Nachbar! Ich bin ganz frisch bei Bernd eingezogen. Chilli das Schaf und Briegel der Busch machen Urlaub in Argentinien, bei deutschen Auswanderern. Da war plötzlich ein Zimmer frei! |
+| `thorsten_toaster/frisch_eingezogen_offer_2.mp3` | Frisch eingezogen: Angebot | Meine drei Umzugskartons stehen noch vor dem Haus. Bernd wollte beim Tragen helfen. Dann hat er von innen abgeschlossen. |
+| `thorsten_toaster/frisch_eingezogen_accept_1.mp3` | Frisch eingezogen: angenommen | Super! Frag Bernd, wo sie hinsollen. Er freut sich. Man sieht es nur nicht. |
+| `thorsten_toaster/frisch_eingezogen_decline_1.mp3` | Frisch eingezogen: abgelehnt | Kein Problem! Dann wohne ich noch ein bisschen aus dem Karton. Das ist wie Camping! |
+| `thorsten_toaster/frisch_eingezogen_inProgress_1.mp3` | Frisch eingezogen: läuft noch | Drei Kartons, vor dem Haus. Auf einem steht Vorsicht, heiß. Das bin ich! |
+| `thorsten_toaster/frisch_eingezogen_complete_1.mp3` | Frisch eingezogen: Abschluss | Alles drin! Jetzt ist es offiziell: Ich wohne hier! Bernd hat vor Freude die Augen zugemacht. |
+| `thorsten_toaster/frisch_eingezogen_complete_2.mp3` | Frisch eingezogen: Abschluss | Hier sind 120 Euro. Und eine Scheibe Toast. Nein, die war für Bernd. Als Überraschung. |
+| `thorsten_toaster/der_putzplan_offer_1.mp3` | Der Putzplan: Angebot | Eine gute WG braucht einen Putzplan! Ich habe einen geschrieben. Siebzehn Seiten, mit Inhaltsverzeichnis. Er liegt auf dem Esstisch. |
+| `thorsten_toaster/der_putzplan_offer_2.mp3` | Der Putzplan: Angebot | Bernd muss nur noch unterschreiben. Wenn ich ihn frage, stellt er sich tot. Das kann er richtig gut! |
+| `thorsten_toaster/der_putzplan_accept_1.mp3` | Der Putzplan: angenommen | Danke! Frag ihn freundlich. Und nicht vor dem Frühstück. Und nicht danach. |
+| `thorsten_toaster/der_putzplan_decline_1.mp3` | Der Putzplan: abgelehnt | Na gut. Dann mache ich noch Seite achtzehn. Lüften! |
+| `thorsten_toaster/der_putzplan_inProgress_1.mp3` | Der Putzplan: läuft noch | Seite eins: Wer krümelt, der fegt. Da habe ich extra keinen Namen hingeschrieben. Nur ein Bild von Bernd. |
+| `thorsten_toaster/der_putzplan_complete_1.mp3` | Der Putzplan: Abschluss | Er hat unterschrieben! Da steht: Mist, Komma, Bernd. Das rahme ich ein! |
+| `thorsten_toaster/der_putzplan_complete_2.mp3` | Der Putzplan: Abschluss | Hier sind 150 Euro aus der Haushaltskasse. Bernd weiß noch nicht, dass wir eine haben. |
+| `thorsten_toaster/toastfreier_dienstag_offer_1.mp3` | Toastfreier Dienstag: Angebot | Bernd redet nicht mehr mit mir. Also noch weniger als sonst. Dabei wollte ich ihn heute früh nur sanft wecken. Auf Stufe zwei! |
+| `thorsten_toaster/toastfreier_dienstag_offer_2.mp3` | Toastfreier Dienstag: Angebot | Im Briefkasten vor dem Haus liegt Post aus Argentinien. Lies sie ihm vor, ja? Über Chilli und Briegel freut er sich bestimmt. |
+| `thorsten_toaster/toastfreier_dienstag_accept_1.mp3` | Toastfreier Dienstag: angenommen | Du bist ein Schatz! Ich warte hier und kühle so lange ab. |
+| `thorsten_toaster/toastfreier_dienstag_decline_1.mp3` | Toastfreier Dienstag: abgelehnt | Schon gut. Dann schweigen wir eben zusammen. Das ist ja auch ein Hobby. |
+| `thorsten_toaster/toastfreier_dienstag_inProgress_1.mp3` | Toastfreier Dienstag: läuft noch | Hat er was gesagt? Mist zählt auch! |
+| `thorsten_toaster/toastfreier_dienstag_vorschlag_1.mp3` | Toastfreier Dienstag: Zwischenziel | Ein ganzer Tag ohne Toast? Puh. Da wird mir ganz kalt in den Schlitzen. |
+| `thorsten_toaster/toastfreier_dienstag_vorschlag_2.mp3` | Toastfreier Dienstag: Zwischenziel | Aber für Bernd mache ich das! Ich habe sogar schon ein Schild gemalt. Häng es bitte in der Küche an den Kühlschrank. |
+| `thorsten_toaster/toastfreier_dienstag_complete_1.mp3` | Toastfreier Dienstag: Abschluss | Ich darf bleiben? Mir wird ganz warm! Das ist das Heizelement. Aber auch die Freude! |
+| `thorsten_toaster/toastfreier_dienstag_complete_2.mp3` | Toastfreier Dienstag: Abschluss | Hier sind 250 Euro. Und am Mittwoch gibt es Toast. Sag Bernd nichts, das wird eine Überraschung! |
 
 ## Bernd Benziner (`bernd_benziner`)
 
