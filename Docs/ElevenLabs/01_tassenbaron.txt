@@ -1,5 +1,5 @@
 Tassenbaron (tassenbaron)
-16 Zeilen, Ordner Assets/StreamingAssets/Stimmen/tassenbaron/
+21 Zeilen, Ordner Assets/StreamingAssets/Stimmen/tassenbaron/
 
 --- greeting_1.mp3 (Begrüßung)
 Siehst du diese Tasse?
@@ -48,3 +48,18 @@ Drei Cafés in der Innenstadt machen mir die Preise kaputt.
 
 --- kaffeekrieg_offer_2.mp3 (Kaffeekrieg: Angebot)
 Finde sie. Ändere ihre Preisschilder. Hol mir ihre Kunden.
+
+--- kaffeekrieg_accept_1.mp3 (Kaffeekrieg: angenommen)
+Gut. Und denk dran: Wir sabotieren nicht. Wir korrigieren den Markt.
+
+--- kaffeekrieg_decline_1.mp3 (Kaffeekrieg: abgelehnt)
+Dann trink weiter für 1,20 €. Aus Pappe. Ich verurteile dich nur innerlich.
+
+--- kaffeekrieg_inProgress_1.mp3 (Kaffeekrieg: läuft noch)
+Drei Cafés, drei Preisschilder, fünf Kunden. Das ist kein Krieg. Das ist Buchhaltung.
+
+--- kaffeekrieg_complete_1.mp3 (Kaffeekrieg: Abschluss)
+Die Kundschaft trinkt wieder aus Porzellan. Die Ordnung ist wiederhergestellt.
+
+--- kaffeekrieg_complete_2.mp3 (Kaffeekrieg: Abschluss)
+1.500 Euro für dich. Und willkommen im Kaffee-Kartell. Offiziell sind wir ein Leseverein.

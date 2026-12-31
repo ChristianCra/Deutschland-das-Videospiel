@@ -120,6 +120,8 @@ namespace Deutschland.Vehicles.Modell
                 case "taxi": Limousine(w, d, true); break;
                 case "suv": Suv(w, d); break;
                 case "polizei": Polizei(w, d); break;
+                case "kombi": Pkw(w, KombiForm(d)); break;
+                case "pickup": Pickup(w, d); break;
                 case "mastang": Mastang(w, d); break;
                 case "lieferwagen": Lieferwagen(w, d); break;
                 case "lkw": Lkw(w, d); break;
@@ -562,17 +564,50 @@ namespace Deutschland.Vehicles.Modell
             b.Balken(new Vector3(-p.bw * 0.28f, p.boden + 0.2f, zR - 0.02f), new Vector3(p.bw * 0.28f, p.boden + 0.2f, zR - 0.02f), 0.05f, Chrom);
         }
 
-        /// <summary>Streifenwagen: Kombi in Silber-Weiß mit blauem Band, Lichtbalken und POLIZEI-Schriftzug.</summary>
-        static void Polizei(Werkbank w, VehicleData d)
+        static void Pickup(Werkbank w, VehicleData d)
         {
             var p = new P
             {
-                L = d.laenge, W = d.breite, boden = 0.24f, guertel = 0.82f, dach = d.hoehe - 0.12f,
-                kabV = 0.6f, kabH = -1.95f, schrV = 0.66f, schrH = 0.14f, obenBreite = 0.85f,
-                nase = 0.2f, heck = 0.06f, radR = 0.36f, radB = 0.24f,
-                achseV = d.laenge * 0.5f - 0.9f, achseH = -d.laenge * 0.5f + 0.92f,
-                felge = new Color(0.6f, 0.62f, 0.66f), nabe = new Color(0.12f, 0.2f, 0.5f)
+                L = d.laenge, W = d.breite, boden = .38f, guertel = 1.03f, dach = d.hoehe - .08f,
+                kabV = .98f, kabH = -.57f, schrV = .49f, schrH = .12f, obenBreite = .90f,
+                nase = .12f, heck = .04f, radR = .42f, radB = .28f,
+                achseV = d.laenge * .5f - .92f, achseH = -d.laenge * .5f + .98f,
+                radlauf = Plastik, kennzeichenUnten = true
             };
+            Pkw(w, p);
+
+            float bedFront = p.kabH - .04f;
+            float bedRear = p.HeckZ(p.guertel) + .09f;
+            float bedLength = bedFront - bedRear;
+            float bedCenter = (bedFront + bedRear) * .5f;
+            float bedY = p.guertel + .02f;
+            float bedWidth = p.bw * .9f;
+            w.b.Kasten(new Vector3(0f, bedY, bedCenter), new Vector3(bedWidth, .045f, bedLength), .015f, Plastik);
+            foreach (float side in new[] { -1f, 1f })
+                w.b.Kasten(new Vector3(side * (bedWidth * .5f + .045f), bedY + .15f, bedCenter),
+                    new Vector3(.13f, .34f, bedLength), .045f, w.lack);
+            w.b.Kasten(new Vector3(0f, bedY + .15f, bedRear),
+                new Vector3(bedWidth + .17f, .34f, .13f), .04f, w.lack);
+            w.b.Kasten(new Vector3(0f, bedY + .21f, bedRear - .07f),
+                new Vector3(.24f, .055f, .045f), .018f, Plastik);
+            for (float x = -.60f; x <= .61f; x += .20f)
+                w.b.Kasten(new Vector3(x, bedY + .028f, bedCenter), new Vector3(.042f, .016f, bedLength - .22f),
+                    .005f, Dunkel, default, null, false);
+        }
+
+        static P KombiForm(VehicleData d) => new P
+        {
+            L = d.laenge, W = d.breite, boden = 0.24f, guertel = 0.82f, dach = d.hoehe - 0.12f,
+            kabV = 0.6f, kabH = -1.95f, schrV = 0.66f, schrH = 0.14f, obenBreite = 0.85f,
+            nase = 0.2f, heck = 0.06f, radR = 0.36f, radB = 0.24f,
+            achseV = d.laenge * 0.5f - 0.9f, achseH = -d.laenge * 0.5f + 0.92f,
+            felge = new Color(0.6f, 0.62f, 0.66f), nabe = new Color(0.12f, 0.2f, 0.5f)
+        };
+
+        /// <summary>Streifenwagen mit blauem Band, Lichtbalken und POLIZEI-Schriftzug.</summary>
+        static void Polizei(Werkbank w, VehicleData d)
+        {
+            var p = KombiForm(d);
             Pkw(w, p);
             var b = w.b;
             var blau = WorldMaterials.Lack(new Color(0.1f, 0.26f, 0.66f), 0.5f);

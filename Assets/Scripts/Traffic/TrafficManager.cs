@@ -31,6 +31,7 @@ namespace Deutschland.Traffic
         float _lastJamAnnounce = -999f;
         float _nextJamCheck, _nextHousekeeping;
         bool _ready;
+        Vehicle _raengaPreview;
 
         class Accident
         {
@@ -52,6 +53,7 @@ namespace Deutschland.Traffic
             var gm = GameManager.Instance;
             if (gm != null) gm.GameStarted -= OnGameStarted;
             GameEvents.QuestFinished -= OnQuestFinished;
+            GameEvents.QuestsChanged -= OnQuestsChanged;
         }
 
         void Start()
@@ -64,7 +66,7 @@ namespace Deutschland.Traffic
                 return;
             }
             Data = gm.Database.Traffic;
-            Graph = RoadGraph.Build(Data);
+            Graph = RoadGraph.Build(VillageRoads.Network(Data, WorldStreamer.Instance?.VillageAccess));
             _vehicleRoot = new GameObject("Fahrzeuge").transform;
             _propRoot = new GameObject("Verkehr").transform;
 
@@ -107,6 +109,7 @@ namespace Deutschland.Traffic
 
             gm.GameStarted += OnGameStarted;
             GameEvents.QuestFinished += OnQuestFinished;
+            GameEvents.QuestsChanged += OnQuestsChanged;
             _ready = true;
             // Ohne Charakterauswahl hat das Spiel schon vor diesem Start begonnen.
             if (!gm.InCharacterSelect) OnGameStarted();
@@ -143,6 +146,7 @@ namespace Deutschland.Traffic
             foreach (var v in _playerSide)
                 if (v != null) Destroy(v.gameObject);
             _playerSide.Clear();
+            _raengaPreview = null;
 
             var garage = gm.Garage;
             if (garage != null)
@@ -151,7 +155,9 @@ namespace Deutschland.Traffic
                 {
                     var data = gm.Database.GetVehicle(rec.vehicleId);
                     if (data == null) continue;
-                    _playerSide.Add(VehicleFactory.Create(data, rec, VehicleMode.Owned, rec.position, rec.rotY, _vehicleRoot));
+                    var landscape = WorldStreamer.Instance?.Landscape;
+                    var position = landscape != null ? landscape.RecoverSavedPosition(rec.position) : rec.position;
+                    _playerSide.Add(VehicleFactory.Create(data, rec, VehicleMode.Owned, position, rec.rotY, _vehicleRoot));
                 }
             }
 
@@ -188,11 +194,29 @@ namespace Deutschland.Traffic
                 fuel = done ? data.tankLiter : (p.startFuel >= 0f ? Mathf.Min(p.startFuel, data.tankLiter) : data.tankLiter * 0.25f),
                 zustand = done ? 100f : Mathf.Clamp(p.startZustand, 0f, 100f)
             };
-            var pos = done ? new Vector3(p.rueckgabeX, 0.05f, p.rueckgabeZ) : new Vector3(p.x, 0.05f, p.z);
-            var v = VehicleFactory.Create(data, rec, VehicleMode.Locked, pos, done ? p.rueckgabeRotY : p.rotY, _vehicleRoot, p.id);
-            v.QuestId = p.questId;
-            if (done && !string.IsNullOrEmpty(p.rueckgabeLabel)) v.LabelOverride = p.rueckgabeLabel;
+            bool preview = p.id == "drachenschanze_pickup" && (state == null || state.status == Deutschland.Quests.QuestStatus.Locked);
+            bool atGarage = done || preview;
+            var pos = atGarage ? new Vector3(p.rueckgabeX, .05f, p.rueckgabeZ) : new Vector3(p.x, .05f, p.z);
+            var v = VehicleFactory.Create(data, rec, VehicleMode.Locked, pos, atGarage ? p.rueckgabeRotY : p.rotY, _vehicleRoot, p.id);
+            if (preview) _raengaPreview = v;
+            else v.QuestId = p.questId;
+            if (atGarage && !string.IsNullOrEmpty(p.rueckgabeLabel)) v.LabelOverride = p.rueckgabeLabel;
             _playerSide.Add(v);
+        }
+
+        void OnQuestsChanged()
+        {
+            if (_raengaPreview == null) return;
+            var gm = GameManager.Instance;
+            var data = System.Array.Find(Data.parkedVehicles, p => p.id == _raengaPreview.ParkedId);
+            if (data == null || gm.Quests?.GetState(data.questId)?.status != Deutschland.Quests.QuestStatus.Active) return;
+            var pickup = gm.Database.GetVehicle(data.vehicleId);
+            if (pickup == null) return;
+            _playerSide.Remove(_raengaPreview);
+            _raengaPreview.gameObject.SetActive(false);
+            Destroy(_raengaPreview.gameObject);
+            _raengaPreview = null;
+            SpawnQuestVehicle(data, pickup);
         }
 
         /// <summary>Quest fertig: geliehenes Quest-Auto aus der Garage nehmen und an den Rückgabeplatz stellen.</summary>
@@ -221,6 +245,17 @@ namespace Deutschland.Traffic
                 gm.Garage?.ReturnLoan(p.id);
                 SpawnQuestVehicle(p, data);
             }
+        }
+
+        internal bool IsLoanParkedNear(string parkedId, Vector3 position, float radius)
+        {
+            foreach (var vehicle in _playerSide)
+            {
+                if (vehicle != null && vehicle.Record?.leihgabe == true && vehicle.ParkedId == parkedId
+                    && !vehicle.IsPlayerDriven && (vehicle.transform.position - position).sqrMagnitude <= radius * radius)
+                    return true;
+            }
+            return false;
         }
 
         public void RegisterOwned(Vehicle v)
@@ -269,7 +304,7 @@ namespace Deutschland.Traffic
                     if (roll < 0) { data = GameManager.Instance.Database.GetVehicle(m.vehicleId); break; }
                 }
                 if (data == null) continue;
-                if (!FindFreeSpot(out var edge, out float t)) continue;
+                if (!FindFreeSpot(data.laenge, out var edge, out float t)) continue;
 
                 var v = VehicleFactory.Create(data, null, VehicleMode.Ai, edge.LanePoint(t, Data.settings.laneOffset), Quaternion.LookRotation(edge.direction).eulerAngles.y, _vehicleRoot);
                 v.Fuel = data.tankLiter; // Die KI tankt nie. Wie Taxifahrer.
@@ -283,18 +318,20 @@ namespace Deutschland.Traffic
         /// Zufällige offene Kante mit Platz: 14 m Abstand zu allen Autos, nicht direkt vor der Nase des Spielers,
         /// aber im Umkreis aiSpawnRadius (sonst verteilt sich der Verkehr über 4 × 4 km und keiner sieht ihn).
         /// </summary>
-        bool FindFreeSpot(out RoadGraph.Edge edge, out float t, float minDistance = 20f)
+        bool FindFreeSpot(float length, out RoadGraph.Edge edge, out float t, float minDistance = 20f)
         {
             edge = null;
             t = 0f;
             var player = WorldStreamer.FocusPosition();
             float radius = Mathf.Max(minDistance + 50f, Data.settings.aiSpawnRadius);
-            var near = Graph.edges.FindAll(e => !e.Closed && e.length >= 20f && e.DistanceTo(player) < radius);
+            var near = Graph.edges.FindAll(e => !e.Closed && e.length >= 20f && !e.IsDrive &&
+                e.Fits(length) && e.DistanceTo(player) < radius);
             if (near.Count == 0) return false;
             for (int attempt = 0; attempt < 40; attempt++)
             {
                 var e = near[Random.Range(0, near.Count)];
-                float tt = Random.Range(0.05f, 0.95f);
+                float margin = e.IsVillage || e.Id == VillageRoads.Main ? 9f / e.length : 0.05f;
+                float tt = Random.Range(margin, 1f - margin);
                 Vector3 p = e.LanePoint(tt, Data.settings.laneOffset);
                 float d = Vector3.Distance(p, player);
                 if (d < minDistance || d > radius) continue;
@@ -347,7 +384,7 @@ namespace Deutschland.Traffic
                 bool stuck = ai.StuckSeconds > 40f && !ai.Crashed;
                 // Phase 4: Wer sich zu weit vom Spieler entfernt hat, wird außer Sicht wieder in die Nähe gesetzt.
                 bool far = !ai.Crashed && Vector3.Distance(ai.transform.position, WorldStreamer.FocusPosition()) > Data.settings.aiDespawnRadius;
-                if ((fell || stuck || far) && FindFreeSpot(out var edge, out float t, Data.settings.aiMinSpawnDistance))
+                if ((fell || stuck || far) && FindFreeSpot(ai.Length, out var edge, out float t, Data.settings.aiMinSpawnDistance))
                     ai.Respawn(edge, t);
             }
         }
@@ -382,8 +419,8 @@ namespace Deutschland.Traffic
             VehicleFactory.Label(label, "UNFALL", 1.8f, new Color(1f, 0.5f, 0.3f));
 
             _accidents.Add(new Accident { car = car, edges = edges, marker = marker, label = label, until = Time.time + duration });
-            if (announce)
-                GameEvents.RaiseToast($"Verkehrsfunk: Unfall auf der {car.Edge.data.name}. {TrafficTexts.Pick(Data.texts.unfall, "")}");
+            if (announce && GameSettings.TrafficReports)
+                GameEvents.RaiseSilentToast($"Verkehrsfunk: Unfall auf der {car.Edge.data.name}. {TrafficTexts.Pick(Data.texts.unfall, "")}");
         }
 
         void UpdateAccidents()
@@ -402,19 +439,25 @@ namespace Deutschland.Traffic
         /// <summary>Spieler-Auto ist mit etwas zusammengestoßen (aufgerufen von Vehicle).</summary>
         public void ReportPlayerCollision(Vehicle playerCar, Collision collision)
         {
-            float impactKmh = collision.relativeVelocity.magnitude * 3.6f;
+            float impactKmh = 0f;
+            Vector3 velocity = collision.relativeVelocity;
+            for (int i = 0; i < collision.contactCount; i++)
+            {
+                var contact = collision.GetContact(i);
+                // ContinuousSpeculative liefert auch Kontakte mit Abstand.
+                if (contact.separation > 0f) continue;
+                // Nur der Stoß senkrecht zur Fläche zählt, nicht die Fahrt entlang der Straße.
+                float normalSpeed = Mathf.Abs(Vector3.Dot(velocity, contact.normal));
+                impactKmh = Mathf.Max(impactKmh, normalSpeed * 3.6f);
+            }
             if (impactKmh < Data.settings.accidentMinImpactKmh) return;
 
             playerCar.Zustand -= impactKmh * 0.5f;
             Audio.Sfx.Play("crash", Mathf.Clamp01(0.4f + impactKmh / 60f), 0.4f);
             var other = collision.collider.GetComponentInParent<Vehicle>();
-            var gm = GameManager.Instance;
+            if (other == null) return;
 
-            if (other == null)
-            {
-                if (impactKmh > 25f) GameEvents.RaiseToast($"Rums. Zustand: {playerCar.Zustand:0} %. Der Laternenpfahl hat gewonnen.");
-                return;
-            }
+            var gm = GameManager.Instance;
 
             var ai = other.GetComponent<TrafficCar>();
             if (ai != null && !ai.Crashed) CreateAccident(ai, announce: false);
@@ -447,6 +490,7 @@ namespace Deutschland.Traffic
 
         void CheckJams()
         {
+            if (!GameSettings.TrafficReports) return;
             if (Time.time - _lastJamAnnounce < Data.settings.jamAnnounceCooldown) return;
             var counted = new HashSet<string>();
             foreach (var e in Graph.edges)
@@ -478,7 +522,7 @@ namespace Deutschland.Traffic
                 else reason = TrafficTexts.Pick(Data.texts.stauGruende, "erhöhtem Verkehrsaufkommen");
 
                 string template = TrafficTexts.Pick(Data.texts.stau, "Verkehrsfunk: Stau auf der {0} wegen {1}.");
-                GameEvents.RaiseToast(string.Format(template, e.data.name, reason));
+                GameEvents.RaiseSilentToast(string.Format(template, e.data.name, reason));
                 _lastJamAnnounce = Time.time;
                 return;
             }

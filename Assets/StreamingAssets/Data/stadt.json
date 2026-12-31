@@ -290,8 +290,8 @@
     {
       "id": "h_schanzendorf",
       "name": "Schanzendorf",
-      "x": -1538.4,
-      "z": 1314.0,
+      "x": -1532.9,
+      "z": 1288.7,
       "rotY": -102.0
     }
   ],
@@ -412,6 +412,14 @@
           "aktion": "",
           "nurEinmal": false,
           "text": "Schmeckt wie flüssige Gummibärchen. Dein Herz klopft im Viervierteltakt."
+        },
+        {
+          "name": "Lesebrille für den Lord",
+          "preis": 19,
+          "itemId": "lesebrille_lord",
+          "questId": "warumnae_brille",
+          "nurEinmal": true,
+          "text": "Eine Lesebrille, bitteschön. Der Kassenzettel liegt im Etui."
         },
         {
           "name": "Grillgut-Sparpaket",

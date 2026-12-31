@@ -97,7 +97,7 @@ namespace Deutschland.UI
             if (s != null)
             {
                 sb.AppendLine($"Figur: {s.playerCharacterId} ({s.playerFaction})");
-                sb.AppendLine($"Kontostand {s.kontostand} €, Alman-Level {s.almanLevel}, Flensburg {s.flensburgPunkte}, Ruf {s.ruf}");
+                sb.AppendLine($"Kontostand {s.kontostand} €, Alman level {s.almanLevel}, Flensburg {s.flensburgPunkte}, Ruf {s.ruf}");
             }
             if (gm.player != null)
             {

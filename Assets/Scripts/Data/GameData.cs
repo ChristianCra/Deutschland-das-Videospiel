@@ -97,6 +97,10 @@ namespace Deutschland.Data
         public string type;
         public string targetId;
         public int count = 1;
+        public string consumeItemId;
+        public int consumeItemCount = 1;
+        public string interactPrompt;
+        public string[] dialogue = new string[0];
     }
 
     [Serializable]

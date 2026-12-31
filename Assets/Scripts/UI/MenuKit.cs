@@ -190,7 +190,8 @@ namespace Deutschland.UI
 
             go.AddComponent<ComicButton>().Init(b, face, faceImage, lipImage, depth);
 
-            var text = UIFactory.Label(face, "Text", fontSize, TextAnchor.MiddleLeft, UiStyle.Text, 22f);
+            var text = UIFactory.Label(face, "Text", fontSize, TextAnchor.MiddleLeft, UiStyle.Text, 0f);
+            MenuKit.Stretch(text.rectTransform, 22f, 0f, 22f, 0f);
             text.text = label;
             return b;
         }
@@ -230,6 +231,39 @@ namespace Deutschland.UI
         /// Einstellungszeile: Name links, Wert rechts. Links/Rechts (oder A/D, Steuerkreuz) ändern den Wert,
         /// Klick oder Enter schaltet weiter.
         /// </summary>
+        public static Slider Volume(Transform parent, string name, int value, Action<int> change)
+        {
+            var row = Row(parent, name, 32f, 10f);
+            row.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+            var title = Heading(row, name, 23, UiStyle.Text, 32f);
+            title.transform.parent.GetComponent<LayoutElement>().preferredWidth = 250f;
+            var track = new GameObject("Lautstärke", typeof(RectTransform), typeof(Image), typeof(Slider), typeof(LayoutElement));
+            track.transform.SetParent(row, false);
+            track.GetComponent<Image>().color = Color.clear;
+            track.GetComponent<LayoutElement>().flexibleWidth = 1f;
+            var background = Part(track.transform, "Spur");
+            Stretch(background, 9f, 10f, 9f, 10f);
+            UiStyle.Shape(background.GetComponent<Image>(), UiStyle.Rounded, UiStyle.BarBack);
+            var bounds = new GameObject("Reglerbereich", typeof(RectTransform)).GetComponent<RectTransform>();
+            bounds.SetParent(track.transform, false);
+            Stretch(bounds, 10f, 0f, 10f, 0f);
+            var thumb = Part(bounds, "Griff");
+            thumb.sizeDelta = new Vector2(20f, -6f);
+            var handle = UiStyle.Shape(thumb.GetComponent<Image>(), UiStyle.Pill, UiStyle.Sun);
+            var slider = track.GetComponent<Slider>();
+            slider.targetGraphic = handle;
+            slider.handleRect = thumb;
+            slider.maxValue = 100f;
+            slider.wholeNumbers = true;
+            slider.SetValueWithoutNotify(value);
+            var label = Heading(row, "", 21, UiStyle.Text, 32f, TextAnchor.MiddleRight);
+            label.transform.parent.GetComponent<LayoutElement>().preferredWidth = 88f;
+            void Show(int level) => label.text = level == 0 ? "Aus" : level + " %";
+            Show(value);
+            slider.onValueChanged.AddListener(v => { change((int)v); Show((int)v); });
+            return slider;
+        }
+
         public static MenuOptionRow Option(Transform parent, string name, Func<string> value, Action<int> change, float height = 38f)
         {
             var b = AddButton(parent, name, null, height, 24);

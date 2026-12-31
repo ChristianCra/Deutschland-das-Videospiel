@@ -43,6 +43,8 @@ Erfolge werden mit der Test-ID 480 absichtlich nicht gesendet (Spacewar hat ande
 Tools\build_windows.bat
 ```
 
+Fehlt die Prototyp-Szene in einem frischen Checkout, erzeugt der Batchbuild sie automatisch. Das Build-Protokoll steht unter `Builds/build.log`.
+
 Mit Entwickler-Konsole (zeigt Fehler im Spiel): `Tools\build_windows.bat dev`. Nur zum Testen, nicht hochladen.
 
 Vor dem Upload den Build einmal selbst starten und 10 Minuten spielen: Hauptmenü, neues Spiel, laufen, fahren, speichern, laden, beenden.

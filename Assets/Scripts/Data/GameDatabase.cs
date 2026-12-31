@@ -192,6 +192,9 @@ namespace Deutschland.Data
                     if (!string.IsNullOrEmpty(a.itemId) && GetItem(a.itemId) == null) errors.Add($"Laden '{l.id}': Gegenstand '{a.itemId}' fehlt in world.json.");
                     if (!string.IsNullOrEmpty(a.buffId) && GetBuff(a.buffId) == null) errors.Add($"Laden '{l.id}': Buff '{a.buffId}' fehlt in world.json.");
                     if (!aktionen.Contains(a.aktion ?? "")) errors.Add($"Laden '{l.id}': Aktion '{a.aktion}' kennt der Code nicht.");
+                    if (!string.IsNullOrEmpty(a.questId) && (GetQuest(a.questId) is not { } quest
+                        || !System.Array.Exists(quest.objectives, o => o.type == "collect_item" && o.targetId == a.itemId)))
+                        errors.Add($"Laden '{l.id}': Angebot '{a.name}' passt zu keinem Sammelziel der Quest '{a.questId}'.");
                     if (a.nurEinmal && string.IsNullOrEmpty(a.itemId)) errors.Add($"Laden '{l.id}': '{a.name}' ist nurEinmal, braucht dafür aber eine itemId.");
                     if (a.preis < 0) errors.Add($"Laden '{l.id}': '{a.name}' hat einen negativen Preis.");
                 }
@@ -296,7 +299,10 @@ namespace Deutschland.Data
             foreach (var o in c.objects)
             {
                 if (!ids.Add(o.id)) errors.Add($"Inhalt: Objekt '{o.id}' ist doppelt.");
-                if (o.kind != "objekt" && o.kind != "gluecksrad" && o.kind != "leerer_platz") errors.Add($"Inhalt: Objekt '{o.id}' hat unbekannte Art '{o.kind}' (objekt, gluecksrad, leerer_platz).");
+                if (o.kind != "objekt" && o.kind != "gluecksrad" && o.kind != "chat_terminal" &&
+                    o.kind != "zaun_reparatur" && o.kind != "haggebuddne_strauch" && o.kind != "dach_reparatur" &&
+                    o.kind != "zimmermannshammer" && o.kind != "dachschindeln" && o.kind != "warnhinweis" && o.kind != "festplatte" && o.kind != "leerer_platz")
+                    errors.Add($"Inhalt: Objekt '{o.id}' hat unbekannte Art '{o.kind}'.");
                 if (o.kind == "leerer_platz" && (o.meldungen == null || o.meldungen.Length == 0)) errors.Add($"Inhalt: Leerer Platz '{o.id}' hat keine meldungen.");
                 if (o.shape != "cube" && o.shape != "cylinder" && o.shape != "sphere" && o.shape != "capsule") errors.Add($"Inhalt: Objekt '{o.id}' hat unbekannte Form '{o.shape}'.");
                 if (!string.IsNullOrEmpty(o.grantItemId))
@@ -345,6 +351,9 @@ namespace Deutschland.Data
                     errors.Add($"Quest '{q.id}': Startzone '{q.trigger.target}' gibt es nicht.");
                 foreach (var o in q.objectives)
                 {
+                    if (!string.IsNullOrEmpty(o.consumeItemId)
+                        && ((o.type != "interact" && o.type != "talk_to") || GetItem(o.consumeItemId) == null))
+                        errors.Add($"Quest '{q.id}': Ungültiger Abgabegegenstand '{o.consumeItemId}' für Ziel '{o.id}'.");
                     switch (o.type)
                     {
                         case "reach_area":
@@ -403,7 +412,14 @@ namespace Deutschland.Data
                 if (!ids.Add(l.id)) errors.Add($"Wahrzeichen '{l.id}' ist doppelt.");
                 if (!string.IsNullOrEmpty(l.district) && m.District(l.district) == null) errors.Add($"Wahrzeichen '{l.id}': Bezirk '{l.district}' fehlt in map.json.");
                 if (!m.Contains(l.x, l.z)) errors.Add($"Wahrzeichen '{l.id}' liegt außerhalb der Karte.");
-                if (l.parts.Length == 0) errors.Add($"Wahrzeichen '{l.id}' hat keine Bauteile.");
+                if (!string.IsNullOrEmpty(l.generator) && !l.HasGenerator)
+                    errors.Add($"Wahrzeichen '{l.id}': Generator '{l.generator}' ist unbekannt.");
+                if (string.IsNullOrEmpty(l.prefab) && !l.HasGenerator)
+                {
+                    if (l.parts.Length == 0) errors.Add($"Wahrzeichen '{l.id}' hat keine Bauteile.");
+                }
+                else if (l.footprintX <= 0f || l.footprintZ <= 0f)
+                    errors.Add($"Wahrzeichen '{l.id}': Modell braucht footprintX und footprintZ.");
                 foreach (var p in l.parts)
                     if (p.shape != "cube" && p.shape != "cylinder" && p.shape != "sphere" && p.shape != "capsule")
                         errors.Add($"Wahrzeichen '{l.id}': Form '{p.shape}' ist unbekannt (cube, cylinder, sphere, capsule).");
@@ -455,7 +471,12 @@ namespace Deutschland.Data
                 if (!string.IsNullOrEmpty(e.district) && GetDistrict(e.district) == null) errors.Add($"Straße '{e.id}': Bezirk '{e.district}' existiert nicht.");
             }
             foreach (var l in t.trafficLights)
+            {
                 if (!nodes.Contains(l.nodeId)) errors.Add($"Ampel: Knoten '{l.nodeId}' existiert nicht.");
+                if (!string.IsNullOrEmpty(l.exitEdgeId) &&
+                    !System.Array.Exists(t.edges, e => e.id == l.exitEdgeId && (e.to == l.nodeId || (!e.oneWay && e.from == l.nodeId))))
+                    errors.Add($"Ampel: Ausfahrt '{l.exitEdgeId}' führt nicht zu '{l.nodeId}'.");
+            }
             foreach (var c in t.speedCameras)
                 if (!edges.Contains(c.edgeId)) errors.Add($"Blitzer '{c.id}': Straße '{c.edgeId}' existiert nicht.");
             foreach (var c in t.policeChecks)

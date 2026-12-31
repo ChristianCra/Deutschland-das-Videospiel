@@ -118,7 +118,7 @@ namespace Deutschland.World
         static Vector3[] _icoVerts;
         static int[] _icoTris;
 
-        /// <summary>Ikosaeder (20 Flächen) als Baumkrone. jitter verbeult die Ecken für einen natürlicheren Look.</summary>
+        /// <summary>Unterteilter Ikosaeder (80 Flächen) als Baumkrone. jitter verbeult die Ecken für einen natürlicheren Look.</summary>
         public static void Blob(MeshBuilder mb, Vector3 center, Vector3 radii, System.Random rng = null, float jitter = 0.15f)
         {
             EnsureIco();
@@ -164,8 +164,26 @@ namespace Deutschland.World
                     t[i + 2] = tmp;
                 }
             }
-            _icoVerts = v;
-            _icoTris = t;
+            var vertices = new List<Vector3>(v);
+            var triangles = new List<int>(t.Length * 4);
+            var midpoints = new Dictionary<(int, int), int>();
+            int Midpoint(int a, int b)
+            {
+                var key = a < b ? (a, b) : (b, a);
+                if (midpoints.TryGetValue(key, out int index)) return index;
+                index = vertices.Count;
+                vertices.Add((v[a] + v[b]).normalized);
+                midpoints.Add(key, index);
+                return index;
+            }
+            for (int i = 0; i < t.Length; i += 3)
+            {
+                int a = t[i], b = t[i + 1], c = t[i + 2];
+                int ab = Midpoint(a, b), bc = Midpoint(b, c), ca = Midpoint(c, a);
+                triangles.AddRange(new[] { a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca });
+            }
+            _icoVerts = vertices.ToArray();
+            _icoTris = triangles.ToArray();
         }
     }
 }

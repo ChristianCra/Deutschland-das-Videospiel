@@ -23,7 +23,12 @@ namespace Deutschland.Data
         public List<Rect> Footprints(float margin)
         {
             var list = new List<Rect>();
-            foreach (var n in npcs) list.Add(new Rect(n.x - 2f - margin, n.z - 2f - margin, 4f + margin * 2f, 4f + margin * 2f));
+            foreach (var n in npcs)
+            {
+                float radius = n.HasHouse ? 8f : 4f;
+                list.Add(new Rect(n.x - radius - margin, n.z - radius - margin,
+                    2f * (radius + margin), 2f * (radius + margin)));
+            }
             foreach (var a in areas) list.Add(new Rect(a.x - a.sx * 0.5f - margin, a.z - a.sz * 0.5f - margin, a.sx + margin * 2f, a.sz + margin * 2f));
             foreach (var o in objects)
                 foreach (var p in o.Positions())
@@ -50,6 +55,10 @@ namespace Deutschland.Data
         public string characterId;
         public float x, z, rotY;
         public string color = "#B08A60";
+        public string house;
+        public bool wander;
+        public bool stationary;
+        public bool HasHouse => !string.IsNullOrEmpty(house);
     }
 
     [Serializable]
@@ -89,6 +98,9 @@ namespace Deutschland.Data
         public float rotY;
         /// <summary>Nur benutzbar, solange diese Quest aktiv ist. Leer = immer.</summary>
         public string questId;
+        public bool alignToTerrain;
+        public float heightOffset;
+        public string requiredParkedVehicleId;
         public int copies = 1;
         public float spread = 4f;
         public MapPoint[] positions = new MapPoint[0];
@@ -105,11 +117,20 @@ namespace Deutschland.Data
             var list = new List<Vector2>();
             if (positions != null && positions.Length > 0)
             {
-                foreach (var p in positions) list.Add(new Vector2(p.x, p.z));
+                // Dieselben Standorte für die Platzreservierung und beim Laden alter Spielstände.
+                var random = kind == "haggebuddne_strauch" ? new System.Random(1847) : null;
+                foreach (var p in positions)
+                {
+                    var position = new Vector2(p.x, p.z);
+                    if (random != null)
+                        position += new Vector2((float)random.NextDouble() - .5f,
+                            (float)random.NextDouble() - .5f) * 3f;
+                    list.Add(position);
+                }
                 return list;
             }
             int n = Mathf.Max(1, copies);
-            if (n == 1) { list.Add(new Vector2(x, z)); return list; }
+            if (n == 1 || kind == "chat_terminal") { list.Add(new Vector2(x, z)); return list; }
             for (int i = 0; i < n; i++)
             {
                 float a = i * Mathf.PI * 2f / n;

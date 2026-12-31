@@ -17,8 +17,10 @@ namespace Deutschland.World
     /// Handgebaute Inhalte: Gibt es in den Build Settings eine Szene "Kachel_{x}_{z}",
     /// wird sie beim vollen Laden der Kachel additiv dazugeladen.
     /// </summary>
+    [DefaultExecutionOrder(-50)]
     public class WorldStreamer : MonoBehaviour
     {
+        public const string GovernmentBridgeId = "e_regierung_schanzendorf";
         public static WorldStreamer Instance { get; private set; }
 
         enum TileState { None, Lod, Full }
@@ -31,6 +33,7 @@ namespace Deutschland.World
             public GameObject details;
             public readonly List<Collider> colliders = new List<Collider>();
             public bool sceneLoaded;
+            public System.Collections.IEnumerator vegetation;
             /// <summary>Erzeugter Inhalt, damit Details beim Hochstufen nicht neu gewürfelt werden müssen.</summary>
             public TileGenerator.TileContent content;
             /// <summary>Zusammengefasste Detail-Meshes, werden beim Herabstufen zerstört.</summary>
@@ -39,12 +42,44 @@ namespace Deutschland.World
 
         MapDatabase _map;
         TileGenerator _generator;
+        Transform _landRoot;
+        internal Landscape Landscape { get; private set; }
+        SchanzendorfAccess _access;
+        internal SchanzendorfAccess VillageAccess => _access;
+        Mesh _accessMesh;
+
+        readonly Dictionary<Vector2Int, TileGenerator.TileContent> _generated = new Dictionary<Vector2Int, TileGenerator.TileContent>();
+
+        internal TileGenerator.TileContent GenerateTile(Vector2Int coord)
+        {
+            if (!_generated.TryGetValue(coord, out var content))
+                _generated[coord] = content = _generator.Generate(coord);
+            return content;
+        }
+
+        internal bool HasBuildingAt(float x, float z)
+        {
+            const float search = 25f;
+            var first = _map.TileOf(x - search, z - search);
+            var last = _map.TileOf(x + search, z + search);
+            for (int tz = first.y; tz <= last.y; tz++)
+            for (int tx = first.x; tx <= last.x; tx++)
+            {
+                var tile = new Vector2Int(tx, tz);
+                if (!_map.TileExists(tile)) continue;
+                foreach (var building in GenerateTile(tile).buildings)
+                    if (Mathf.Abs(building.center.x - x) <= building.size.x * 0.5f + 0.65f &&
+                        Mathf.Abs(building.center.z - z) <= building.size.z * 0.5f + 0.65f) return true;
+            }
+            return false;
+        }
         readonly Dictionary<Vector2Int, Tile> _tiles = new Dictionary<Vector2Int, Tile>();
         readonly Dictionary<Vector2Int, List<LandmarkData>> _landmarksByTile = new Dictionary<Vector2Int, List<LandmarkData>>();
         Transform _root;
         Vector2Int _center = new Vector2Int(int.MinValue, int.MinValue);
         float _nextCheck;
         readonly List<(Vector2Int coord, TileState want)> _queue = new List<(Vector2Int, TileState)>();
+        readonly Queue<(Tile tile, System.Collections.IEnumerator job)> _vegetation = new();
 
         /// <summary>Anzahl Kacheln je Zustand, für Debug-Anzeigen.</summary>
         public int LoadedTiles => _tiles.Count;
@@ -59,6 +94,9 @@ namespace Deutschland.World
         void OnDestroy()
         {
             if (Instance == this) Instance = null;
+            Landscape?.Dispose();
+            if (_accessMesh != null) Destroy(_accessMesh);
+            if (_landRoot != null) Destroy(_landRoot.gameObject);
         }
 
         void Start()
@@ -78,6 +116,7 @@ namespace Deutschland.World
                 return;
             }
             var reserviert = BesitzFlaechen(gm.Database.Wirtschaft);
+            reserviert.Add(new Rect(29f, 4f, 8f, 15f));
             // Werkstätten, Haltestellen, Läden, Pfandflaschen (stadt.json) und Tankstellen brauchen auch Platz.
             if (gm.Database.Stadt != null) reserviert.AddRange(gm.Database.Stadt.Footprints());
             foreach (var g in gm.Database.Traffic.gasStations) reserviert.Add(new Rect(g.x - 13f, g.z - 13f, 26f, 26f));
@@ -85,6 +124,12 @@ namespace Deutschland.World
             _generator = new TileGenerator(_map, gm.Database.Traffic, gm.Database.Content, reserviert, gm.Database.Grafik);
             AssetPacks.Init(gm.Database.Grafik);
             _root = new GameObject("Stadt (gestreamt)").transform;
+            _landRoot = new GameObject("Landschaft").transform;
+            Landscape = new Landscape(_map, _generator, GenerateTile);
+            var world = GameObject.Find("Welt");
+            Landscape.Build(world != null ? world.transform : null, _landRoot, gm.Database.Traffic);
+            _access = new SchanzendorfAccess(_map, gm.Database.Traffic, gm.Database.Wirtschaft, GenerateTile);
+            _accessMesh = _access.Build(_landRoot);
 
             // Sehr große Wahrzeichen (Gleise, Rheinpromenade, Hafenbecken) stehen immer,
             // kleine gehören zu der Kachel, in der ihre Mitte liegt.
@@ -151,6 +196,14 @@ namespace Deutschland.World
                 _queue.RemoveAt(0);
                 if (Apply(job.coord, job.want)) budget--;
             }
+            while (budget > 0 && _vegetation.Count > 0)
+            {
+                var (tile, job) = _vegetation.Dequeue();
+                if (tile.vegetation != job || tile.state != TileState.Full) continue;
+                if (job.MoveNext()) _vegetation.Enqueue((tile, job));
+                else tile.vegetation = null;
+                budget--;
+            }
         }
 
         /// <summary>Wunschzustand aller Kacheln neu berechnen, nach Abstand sortiert (nah zuerst).</summary>
@@ -203,6 +256,8 @@ namespace Deutschland.World
             {
                 tile = BuildLod(coord);
                 _tiles[coord] = tile;
+                if (want == TileState.Full) _queue.Insert(0, (coord, want));
+                return true;
             }
             if (want == TileState.Full && tile.state != TileState.Full) Upgrade(tile);
             else if (want == TileState.Lod && tile.state == TileState.Full) Downgrade(tile);
@@ -214,7 +269,13 @@ namespace Deutschland.World
             var tile = new Tile { coord = coord, state = TileState.Lod };
             tile.root = new GameObject($"Kachel {coord.x}/{coord.y}");
             tile.root.transform.SetParent(_root, false);
-            var content = _generator.Generate(coord);
+            var content = GenerateTile(coord);
+            for (int i = 0; i < content.details.Count; i++)
+            {
+                var prop = content.details[i];
+                prop.position.y = Landscape.Height(prop.position.x, prop.position.z);
+                content.details[i] = prop;
+            }
 
             // Häuser mit Fassaden und Dächern, pro Material zu einem Mesh zusammengefasst: wenige Draw Calls, auch bei hunderten Häusern.
             CityMesher.Buildings(content, _map, StyleColor, tile.root.transform, tile.colliders);
@@ -233,7 +294,14 @@ namespace Deutschland.World
             foreach (var c in tile.colliders) if (c != null) c.enabled = true;
             foreach (var a in tile.root.GetComponentsInChildren<AreaTrigger>(true)) a.gameObject.SetActive(true);
 
-            tile.details = CityMesher.Details(tile.content.details, StyleColor, tile.root.transform, tile.detailMeshes);
+            tile.details = CityMesher.Details(tile.content, _map, StyleColor, tile.root.transform, tile.detailMeshes);
+            tile.vegetation = Landscape.BuildVegetation(tile.coord, (x, z) => _access.Contains(x, z) || HasBuildingAt(x, z),
+                tile.details.transform, tile.detailMeshes);
+            _vegetation.Enqueue((tile, tile.vegetation));
+            WorldLife.AddWalkers(tile.details.transform, Landscape, tile.content.walks);
+            if (_landmarksByTile.TryGetValue(tile.coord, out var landmarks))
+                foreach (var landmark in landmarks)
+                    if (landmark.id == "spielplatz") Playground.Build(tile.details.transform, landmark);
 
             string sceneName = $"Kachel_{tile.coord.x}_{tile.coord.y}";
             if (!tile.sceneLoaded && Application.CanStreamedLevelBeLoaded(sceneName))
@@ -257,6 +325,7 @@ namespace Deutschland.World
         {
             if (tile.details != null) Destroy(tile.details);
             tile.details = null;
+            tile.vegetation = null;
             foreach (var m in tile.detailMeshes) if (m != null) Destroy(m);
             tile.detailMeshes.Clear();
         }
@@ -292,6 +361,40 @@ namespace Deutschland.World
             root.transform.position = new Vector3(l.x, 0f, l.z);
             root.transform.rotation = Quaternion.Euler(0f, l.rotY, 0f);
 
+            if (!string.IsNullOrEmpty(l.prefab))
+            {
+                var prefab = Resources.Load<GameObject>(l.prefab);
+                if (prefab == null)
+                    Debug.LogError("[WorldStreamer] Wahrzeichen-Prefab fehlt: " + l.prefab);
+                else
+                {
+                    root.transform.position = new Vector3(l.x, Landscape.Height(l.x, l.z), l.z);
+                    var model = Instantiate(prefab, root.transform, false);
+                    if (tile != null)
+                    {
+                        foreach (var collider in model.GetComponentsInChildren<Collider>())
+                        {
+                            collider.enabled = false;
+                            tile.colliders.Add(collider);
+                        }
+                    }
+                }
+            }
+
+            if (l.HasGenerator)
+            {
+                root.transform.position += Vector3.up * Landscape.Height(l.x, l.z);
+                if (l.generator == "burg") StreetDetails.Castle(root.transform);
+                else StreetDetails.SkiJump(root.transform);
+                if (tile != null)
+                    foreach (var collider in root.GetComponentsInChildren<Collider>())
+                    {
+                        collider.enabled = false;
+                        tile.colliders.Add(collider);
+                    }
+            }
+
+            GameObject rescueShell = null;
             foreach (var p in l.parts)
             {
                 var go = GameObject.CreatePrimitive(Shape(p.shape));
@@ -302,6 +405,13 @@ namespace Deutschland.World
                 // Unity-Zylinder sind 2 m hoch: Höhe halbieren, damit sy wirklich die Höhe in Metern ist.
                 go.transform.localScale = p.shape == "cylinder" || p.shape == "capsule" ? new Vector3(p.sx, p.sy * 0.5f, p.sz) : new Vector3(p.sx, p.sy, p.sz);
                 go.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(VehicleFactory.ParseColor(p.color, Color.gray));
+                string fassade = Wahrzeichenfassade(l.id);
+                if (fassade != null && p.shape == "cube" && p.collider && p.sy >= 12f && Mathf.Min(p.sx, p.sz) >= 14f)
+                    StreetDetails.Gebaeude(go, new Vector3(p.sx, p.sy, p.sz), fassade, VehicleFactory.ParseColor(p.color, Color.gray));
+                if (l.id == "drachenschanze_garage")
+                    StreetDetails.DrachenschanzeGarage(root.transform, go, GameManager.Instance.Database.Traffic);
+                if (rescueShell == null && p.collider && (l.id == "krankenhaus" || l.id == "feuerwache"))
+                    rescueShell = go;
                 var col = go.GetComponent<Collider>();
                 if (!p.collider) Destroy(col);
                 else if (tile != null)
@@ -309,6 +419,27 @@ namespace Deutschland.World
                     col.enabled = false;
                     tile.colliders.Add(col);
                 }
+                if (p.helipad)
+                {
+                    var surface = go.transform.localPosition + Vector3.up * (p.sy * .5f);
+                    StreetDetails.Helipad(root.transform, go, surface);
+                    ParkRescueVehicle(root.transform, tile, "Rettungshelikopter", surface + Vector3.up * .004f, 35f);
+                }
+            }
+
+            if (l.id == "hauptbahnhof" || l.id == "regionalbahnhof" || l.id == "dorfbahnhof")
+                StreetDetails.RailwayStation(root.transform, l.id, l.name);
+
+            if (l.id == "krankenhaus")
+            {
+                if (rescueShell != null) StreetDetails.Klinikum(root.transform, rescueShell);
+                ParkRescueVehicle(root.transform, tile, "Krankenwagen", new Vector3(-9f, .025f, -15.4f), 90f);
+            }
+            else if (l.id == "feuerwache")
+            {
+                if (rescueShell != null) StreetDetails.Feuerwache(root.transform, rescueShell);
+                ParkRescueVehicle(root.transform, tile, "Feuerwehr-Einsatzwagen", new Vector3(-9f, .07f, -14f), 0f);
+                ParkRescueVehicle(root.transform, tile, "Feuerwehr-Leiterwagen", new Vector3(9f, .07f, -14f), 180f);
             }
 
             // Text an einem eigenen, unskalierten Objekt, sonst verzerrt die Skalierung die Schrift.
@@ -333,6 +464,32 @@ namespace Deutschland.World
                 if (tile != null && tile.state != TileState.Full) zone.SetActive(false);
             }
         }
+
+        static void ParkRescueVehicle(Transform parent, Tile tile, string name, Vector3 position, float yaw)
+        {
+            var prefab = Resources.Load<GameObject>("Fahrzeuge/" + name);
+            if (prefab == null)
+            {
+                Debug.LogError("[WorldStreamer] Einsatzfahrzeug fehlt: " + name);
+                return;
+            }
+            var vehicle = Instantiate(prefab, parent, false);
+            vehicle.name = name;
+            vehicle.transform.SetLocalPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            if (tile != null && vehicle.TryGetComponent<Collider>(out var collider))
+            {
+                collider.enabled = false;
+                tile.colliders.Add(collider);
+            }
+        }
+
+        static string Wahrzeichenfassade(string id) => id switch
+        {
+            "bundestag" or "ministerien" or "dom" => "amt",
+            "bankenplatz" => "buero",
+            "stahlwerk" or "logistikzentrum" or "brauerei" => "lager",
+            _ => null
+        };
 
         static PrimitiveType Shape(string shape)
         {

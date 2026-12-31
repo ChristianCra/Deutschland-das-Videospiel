@@ -1,6 +1,9 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Deutschland.Core;
+using Deutschland.Data;
+using Deutschland.Quests;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -41,13 +44,20 @@ namespace Deutschland.UI
         // Bereiche
         RectTransform _resources, _bars, _clock, _questPanel, _dialoguePanel, _promptPanel, _toastPanel, _vehiclePanel, _controls;
         // Ressourcen
-        Counter _geld, _alman, _ruf, _punkte, _bussgeld, _uhr;
+        Counter _geld, _ruf, _punkte, _bussgeld, _uhr;
         Text _identity;
         // Balken
-        Bar _zustandBar, _tankBar, _buffBar;
+        Bar _almanBar, _zustandBar, _tankBar, _buffBar;
         // Quests, Hinweise, Meldungen
         Text _questText, _promptText, _promptKey, _toastText;
+        ScrollRect _questJournal;
+        RectTransform _questJournalEntries;
+        Text _questScrollHint;
         GameObject _promptKeyCap;
+        Button _promptButton;
+        System.Action _onPromptClick;
+        Image _photoFlash;
+        internal bool HasPhotoPrompt => _promptPanel.gameObject.activeSelf && _onPromptClick != null;
         // Fahrzeug
         Text _speedText, _limitText, _vehicleInfo;
         GameObject _limitSign;
@@ -56,16 +66,26 @@ namespace Deutschland.UI
         RectTransform _choiceColumn;
         System.Action _onDialogueClick;
 
-        static readonly (string key, string label)[] WalkKeys =
+        void ShowCurrentKeys()
         {
-            ("WASD", "Laufen"), ("Shift", "Rennen"), ("E", "Sprechen, Einsteigen"), ("V", "Vape"),
-            ("M", "Karte"), ("P", "Bußgelder zahlen"), ("Esc", "Menü")
-        };
-        static readonly (string key, string label)[] DriveKeys =
-        {
-            ("W/S", "Gas, Bremse"), ("A/D", "Lenken"), ("Leer", "Handbremse"), ("E", "Aussteigen"),
-            ("T", "Tanken, TÖV"), ("R", "Pannenhilfe"), ("H", "Hupen"), ("Esc", "Menü")
-        };
+            string Key(GameKey action) => KeyBindings.Label(action);
+            ShowKeys(_driving ? new (string, string)[]
+            {
+                ($"{Key(GameKey.Forward)}/{Key(GameKey.Backward)}", "Gas, Bremse"),
+                ($"{Key(GameKey.Left)}/{Key(GameKey.Right)}", "Lenken"),
+                (Key(GameKey.Jump), "Handbremse"), (Key(GameKey.Interact), "Aussteigen"),
+                (Key(GameKey.Sprint), "Boost"), (Key(GameKey.Refuel), "Tanken, TÖV"),
+                (Key(GameKey.BreakdownHelp), "Pannenhilfe"), (Key(GameKey.Horn), "Hupen"),
+                (Key(GameKey.Quests), "Questübersicht"), ("Esc", "Menü")
+            } : new (string, string)[]
+            {
+                ($"{Key(GameKey.Forward)} {Key(GameKey.Left)} {Key(GameKey.Backward)} {Key(GameKey.Right)}", "Laufen"),
+                (Key(GameKey.Sprint), "Rennen"), (Key(GameKey.Jump), "Springen"), ("Maus", "Kamera drehen"),
+                (Key(GameKey.Interact), "Sprechen, Einsteigen"), (Key(GameKey.Vape), "Vape"),
+                (Key(GameKey.Map), "Karte"), (Key(GameKey.Quests), "Questübersicht"),
+                (Key(GameKey.PayFines), "Bußgelder zahlen"), ("Esc", "Menü")
+            });
+        }
 
         bool _gameplayVisible;
         bool _driving;
@@ -84,17 +104,21 @@ namespace Deutschland.UI
         void OnEnable()
         {
             GameEvents.StatsChanged += Refresh;
-            GameEvents.QuestsChanged += Refresh;
+            GameEvents.QuestsChanged += OnQuestsChanged;
             GameEvents.Toast += EnqueueToast;
+            GameEvents.SilentToast += EnqueueToast;
             GameSettings.Changed += OnSettingsChanged;
+            KeyBindings.Changed += ShowCurrentKeys;
         }
 
         void OnDisable()
         {
             GameEvents.StatsChanged -= Refresh;
-            GameEvents.QuestsChanged -= Refresh;
+            GameEvents.QuestsChanged -= OnQuestsChanged;
             GameEvents.Toast -= EnqueueToast;
+            GameEvents.SilentToast -= EnqueueToast;
             GameSettings.Changed -= OnSettingsChanged;
+            KeyBindings.Changed -= ShowCurrentKeys;
         }
 
         void OnSettingsChanged()
@@ -119,7 +143,6 @@ namespace Deutschland.UI
             row.sizeDelta = new Vector2(0, 46);
             row.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             _geld = new Counter(row, "muenze", UiStyle.Sun);
-            _alman = new Counter(row, "krug", new Color(1f, 0.68f, 0.25f));
             _ruf = new Counter(row, "stern", UiStyle.Sky);
             _punkte = new Counter(row, "warnung", UiStyle.Coral);
             _bussgeld = new Counter(row, "ticket", UiStyle.Coral);
@@ -129,13 +152,18 @@ namespace Deutschland.UI
             idBox.GetComponent<Image>().raycastTarget = false;
             idBox.sizeDelta = new Vector2(660, 40);
             _identity = UIFactory.Label(idBox, "FigurText", 21, TextAnchor.MiddleLeft, UiStyle.Text, 0f);
+            _identity.resizeTextForBestFit = true;
+            _identity.resizeTextMinSize = 16;
+            _identity.resizeTextMaxSize = 21;
+            _identity.verticalOverflow = VerticalWrapMode.Truncate;
             ((RectTransform)_identity.transform).offsetMin = new Vector2(14, 0);
             ((RectTransform)_identity.transform).offsetMax = new Vector2(-14, 0);
 
-            // Oben Mitte: Balken.
+            // Oben Mitte: Alman level, darunter Fahrzeug- oder Buff-Balken.
             _bars = Box(root, "Balken", new Vector2(0.5f, 1), new Vector2(-220, -24), new Vector2(440, 110));
             var barCol = MenuKit.Column(_bars, "Balkenspalte", 8f);
             MenuKit.Stretch(barCol, 0, 0, 0, 0);
+            _almanBar = new Bar(barCol, "krug", new Color(1f, 0.68f, 0.25f), 32f);
             _zustandBar = new Bar(barCol, "schild", UiStyle.Green, 26f);
             _tankBar = new Bar(barCol, "tropfen", UiStyle.Blue, 18f);
             _buffBar = new Bar(barCol, "blitz", UiStyle.Sun, 18f);
@@ -150,10 +178,16 @@ namespace Deutschland.UI
             _uhr = new Counter(clockRow, "uhr", UiStyle.Sky);
             _questPanel = UIFactory.Panel(root, "Quests", new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -80), new Vector2(480, 230), UiStyle.Card);
             _questText = UIFactory.Label(_questPanel, "QuestText", 22, TextAnchor.UpperLeft, UiStyle.Text, 18);
+            _questPanel.GetComponent<Image>().raycastTarget = false;
+            BuildQuestJournal(root);
 
             // Unten Mitte: Hinweis als Pille mit Tastenkappe.
             _promptPanel = UIFactory.Panel(root, "Prompt", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 96), new Vector2(660, 58), UiStyle.CardStrong);
             UiStyle.Shape(_promptPanel.GetComponent<Image>(), UiStyle.Pill, UiStyle.CardStrong);
+            _promptButton = _promptPanel.gameObject.AddComponent<Button>();
+            _promptButton.targetGraphic = _promptPanel.GetComponent<Image>();
+            _promptButton.navigation = new Navigation { mode = Navigation.Mode.None };
+            _promptButton.onClick.AddListener(() => _onPromptClick?.Invoke());
             _promptKeyCap = KeyCap(_promptPanel, "E", out _promptKey).gameObject;
             var kc = (RectTransform)_promptKeyCap.transform;
             kc.anchorMin = kc.anchorMax = new Vector2(0, 0.5f);
@@ -205,7 +239,7 @@ namespace Deutschland.UI
             _controls.anchoredPosition = new Vector2(24, 24);
             _controls.sizeDelta = new Vector2(300, 0);
             _controls.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            ShowKeys(WalkKeys);
+            ShowCurrentKeys();
 
             // Unten rechts: Tacho.
             _vehiclePanel = UIFactory.Panel(root, "Fahrzeug", new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(380, 200), UiStyle.Card);
@@ -240,6 +274,11 @@ namespace Deutschland.UI
             _zustandBar.Show(false);
             _tankBar.Show(false);
             _buffBar.Show(false);
+            var flash = UIFactory.Panel(root, "Questfoto-Blitz", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, Color.white, rounded: false);
+            _photoFlash = flash.GetComponent<Image>();
+            _photoFlash.raycastTarget = false;
+            _photoFlash.canvasRenderer.SetAlpha(0f);
             SetGameplayVisible(false);
         }
 
@@ -247,6 +286,39 @@ namespace Deutschland.UI
         {
             var sh = t.GetComponent<Shadow>();
             if (sh != null) Destroy(sh);
+        }
+
+        void BuildQuestJournal(Transform root)
+        {
+            var topRight = Vector2.one;
+            var panel = UIFactory.Panel(root, "Questübersicht", new Vector2(1f, 0.32f), topRight, topRight,
+                new Vector2(-24, -80), new Vector2(480, -92), UiStyle.Card);
+            panel.GetComponent<Image>().raycastTarget = false;
+
+            var title = UIFactory.Label(panel, "Titel", 27, TextAnchor.UpperLeft, UiStyle.Text, 0);
+            title.text = "Questübersicht";
+            title.fontStyle = FontStyle.Bold;
+            MenuKit.Stretch((RectTransform)title.transform, 18, 12, 18, 0);
+
+            _questScrollHint = UIFactory.Label(panel, "Tasten", 17, TextAnchor.LowerRight, UiStyle.TextMuted, 0);
+            MenuKit.Stretch((RectTransform)_questScrollHint.transform, 18, 0, 18, 10);
+
+            var viewport = Box(panel, "Ausschnitt", topRight, Vector2.zero, Vector2.zero);
+            MenuKit.Stretch(viewport, 18, 54, 18, 39);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            _questJournalEntries = MenuKit.Column(viewport, "Einträge", 7f);
+            _questJournalEntries.anchorMin = Vector2.up;
+            _questJournalEntries.anchorMax = topRight;
+            _questJournalEntries.pivot = Vector2.up;
+            _questJournalEntries.anchoredPosition = Vector2.zero;
+            _questJournalEntries.sizeDelta = Vector2.zero;
+            _questJournalEntries.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            _questJournal = panel.gameObject.AddComponent<ScrollRect>();
+            _questJournal.viewport = viewport;
+            _questJournal.content = _questJournalEntries;
+            _questJournal.horizontal = false;
+            _questJournal.movementType = ScrollRect.MovementType.Clamped;
         }
 
         /// <summary>Unsichtbarer Bereich mit Anker an einer Ecke.</summary>
@@ -429,15 +501,44 @@ namespace Deutschland.UI
             _resources.gameObject.SetActive(visible);
             _bars.gameObject.SetActive(visible);
             _clock.gameObject.SetActive(visible);
-            _questPanel.gameObject.SetActive(visible);
             _gameplayVisible = visible;
             _controls.gameObject.SetActive(visible && GameSettings.ShowControlHints);
-            if (!visible) SetDriving(false);
+            if (!visible)
+            {
+                _questJournal.gameObject.SetActive(false);
+                _questPanel.gameObject.SetActive(false);
+                SetDriving(false);
+            }
             if (visible) Refresh();
         }
 
         void Update()
         {
+            if (_gameplayVisible && GameManager.Instance?.Paused == false)
+            {
+                if (InputReader.ToggleQuestsPressed)
+                {
+                    bool open = !_questJournal.gameObject.activeSelf;
+                    _questJournal.gameObject.SetActive(open);
+                    if (open)
+                    {
+                        RefreshQuestJournal(GameManager.Instance.Quests);
+                        _questJournalEntries.anchoredPosition = Vector2.zero;
+                    }
+                    Refresh();
+                }
+
+                if (_questJournal.gameObject.activeSelf)
+                {
+                    float overflow = _questJournalEntries.rect.height - _questJournal.viewport.rect.height;
+                    _questScrollHint.text = overflow > 1f ? "Mausrad  Scrollen   ·   Q  Schließen" : "Q  Schließen";
+                    float wheel = InputReader.ScrollWheel;
+                    if (overflow > 1f && wheel != 0f)
+                        _questJournal.verticalNormalizedPosition = Mathf.Clamp01(
+                            _questJournal.verticalNormalizedPosition + Mathf.Sign(wheel) * 55f / overflow);
+                }
+            }
+
             // Countdowns (Fahrverbot, Sperrfrist, Uhr) laufen auch ohne StatsChanged weiter.
             if (_resources.gameObject.activeSelf && Time.unscaledTime >= _nextRefresh)
             {
@@ -476,12 +577,23 @@ namespace Deutschland.UI
             var gm = GameManager.Instance;
             if (gm == null || gm.Stats == null) return;
             var s = gm.Stats;
-            string sun = UIFactory.Hex(UiStyle.Accent);
             string coral = UIFactory.Hex(UiStyle.Coral);
-            string muted = UIFactory.Hex(UiStyle.TextMuted);
 
             _geld.Set($"{s.kontostand:N0} €");
-            _alman.Set(s.almanLevel.ToString());
+            var ordnung = gm.Database.Ordnung;
+            var raenge = ordnung.almanRaenge;
+            int rangIndex = ordnung.RangIndex(s.almanLevel);
+            int nextRank = rangIndex + 1;
+            if (nextRank < raenge.Length)
+            {
+                int nextLevel = raenge[nextRank].ab;
+                float progress = Mathf.InverseLerp(raenge[rangIndex].ab, nextLevel, s.almanLevel);
+                _almanBar.Set(progress, $"Alman level {s.almanLevel} / {nextLevel}", 0f);
+            }
+            else
+            {
+                _almanBar.Set(1f, $"Alman level {s.almanLevel}", 0f);
+            }
             _ruf.Set(s.ruf.ToString());
             _punkte.Set(s.flensburgPunkte.ToString(), s.flensburgPunkte > 0);
             _bussgeld.Set($"{s.bussgelder:N0} €", s.bussgelder > 0);
@@ -494,7 +606,7 @@ namespace Deutschland.UI
                 id.Append($"<b>{gm.PlayerCharacter.name}</b> · {gm.Database.FactionName(gm.PlayerCharacter.faction)}");
             if (!string.IsNullOrEmpty(s.playerFaction) && gm.Factions != null)
                 id.Append($" ({gm.Factions.RankTitle(s.playerFaction)}, {s.GetFactionRep(s.playerFaction)})");
-            string rang = gm.Database.Ordnung.Rang(s.almanLevel);
+            string rang = ordnung.Rang(s.almanLevel);
             if (!string.IsNullOrEmpty(rang)) id.Append($" · Alman: {rang}");
             var amt = gm.Ordnung;
             if (amt != null)
@@ -505,51 +617,126 @@ namespace Deutschland.UI
             }
             _identity.text = id.ToString();
 
-            var qb = new StringBuilder();
-            qb.AppendLine($"<size=17><color=#{muted}>QUESTS</color></size>");
-            int count = 0;
-            foreach (var q in gm.Quests.ActiveQuests)
+            var quest = _gameplayVisible && !_questJournal.gameObject.activeSelf
+                ? gm.Quests.ActiveQuests.FirstOrDefault()
+                : null;
+            _questPanel.gameObject.SetActive(quest != null);
+            if (quest == null) return;
+
+            string muted = UIFactory.Hex(UiStyle.TextMuted);
+            var text = new StringBuilder($"<size=17><color=#{muted}>AKTUELLE QUEST</color></size>\n");
+            var objective = gm.Quests.CurrentObjective(quest);
+            AppendQuest(text, gm.Quests, quest, objective);
+            if (objective != null)
             {
-                count++;
-                var obj = gm.Quests.CurrentObjective(q);
-                var state = gm.Quests.GetState(q.id);
-                qb.AppendLine($"<b>{q.title}</b>");
-                if (obj != null)
-                {
-                    qb.AppendLine(obj.count > 1
-                        ? $"<color=#{sun}>●</color> {obj.description} ({state.progress}/{obj.count})"
-                        : $"<color=#{sun}>●</color> {obj.description}");
-                    // Richtung zum Ziel, die Stadt ist groß.
-                    var fokus = World.WorldStreamer.FocusPosition();
-                    if (World.QuestLocator.TryFind(obj, fokus, out var target))
-                        qb.AppendLine($"<size=19><color=#{muted}>    {World.QuestLocator.Describe(fokus, target)}</color></size>");
-                }
+                var focus = World.WorldStreamer.FocusPosition();
+                if (World.QuestLocator.TryFind(objective, focus, out var target))
+                    text.Append($"\n<size=19><color=#{muted}>{World.QuestLocator.Describe(focus, target)}</color></size>");
             }
-            if (count == 0) qb.AppendLine($"<color=#{muted}>Keine aktive Quest. Sprich mit Leuten.</color>");
-            _questText.text = qb.ToString();
+            _questText.text = text.ToString();
+            _questPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _questText.preferredHeight + 36f);
+        }
+
+        void OnQuestsChanged()
+        {
+            Refresh();
+            if (_questJournal.gameObject.activeSelf)
+                RefreshQuestJournal(GameManager.Instance.Quests);
+        }
+
+        void RefreshQuestJournal(QuestManager quests)
+        {
+            for (int i = _questJournalEntries.childCount - 1; i >= 0; i--)
+            {
+                var entry = _questJournalEntries.GetChild(i);
+                entry.gameObject.SetActive(false);
+                Destroy(entry.gameObject);
+            }
+
+            AddQuestJournalLabel("Aktiv", 20, UiStyle.TextMuted);
+            var active = quests.ActiveQuests.ToList();
+            if (active.Count == 0) AddQuestJournalLabel("Keine aktiven Quests.", 20, UiStyle.TextMuted);
+            foreach (var quest in active)
+            {
+                var text = new StringBuilder();
+                AppendQuest(text, quests, quest, quests.CurrentObjective(quest));
+                AddQuestJournalLabel(text.ToString(), 22, UiStyle.Text);
+            }
+
+            AddQuestJournalLabel("Abgeschlossen", 20, UiStyle.TextMuted);
+            var completed = quests.CompletedQuests.ToList();
+            if (completed.Count == 0) AddQuestJournalLabel("Keine abgeschlossenen Quests.", 20, UiStyle.TextMuted);
+            foreach (var quest in completed)
+            {
+                var row = MenuKit.Row(_questJournalEntries, "Abgeschlossene Quest", 26f, 8f);
+                row.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+                var icon = new GameObject("Haken", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+                icon.transform.SetParent(row, false);
+                var image = icon.GetComponent<Image>();
+                image.sprite = UiStyle.Icon("haken");
+                image.color = UiStyle.TextMuted;
+                image.preserveAspect = true;
+                image.raycastTarget = false;
+                var iconLayout = icon.GetComponent<LayoutElement>();
+                iconLayout.minWidth = iconLayout.preferredWidth = 19f;
+                iconLayout.preferredHeight = 19f;
+                UIFactory.Label(row, "Questtitel", 20, TextAnchor.MiddleLeft, UiStyle.TextMuted, 0).text = quest.title;
+                row.GetComponent<LayoutElement>().preferredHeight = -1f;
+            }
+        }
+
+        void AddQuestJournalLabel(string text, int size, Color color)
+        {
+            UIFactory.Label(_questJournalEntries, "Abschnitt oder Quest", size, TextAnchor.UpperLeft, color, 0).text = text;
+        }
+
+        static void AppendQuest(StringBuilder text, QuestManager quests, QuestData quest, QuestObjective objective)
+        {
+            text.Append($"<b>{quest.title}</b>");
+            if (objective == null) return;
+
+            var accent = UIFactory.Hex(UiStyle.Accent);
+            text.Append($"\n<color=#{accent}>●</color> {objective.description}");
+            if (objective.count > 1)
+                text.Append($" ({quests.GetState(quest.id).progress}/{objective.count})");
         }
 
         // ---------- Hinweis ----------
 
         /// <summary>Hinweis unten. "[E] Sprechen" wird zu Tastenkappe E plus Text.</summary>
-        public void SetPrompt(string text)
+        public void SetPrompt(string text, System.Action onClick = null)
         {
             bool show = !string.IsNullOrEmpty(text) && !_dialoguePanel.gameObject.activeSelf;
+            _onPromptClick = show ? onClick : null;
+            _promptButton.enabled = _onPromptClick != null;
             if (_promptPanel.gameObject.activeSelf != show) _promptPanel.gameObject.SetActive(show);
             if (!show) return;
 
             string key = null;
             int end = text.IndexOf(']');
-            if (text.StartsWith("[") && end > 1 && end < 8)
+            if (text.StartsWith("[") && end > 1)
             {
                 key = text.Substring(1, end - 1);
                 text = text.Substring(end + 1).TrimStart();
             }
             _promptKeyCap.SetActive(key != null);
-            if (key != null) _promptKey.text = key;
-            ((RectTransform)_promptText.transform).offsetMin = new Vector2(key != null ? 70 : 24, 0);
+            float left = 24f;
+            if (key != null)
+            {
+                _promptKey.text = key;
+                float width = Mathf.Max(40f, _promptKey.preferredWidth + 16f);
+                ((RectTransform)_promptKeyCap.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+                left = width + 30f;
+            }
+            ((RectTransform)_promptText.transform).offsetMin = new Vector2(left, 0);
             _promptText.alignment = key != null ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
             _promptText.text = text;
+        }
+
+        internal void FlashQuestPhoto()
+        {
+            _photoFlash.CrossFadeAlpha(0.65f, 0f, true);
+            _photoFlash.CrossFadeAlpha(0f, 0.22f, true);
         }
 
         // ---------- Dialog ----------
@@ -609,7 +796,7 @@ namespace Deutschland.UI
             _zustandBar.Show(driving);
             _tankBar.Show(driving);
             if (driving) _buffBar.Show(false);
-            ShowKeys(driving ? DriveKeys : WalkKeys);
+            ShowCurrentKeys();
         }
 
         /// <summary>Tacho, Tempolimit-Schild, grüner Schild-Balken für den Zustand und blauer Tank-Balken.</summary>

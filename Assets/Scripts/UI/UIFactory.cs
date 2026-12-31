@@ -73,6 +73,20 @@ namespace Deutschland.UI
 
         public static string Hex(Color c) => ColorUtility.ToHtmlStringRGB(c);
 
+        public static void GameTitle(Transform parent)
+        {
+            var title = new GameObject("Deutschland – meme world", typeof(RectTransform),
+                typeof(RawImage), typeof(AspectRatioFitter));
+            title.transform.SetParent(parent, false);
+            var image = title.GetComponent<RawImage>();
+            image.texture = Resources.Load<Texture2D>("Grafik/Spieltitel");
+            image.raycastTarget = false;
+
+            var fitter = title.GetComponent<AspectRatioFitter>();
+            fitter.aspectRatio = (float)image.texture.width / image.texture.height;
+            fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        }
+
         /// <summary>Flaches Symbol aus <see cref="UiStyle.Icon"/>, eingefärbt.</summary>
         public static Image Icon(Transform parent, string icon, Color color, float size)
         {

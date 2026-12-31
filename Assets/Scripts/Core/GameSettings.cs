@@ -14,15 +14,24 @@ namespace Deutschland.Core
         public static event Action Changed;
 
         // ---------- Audio (0–100) ----------
-        public static int MasterVolume { get => Get("audio.master", 80); set => Set("audio.master", Mathf.Clamp(value, 0, 100)); }
-        public static int MusicVolume { get => Get("audio.musik", 70); set => Set("audio.musik", Mathf.Clamp(value, 0, 100)); }
-        public static int EffectsVolume { get => Get("audio.effekte", 80); set => Set("audio.effekte", Mathf.Clamp(value, 0, 100)); }
-        public static int VoiceVolume { get => Get("audio.stimmen", 90); set => Set("audio.stimmen", Mathf.Clamp(value, 0, 100)); }
+        public static int MasterVolume { get => Get("audio.master", 80); set => SetVolume("audio.master", value); }
+        public static int MusicVolume { get => Get("audio.musik", 70); set => SetVolume("audio.musik", value); }
+        public static int EffectsVolume { get => Get("audio.effekte", 80); set => SetVolume("audio.effekte", value); }
+        public static int VoiceVolume { get => Get("audio.stimmen", 90); set => SetVolume("audio.stimmen", value); }
+        public static int StudioVolume { get => Get("audio.studio", 100); set => SetVolume("audio.studio", value); }
+        public static int VehicleVolume { get => Get("audio.fahrzeuge", 100); set => SetVolume("audio.fahrzeuge", value); }
+        public static int FootstepVolume { get => Get("audio.schritte", 100); set => SetVolume("audio.schritte", value); }
+        public static int MenuVolume { get => Get("audio.menue", 100); set => SetVolume("audio.menue", value); }
+        public static bool TrafficReports { get => Get("verkehrsfunk.an", 1) == 1; set => Set("verkehrsfunk.an", value ? 1 : 0); }
 
         /// <summary>Lautstärke für Musikquellen, schon mit Master verrechnet ist sie über AudioListener.</summary>
         public static float Music01 => MusicVolume / 100f;
         public static float Effects01 => EffectsVolume / 100f;
         public static float Voice01 => VoiceVolume / 100f;
+        public static float Studio01 => Music01 * StudioVolume / 100f;
+        public static float Vehicle01 => Effects01 * VehicleVolume / 100f;
+        public static float Footstep01 => Effects01 * FootstepVolume / 100f;
+        public static float Menu01 => Effects01 * MenuVolume / 100f;
 
         // ---------- Grafik ----------
         public static int QualityLevel { get => Get("grafik.qualitaet", -1); set => Set("grafik.qualitaet", value); }
@@ -52,6 +61,7 @@ namespace Deutschland.Core
         public static readonly int[] ViewSteps = { 800, 1200, 1500, 2000, 2500 };
         public static readonly int[] CameraSteps = { 80, 100, 130 };
 
+        static readonly int DefaultQualityLevel = QualitySettings.GetQualityLevel();
         static Resolution[] _resolutions;
 
         /// <summary>Verfügbare Auflösungen ohne doppelte Bildwiederholraten, kleinste zuerst.</summary>
@@ -70,6 +80,14 @@ namespace Deutschland.Core
         }
 
         static int Get(string key, int fallback) => PlayerPrefs.GetInt(key, fallback);
+
+        static void SetVolume(string key, int value)
+        {
+            PlayerPrefs.SetInt(key, Mathf.Clamp(value, 0, 100));
+            PlayerPrefs.Save();
+            AudioListener.volume = MasterVolume / 100f;
+            Changed?.Invoke();
+        }
 
         static void Set(string key, int value)
         {
@@ -96,6 +114,14 @@ namespace Deutschland.Core
                 var res = Resolutions;
                 int i = ResolutionIndex;
                 if (i >= 0 && i < res.Length) Screen.SetResolution(res[i].width, res[i].height, mode);
+                else if (Fullscreen)
+                {
+                    int width = Display.main.systemWidth;
+                    int height = Display.main.systemHeight;
+                    if (width > 0 && height > 0 &&
+                        (Screen.width != width || Screen.height != height || Screen.fullScreenMode != mode))
+                        Screen.SetResolution(width, height, mode);
+                }
                 else if (Screen.fullScreenMode != mode) Screen.fullScreenMode = mode;
             }
 
@@ -115,9 +141,13 @@ namespace Deutschland.Core
 
         public static void ResetAll()
         {
-            foreach (var key in new[] { "audio.master", "audio.musik", "audio.effekte", "grafik.qualitaet", "grafik.vollbild", "grafik.aufloesung",
-                         "grafik.vsync", "grafik.fps", "grafik.sichtweite", "grafik.schatten", "grafik.post", "steuerung.hinweise", "steuerung.kamera" })
+            foreach (var key in new[] { "audio.master", "audio.musik", "audio.effekte", "audio.stimmen", "audio.studio",
+                         "audio.fahrzeuge", "audio.schritte", "audio.menue", "grafik.qualitaet", "grafik.vollbild", "grafik.aufloesung",
+                         "grafik.vsync", "grafik.fps", "grafik.sichtweite", "grafik.schatten", "grafik.post", "steuerung.hinweise", "steuerung.kamera", "tutorial.an", "verkehrsfunk.an" })
                 PlayerPrefs.DeleteKey(key);
+            KeyBindings.Reset();
+            if (QualitySettings.GetQualityLevel() != DefaultQualityLevel)
+                QualitySettings.SetQualityLevel(DefaultQualityLevel, true);
             PlayerPrefs.Save();
             Apply();
         }

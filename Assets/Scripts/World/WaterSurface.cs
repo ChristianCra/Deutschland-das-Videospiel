@@ -14,6 +14,7 @@ namespace Deutschland.World
         [Tooltip("Fließgeschwindigkeit in Kacheln pro Sekunde (x, z).")]
         public Vector2 flow = new Vector2(0.004f, 0.02f);
 
+        public bool worldUvs;
         Material _mat;
         Vector2 _offset;
 
@@ -24,7 +25,8 @@ namespace Deutschland.World
             _mat = WorldMaterials.Water(color);
             // Die Fläche ist ein skalierter Würfel: Kacheln aus der Größe in Metern ableiten.
             var s = transform.lossyScale;
-            _mat.mainTextureScale = new Vector2(Mathf.Max(1f, s.x / waveSize), Mathf.Max(1f, s.z / waveSize));
+            _mat.mainTextureScale = worldUvs ? Vector2.one :
+                new Vector2(Mathf.Max(1f, s.x / waveSize), Mathf.Max(1f, s.z / waveSize));
             r.sharedMaterial = _mat;
         }
 

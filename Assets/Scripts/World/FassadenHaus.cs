@@ -13,6 +13,7 @@ namespace Deutschland.World
     {
         public string styleId = "innenstadt";
         public int colorIndex;
+        Transform _facade;
 
         void Start()
         {
@@ -30,11 +31,20 @@ namespace Deutschland.World
                 styleId = styleId
             });
             var root = new GameObject(name + " (Fassade)").transform;
+            _facade = root;
             root.SetParent(transform.parent, false);
             CityMesher.Buildings(content, map,
                 (_, i) => VehicleFactory.ParseColor(style.colors[i % style.colors.Length], Color.gray),
-                root, new List<Collider>());
+                root, new List<Collider>(), detailed: true);
             GetComponent<Renderer>().enabled = false;
+        }
+
+        void OnDestroy()
+        {
+            if (_facade == null) return;
+            foreach (var filter in _facade.GetComponentsInChildren<MeshFilter>())
+                if (filter.sharedMesh != null) Destroy(filter.sharedMesh);
+            Destroy(_facade.gameObject);
         }
     }
 }

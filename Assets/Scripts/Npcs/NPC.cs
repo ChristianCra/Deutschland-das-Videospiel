@@ -23,6 +23,20 @@ namespace Deutschland.Npcs
 
         CharacterData _data;
         int _idleIndex;
+        Vector3 _home, _destination;
+        float _nextWalk;
+        bool _walking;
+        bool IsSchradinus => characterId == "schradinus";
+        bool _hasScooter;
+        float _scooterDistance;
+        const float ScooterStraight = 10f, ScooterRadius = .10f;
+        const float ScooterHalfLap = ScooterStraight + Mathf.PI * ScooterRadius;
+
+        public string HouseName { get; set; }
+        public bool WanderNearby { get; set; }
+        public bool Stationary { get; set; }
+        public bool IsIndoors => !string.IsNullOrEmpty(HouseName);
+        public Vector3 QuestPosition => IsIndoors ? _home + Vector3.back * 4.8f : transform.position;
 
         public CharacterData Data
         {
@@ -35,14 +49,156 @@ namespace Deutschland.Npcs
 
         string DisplayName => Data != null ? Data.name : characterId;
 
-        public override string Prompt => $"Sprechen mit {DisplayName}";
+        internal QuestData WaitingQuest => GameManager.Instance?.Quests?.QuestWaitingForTalk(characterId);
+
+        public override string Prompt
+        {
+            get
+            {
+                var waiting = WaitingQuest;
+                var prompt = waiting != null ? GameManager.Instance.Quests.CurrentObjective(waiting)?.interactPrompt : null;
+                return string.IsNullOrEmpty(prompt) ? $"Sprechen mit {DisplayName}" : prompt;
+            }
+        }
 
         void Start()
         {
+            _home = transform.position;
+            _nextWalk = Time.time + Random.Range(0.7f, 3f);
+            var rig = Characters.FigurRig.Attach(gameObject, characterId, false);
+            if (characterId == "koenig_xxl") rig.AlignModelToFeet();
+            _hasScooter = IsSchradinus && transform.Find("Modell/Senioren-Scooter") != null;
+            if (_hasScooter)
+            {
+                var pose = ScooterPose(0f);
+                transform.SetPositionAndRotation(pose.position, pose.rotation);
+            }
             var nameTag = GetComponent<NameTag>();
-            if (nameTag == null) nameTag = gameObject.AddComponent<NameTag>();
+            if (nameTag == null)
+            {
+                nameTag = gameObject.AddComponent<NameTag>();
+                nameTag.height = 1.35f;
+            }
             nameTag.text = DisplayName;
             if (Data == null) Debug.LogWarning($"[NPC] Unbekannte characterId '{characterId}' an {name}.");
+        }
+
+        void Update()
+        {
+            if (Data == null || (!WanderNearby && Data.questIds.Length == 0)) return;
+            var gm = GameManager.Instance;
+            if (gm == null || gm.Paused || gm.InCharacterSelect || gm.player == null) return;
+            if (IsSchradinus)
+            {
+                if (_hasScooter) DriveScooter(gm.player.transform.position);
+                return;
+            }
+
+            var toPlayer = gm.player.transform.position - transform.position;
+            toPlayer.y = 0f;
+            float distance = toPlayer.sqrMagnitude;
+            if (distance > 85f * 85f) return;
+            if (distance < 3.2f * 3.2f)
+            {
+                if (!IsIndoors || HasLineOfSight(gm.player.transform.position)) TurnTowards(toPlayer);
+                return;
+            }
+
+            if (Stationary || (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen && distance < 8f * 8f)) return;
+
+            if (!_walking)
+            {
+                if (Time.time < _nextWalk) return;
+                var heading = IsIndoors ? Vector2.right * (Random.value < 0.5f ? -1f : 1f) : Random.insideUnitCircle.normalized;
+                float radius = IsIndoors ? 1.65f : Random.Range(2f, 3.6f);
+                var offset = new Vector3(heading.x, 0f, heading.y) * radius;
+                var fromHome = transform.position - _home;
+                fromHome.y = 0f;
+                bool atHome = fromHome.sqrMagnitude < 0.1f;
+                _destination = atHome ? _home + offset : _home;
+                _nextWalk = Time.time + Random.Range(1.4f, 3.5f);
+                _walking = ClearPath(_destination);
+                if (!_walking) return;
+            }
+
+            var direction = _destination - transform.position;
+            direction.y = 0f;
+            TurnTowards(direction);
+            float step = Mathf.Min(direction.magnitude, 1.3f * Time.deltaTime);
+            var next = transform.position + direction.normalized * step;
+            if (!ClearPath(next))
+            {
+                _walking = false;
+                _nextWalk = Time.time + 1.4f;
+                return;
+            }
+            var landscape = WorldStreamer.Instance?.Landscape;
+            if (!IsIndoors && landscape != null)
+                next.y = _home.y + landscape.Height(next.x, next.z) - landscape.Height(_home.x, _home.z);
+            transform.position = next;
+            if (direction.sqrMagnitude <= step * step)
+            {
+                _walking = false;
+                _nextWalk = Time.time + Random.Range(1.4f, 3.5f);
+            }
+        }
+
+        // Two straights and two semicircles fit inside the 2.5 m Hauptstraße sidewalk.
+        Vector3 ScooterPoint(float distance)
+        {
+            distance = Mathf.Repeat(distance, 2f * ScooterHalfLap);
+            float side = distance < ScooterHalfLap ? 1f : -1f;
+            distance = Mathf.Repeat(distance, ScooterHalfLap);
+            if (distance < ScooterStraight)
+                return _home + new Vector3(side * (distance - ScooterStraight * .5f), 0f, -side * ScooterRadius);
+            float angle = (distance - ScooterStraight) / ScooterRadius;
+            return _home + new Vector3(side * (ScooterStraight * .5f + ScooterRadius * Mathf.Sin(angle)),
+                0f, -side * ScooterRadius * Mathf.Cos(angle));
+        }
+
+        Pose ScooterPose(float distance)
+        {
+            var point = ScooterPoint(distance);
+            var heading = (ScooterPoint(distance + .015f) - point).normalized;
+            // The NPC pivot sits under the seat, behind the middle of the scooter.
+            return new Pose(point - heading * .4545f, Quaternion.LookRotation(heading));
+        }
+
+        void DriveScooter(Vector3 player)
+        {
+            if (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen) return;
+            float straightLeft = ScooterStraight - Mathf.Repeat(_scooterDistance, ScooterHalfLap);
+            float speed = straightLeft <= .75f * Time.deltaTime ? .22f : .75f;
+            float next = Mathf.Repeat(_scooterDistance + speed * Time.deltaTime, 2f * ScooterHalfLap);
+            var pose = ScooterPose(next);
+            var position = pose.position;
+            player.y = position.y;
+            if ((player - position).sqrMagnitude < 1.65f * 1.65f || !ClearPath(position)) return;
+            _scooterDistance = next;
+            transform.SetPositionAndRotation(position, pose.rotation);
+        }
+
+        bool ClearPath(Vector3 destination)
+        {
+            var direction = destination - transform.position;
+            direction.y = 0f;
+            float length = direction.magnitude;
+            if (length < .001f) return true;
+            var center = transform.position;
+            return !Physics.CapsuleCast(center + Vector3.down * .47f, center + Vector3.up * .37f, .32f,
+                direction / length, length, ~0, QueryTriggerInteraction.Ignore);
+        }
+
+        void TurnTowards(Vector3 direction)
+        {
+            if (direction.sqrMagnitude > 0.0001f)
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(direction), 240f * Time.deltaTime);
+        }
+
+        public bool HasLineOfSight(Vector3 from)
+        {
+            return !Physics.Linecast(from, transform.position, out var hit, ~0, QueryTriggerInteraction.Ignore)
+                || hit.collider.transform.IsChildOf(transform);
         }
 
         public override void Interact(PlayerInteractor player)
@@ -52,17 +208,21 @@ namespace Deutschland.Npcs
             if (gm == null || dm == null || Data == null) return;
 
             var quests = gm.Quests;
+            quests.ReconcileCollectionProgress();
             quests.NotifyTalkedToGiver(characterId);
 
             // 1. Ein aktives Questziel wartet auf ein Gespräch mit dieser Figur.
-            var waiting = quests.QuestWaitingForTalk(characterId);
+            var waiting = WaitingQuest;
             if (waiting != null)
             {
                 bool finishesQuest = quests.GetState(waiting.id).objectiveIndex == waiting.objectives.Length - 1;
-                var lines = finishesQuest && waiting.dialogue.complete.Length > 0
-                    ? Lines(waiting.dialogue.complete, waiting.id + "_complete")
-                    : new List<DialogueLine> { new DialogueLine(DisplayName, "Ah, gut, dass du da bist.", Voice("allgemein_gut_dass_du_da_bist")) };
-                dm.Show(lines, null, () => GameEvents.RaiseTalkedTo(characterId));
+                var objective = quests.CurrentObjective(waiting);
+                var lines = objective.dialogue.Length > 0
+                    ? Lines(objective.dialogue, waiting.id + "_" + objective.id)
+                    : finishesQuest && waiting.dialogue.complete.Length > 0
+                        ? Lines(waiting.dialogue.complete, waiting.id + "_complete")
+                        : new List<DialogueLine> { new DialogueLine(DisplayName, "Ah, gut, dass du da bist.", Voice("allgemein_gut_dass_du_da_bist")) };
+                ShowInteraction(dm, lines, onFinished: () => GameEvents.RaiseTalkedTo(characterId));
                 gm.MarkMet(characterId);
                 return;
             }
@@ -79,7 +239,7 @@ namespace Deutschland.Npcs
                     var reminder = q.dialogue.inProgress.Length > 0
                         ? Lines(q.dialogue.inProgress, q.id + "_inProgress")
                         : new List<DialogueLine> { new DialogueLine(DisplayName, $"Wie läuft es mit \"{q.title}\"?", "-") };
-                    dm.Show(reminder);
+                    ShowInteraction(dm, reminder);
                     return;
                 }
 
@@ -95,7 +255,7 @@ namespace Deutschland.Npcs
                 string unmet = quests.DescribeUnmet(q);
                 if (state.triggered && unmet != null)
                 {
-                    dm.Show(new[]
+                    ShowInteraction(dm, new List<DialogueLine>
                     {
                         new DialogueLine(DisplayName, "Ich hätte da was für dich. Aber noch nicht.", Voice("allgemein_noch_nicht")),
                         new DialogueLine("Hinweis", $"Voraussetzung für \"{q.title}\": {unmet}", "-")
@@ -118,7 +278,14 @@ namespace Deutschland.Npcs
                 _idleIndex++;
             }
             gm.MarkMet(characterId);
-            dm.Show(talk, null, () => GameEvents.RaiseTalkedTo(characterId));
+            ShowInteraction(dm, talk, onFinished: () => GameEvents.RaiseTalkedTo(characterId));
+        }
+
+        void ShowInteraction(DialogueManager dm, List<DialogueLine> lines, List<DialogueChoice> choices = null, System.Action onFinished = null)
+        {
+            if (IsSchradinus)
+                lines.Insert(0, new DialogueLine(DisplayName, "Wieviel Q hat das H?", Voice("ansprache")));
+            dm.Show(lines, choices, onFinished);
         }
 
         void OfferQuest(QuestData q, GameManager gm)
@@ -145,7 +312,7 @@ namespace Deutschland.Npcs
                     if (q.dialogue.decline.Length > 0) DialogueManager.Instance.Show(Lines(q.dialogue.decline, q.id + "_decline"));
                 })
             };
-            DialogueManager.Instance.Show(lines, choices);
+            ShowInteraction(DialogueManager.Instance, lines, choices);
         }
 
         /// <summary>Zeilen mit Sprachdatei "&lt;figur&gt;/&lt;key&gt;_1", "_2", ... (siehe Docs/Sprachzeilen.md).</summary>
@@ -169,3 +336,4 @@ namespace Deutschland.Npcs
         string Voice(string key) => characterId + "/" + key;
     }
 }
+

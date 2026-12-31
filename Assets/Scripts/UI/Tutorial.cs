@@ -16,11 +16,12 @@ namespace Deutschland.UI
         class Step
         {
             public string title;
-            public string text;
+            public Func<string> text;
             public Func<bool> done;
         }
 
         public static Tutorial Instance { get; private set; }
+        public bool IsRunning => _index >= 0;
 
         Canvas _canvas;
         RectTransform _card;
@@ -54,21 +55,22 @@ namespace Deutschland.UI
         {
             Build();
             GameEvents.TalkedTo += OnTalked;
+            KeyBindings.Changed += RefreshStepText;
             _steps = new[]
             {
-                new Step { title = "Laufen", text = "Lauf ein Stück mit [W] [A] [S] [D]. Mit [Umschalt] sprintest du.",
+                new Step { title = "Laufen", text = () => $"Lauf ein Stück mit [{KeyBindings.Label(GameKey.Forward)}] [{KeyBindings.Label(GameKey.Left)}] [{KeyBindings.Label(GameKey.Backward)}] [{KeyBindings.Label(GameKey.Right)}]. Mit [{KeyBindings.Label(GameKey.Sprint)}] sprintest du.",
                            done = () => Player != null && Vector3.Distance(Flat(Player.transform.position), Flat(_startPos)) > 6f },
-                new Step { title = "Reden", text = "Geh zu einer Person mit Namensschild und drück [E].",
+                new Step { title = "Reden", text = () => $"Geh zu einer Person mit Namensschild und drück [{KeyBindings.Label(GameKey.Interact)}].",
                            done = () => _talked },
-                new Step { title = "Quest", text = "Nimm eine Quest an. Sie steht dann rechts oben auf der Quest-Karte.",
+                new Step { title = "Quest", text = () => "Nimm eine Quest an. Sie steht dann rechts oben auf der Quest-Karte.",
                            done = () => GameManager.Instance != null && GameManager.Instance.Quests != null && HasActiveQuest() },
-                new Step { title = "Karte", text = "Öffne die Stadtkarte mit [M]. Unter der Quest steht, wo es hingeht.",
+                new Step { title = "Karte", text = () => $"Öffne die Stadtkarte mit [{KeyBindings.Label(GameKey.Map)}]. Unter der Quest steht, wo es hingeht.",
                            done = () => _mapOpened },
-                new Step { title = "Auto", text = "Steig in ein Auto, das dir gehört: hingehen und [E] drücken.",
+                new Step { title = "Auto", text = () => $"Steig in ein Auto, das dir gehört: hingehen und [{KeyBindings.Label(GameKey.Interact)}] drücken.",
                            done = () => PlayerDriver.Instance != null && PlayerDriver.Instance.IsDriving },
-                new Step { title = "Fahren", text = "Fahr los. Rechts unten steht das Tempolimit. Wer zu schnell ist, wird geblitzt.",
+                new Step { title = "Fahren", text = () => "Fahr los. Rechts unten steht das Tempolimit. Wer zu schnell ist, wird geblitzt.",
                            done = () => _driven > 150f || Time.unscaledTime - _stepStart > 25f },
-                new Step { title = "Speichern", text = "Speichern geht mit [F5] oder im Menü mit [Esc]. Viel Spaß, und denk an die Mülltrennung.",
+                new Step { title = "Speichern", text = () => $"Speichern geht mit [{KeyBindings.Label(GameKey.Save)}] oder im Menü mit [Esc]. Viel Spaß, und denk an die Mülltrennung.",
                            done = () => _saved || Time.unscaledTime - _stepStart > 14f },
             };
             BuildDots();
@@ -78,6 +80,7 @@ namespace Deutschland.UI
         void OnDestroy()
         {
             GameEvents.TalkedTo -= OnTalked;
+            KeyBindings.Changed -= RefreshStepText;
             if (Instance == this) Instance = null;
         }
 
@@ -107,9 +110,15 @@ namespace Deutschland.UI
             _stepStart = Time.unscaledTime;
             var s = _steps[index];
             _title.text = $"TUTORIAL {index + 1}/{_steps.Length}: {s.title.ToUpperInvariant()}";
-            _body.text = KeyText(s.text);
+            RefreshStepText();
             for (int i = 0; i < _dots.Length; i++)
                 _dots[i].color = i < index ? UiStyle.Green : i == index ? UiStyle.Sun : UiStyle.BarBack;
+        }
+
+        void RefreshStepText()
+        {
+            if (_index >= 0)
+                _body.text = KeyText(_steps[_index].text());
         }
 
         /// <summary>"[E]" wird fett und orange, damit Tasten auffallen.</summary>
@@ -176,12 +185,11 @@ namespace Deutschland.UI
             ((RectTransform)_body.transform).offsetMax = new Vector2(-22, -34);
             ((RectTransform)_body.transform).offsetMin = new Vector2(22, 60);
 
-            var col = MenuKit.Column(_card, "Knopf", 0f);
-            col.anchorMin = col.anchorMax = col.pivot = new Vector2(1, 0);
-            col.anchoredPosition = new Vector2(-18, 14);
-            col.sizeDelta = new Vector2(170, 44);
-            var skip = MenuKit.AddButton(col, "Überspringen", () => Finish(false), 44f, 20);
-            skip.navigation = new Navigation { mode = Navigation.Mode.None };
+            var hint = UIFactory.Label(_card, "Überspringen", 17, TextAnchor.LowerRight, UiStyle.Ink, 0f);
+            hint.text = "Esc: Tutorial überspringen";
+            var hintRect = (RectTransform)hint.transform;
+            hintRect.offsetMin = new Vector2(0, 16);
+            hintRect.offsetMax = new Vector2(-18, 0);
         }
 
         void BuildDots()

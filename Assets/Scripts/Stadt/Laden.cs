@@ -33,10 +33,28 @@ namespace Deutschland.Stadt
             foreach (var a in Data.angebote)
             {
                 var angebot = a;
-                if (angebot.nurEinmal && !string.IsNullOrEmpty(angebot.itemId) && gm.Inventory.Has(angebot.itemId)) continue;
+                if (!AngebotVerfuegbar(angebot, gm)) continue;
                 antworten.Add(new DialogueChoice(Beschriftung(angebot, gm), () => Kaufen(angebot)));
             }
             StadtUtil.Auswahl(Data.verkaeufer, StadtUtil.Pick(Data.begruessung, "Was darf's sein?"), antworten, new DialogueChoice("Nur gucken", null));
+        }
+
+        internal bool OffersQuestItem(string itemId)
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || Data == null) return false;
+            foreach (var angebot in Data.angebote)
+                if (angebot.itemId == itemId && AngebotVerfuegbar(angebot, gm)) return true;
+            return false;
+        }
+
+        static bool AngebotVerfuegbar(LadenAngebot a, GameManager gm)
+        {
+            if (a.nurEinmal && !string.IsNullOrEmpty(a.itemId) && gm.Inventory.Has(a.itemId)) return false;
+            if (string.IsNullOrEmpty(a.questId)) return true;
+            var quest = gm.Database.GetQuest(a.questId);
+            return quest != null && gm.Quests.CurrentObjective(quest) is { type: "collect_item" } objective
+                && objective.targetId == a.itemId;
         }
 
         static string Beschriftung(LadenAngebot a, GameManager gm)
@@ -54,7 +72,7 @@ namespace Deutschland.Stadt
         void Kaufen(LadenAngebot a)
         {
             var gm = GameManager.Instance;
-            if (gm == null) return;
+            if (gm == null || !AngebotVerfuegbar(a, gm)) return;
             switch (a.aktion)
             {
                 case "pfand_abgeben": PfandAbgeben(gm); return;

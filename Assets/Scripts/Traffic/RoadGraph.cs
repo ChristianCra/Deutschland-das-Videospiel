@@ -17,6 +17,7 @@ namespace Deutschland.Traffic
             public Vector3 position;
             public readonly List<Edge> outgoing = new List<Edge>();
             public TrafficLight light;
+            internal TrafficCar crossing;
             public string Id => data.id;
         }
 
@@ -42,6 +43,12 @@ namespace Deutschland.Traffic
 
             public string Id => data.id;
             public bool Closed => closedByConstruction;
+            internal bool IsDrive => data.roadType == VillageRoads.Drive;
+            internal bool IsVillage => IsDrive || data.roadType == VillageRoads.Lane;
+            internal bool AtVillage => IsVillage || (Id == VillageRoads.Main && to.outgoing.Exists(e => e.IsVillage));
+            internal int Priority => IsDrive ? 0 : IsVillage ? 1 : 2;
+            internal bool Fits(float length) => !IsVillage || (length <= 5.5f &&
+                (!IsDrive || this.length >= length + 1.7f));
 
             /// <summary>Tempolimit in km/h. 0 = unbegrenzt.</summary>
             public float SpeedLimit
@@ -60,7 +67,8 @@ namespace Deutschland.Traffic
             public Vector3 LanePoint(float t, float laneOffset)
             {
                 Vector3 right = Vector3.Cross(Vector3.up, direction);
-                return Vector3.Lerp(from.position, to.position, t) + right * laneOffset;
+                float offset = IsDrive ? 0f : IsVillage ? 1.5f : laneOffset;
+                return Vector3.Lerp(from.position, to.position, t) + right * offset;
             }
 
             /// <summary>Wie weit (0..1) ein Punkt entlang der Kante liegt.</summary>
@@ -157,7 +165,7 @@ namespace Deutschland.Traffic
         /// Nächste Kante für die KI an einem Knoten: zufällig, nicht gesperrt,
         /// nicht direkt zurück. Wenden nur in Sackgassen.
         /// </summary>
-        public Edge PickNext(Edge current)
+        public Edge PickNext(Edge current, float length = 0f)
         {
             var node = current.to;
             Edge fallback = null;
@@ -167,6 +175,10 @@ namespace Deutschland.Traffic
             {
                 if (e.Closed) continue;
                 if (e == current.reverse) { fallback = e; continue; }
+                if (!e.Fits(length)) continue;
+                // Private Ziele selten anfahren und niemals in eine belegte Einfahrt einbiegen.
+                if (e.IsDrive && (e.occupants.Count > 0 || e.reverse.occupants.Count > 0 ||
+                    (node.outgoing.Count > 2 && Random.value > .12f))) continue;
                 count++;
                 // Reservoir-Auswahl: jede offene Kante gleich wahrscheinlich.
                 if (Random.Range(0, count) == 0) chosen = e;

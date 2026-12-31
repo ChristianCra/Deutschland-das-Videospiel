@@ -17,6 +17,7 @@ namespace Deutschland.World
 
         public bool IsRed { get; private set; } = true;
         float _timer;
+        (GameObject standing, GameObject walking) _front, _back;
 
         /// <summary>Sekunden bis zum nächsten Wechsel. Die Autoampel (Phase 2) schaltet danach.</summary>
         public float SecondsUntilSwitch => Mathf.Max(0f, (IsRed ? redSeconds : greenSeconds) - _timer);
@@ -28,7 +29,27 @@ namespace Deutschland.World
             if (col != null) col.isTrigger = true;
         }
 
-        void Start() => UpdateLight();
+        void Start()
+        {
+            if (lightRenderer != null)
+            {
+                var point = lightRenderer.transform.position;
+                var direction = Vector3.ProjectOnPlane(transform.position - point, Vector3.up).normalized;
+                if (direction.sqrMagnitude < 0.01f) direction = Vector3.forward;
+                var world = lightRenderer.transform.parent;
+                var pole = world != null ? world.Find("Ampelmast") : null;
+                if (pole != null)
+                {
+                    var renderer = pole.GetComponent<Renderer>();
+                    if (renderer != null) renderer.enabled = false;
+                }
+                lightRenderer.enabled = false;
+                SignalHousing.Pole(transform, new Vector3(point.x, 0f, point.z), point.y);
+                _front = SignalHousing.Pedestrian(transform, point + direction * 0.17f, direction);
+                _back = SignalHousing.Pedestrian(transform, point - direction * 0.17f, -direction);
+            }
+            UpdateLight();
+        }
 
         void Update()
         {
@@ -44,7 +65,11 @@ namespace Deutschland.World
 
         void UpdateLight()
         {
-            if (lightRenderer != null) lightRenderer.material.color = IsRed ? new Color(0.9f, 0.1f, 0.1f) : new Color(0.1f, 0.85f, 0.2f);
+            if (_front.standing == null) return;
+            _front.standing.SetActive(IsRed);
+            _back.standing.SetActive(IsRed);
+            _front.walking.SetActive(!IsRed);
+            _back.walking.SetActive(!IsRed);
         }
 
         void OnTriggerEnter(Collider other)
@@ -60,7 +85,7 @@ namespace Deutschland.World
             }
             gm.Stats.AddBussgeld(fineEuro);
             gm.Stats.AddAlman(-almanPenalty);
-            GameEvents.RaiseToast($"Bei Rot gegangen! {fineEuro} € Bußgeld, Alman-Level -{almanPenalty}. Ein Rentner schüttelt den Kopf.");
+            GameEvents.RaiseToast($"Bei Rot gegangen! {fineEuro} € Bußgeld, Alman level -{almanPenalty}. Ein Rentner schüttelt den Kopf.");
         }
     }
 }

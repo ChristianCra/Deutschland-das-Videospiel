@@ -70,9 +70,7 @@ namespace Deutschland.EditorTools
             Flat(world, "Gehweg Nord", new Vector3(0, 0.02f, -4.5f), new Vector3(150, 0.04f, 3), gehweg);
             Flat(world, "Gehweg Süd", new Vector3(0, 0.02f, -18f), new Vector3(150, 0.04f, 3), gehweg);
 
-            // Zebrastreifen + Fußgängerampel (Rote-Ampel-Gesetz)
-            for (int i = 0; i < 7; i++)
-                Flat(world, "Zebrastreifen", new Vector3(0, 0.03f, -13.2f + i * 1.07f), new Vector3(3, 0.02f, 0.5f), weiss);
+            // Fußgängerampel ohne Zebrastreifen. Den Überweg am Kreisel erzeugt RoundaboutWalk.
             var ampelZone = new GameObject("Fußgängerampel Zone");
             ampelZone.transform.SetParent(world);
             ampelZone.transform.position = new Vector3(0, 1, -10);
@@ -209,6 +207,8 @@ namespace Deutschland.EditorTools
             tower.GetComponent<NameTag>().text = "EIERKOPF TOWER";
             Npc(world, "herr_von_eierkopf", new Vector3(-48, 1, 23), new Color(0.2f, 0.2f, 0.22f));
 
+            DressRoundabout(world);
+
             // ---------- Spieler & Kamera ----------
             var player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Spieler";
@@ -261,7 +261,11 @@ namespace Deutschland.EditorTools
             systems.AddComponent<DayNightCycle>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(LoadingScreen.ScenePath, true),
+                new EditorBuildSettingsScene(ScenePath, true)
+            };
             AssetDatabase.SaveAssets();
             Debug.Log($"[Deutschland] Prototyp-Szene gebaut: {ScenePath}. Drück Play.");
         }
@@ -297,8 +301,11 @@ namespace Deutschland.EditorTools
             var nodes = new System.Collections.Generic.Dictionary<string, Vector3>();
             foreach (var n in traffic.nodes) nodes[n.id] = new Vector3(n.x, 0, n.z);
 
+            BuildRoundaboutSurface(roads, traffic, asphalt, marking);
             foreach (var e in traffic.edges)
             {
+                if (e.id == WorldStreamer.GovernmentBridgeId) continue;
+                if (e.roadType == "kreisverkehr") continue;
                 if (!nodes.TryGetValue(e.from, out var a) || !nodes.TryGetValue(e.to, out var b)) continue;
                 Vector3 dir = (b - a).normalized;
                 float length = Vector3.Distance(a, b);
@@ -337,6 +344,221 @@ namespace Deutschland.EditorTools
                         dash.transform.rotation = rot;
                     }
                 }
+            }
+        }
+
+        static void BuildRoundaboutSurface(Transform roads, TrafficDatabase traffic, Material asphalt, Material markings)
+        {
+            var north = System.Array.Find(traffic.nodes, n => n.id == "n_hafenkreuzung");
+            if (north == null || !System.Array.Exists(traffic.edges, e => e.roadType == "kreisverkehr")) return;
+            var surface = new MeshBuilder();
+            var paint = new MeshBuilder();
+            const int segments = 72;
+            var center = new Vector3(north.x, 0f, north.z - 11f);
+            Vector3 At(int step, float radius, float height)
+            {
+                float angle = step * Mathf.PI * 2f / segments;
+                return center + new Vector3(Mathf.Cos(angle) * radius, height, Mathf.Sin(angle) * radius);
+            }
+
+            for (int i = 0; i < segments; i++)
+            {
+                surface.Quad(At(i, 6.2f, 0.022f), At(i, 14.5f, 0.022f), At(i + 1, 14.5f, 0.022f), At(i + 1, 6.2f, 0.022f));
+                if (i < 4 || i >= 68 || Mathf.Abs(i - 18) < 4 || Mathf.Abs(i - 36) < 4) continue;
+                paint.Quad(At(i, 14.02f, 0.037f), At(i, 14.18f, 0.037f), At(i + 1, 14.18f, 0.037f), At(i + 1, 14.02f, 0.037f));
+            }
+
+            Add("Kreisel Fahrbahn", surface, asphalt);
+            Add("Kreisel Randmarkierung", paint, markings);
+
+            void Add(string name, MeshBuilder builder, Material material)
+            {
+                var mesh = builder.ToMesh(name);
+                string path = $"{MaterialFolder}/{name}.asset";
+                var stored = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                if (stored == null)
+                {
+                    AssetDatabase.CreateAsset(mesh, path);
+                    stored = mesh;
+                }
+                else
+                {
+                    EditorUtility.CopySerialized(mesh, stored);
+                    EditorUtility.SetDirty(stored);
+                    Object.DestroyImmediate(mesh);
+                }
+
+                var go = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+                go.transform.SetParent(roads, false);
+                go.GetComponent<MeshFilter>().sharedMesh = stored;
+                go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            }
+        }
+
+        // Aktualisiert die Verkehrsgeometrie in der vorhandenen Szene, ohne Figuren oder Gebäude neu zu bauen.
+        [MenuItem("Deutschland/Straßen aktualisieren", priority = 19)]
+        public static void UpdateTrafficLayout()
+        {
+            var scene = EditorSceneManager.GetActiveScene();
+            if (scene.path != ScenePath || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("Prototyp-Szene im Bearbeitungsmodus öffnen und speichern.");
+            var world = GameObject.Find("Welt").transform;
+            if (world.Find("Straßen") == null)
+                throw new System.InvalidOperationException("Straßen-Gruppe fehlt.");
+            var db = GameDatabase.LoadFromStreamingAssets();
+            var roads = world.Find("Straßen");
+            Object.DestroyImmediate(roads.gameObject);
+            var asphalt = Mat("Asphalt", new Color(0.18f, 0.18f, 0.2f));
+            var marking = Mat("Markierung", new Color(0.92f, 0.92f, 0.9f));
+            var sidewalk = Mat("Gehweg", new Color(0.62f, 0.6f, 0.57f));
+            BuildRoads(world, db.Traffic, asphalt, marking, sidewalk);
+            DressRoundabout(world);
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (!EditorSceneManager.SaveScene(scene))
+                throw new System.InvalidOperationException("Prototyp-Szene konnte nicht gespeichert werden.");
+        }
+
+        static void DressRoundabout(Transform world)
+        {
+            var previous = world.Find("Stuttgart 21");
+            if (previous != null) Object.DestroyImmediate(previous.gameObject);
+            var works = new GameObject("Stuttgart 21").transform;
+            works.SetParent(world, false);
+            works.position = new Vector3(24f, 0f, -10f);
+
+            foreach (var name in new[] { "Parkstreifen", "Gehweg Nord", "Gehweg Süd" })
+            {
+                var strip = world.Find(name);
+                var part = world.Find(name + " Ost");
+                if (part != null) Object.DestroyImmediate(part.gameObject);
+                if (strip == null) continue;
+                var point = strip.position;
+                var scale = strip.localScale;
+                var material = strip.GetComponent<Renderer>().sharedMaterial;
+                strip.position = new Vector3(-34f, point.y, point.z);
+                strip.localScale = new Vector3(82f, scale.y, scale.z);
+                Flat(world, name + " Ost", new Vector3(57.5f, point.y, point.z), new Vector3(35f, scale.y, scale.z), material);
+            }
+            foreach (var name in new[] { "Haus 9", "Haus 10" })
+            {
+                var house = world.Find(name);
+                if (house != null && house.position.z > -29f) house.position += Vector3.back * 4.5f;
+            }
+
+            int vehicle = 0;
+            var parkedModels = new[] { "limousine", "kleinwagen", "lieferwagen", "limousine", "kleinwagen", "suv", "kleinwagen" };
+            foreach (Transform item in world)
+            {
+                if (item.name != "Falschparker" && item.name != "Auto (korrekt geparkt)") continue;
+                var appearance = item.GetComponent<ParkedCarAppearance>();
+                if (appearance == null) appearance = item.gameObject.AddComponent<ParkedCarAppearance>();
+                appearance.vehicleId = parkedModels[vehicle++ % parkedModels.Length];
+                var p = item.position;
+                if (Mathf.Abs(p.x - 12f) < 0.5f) item.position = new Vector3(-55f, p.y, p.z);
+                if (Mathf.Abs(p.x - 30f) < 0.5f) item.position = new Vector3(56f, p.y, p.z);
+            }
+            var quay = world.Find("Industriehafen/Kai");
+            if (quay != null)
+            {
+                quay.position = new Vector3(quay.position.x, -0.003f, quay.position.z);
+                foreach (Transform child in quay.parent)
+                    if (child.name.StartsWith("Container ") && !child.TryGetComponent<HarborContainerAppearance>(out _))
+                        child.gameObject.AddComponent<HarborContainerAppearance>();
+            }
+
+            var concrete = Mat("S21 Beton", new Color(0.52f, 0.55f, 0.52f));
+            var earth = Mat("S21 Erdreich", new Color(0.43f, 0.29f, 0.16f));
+            var dark = Mat("S21 Tunneldunkel", new Color(0.032f, 0.035f, 0.041f));
+            var red = Mat("S21 Bakenrot", new Color(0.8f, 0.075f, 0.04f));
+            var white = Mat("S21 Schilderweiß", new Color(0.97f, 0.96f, 0.87f));
+            var steel = Mat("S21 Pfosten", new Color(0.2f, 0.24f, 0.27f));
+
+            var curb = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            curb.name = "Verkehrsinsel · Bordstein";
+            curb.transform.SetParent(works, false);
+            curb.transform.localPosition = Vector3.up * 0.11f;
+            curb.transform.localScale = new Vector3(12.7f, 0.11f, 12.7f);
+            curb.GetComponent<Renderer>().sharedMaterial = concrete;
+            var fill = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            fill.name = "Offenes Erdreich";
+            fill.transform.SetParent(works, false);
+            fill.transform.localPosition = Vector3.up * 0.24f;
+            fill.transform.localScale = new Vector3(12.2f, 0.024f, 12.2f);
+            fill.GetComponent<Renderer>().sharedMaterial = earth;
+            Object.DestroyImmediate(fill.GetComponent<Collider>());
+
+            void Part(string name, Vector3 position, Vector3 size, Material mat) =>
+                Box(works, name, position, size, mat, local: true);
+
+            Part("Tunnelsohle", new Vector3(0, 0.27f, 0), new Vector3(3.2f, 0.14f, 5.4f), dark);
+            Part("Tunnelwand West", new Vector3(-1.68f, 0.87f, 0.45f), new Vector3(0.38f, 1.20f, 4.1f), concrete);
+            Part("Tunnelwand Ost", new Vector3(1.68f, 0.87f, 0.45f), new Vector3(0.38f, 1.20f, 4.1f), concrete);
+            Part("Tunnel im Rohbau", new Vector3(0, 1.45f, 2.25f), new Vector3(3.4f, 2.55f, 0.35f), dark);
+            var steelEdge = Mat("S21 Beton hell", new Color(0.65f, 0.66f, 0.60f));
+            for (int i = 0; i < 16; i++)
+            {
+                float angle = Mathf.PI * (i + 0.5f) / 16f;
+                float x = Mathf.Cos(angle) * 1.68f, y = 1.4f + Mathf.Sin(angle) * 1.50f;
+                var rotation = Quaternion.Euler(0f, 0f, angle * Mathf.Rad2Deg - 90f);
+                Box(works, "Gewölbesegment", new Vector3(x,y,0.45f), new Vector3(0.34f,0.37f,4.1f), concrete, local:true).transform.localRotation = rotation;
+                Box(works, "Portalring", new Vector3(x,y,-1.62f), new Vector3(0.34f,0.45f,0.16f), steelEdge, local:true).transform.localRotation = rotation;
+            }
+
+            var amber = Mat("S21 Warnorange", new Color(0.94f, 0.51f, 0.07f));
+            var glass = Mat("S21 Baggerglas", new Color(0.12f, 0.24f, 0.28f));
+            foreach (float x in new[] { -4.65f, -3.48f })
+            {
+                Part("Raupenkette", new Vector3(x,0.43f,0.2f), new Vector3(0.44f,0.40f,2.38f), dark);
+                for (int i = -4; i <= 4; i++)
+                    Part("Kettenprofil", new Vector3(x,0.65f,0.2f + i*0.24f), new Vector3(0.45f,0.048f,0.10f), steel);
+            }
+            Part("Bagger Aufbau", new Vector3(-4.06f,0.87f,0.22f), new Vector3(1.58f,0.5f,1.85f), amber);
+            Part("Bagger Führerhaus", new Vector3(-4.39f,1.49f,0.12f), new Vector3(0.74f,0.82f,1.05f), glass);
+            Part("Bagger Kabinendach", new Vector3(-4.39f,1.94f,0.12f), new Vector3(0.83f,0.14f,1.12f), amber);
+            Beam("Bagger Ausleger", new Vector3(-3.59f,1.07f,0.60f), new Vector3(-3.48f,2.73f,1.35f), 0.21f, amber);
+            Beam("Bagger Löffelstiel", new Vector3(-3.48f,2.73f,1.35f), new Vector3(-3.12f,1.10f,2.58f), 0.14f, amber);
+            Beam("Hydraulik", new Vector3(-3.61f,1.23f,0.80f), new Vector3(-3.51f,2.41f,1.53f), 0.08f, steelEdge);
+            Part("Baggerschaufel", new Vector3(-3.10f,0.72f,2.65f), new Vector3(0.66f,0.52f,0.59f), steel);
+
+            void Beam(string name, Vector3 start, Vector3 end, float thickness, Material mat)
+            {
+                var delta = end - start;
+                Box(works, name, (start + end)*0.5f, new Vector3(thickness,thickness,delta.magnitude), mat, local:true)
+                    .transform.localRotation = Quaternion.LookRotation(delta);
+            }
+
+            foreach (float z in new[] { -3.1f, 3.65f })
+            {
+                foreach (float x in new[] { -1.65f, 1.65f })
+                    Part("Fuß der Absperrung", new Vector3(x, 0.71f, z), new Vector3(0.12f, 0.96f, 0.18f), steel);
+                Part("Absperrbake", new Vector3(0, 1.05f, z), new Vector3(3.8f, 0.36f, 0.14f), white);
+                for (int i = -3; i <= 3; i++)
+                    Part("Roter Bakenstreifen", new Vector3(i * 0.5f, 1.05f, z - 0.078f), new Vector3(0.25f, 0.35f, 0.014f), red);
+            }
+
+            Sign("Bauschild", "STUTTGART 21\nTUNNELZUGANG", new Vector3(0, 3.35f, -1.64f), 4.7f, 1.25f, 0.12f);
+            Sign("Zutrittsverbot", "BETRETEN VERBOTEN", new Vector3(0, 1.64f, -3.26f), 2.65f, 0.48f, 0.067f);
+            Sign("Fertigstellung", "FERTIGSTELLUNG:\nNACH DER UMFAHRUNG", new Vector3(3.85f, 1.7f, -1.6f), 2.65f, 1.0f, 0.065f);
+
+            void Sign(string name, string text, Vector3 position, float width, float height, float textSize)
+            {
+                Part(name + " Pfosten", new Vector3(position.x, (position.y + 0.24f) / 2f, position.z + 0.08f),
+                    new Vector3(0.10f, position.y - 0.24f, 0.10f), steel);
+                Part(name, position, new Vector3(width, height, 0.12f), white);
+                var label = new GameObject(name + " Text").AddComponent<TextMesh>();
+                label.transform.SetParent(works, false);
+                label.transform.localPosition = position - Vector3.forward * 0.069f;
+                label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                label.GetComponent<MeshRenderer>().sharedMaterial = label.font.material;
+                label.text = text;
+                label.fontSize = 64;
+                label.fontStyle = FontStyle.Bold;
+                label.characterSize = textSize;
+                label.anchor = TextAnchor.MiddleCenter;
+                label.alignment = TextAlignment.Center;
+                label.color = dark.color;
+                label.gameObject.AddComponent<WorldSign>().boardSize = new Vector2(width, height);
             }
         }
 
@@ -447,6 +669,7 @@ namespace Deutschland.EditorTools
 
             foreach (var e in traffic.edges)
             {
+                if (e.id == WorldStreamer.GovernmentBridgeId) continue;
                 if (!nodes.TryGetValue(e.from, out var a) || !nodes.TryGetValue(e.to, out var b)) continue;
                 if (Mathf.Approximately(a.x, b.x)) continue;
                 float lo = Mathf.Max(Mathf.Min(a.x, b.x), r.minX - 2f);

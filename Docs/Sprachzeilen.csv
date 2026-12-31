@@ -15,6 +15,11 @@ tassenbaron;tassenbaron/die_goldene_bohne_complete_1.mp3;Die goldene Bohne: Absc
 tassenbaron;tassenbaron/die_goldene_bohne_complete_2.mp3;Die goldene Bohne: Abschluss;Hier, 500 Euro. Und ein Espresso aufs Haus.
 tassenbaron;tassenbaron/kaffeekrieg_offer_1.mp3;Kaffeekrieg: Angebot;Drei Cafés in der Innenstadt machen mir die Preise kaputt.
 tassenbaron;tassenbaron/kaffeekrieg_offer_2.mp3;Kaffeekrieg: Angebot;Finde sie. Ändere ihre Preisschilder. Hol mir ihre Kunden.
+tassenbaron;tassenbaron/kaffeekrieg_accept_1.mp3;Kaffeekrieg: angenommen;Gut. Und denk dran: Wir sabotieren nicht. Wir korrigieren den Markt.
+tassenbaron;tassenbaron/kaffeekrieg_decline_1.mp3;Kaffeekrieg: abgelehnt;Dann trink weiter für 1,20 €. Aus Pappe. Ich verurteile dich nur innerlich.
+tassenbaron;tassenbaron/kaffeekrieg_inProgress_1.mp3;Kaffeekrieg: läuft noch;Drei Cafés, drei Preisschilder, fünf Kunden. Das ist kein Krieg. Das ist Buchhaltung.
+tassenbaron;tassenbaron/kaffeekrieg_complete_1.mp3;Kaffeekrieg: Abschluss;Die Kundschaft trinkt wieder aus Porzellan. Die Ordnung ist wiederhergestellt.
+tassenbaron;tassenbaron/kaffeekrieg_complete_2.mp3;Kaffeekrieg: Abschluss;1.500 Euro für dich. Und willkommen im Kaffee-Kartell. Offiziell sind wir ein Leseverein.
 mr_geil;mr_geil/greeting_1.mp3;Begrüßung;Bist do geil? Ich bin Mr. Geil, oder was?
 mr_geil;mr_geil/greeting_2.mp3;Begrüßung;Die Regierong öberwacht ons.
 mr_geil;mr_geil/greeting_4.mp3;Begrüßung;Die Konzerne öberwachen ons.
@@ -148,6 +153,76 @@ schradinus;schradinus/vierundzwanzig_stunden_chaos_decline_1.mp3;24 Stunden Chao
 schradinus;schradinus/vierundzwanzig_stunden_chaos_inProgress_1.mp3;24 Stunden Chaos: läuft noch;Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern.
 schradinus;schradinus/vierundzwanzig_stunden_chaos_complete_1.mp3;24 Stunden Chaos: Abschluss (Anruf);24 Stunden! Geschafft! Das hab ich nicht mal bei 9Live durchgehalten. Ich fühl mich jung wie mit 50.
 schradinus;schradinus/vierundzwanzig_stunden_chaos_complete_2.mp3;24 Stunden Chaos: Abschluss (Anruf);Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin.
+drachenlord;drachenlord/idle_1.mp3;Smalltalk;Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum.
+drachenlord;drachenlord/idle_2.mp3;Smalltalk;Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen.
+drachenlord;drachenlord/idle_3.mp3;Smalltalk;Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort!
+drachenlord;drachenlord/idle_4.mp3;Smalltalk;Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe.
+drachenlord;drachenlord/idle_5.mp3;Smalltalk;Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben.
+drachenlord;drachenlord/idle_6.mp3;Smalltalk;Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze.
+drachenlord;drachenlord/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
+drachenlord;drachenlord/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+drachenlord;drachenlord/zaun_auf_halbmast_offer_1.mp3;Zaun auf Halbmast: Angebot;Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort!
+drachenlord;drachenlord/zaun_auf_halbmast_offer_2.mp3;Zaun auf Halbmast: Angebot;Hier vorne hängt ein Zaunfeld schief. Kannst du das wieder festmachen?
+drachenlord;drachenlord/zaun_auf_halbmast_offer_3.mp3;Zaun auf Halbmast: Angebot;Das Werkzeug steht direkt beim kaputten Stück an der Straßenseite.
+drachenlord;drachenlord/zaun_auf_halbmast_accept_1.mp3;Zaun auf Halbmast: angenommen;Danke dir. Das verbogene Gitter ist gleich neben der Einfahrt.
+drachenlord;drachenlord/zaun_auf_halbmast_decline_1.mp3;Zaun auf Halbmast: abgelehnt;Alles klar. Der Zaun läuft mir eh nicht weg.
+drachenlord;drachenlord/zaun_auf_halbmast_inProgress_1.mp3;Zaun auf Halbmast: läuft noch;Vorne an der Straße, gleich rechts neben dem Eingang hängt das Feld schief.
+drachenlord;drachenlord/zaun_auf_halbmast_complete_1.mp3;Zaun auf Halbmast: Abschluss (Anruf);Der Zaun steht wieder. Danke für die Hilfe. Die 120 Euro sind unterwegs.
+drachenlord;drachenlord/rote_haggebuddne_offer_1.mp3;Rote Haggebuddne: Angebot;Alda... überall liegen Haggebuddne rum. Sammel die ein, bevor die Haider wieder alles verwüschdn.
+drachenlord;drachenlord/rote_haggebuddne_offer_2.mp3;Rote Haggebuddne: Angebot;Kannst du mir ein paar rote Haggebuddne pflücken? Am Ortseingang stehen sechs Sträucher an der Landstraße.
+drachenlord;drachenlord/rote_haggebuddne_accept_1.mp3;Rote Haggebuddne: angenommen;Bring mir von jedem Strauch eine Handvoll.
+drachenlord;drachenlord/rote_haggebuddne_decline_1.mp3;Rote Haggebuddne: abgelehnt;Alles klar, dann später.
+drachenlord;drachenlord/rote_haggebuddne_inProgress_1.mp3;Rote Haggebuddne: läuft noch;Schau auf beiden Seiten der Landstraße. Die roten Haggebuddne hängen unter den Blättern.
+drachenlord;drachenlord/rote_haggebuddne_complete_1.mp3;Rote Haggebuddne: Abschluss;Sechs Handvoll, passt. Danke fürs Pflücken! Hier sind deine 90 Euro.
+drachenlord;drachenlord/mettigel_rettung_offer_1.mp3;Mettigel-Rettung: Angebot;Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum. Sammel die ein und bring sie zur Schanze, bevor noch einer auf dumme Ideen kommt.
+drachenlord;drachenlord/mettigel_rettung_offer_2.mp3;Mettigel-Rettung: Angebot;Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg.
+drachenlord;drachenlord/mettigel_rettung_accept_1.mp3;Mettigel-Rettung: angenommen;Danke dir. Heb sie vorsichtig auf, die sind empfindlich.
+drachenlord;drachenlord/mettigel_rettung_decline_1.mp3;Mettigel-Rettung: abgelehnt;Alles klar. Dann such ich später selber.
+drachenlord;drachenlord/mettigel_rettung_inProgress_1.mp3;Mettigel-Rettung: läuft noch;Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg.
+drachenlord;drachenlord/mettigel_rettung_complete_1.mp3;Mettigel-Rettung: Abschluss;Alle drei sind wieder da. Ich pass auf sie auf.
+drachenlord;drachenlord/haider_meldung_offer_1.mp3;Haider-Meldung: Angebot;Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen.
+drachenlord;drachenlord/haider_meldung_offer_2.mp3;Haider-Meldung: Angebot;Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock.
+drachenlord;drachenlord/haider_meldung_accept_1.mp3;Haider-Meldung: angenommen;Schreib nur die Schäden auf. Den Rest macht der Wachtmeister.
+drachenlord;drachenlord/haider_meldung_decline_1.mp3;Haider-Meldung: abgelehnt;Passt schon. Die Schilder laufen nicht weg.
+drachenlord;drachenlord/haider_meldung_inProgress_1.mp3;Haider-Meldung: läuft noch;Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock.
+drachenlord;drachenlord/haider_meldung_complete_1.mp3;Haider-Meldung: Abschluss;Gut, dann kümmert sich der Wachtmeister drum.
+drachenlord;drachenlord/ofenkaese_notstand_offer_1.mp3;Ofenkäse-Notstand: Angebot;Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe.
+drachenlord;drachenlord/ofenkaese_notstand_offer_2.mp3;Ofenkäse-Notstand: Angebot;Im Knausermarkt steht eine Packung in der Kühltheke.
+drachenlord;drachenlord/ofenkaese_notstand_accept_1.mp3;Ofenkäse-Notstand: angenommen;Danke. Ich heiz schon mal vor.
+drachenlord;drachenlord/ofenkaese_notstand_decline_1.mp3;Ofenkäse-Notstand: abgelehnt;Na gut. Dann gibt's heute halt Brot.
+drachenlord;drachenlord/ofenkaese_notstand_inProgress_1.mp3;Ofenkäse-Notstand: läuft noch;Im Knausermarkt steht eine Packung in der Kühltheke.
+drachenlord;drachenlord/ofenkaese_notstand_complete_1.mp3;Ofenkäse-Notstand: Abschluss;Da isser ja. Der Ofen kann wieder an.
+drachenlord;drachenlord/raenga_abholen_offer_1.mp3;Rettet den Ränga: Angebot;Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben.
+drachenlord;drachenlord/raenga_abholen_offer_2.mp3;Rettet den Ränga: Angebot;Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze.
+drachenlord;drachenlord/raenga_abholen_accept_1.mp3;Rettet den Ränga: angenommen;Fahr vorsichtig. Der hat schon genug mitgemacht.
+drachenlord;drachenlord/raenga_abholen_decline_1.mp3;Rettet den Ränga: abgelehnt;Alles klar, der steht da noch länger.
+drachenlord;drachenlord/raenga_abholen_inProgress_1.mp3;Rettet den Ränga: läuft noch;Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze.
+drachenlord;drachenlord/raenga_abholen_complete_1.mp3;Rettet den Ränga: Abschluss;Der Ränga steht wieder da. Danke dir.
+drachenlord;drachenlord/warnung_fuer_die_schanze_offer_1.mp3;Warnung für die Schanze: Angebot;Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze.
+drachenlord;drachenlord/warnung_fuer_die_schanze_offer_2.mp3;Warnung für die Schanze: Angebot;Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe.
+drachenlord;drachenlord/warnung_fuer_die_schanze_accept_1.mp3;Warnung für die Schanze: angenommen;Danke. Ruhig bleiben und Bescheid sagen, mehr braucht's nicht.
+drachenlord;drachenlord/warnung_fuer_die_schanze_decline_1.mp3;Warnung für die Schanze: abgelehnt;Alles klar. Dann häng ich den Zettel später selber auf.
+drachenlord;drachenlord/warnung_fuer_die_schanze_inProgress_1.mp3;Warnung für die Schanze: läuft noch;Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe.
+drachenlord;drachenlord/warnung_fuer_die_schanze_complete_1.mp3;Warnung für die Schanze: Abschluss;Der Hinweis hängt. Jetzt lassen wir den Wachtmeister seine Arbeit machen.
+drachenlord;drachenlord/dachdegger_offer_1.mp3;Ich hob scho mal als Dachdegger gearbeitet: Angebot;Ich hob scho mal als Dachdegger gearbeitet.
+drachenlord;drachenlord/dachdegger_offer_2.mp3;Ich hob scho mal als Dachdegger gearbeitet: Angebot;Seit dem letzten Sturm tropft mir das Dach direkt auf den Schreibtisch. Kannst du die kaputten Schindeln ersetzen?
+drachenlord;drachenlord/dachdegger_accept_1.mp3;Ich hob scho mal als Dachdegger gearbeitet: angenommen;Der Zimmermannshammer liegt am Eingang und die Ersatzschindeln neben der Leiter. Steig danach bei der Leiter aufs Dach. Die blaue Plane zeigt dir die kaputte Stelle.
+drachenlord;drachenlord/dachdegger_decline_1.mp3;Ich hob scho mal als Dachdegger gearbeitet: abgelehnt;Na gut. Dann stell ich noch ’nen Eimer drunter.
+drachenlord;drachenlord/dachdegger_inProgress_1.mp3;Ich hob scho mal als Dachdegger gearbeitet: läuft noch;Hol Hammer und Schindeln. Steig an der Leiter hoch und ersetze die Schindeln dort, wo die blaue Plane liegt. Die Leiter bringt dich auch wieder runter.
+drachenlord;drachenlord/dachdegger_complete_1.mp3;Ich hob scho mal als Dachdegger gearbeitet: Abschluss;Die neuen Schindeln sitzen. Jetzt brauch ich den Eimer bloß noch zum Putzen. Hier, deine 160 Euro.
+drachenlord;drachenlord/warumnae_brille_offer_1.mp3;warumnä trage ich eine brille?: Angebot;Warumnä trage ich eine Brille? Weil ich ohne die Chatnachrichten bloß noch als grauen Brei seh, Alda.
+drachenlord;drachenlord/warumnae_brille_offer_2.mp3;warumnä trage ich eine brille?: Angebot;Meine alte ist hin. Hol mir bitte eine neue Lesebrille ausm Knausermarkt.
+drachenlord;drachenlord/warumnae_brille_accept_1.mp3;warumnä trage ich eine brille?: angenommen;Frag Jacqueline an der Kasse. Die Brille kostet 19 Euro. Ich zahl dir den Einkauf zurück.
+drachenlord;drachenlord/warumnae_brille_decline_1.mp3;warumnä trage ich eine brille?: abgelehnt;Dann muss ich die Schrift halt noch größer stellen.
+drachenlord;drachenlord/warumnae_brille_inProgress_1.mp3;warumnä trage ich eine brille?: läuft noch;Im Knausermarkt im Bahnhofsviertel, an der Kasse. Bring die Brille danach zu mir.
+drachenlord;drachenlord/warumnae_brille_complete_1.mp3;warumnä trage ich eine brille?: Abschluss;Aha, da steht „Ton aus“. Des hätt ich vor zehn Minuten lesen sollen. Danke! Hier sind 70 Euro, die Brille ist da schon mit drin.
+drachenlord;drachenlord/rendern_ist_hardde_arbeid_offer_1.mp3;rendern ist hardde arbeid: Angebot;Rendern ist hardde arbeid, Alda. Mein Rechner hört sich schon beim Anschalten an wie der Ränga im zweiten Gang.
+drachenlord;drachenlord/rendern_ist_hardde_arbeid_offer_2.mp3;rendern ist hardde arbeid: Angebot;Nimm die zwei Festplatten mit den Rohclips und bring sie zu Rewoutside. Der kann die zusammenschneiden.
+drachenlord;drachenlord/rendern_ist_hardde_arbeid_accept_1.mp3;rendern ist hardde arbeid: angenommen;Die Platten liegen hier vorne am Eingang. Bring mir am Ende die mit den fertigen Clips zurück.
+drachenlord;drachenlord/rendern_ist_hardde_arbeid_decline_1.mp3;rendern ist hardde arbeid: abgelehnt;Na gut. Dann lass ich den Rechner noch bissl vor sich hin rödeln.
+drachenlord;drachenlord/rendern_ist_hardde_arbeid_inProgress_1.mp3;rendern ist hardde arbeid: läuft noch;Rewoutside sitzt in seinem Studio. Gib ihm die zwei Platten und hol bei ihm den fertigen Export ab.
+drachenlord;drachenlord/rendern_ist_hardde_arbeid_complete_1.mp3;rendern ist hardde arbeid: Abschluss;Gib her. Aha, das Video fängt ja direkt an. Sonst sieht man erst zehn Sekunden lang meinen Fußboden.
+drachenlord;drachenlord/rendern_ist_hardde_arbeid_complete_2.mp3;rendern ist hardde arbeid: Abschluss;Danke dir. Hier sind deine 220 Euro.
 rene_reboot;rene_reboot/greeting_1.mp3;Begrüßung;GIG! Gastro ist geil!
 rene_reboot;rene_reboot/greeting_2.mp3;Begrüßung;Der Kühlschrank brennt. Die Suppe lebt. Alles läuft nach Plan.
 rene_reboot;rene_reboot/idle_1.mp3;Smalltalk;Wer Knoblauch fürchtet, hat in meiner Küche nichts verloren.
@@ -263,7 +338,7 @@ oberamtsrat_mueller;oberamtsrat_mueller/formular_a_accept_1.mp3;Formular A: ange
 oberamtsrat_mueller;oberamtsrat_mueller/formular_a_decline_1.mp3;Formular A: abgelehnt;Dann eben nicht. Da könnte ja jeder kommen.
 oberamtsrat_mueller;oberamtsrat_mueller/formular_a_inProgress_1.mp3;Formular A: läuft noch;Ihre Nummer wurde noch nicht aufgerufen. Wir sind bei 12. Sie haben 847.
 oberamtsrat_mueller;oberamtsrat_mueller/formular_a_complete_1.mp3;Formular A: Abschluss (Anruf);Formular A. Vollständig. Hm. Das hatten wir lange nicht.
-oberamtsrat_mueller;oberamtsrat_mueller/formular_a_complete_2.mp3;Formular A: Abschluss (Anruf);Sie haben gerade ein bisschen deutscher geatmet. Alman-Level steigt.
+oberamtsrat_mueller;oberamtsrat_mueller/formular_a_complete_2.mp3;Formular A: Abschluss (Anruf);Sie haben gerade ein bisschen deutscher geatmet. Alman level steigt.
 oberamtsrat_mueller;oberamtsrat_mueller/formular_b_offer_1.mp3;Formular B: Angebot;Formular B. Bekommen Sie nur mit Formular A. Das haben Sie jetzt. Überraschend.
 oberamtsrat_mueller;oberamtsrat_mueller/formular_b_offer_2.mp3;Formular B: Angebot;Es fehlt nur noch der Stempel. Der Stempel ist im Zimmer 304. Zimmer 304 ist im Erdgeschoss.
 oberamtsrat_mueller;oberamtsrat_mueller/formular_b_accept_1.mp3;Formular B: angenommen;Der Stempel ist mittwochs nur vormittags da. Heute ist Mittwoch. Es ist nachmittags. Viel Erfolg.
@@ -511,13 +586,13 @@ honigkot;honigkot/spinnenalarm_decline_1.mp3;Spinnenalarm: abgelehnt;Okay. Dann 
 honigkot;honigkot/spinnenalarm_inProgress_1.mp3;Spinnenalarm: läuft noch;Tech-Bunker, Mr. Geil, Ohren-Kamera. Und bitte keine Spinnenfotos im Chat.
 honigkot;honigkot/spinnenalarm_complete_1.mp3;Spinnenalarm: Abschluss;Und? Ist da was? Nur Ohr? Wirklich nur Ohr?
 honigkot;honigkot/spinnenalarm_complete_2.mp3;Spinnenalarm: Abschluss;Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben.
-dreimacs;dreimacs/greeting_1.mp3;Begrüßung;Moin Leute, Trymacs hier!
+dreimacs;dreimacs/greeting_1.mp3;Begrüßung;Moin Leute, Dreimacs hier!
 dreimacs;dreimacs/greeting_2.mp3;Begrüßung;Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck.
-dreimacs;dreimacs/idle_1.mp3;Smalltalk;Moin Leute, Trymacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck.
+dreimacs;dreimacs/idle_1.mp3;Smalltalk;Moin Leute, Dreimacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck.
 dreimacs;dreimacs/idle_2.mp3;Smalltalk;Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf.
-dreimacs;dreimacs/idle_3.mp3;Smalltalk;Moin Leute, Trymacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben?
+dreimacs;dreimacs/idle_3.mp3;Smalltalk;Moin Leute, Dreimacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben?
 dreimacs;dreimacs/idle_4.mp3;Smalltalk;Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin.
-dreimacs;dreimacs/idle_5.mp3;Smalltalk;Moin Leute, Trymacs hier! Ich steh nicht schief. Die Welt steht schief.
+dreimacs;dreimacs/idle_5.mp3;Smalltalk;Moin Leute, Dreimacs hier! Ich steh nicht schief. Die Welt steht schief.
 dreimacs;dreimacs/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 dreimacs;dreimacs/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
 rewoutside;rewoutside/greeting_1.mp3;Begrüßung;Yo! Rewoutside hier. Streamer, DJ, Künstler.

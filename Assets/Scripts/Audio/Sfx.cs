@@ -25,7 +25,7 @@ namespace Deutschland.Audio
         {
             "ui_klick", "ui_hover", "meldung", "geld", "bussgeld", "blitzer", "quest_fertig", "alman_aufstieg",
             "motor", "hupe", "tuer", "tanken", "reparatur", "schritte", "vape", "sirene", "telefon", "crash",
-            "casino_rad", "karte",
+            "casino_rad", "karte", "rewout_dj_aus",
             // Lautsprecher an Schradinus' E-Rollator. Eigene Aufnahme von Christian, Varianten _2/_3 optional.
             "krater", "krater_2", "krater_3"
         };
@@ -34,9 +34,14 @@ namespace Deutschland.Audio
         readonly Dictionary<string, AudioClip> _clips = new Dictionary<string, AudioClip>();
         readonly Dictionary<string, float> _lastPlayed = new Dictionary<string, float>();
         readonly List<AudioSource> _pool = new List<AudioSource>();
-        AudioSource _engine, _steps, _music;
+        AudioSource _engine, _steps, _music, _rewoutMusic;
+        BoxCollider _rewoutRoom;
+        float _rewoutMix;
         readonly List<AudioClip> _musicClips = new List<AudioClip>();
         int _musicIndex;
+        float _nextMusic;
+        bool _musicMuted;
+        readonly Dictionary<AudioSource, (string name, float gain)> _playingEffects = new();
 
         // Letzter Stand der Werte, um Änderungen hörbar zu machen.
         int _lastMoney = int.MinValue, _lastAlman = int.MinValue;
@@ -70,6 +75,11 @@ namespace Deutschland.Audio
 
         public static bool Has(string name) => _instance != null && _instance._clips.ContainsKey(name);
 
+        public static void SetRewoutRoom(BoxCollider room)
+        {
+            if (_instance != null) _instance._rewoutRoom = room;
+        }
+
         // ---------- Ablauf ----------
 
         void Awake()
@@ -78,6 +88,8 @@ namespace Deutschland.Audio
             _engine = NewSource("Motor", true);
             _steps = NewSource("Schritte", true);
             _music = NewSource("Musik", false);
+            _rewoutMusic = NewSource("Bass im Sauerkraut", true);
+            StartCoroutine(Load(MusicFolder, "Orte/bass_im_sauerkraut", clip => _rewoutMusic.clip = clip));
             foreach (var n in Names) StartCoroutine(Load(Folder, n, clip => _clips[n] = clip));
             StartCoroutine(LoadMusic());
 
@@ -113,7 +125,7 @@ namespace Deutschland.Audio
             if (_lastPlayed.TryGetValue(name, out var last) && now - last < minGap) return;
             _lastPlayed[name] = now;
 
-            float vol = volume * GameSettings.Effects01;
+            float vol = volume;
             if (position.HasValue)
             {
                 var listener = Camera.main != null ? Camera.main.transform.position : Vector3.zero;
@@ -124,7 +136,8 @@ namespace Deutschland.Audio
 
             var src = FreeSource();
             src.clip = clip;
-            src.volume = vol;
+            _playingEffects[src] = (name, vol);
+            src.volume = vol * EffectVolume(name);
             // Kleine Tonhöhen-Schwankung, damit Wiederholungen nicht mechanisch klingen.
             src.pitch = name.StartsWith("ui_") ? 1f : Random.Range(0.95f, 1.05f);
             src.Play();
@@ -149,9 +162,21 @@ namespace Deutschland.Audio
 
         void Update()
         {
+            foreach (var effect in _playingEffects)
+                if (effect.Key.isPlaying) effect.Key.volume = effect.Value.gain * EffectVolume(effect.Value.name);
             UpdateEngine();
             UpdateSteps();
+            UpdateRewoutMusic();
             UpdateMusic();
+        }
+
+        static float EffectVolume(string name)
+        {
+            if (name.StartsWith("ui_") || name == "karte" || name == "meldung") return GameSettings.Menu01;
+            if (name is "motor" or "hupe" or "tuer" or "tanken" or "reparatur" or "sirene" or "crash")
+                return GameSettings.Vehicle01;
+            if (name == "schritte") return GameSettings.Footstep01;
+            return GameSettings.Effects01;
         }
 
         /// <summary>Motor läuft, solange der Spieler fährt. Tonhöhe folgt dem Tempo.</summary>
@@ -169,7 +194,7 @@ namespace Deutschland.Audio
             if (!_engine.isPlaying) _engine.Play();
             float t = Mathf.Clamp01(Mathf.Abs(car.SpeedKmh) / Mathf.Max(60f, car.Data != null ? car.Data.maxSpeedKmh : 160f));
             _engine.pitch = Mathf.Lerp(0.8f, 1.9f, t);
-            _engine.volume = GameSettings.Effects01 * Mathf.Lerp(0.35f, 0.6f, t);
+            _engine.volume = GameSettings.Vehicle01 * Mathf.Lerp(0.35f, 0.6f, t);
 
             if (InputReader.HornPressed) Play("hupe", 0.9f, 0.4f);
         }
@@ -191,19 +216,59 @@ namespace Deutschland.Audio
             if (_steps.clip != _clips["schritte"]) _steps.clip = _clips["schritte"];
             if (!_steps.isPlaying) _steps.Play();
             _steps.pitch = pc.HorizontalSpeed > pc.walkSpeed + 0.5f ? 1.35f : 1f;
-            _steps.volume = GameSettings.Effects01 * 0.45f;
+            _steps.volume = GameSettings.Footstep01 * 0.45f;
         }
 
         /// <summary>Musikstücke aus StreamingAssets/Musik nacheinander, in Schleife.</summary>
+        void UpdateRewoutMusic()
+        {
+            var gm = GameManager.Instance;
+            bool inside = gm != null && !gm.InCharacterSelect && gm.player != null && _rewoutRoom != null
+                && _rewoutRoom.bounds.Contains(gm.player.transform.position);
+            var quest = gm != null ? gm.Quests?.GetState("einfach_nur_ruhe") : null;
+            bool switchedOff = quest != null && (quest.objectiveIndex > 0 || quest.status == Deutschland.Quests.QuestStatus.Completed);
+            bool audible = inside && !switchedOff && _rewoutMusic.clip != null && GameSettings.Studio01 > 0f;
+
+            if (inside && switchedOff && _rewoutMusic.isPlaying)
+            {
+                _rewoutMusic.Stop();
+                Play("rewout_dj_aus", 0.65f);
+            }
+            _rewoutMix = Mathf.MoveTowards(_rewoutMix, audible ? 1f : 0f, Time.unscaledDeltaTime * 4f);
+            _rewoutMusic.volume = _rewoutMix * GameSettings.Studio01 * 0.55f;
+            if (audible && !_rewoutMusic.isPlaying) _rewoutMusic.Play();
+            if (_rewoutMix == 0f && _rewoutMusic.isPlaying) _rewoutMusic.Stop();
+        }
+
         void UpdateMusic()
         {
             if (_musicClips.Count == 0) return;
-            _music.volume = GameSettings.Music01 * 0.6f;
-            if (_music.isPlaying || Time.timeScale == 0f && _music.time > 0f) return;
+            _music.volume = GameSettings.Music01 * 0.6f * (1f - _rewoutMix);
+            if (GameSettings.Music01 == 0f)
+            {
+                if (_music.isPlaying)
+                {
+                    _music.Pause();
+                    _musicMuted = true;
+                }
+                return;
+            }
+            if (_music.isPlaying) return;
+            if (_musicMuted)
+            {
+                _musicMuted = false;
+                _music.UnPause();
+                _nextMusic = Time.unscaledTime + _music.clip.length - _music.time + GapBetweenTracks();
+                return;
+            }
+            if (Time.unscaledTime < _nextMusic) return;
             _music.clip = _musicClips[_musicIndex % _musicClips.Count];
             _musicIndex++;
             _music.Play();
+            _nextMusic = Time.unscaledTime + _music.clip.length + GapBetweenTracks();
         }
+
+        float GapBetweenTracks() => _musicClips.Count == 1 ? 45f : 8f;
 
         // ---------- Spielereignisse ----------
 

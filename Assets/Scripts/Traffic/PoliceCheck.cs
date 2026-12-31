@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Deutschland.Characters;
 using Deutschland.Core;
 using Deutschland.Data;
 using Deutschland.Player;
@@ -36,7 +37,11 @@ namespace Deutschland.Traffic
             Vector3 side = _roadPoint + right * (edge.data.width * 0.5f + 1f);
             transform.position = side;
 
-            _officer = VehicleFactory.Prop(transform, "Polizist", PrimitiveType.Capsule, side + Vector3.up, Vector3.one, new Color(0.1f, 0.25f, 0.55f));
+            _officer = new GameObject("Polizist");
+            _officer.transform.SetParent(transform, false);
+            _officer.transform.SetPositionAndRotation(side + Vector3.up, Quaternion.LookRotation(-right));
+            _officer.AddComponent<CapsuleCollider>();
+            FigurRig.Attach(_officer, "security", false);
             _kelle = VehicleFactory.Prop(transform, "Kelle", PrimitiveType.Cylinder, side + Vector3.up * 1.9f - right * 0.5f, new Vector3(0.4f, 0.03f, 0.4f), new Color(0.9f, 0.1f, 0.1f));
             _kelle.transform.rotation = Quaternion.LookRotation(Vector3.up, -right);
             VehicleFactory.Label(gameObject, "POLIZEI – KONTROLLE", 2.8f, new Color(0.5f, 0.7f, 1f));

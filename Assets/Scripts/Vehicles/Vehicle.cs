@@ -22,7 +22,7 @@ namespace Deutschland.Vehicles
 
     /// <summary>
     /// Ein Fahrzeug in der Welt. Arcade-Fahrphysik mit Rigidbody: Gas, Bremse/Rückwärts, Lenken, Handbremse.
-    /// Wer fährt (Spieler oder KI), setzt nur Throttle, Brake, Steer und Handbrake.
+    /// Wer fährt (Spieler oder KI), setzt die Eingaben. Boost ist nur für den Spieler.
     /// Verbraucht Sprit nach Strecke und wird bei Unfällen schlechter (Zustand).
     /// </summary>
     [RequireComponent(typeof(Rigidbody))]
@@ -38,6 +38,7 @@ namespace Deutschland.Vehicles
         [Range(0, 1)] public float Brake;
         [Range(-1, 1)] public float Steer;
         public bool Handbrake;
+        public bool BoostHeld { get; set; }
         /// <summary>Bremse im Stand legt den Rückwärtsgang ein. Für die KI aus.</summary>
         public bool AllowReverse = true;
         /// <summary>Zusätzliche Drehung im Stand, z. B. beim Wenden der KI in Sackgassen.</summary>
@@ -152,6 +153,7 @@ namespace Deutschland.Vehicles
                 Brake = 0;
                 Steer = 0;
                 Handbrake = true;
+                BoostHeld = false;
             }
             else Handbrake = false;
             UpdateTag();
@@ -281,7 +283,12 @@ namespace Deutschland.Vehicles
             Vector3 velocity = _rb.linearVelocity;
             float speed = Vector3.Dot(velocity, forward);
             bool engine = !OutOfFuel;
-            float maxSpeed = MaxSpeedMs;
+            bool boosting = IsPlayerDriven && BoostHeld && engine && Throttle > 0.01f
+                && Brake <= 0.01f && !Handbrake && speed >= 0f;
+            float maxSpeed = MaxSpeedMs * (boosting ? 1.2f : 1f);
+            float acceleration = Data.beschleunigung * (boosting ? 1.5f : 1f);
+            // Nach Loslassen des Boosts baut der Rollwiderstand das zusätzliche Tempo ab.
+            float speedCap = IsPlayerDriven ? Mathf.Max(maxSpeed, speed) : maxSpeed;
 
             float accel = 0f;
             float brakeDecel = 0f;
@@ -289,7 +296,7 @@ namespace Deutschland.Vehicles
             if (engine && Throttle > 0.01f)
             {
                 if (speed < -0.3f) brakeDecel = 9f * Throttle; // erst bremsen, dann vorwärts
-                else accel = Throttle * Data.beschleunigung * Mathf.Clamp01(1f - speed / Mathf.Max(0.1f, maxSpeed));
+                else accel = Throttle * acceleration * Mathf.Clamp01(1f - speed / Mathf.Max(0.1f, maxSpeed));
             }
             if (Brake > 0.01f)
             {
@@ -315,7 +322,7 @@ namespace Deutschland.Vehicles
             // Rollwiderstand, wenn niemand Gas gibt, plus Bremse.
             float drop = (brakeDecel + (Mathf.Abs(accel) < 0.001f ? 0.8f : 0f)) * dt;
             if (drop > 0f) speed = Mathf.Abs(speed) <= drop ? 0f : speed - Mathf.Sign(speed) * drop;
-            speed = Mathf.Clamp(speed, -MaxReverseMs, Mathf.Max(maxSpeed, 0.1f));
+            speed = Mathf.Clamp(speed, -MaxReverseMs, Mathf.Max(speedCap, 0.1f));
 
             // Lenken: langsam wendig, schnell träge. Im Stand dreht nichts (außer beim KI-Wenden).
             float speedFactor = Mathf.Clamp01(Mathf.Abs(speed) / 4f);
@@ -335,7 +342,7 @@ namespace Deutschland.Vehicles
                 Fuel -= Mathf.Abs(speed) * dt * Data.verbrauchL100km / 100000f;
                 if (!wasEmpty && OutOfFuel && IsPlayerDriven)
                     GameEvents.RaiseToast(TrafficTexts.Pick(GameManager.Instance != null ? GameManager.Instance.Database.Traffic.texts.liegengeblieben : null,
-                        "Tank leer. [R] Pannenhilfe rufen."));
+                        $"Tank leer. [{KeyBindings.Label(GameKey.BreakdownHelp)}] Pannenhilfe rufen."));
             }
         }
 

@@ -24,6 +24,7 @@ namespace Deutschland.UI
         Screen _screen = Screen.None;
         readonly Stack<Screen> _back = new Stack<Screen>();
         bool _slotsForSave;
+        bool _wardrobeOpen;
         int _openedFrame = -1;
         RectTransform _creditsScroll;
         RectTransform _side;
@@ -42,6 +43,7 @@ namespace Deutschland.UI
 
         void OnDestroy()
         {
+            CancelBinding();
             if (Instance == this) Instance = null;
         }
 
@@ -53,6 +55,12 @@ namespace Deutschland.UI
 
         void Update()
         {
+            if (_bindingAction.HasValue)
+            {
+                ReadBinding();
+                return;
+            }
+            if (_wardrobeOpen) return;
             var gm = GameManager.Instance;
             if (gm == null) return;
             // Das Intro hat eigene Tasten (Esc = überspringen), solange es läuft und im Frame danach.
@@ -65,10 +73,22 @@ namespace Deutschland.UI
                 return;
             }
 
+            if (!gm.InCharacterSelect && InputReader.EscapePressed && !_capturing &&
+                Time.frameCount - _editEndedFrame > 1)
+            {
+                if (_screen == Screen.Controls) Back();
+                else if (_screen != Screen.None && gm.Paused) Resume();
+                else if (MapScreen.Instance != null && MapScreen.Instance.IsOpen) MapScreen.Instance.Close();
+                else if (FactionScreen.Instance?.IsOpen == true) FactionScreen.Instance.Close();
+                else if (Tutorial.Instance != null && Tutorial.Instance.IsRunning) Tutorial.Stop();
+                else if (_screen == Screen.None && (Dialogue.DialogueManager.Instance == null || !Dialogue.DialogueManager.Instance.BlocksInput)) OpenPause();
+                return;
+            }
+
             if (_screen == Screen.None)
             {
-                // Esc im laufenden Spiel öffnet die Pause. Während der Charakterauswahl kümmert die sich selbst um Esc.
-                if (!gm.InCharacterSelect && InputReader.PausePressed) OpenPause();
+                if (!gm.InCharacterSelect && InputReader.PausePressed && !InputReader.EscapePressed &&
+                    (MapScreen.Instance == null || !MapScreen.Instance.IsOpen)) OpenPause();
                 return;
             }
 
@@ -130,6 +150,7 @@ namespace Deutschland.UI
 
         void Clear()
         {
+            CancelBinding();
             _creditsScroll = null;
             _side = null;
             // Erst abhängen, dann zerstören: Destroy wirkt erst am Ende des Frames.
@@ -150,7 +171,7 @@ namespace Deutschland.UI
         public void OpenPause()
         {
             var gm = GameManager.Instance;
-            if (gm == null || gm.InCharacterSelect) return;
+            if (gm == null || gm.InCharacterSelect || gm.AblaufLaeuft) return;
             gm.SetPaused(true);
             _back.Clear();
             Open(Screen.Pause, remember: false);
@@ -165,24 +186,27 @@ namespace Deutschland.UI
         // ---------- Gemeinsame Rahmen ----------
 
         /// <summary>Linke Spalte über der Welt, mit Schwarz-Rot-Gold-Kante. Für Hauptmenü und Unterseiten davon.</summary>
-        RectTransform SideFrame(string title, string subtitle, float width = 700f, float spacing = 12f)
+        RectTransform SideFrame(string title, float width = 700f, float spacing = 12f, bool showGameTitle = false)
         {
             var shade = UIFactory.Panel(_root, "Abdunkeln", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.2f), false);
             // Schwebende Karte mit Abstand zum Rand, die Stadt bleibt sichtbar.
             var side = UIFactory.Panel(shade, "Spalte", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(28f, 0f), new Vector2(width, -56f), UiStyle.CardStrong);
             _side = side;
-            bool main = subtitle != null;
-            UiStyle.FlagAccent(side, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(70f, main ? -60f : -26f));
+            UiStyle.FlagAccent(side, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(70f, showGameTitle ? -60f : -26f));
 
             var col = MenuKit.Column(side, "Inhalt", spacing);
-            MenuKit.Stretch(col, 70f, main ? 90f : 44f, 70f, 40f);
-            var t = MenuKit.Heading(col, title, main ? 84 : 54, UiStyle.Text, main ? 96f : 64f);
-            UiStyle.Title(t);
-            if (main)
+            MenuKit.Stretch(col, 70f, showGameTitle ? 90f : 44f, 70f, 40f);
+            if (showGameTitle)
             {
-                MenuKit.Heading(col, subtitle, 30, UIFactory.Gold, 50f);
-                MenuKit.Heading(col, "", 10, UiStyle.Text, 40f);
+                var heading = new GameObject("Titelblock", typeof(RectTransform), typeof(LayoutElement));
+                heading.transform.SetParent(col, false);
+                heading.GetComponent<LayoutElement>().preferredHeight = 210f;
+                var artwork = UIFactory.Panel(heading.transform, "Titelfläche", Vector2.zero, Vector2.one,
+                    new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, -52f), Color.clear, rounded: false);
+                UIFactory.GameTitle(artwork);
             }
+            else
+                UiStyle.Title(MenuKit.Heading(col, title, 54, UiStyle.Text, 64f));
             return col;
         }
 
@@ -204,14 +228,14 @@ namespace Deutschland.UI
         bool FromPause => GameManager.Instance != null && !GameManager.Instance.InCharacterSelect;
 
         RectTransform SubFrame(string title, float width, float height, float spacing = 10f) =>
-            FromPause ? CenterFrame(title, width, height, spacing) : SideFrame(title, null, width, spacing);
+            FromPause ? CenterFrame(title, width, height, spacing) : SideFrame(title, width, spacing);
 
         // ---------- Hauptmenü ----------
 
         void BuildMain()
         {
             CoverHintergrund();
-            var col = SideFrame("DEUTSCHLAND", "Meme World");
+            var col = SideFrame("Deutschland", showGameTitle: true);
             Button first = null;
             int latest = SaveSystem.LatestSlot;
             if (latest >= 0)
@@ -223,7 +247,7 @@ namespace Deutschland.UI
             var neu = MenuKit.AddButton(col, "Neues Spiel", NewGame);
             if (first == null) first = neu;
             var laden = MenuKit.AddButton(col, "Spiel laden", () => OpenSlots(false));
-            laden.interactable = SaveSystem.HasAnySave;
+            laden.interactable = latest >= 0;
             MenuKit.AddButton(col, "Optionen", () => Open(Screen.Options));
             MenuKit.AddButton(col, "Credits", () => Open(Screen.Credits));
             MenuKit.ConfirmButton(col, "Beenden", "Wirklich beenden? Nochmal drücken", Quit);
@@ -284,12 +308,25 @@ namespace Deutschland.UI
         void BuildPause()
         {
             var gm = GameManager.Instance;
-            var col = CenterFrame("Pause", 640f, 720f);
+            const float panelWidth = 640f;
+            var col = SideFrame("Pause", panelWidth, 10f);
+            var artwork = UIFactory.Panel(_side.parent, "Titelbildschirm", Vector2.zero, Vector2.one,
+                new Vector2(.5f, .5f), Vector2.zero, Vector2.zero, Color.clear, rounded: false);
+            artwork.offsetMin = new Vector2(panelWidth + 72f, 48f);
+            artwork.offsetMax = new Vector2(-44f, -48f);
+            UIFactory.GameTitle(artwork);
             string info = gm.PlayerCharacter != null ? $"{gm.PlayerCharacter.name} · Spielzeit {MenuKit.Duration(gm.PlayTime)}" : "";
             MenuKit.Heading(col, info, 22, MenuKit.Muted, 36f);
             var weiter = MenuKit.AddButton(col, "Weiterspielen", Resume);
+            MenuKit.AddButton(col, "Aussehen ändern", OpenWardrobe);
             var speichern = MenuKit.AddButton(col, "Speichern", () => OpenSlots(true));
             speichern.interactable = gm.CanSaveNow;
+            if (Tutorial.Instance != null && Tutorial.Instance.IsRunning)
+                MenuKit.AddButton(col, "Tutorial überspringen", () =>
+                {
+                    Tutorial.Stop();
+                    Resume();
+                });
             var laden = MenuKit.AddButton(col, "Laden", () => OpenSlots(false));
             laden.interactable = SaveSystem.HasAnySave;
             MenuKit.AddButton(col, "Optionen", () => Open(Screen.Options));
@@ -301,6 +338,27 @@ namespace Deutschland.UI
             });
             MenuKit.ConfirmButton(col, "Spiel beenden", "Ungespeichertes geht verloren. Nochmal drücken", Quit);
             MenuKit.Select(weiter);
+        }
+
+        void OpenWardrobe()
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || _wardrobeOpen) return;
+            _wardrobeOpen = true;
+            _canvas.gameObject.SetActive(false);
+            WardrobeScreen.Open(transform, gm.PlayerCharacter?.id, gm.PlayerAppearance, look =>
+            {
+                gm.ChangeAppearance(look);
+                EndWardrobe();
+            }, EndWardrobe);
+        }
+
+        void EndWardrobe()
+        {
+            _wardrobeOpen = false;
+            _openedFrame = Time.frameCount;
+            _canvas.gameObject.SetActive(true);
+            MenuKit.ClearSelection();
         }
 
         // ---------- Speicherplätze ----------
@@ -321,7 +379,7 @@ namespace Deutschland.UI
             {
                 if (save && slot == SaveSystem.AutoSlot) continue;
                 var info = SaveSystem.Info(slot);
-                string name = SaveSystem.SlotName(slot) + (slot == SaveSystem.QuickSlot ? "  <size=18>(F5/F9)</size>" : "");
+                string name = SaveSystem.SlotName(slot) + (slot == SaveSystem.QuickSlot ? $"  <size=18>({KeyBindings.Label(GameKey.Save)}/{KeyBindings.Label(GameKey.Load)})</size>" : "");
                 string detail = info.exists
                     ? $"<size=20><color=#{UIFactory.Hex(MenuKit.Muted)}>{info.figur} · {info.kontostand:N0} € · {MenuKit.Duration(info.spielzeit)} · {info.savedAt}</color></size>"
                     : $"<size=20><color=#{UIFactory.Hex(MenuKit.Muted)}>– leer –</color></size>";
@@ -355,14 +413,23 @@ namespace Deutschland.UI
 
         void BuildOptions()
         {
-            var col = SubFrame("Optionen", 900f, 1040f, 3f);
+            var col = SubFrame("Optionen", 900f, 1060f, 1f);
             var gold = UIFactory.Hex(UIFactory.Gold);
 
+            var weitere = MenuKit.Row(col, "Weitere", 40f, 12f);
+            var first = MenuKit.AddButton(weitere, "Tastenbelegung", () => Open(Screen.Controls), 40f, 24);
+            MenuKit.AddButton(weitere, "Intro ansehen", () => IntroSequenz.Abspielen(null), 40f, 24);
+            MenuKit.AddButton(weitere, "Fehler melden", OpenBugReport, 40f, 24);
             MenuKit.Heading(col, "Audio", 24, UIFactory.Gold, 30f);
-            var first = MenuKit.Option(col, "Gesamtlautstärke", () => GameSettings.MasterVolume + " %", d => GameSettings.MasterVolume += d * 10);
-            MenuKit.Option(col, "Musik", () => GameSettings.MusicVolume + " %", d => GameSettings.MusicVolume += d * 10);
-            MenuKit.Option(col, "Effekte", () => GameSettings.EffectsVolume + " %", d => GameSettings.EffectsVolume += d * 10);
-            MenuKit.Option(col, "Stimmen", () => GameSettings.VoiceVolume + " %", d => GameSettings.VoiceVolume += d * 10);
+            MenuKit.Volume(col, "Gesamtlautstärke", GameSettings.MasterVolume, v => GameSettings.MasterVolume = v);
+            MenuKit.Volume(col, "Musik", GameSettings.MusicVolume, v => GameSettings.MusicVolume = v);
+            MenuKit.Volume(col, "DJ-Studio", GameSettings.StudioVolume, v => GameSettings.StudioVolume = v);
+            MenuKit.Volume(col, "Stimmen", GameSettings.VoiceVolume, v => GameSettings.VoiceVolume = v);
+            MenuKit.Volume(col, "Effekte", GameSettings.EffectsVolume, v => GameSettings.EffectsVolume = v);
+            MenuKit.Volume(col, "Fahrzeuge", GameSettings.VehicleVolume, v => GameSettings.VehicleVolume = v);
+            MenuKit.Volume(col, "Schritte", GameSettings.FootstepVolume, v => GameSettings.FootstepVolume = v);
+            MenuKit.Volume(col, "Menü und Hinweise", GameSettings.MenuVolume, v => GameSettings.MenuVolume = v);
+            MenuKit.Option(col, "Verkehrsfunk", () => MenuKit.OnOff(GameSettings.TrafficReports), d => GameSettings.TrafficReports = !GameSettings.TrafficReports);
 
             MenuKit.Heading(col, "Grafik", 24, UIFactory.Gold, 30f);
             MenuKit.Option(col, "Qualität", () => QualitySettings.names.Length > 0 ? QualitySettings.names[QualitySettings.GetQualityLevel()] : "–", d =>
@@ -392,10 +459,6 @@ namespace Deutschland.UI
             MenuKit.Option(col, "Tastenhinweise im HUD", () => MenuKit.OnOff(GameSettings.ShowControlHints), d => GameSettings.ShowControlHints = !GameSettings.ShowControlHints);
             MenuKit.Option(col, "Tutorial bei neuem Spiel", () => MenuKit.OnOff(GameSettings.Tutorial), d => GameSettings.Tutorial = !GameSettings.Tutorial);
             MenuKit.Option(col, "Intro bei neuem Spiel", () => MenuKit.OnOff(GameSettings.Intro), d => GameSettings.Intro = !GameSettings.Intro);
-            var reihe = MenuKit.Row(col, "Weitere", 40f, 12f);
-            MenuKit.AddButton(reihe, "Intro ansehen", () => IntroSequenz.Abspielen(null), 40f, 24);
-            MenuKit.AddButton(reihe, "Tastenbelegung ansehen", () => Open(Screen.Controls), 40f, 24);
-            MenuKit.AddButton(reihe, "Fehler melden", OpenBugReport, 40f, 24);
 
             MenuKit.Heading(col, "", 10, UiStyle.Text, 8f);
             MenuKit.ConfirmButton(col, "Standard wiederherstellen", "Alles zurücksetzen? Nochmal drücken", () =>
@@ -404,7 +467,7 @@ namespace Deutschland.UI
                 Open(Screen.Options, remember: false);
             }, 40f);
             MenuKit.AddButton(col, $"<color=#{gold}>Zurück</color>", Back, 40f, 24);
-            MenuKit.Select(first.GetComponent<Selectable>());
+            MenuKit.Select(first);
         }
 
         static string ResolutionLabel()
@@ -422,44 +485,6 @@ namespace Deutschland.UI
             for (int i = 0; i < res.Length; i++)
                 if (res[i].width == UnityEngine.Screen.width && res[i].height == UnityEngine.Screen.height) return i;
             return Mathf.Max(0, res.Length - 1);
-        }
-
-        // ---------- Tastenbelegung ----------
-
-        static readonly string[,] Keys =
-        {
-            { "WASD / Pfeile", "Laufen, im Auto Gas, Bremse, Lenken" },
-            { "Shift", "Rennen" },
-            { "E", "Sprechen, untersuchen, einsteigen, aussteigen" },
-            { "1 – 9", "Antwort im Dialog wählen" },
-            { "Leertaste", "Dialog weiter, im Auto Handbremse" },
-            { "T", "Tanken, beim TÖV Hauptuntersuchung" },
-            { "R", "Pannenhilfe bei leerem Tank" },
-            { "V", "Zug von der Vape: kurz schneller laufen" },
-            { "H", "Hupen (im Auto)" },
-            { "P", "Offene Bußgelder bezahlen" },
-            { "M", "Stadtkarte" },
-            { "F", "Fraktionen" },
-            { "B", "Besitz: Immobilien und Unternehmen" },
-            { "F5 / F9", "Schnellspeichern / Schnellladen" },
-            { "F8", "Fehler melden (mit Bildschirmfoto)" },
-            { "Esc", "Pause, im Menü zurück" },
-            { "Gamepad", "Linker Stick laufen, A interagieren, B Handbremse/zurück, Start Pause" },
-        };
-
-        void BuildControls()
-        {
-            var col = SubFrame("Tastenbelegung", 900f, 900f);
-            var sb = new System.Text.StringBuilder();
-            string gold = UIFactory.Hex(UIFactory.Gold);
-            for (int i = 0; i < Keys.GetLength(0); i++)
-                sb.Append($"<color=#{gold}><b>{Keys[i, 0]}</b></color>\n      {Keys[i, 1]}\n");
-            var holder = new GameObject("Liste", typeof(RectTransform), typeof(LayoutElement));
-            holder.transform.SetParent(col, false);
-            holder.GetComponent<LayoutElement>().preferredHeight = 640f;
-            UIFactory.Label(holder.transform, "Text", 21, TextAnchor.UpperLeft, UiStyle.Text, 4f).text = sb.ToString();
-            MenuKit.Heading(col, "Eigene Belegung kommt mit der Steam-Version.", 20, MenuKit.Muted, 30f);
-            MenuKit.Select(MenuKit.AddButton(col, "Zurück", Back));
         }
 
         // ---------- Credits ----------

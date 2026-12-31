@@ -19,10 +19,17 @@ if not exist "%UNITY_EXE%" (
 set "EXTRA="
 if /i "%1"=="dev" set "EXTRA=-entwicklung"
 
+if not exist "%CD%\Builds" mkdir "%CD%\Builds"
+if not exist "%CD%\Builds" exit /b 1
+
 echo Baue mit %UNITY_EXE% ...
 "%UNITY_EXE%" -batchmode -quit -projectPath "%CD%" -buildTarget Win64 -executeMethod Deutschland.EditorTools.SteamBuild.BuildWindowsBatch %EXTRA% -logFile "%CD%\Builds\build.log"
 if errorlevel 1 (
   echo Build fehlgeschlagen. Siehe Builds\build.log
+  exit /b 1
+)
+if not exist "%CD%\Builds\Windows\DeutschlandMemeWorld.exe" (
+  echo Build-Datei fehlt. Siehe Builds\build.log
   exit /b 1
 )
 echo Fertig: Builds\Windows\DeutschlandMemeWorld.exe

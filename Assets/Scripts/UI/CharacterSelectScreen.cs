@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Deutschland.Characters;
 using Deutschland.Core;
 using Deutschland.Data;
 using Deutschland.Save;
@@ -17,9 +18,16 @@ namespace Deutschland.UI
     /// </summary>
     public class CharacterSelectScreen : MonoBehaviour
     {
+        static readonly string[] PortraitOrder =
+        {
+            "kevin_kleinanzeigen", "brigitte_buergeramt", "imbiss_ingo", "logistik_lars",
+            "politesse_petra", "schaffnerin_sabine", "kurven_kalle", "jungpolitiker_jonas"
+        };
+
         Canvas _canvas;
         Text _cardText, _footer, _initials, _portraitFaction;
         Image _colorBar, _portrait;
+        RawImage _portraitArt;
         readonly List<Button> _entries = new List<Button>();
         readonly List<Text> _entryTexts = new List<Text>();
         int _index;
@@ -94,11 +102,17 @@ namespace Deutschland.UI
                 _entryTexts.Add(MenuKit.LabelOf(b));
             }
 
-            // Porträt: Farbfläche mit Initialen, bis es echte Bilder gibt.
+            // Die acht Porträts liegen in einem Atlas, in derselben Reihenfolge wie die Figurenliste.
             var portraitBox = UIFactory.Panel(bg, "Porträt", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-170, 40), new Vector2(380, 480), UiStyle.CardStrong);
             _portrait = UIFactory.Panel(portraitBox, "Farbe", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -30), new Vector2(320, 320), Color.white).GetComponent<Image>();
             _initials = UIFactory.Label(_portrait.transform, "Initialen", 150, TextAnchor.MiddleCenter, UiStyle.Ink, 0);
             UiStyle.Title(_initials, 0f);
+            var art = new GameObject("Figurenbild", typeof(RectTransform), typeof(RawImage));
+            art.transform.SetParent(_portrait.transform, false);
+            MenuKit.Stretch((RectTransform)art.transform, 0, 0, 0, 0);
+            _portraitArt = art.GetComponent<RawImage>();
+            _portraitArt.raycastTarget = false;
+            _portraitArt.texture = Resources.Load<Texture2D>("Portraets/Auswahl");
             var factionBox = UIFactory.Panel(portraitBox, "Fraktion", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(-40, 100), new Color(0, 0, 0, 0));
             _portraitFaction = UIFactory.Label(factionBox, "Text", 26, TextAnchor.MiddleCenter, UiStyle.Text, 0);
 
@@ -120,7 +134,7 @@ namespace Deutschland.UI
             h.childForceExpandHeight = true;
             var back = MenuKit.AddButton(row.transform, "Zurück  <size=20>(Esc)</size>", GoBack, 64f);
             back.navigation = new Navigation { mode = Navigation.Mode.None };
-            var go = MenuKit.AddButton(row.transform, "<b>Los geht's</b>  <size=20>(Enter)</size>", Confirm, 64f);
+            var go = MenuKit.AddButton(row.transform, "<b>Aussehen wählen</b>  <size=20>(Enter)</size>", Confirm, 64f);
             go.navigation = new Navigation { mode = Navigation.Mode.None };
 
             var footerBox = UIFactory.Panel(bg, "Fußzeile", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 36), new Vector2(0, 50), new Color(0, 0, 0, 0));
@@ -165,8 +179,12 @@ namespace Deutschland.UI
         {
             var gm = GameManager.Instance;
             if (!_open || gm == null) return;
+            var character = _characters[_index];
+            bool weiblich = character.id == "brigitte_buergeramt" || character.id == "politesse_petra" ||
+                            character.id == "schaffnerin_sabine";
             Hide();
-            gm.StartNewGame(_characters[_index]);
+            WardrobeScreen.Open(transform, character.id, new PlayerLook { body = weiblich ? 2 : 1 },
+                look => gm.StartNewGame(character, look), () => Open(_onBack));
         }
 
         void GoBack()
@@ -185,6 +203,12 @@ namespace Deutschland.UI
             _colorBar.color = color;
             _portrait.color = color;
             _initials.text = Initials(c.name);
+            int cell = Array.IndexOf(PortraitOrder, c.id);
+            bool portraitExists = _portraitArt.texture != null && cell >= 0;
+            _portraitArt.gameObject.SetActive(portraitExists);
+            _initials.gameObject.SetActive(!portraitExists);
+            if (portraitExists)
+                _portraitArt.uvRect = new Rect((cell % 4) * .25f + .002f, (1 - cell / 4) * .5f + .004f, .246f, .492f);
             string gold = UIFactory.Hex(UIFactory.Gold);
             _portraitFaction.text = $"<b>{gm.Database.FactionName(c.faction)}</b>\n<size=22><color=#{UIFactory.Hex(MenuKit.Muted)}>{c.job}</color></size>";
 
@@ -197,21 +221,21 @@ namespace Deutschland.UI
             sb.AppendLine($"<b>Perk:</b> {c.perk}");
             sb.AppendLine();
             sb.AppendLine("<b>Startboni</b>");
-            sb.AppendLine($"Kontostand {Signed(c.kontostandBonus)} €   Alman-Level {Signed(c.almanLevelBonus)}   Ruf {Signed(c.rufBonus)}");
+            sb.AppendLine($"Kontostand {Signed(c.kontostandBonus)} €   Alman level {Signed(c.almanLevelBonus)}   Ruf {Signed(c.rufBonus)}");
             sb.Append($"Fraktionsruf {gm.Database.FactionName(c.faction)} +{c.startFactionRep}");
             _cardText.text = sb.ToString();
 
             for (int i = 0; i < _entryTexts.Count; i++)
             {
                 var p = _characters[i];
-                string line = $"{i + 1}  {p.name}\n<size=18><color=#{UIFactory.Hex(MenuKit.Muted)}>{gm.Database.FactionName(p.faction)}</color></size>";
+                string line = $"{i + 1}  {p.name}";
                 _entryTexts[i].text = i == _index ? $"<color=#{gold}><b>{line}</b></color>" : line;
                 var colors = _entries[i].colors;
                 colors.normalColor = i == _index ? MenuKit.ButtonHover : MenuKit.ButtonNormal;
                 _entries[i].colors = colors;
             }
 
-            _footer.text = "Maus oder ← → ↑ ↓ blättern   ·   1–8 wählen   ·   Enter bestätigen   ·   Esc zurück" + (SaveSystem.HasSave ? "   ·   F9 Schnellspeicher laden" : "");
+            _footer.text = "Maus oder ← → ↑ ↓ blättern   ·   1–8 wählen   ·   Enter bestätigen   ·   Esc zurück" + (SaveSystem.HasSave ? $"   ·   {KeyBindings.Label(GameKey.Load)} Schnellspeicher laden" : "");
         }
 
         static string Initials(string name)
