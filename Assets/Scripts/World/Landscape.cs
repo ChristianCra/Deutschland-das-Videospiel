@@ -251,6 +251,14 @@ namespace Deutschland.World
             foreach (var path in Haus27.Paths)
                 LowPoly.Box(footpaths, new Vector3(path.center.x, -0.02f, path.center.y), new Vector3(path.width, 0.04f, path.height));
             AddMesh(parent, footpaths.ToMesh("Fußwege am Haus 27"), pavement, false);
+            var access = new MeshBuilder();
+            foreach (var road in Haus27.Roads)
+                LowPoly.Box(access, new Vector3(road.center.x, -0.005f, road.center.y), new Vector3(road.width, 0.04f, road.height));
+            AddMesh(parent, access.ToMesh("Zufahrt Haus 27"), asphalt, false);
+            var bays = new MeshBuilder();
+            for (float x = 156f; x <= 196f; x += 3.2f)
+                LowPoly.Box(bays, new Vector3(x, 0.02f, -89.4f), new Vector3(0.14f, 0.04f, 4.8f));
+            AddMesh(parent, bays.ToMesh("Parkplätze Haus 27"), WorldMaterials.Get(new Color32(228, 226, 216, 255)), false);
             var bridge = System.Array.Find(traffic.edges, edge => edge.id == WorldStreamer.GovernmentBridgeId);
             var bridgeFrom = Vector3.zero;
             var bridgeTo = Vector3.zero;

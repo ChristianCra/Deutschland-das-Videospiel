@@ -324,7 +324,7 @@ namespace Deutschland.Traffic
             t = 0f;
             var player = WorldStreamer.FocusPosition();
             float radius = Mathf.Max(minDistance + 50f, Data.settings.aiSpawnRadius);
-            var near = Graph.edges.FindAll(e => !e.Closed && e.length >= 20f && !e.IsDrive &&
+            var near = Graph.edges.FindAll(e => !e.Closed && e.length >= 20f && !e.IsDrive && !e.IsPrivate &&
                 e.Fits(length) && e.DistanceTo(player) < radius);
             if (near.Count == 0) return false;
             for (int attempt = 0; attempt < 40; attempt++)

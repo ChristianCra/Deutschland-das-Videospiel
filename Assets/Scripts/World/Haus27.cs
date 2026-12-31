@@ -28,6 +28,15 @@ namespace Deutschland.World
             new Rect(178.75f, -79.5f, 2.5f, 5.2f)  // Studio
         };
 
+        /// <summary>Zufahrt vom Autobahnkreuz zum Parkplatz vor beiden Häusern. Verlauf wie e_haus27_* in traffic.json.</summary>
+        public static readonly Rect[] Roads =
+        {
+            new Rect(162f, -30f, 6f, 15.6f),
+            new Rect(147f, -36f, 21f, 6f),
+            new Rect(147f, -92f, 6f, 56f),
+            new Rect(153f, -92f, 45f, 10f)
+        };
+
         const float DoorAngle = -105f;
 
         static Haus27 _instance;

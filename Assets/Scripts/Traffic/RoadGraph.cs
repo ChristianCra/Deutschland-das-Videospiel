@@ -48,6 +48,8 @@ namespace Deutschland.Traffic
             internal bool IsRing => data.roadType == "kreisverkehr";
             internal bool EntersRing => !IsRing && to.outgoing.Exists(e => e.IsRing);
             internal bool IsDrive => data.roadType == VillageRoads.Drive;
+            /// <summary>Private Zufahrt: nur für die Spielfigur, der übrige Verkehr biegt nicht ein.</summary>
+            internal bool IsPrivate => data.roadType == "zufahrt";
             internal bool IsVillage => IsDrive || data.roadType == VillageRoads.Lane;
             internal bool AtVillage => IsVillage || (Id == VillageRoads.Main && to.outgoing.Exists(e => e.IsVillage));
             internal int Priority => IsDrive ? 0 : IsVillage ? 1 : 2;
@@ -184,7 +186,7 @@ namespace Deutschland.Traffic
             Edge chosen = null;
             foreach (var e in node.outgoing)
             {
-                if (e.Closed) continue;
+                if (e.Closed || e.IsPrivate) continue;
                 if (e == current.reverse) { fallback = e; continue; }
                 if (!e.Fits(length)) continue;
                 // Private Ziele selten anfahren und niemals in eine belegte Einfahrt einbiegen.

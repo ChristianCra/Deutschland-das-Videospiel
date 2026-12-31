@@ -309,6 +309,30 @@
       "name": "Hafenbogen Nord",
       "x": 17.5,
       "z": 44
+    },
+    {
+      "id": "n_haus27_kurve",
+      "name": "Zufahrt Haus 27",
+      "x": 165,
+      "z": -33
+    },
+    {
+      "id": "n_haus27_west",
+      "name": "Zufahrt Haus 27",
+      "x": 150,
+      "z": -33
+    },
+    {
+      "id": "n_haus27_sued",
+      "name": "Zufahrt Haus 27",
+      "x": 150,
+      "z": -85
+    },
+    {
+      "id": "n_haus27_parkplatz",
+      "name": "Zufahrt Haus 27",
+      "x": 196,
+      "z": -85
     }
   ],
   "edges": [
@@ -927,6 +951,50 @@
       "oneWay": false,
       "width": 8,
       "district": ""
+    },
+    {
+      "id": "e_haus27_1",
+      "name": "Zufahrt Haus 27",
+      "from": "n_ab_mitte",
+      "to": "n_haus27_kurve",
+      "speedLimit": 20,
+      "roadType": "zufahrt",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_haus27_2",
+      "name": "Zufahrt Haus 27",
+      "from": "n_haus27_kurve",
+      "to": "n_haus27_west",
+      "speedLimit": 20,
+      "roadType": "zufahrt",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_haus27_3",
+      "name": "Zufahrt Haus 27",
+      "from": "n_haus27_west",
+      "to": "n_haus27_sued",
+      "speedLimit": 20,
+      "roadType": "zufahrt",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_haus27_4",
+      "name": "Zufahrt Haus 27",
+      "from": "n_haus27_sued",
+      "to": "n_haus27_parkplatz",
+      "speedLimit": 20,
+      "roadType": "zufahrt",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
     }
   ],
   "trafficLights": [
