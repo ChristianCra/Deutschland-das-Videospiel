@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Deutschland.World
 {
-    internal sealed class RewoutStudio : MonoBehaviour
+    internal sealed partial class RewoutStudio : MonoBehaviour
     {
         static readonly Color Ink = new Color32(19, 17, 26, 255);
         static readonly Color Metal = new Color32(91, 87, 105, 255);
@@ -18,11 +18,12 @@ namespace Deutschland.World
         Material _steel;
         Material _grille;
         Material _vinyl;
+        Material _panel;
 
         internal void Build(BoxCollider room)
         {
             _floor = new Vector3(transform.position.x, 0f, transform.position.z);
-            var half = room.size * 0.5f;
+            var half = _half = room.size * 0.5f;
             var wood = Textured("Studio-Parkett", new Color32(103, 70, 65, 255), 0.24f, 256, (x, y) =>
             {
                 int row = y / 12;
@@ -31,7 +32,7 @@ namespace Deutschland.World
                 float grain = Mathf.PerlinNoise(x * 0.035f, y * 1.8f);
                 return 0.62f + grain * 0.29f + Noise(row, x / 110) * 0.10f;
             });
-            var acoustic = Textured("Akustiklamellen", new Color32(93, 73, 113, 255), 0.16f, 256, (x, y) =>
+            var acoustic = _panel = Textured("Akustiklamellen", new Color32(93, 73, 113, 255), 0.16f, 256, (x, y) =>
             {
                 int slat = x % 8;
                 if (slat <= 1) return 0.33f;
@@ -66,12 +67,11 @@ namespace Deutschland.World
                 AccentLight(new Vector3(side * 2.75f, 2.55f, half.z - 0.73f), side < 0f ? Violet : Cyan);
             }
 
-            Box("Studioeingang", new Vector3(0f, 2.85f, -half.z), new Vector3(room.size.x, 0.25f, 0.65f), Ink, _steel);
             Box("Schild", new Vector3(0f, 1.79f, half.z - 0.20f), new Vector3(3.54f, 0.84f, 0.13f), Ink);
             Box("Schildkante", new Vector3(0f, 1.37f, half.z - 0.28f), new Vector3(3.54f, 0.022f, 0.018f), Ink, Glow(Violet));
             Text("REWOUTS STUDIO", new Vector3(0f, 1.80f, half.z - 0.274f), 0.053f, new Color32(233, 221, 255, 255));
             BuildBooth();
-            BuildDiscoBall(half.x);
+            BuildClub(BuildDiscoBall(half.x));
             Sfx.SetRewoutRoom(room);
         }
 
@@ -153,7 +153,7 @@ namespace Deutschland.World
                 }
         }
 
-        void BuildDiscoBall(float halfWidth)
+        Transform BuildDiscoBall(float halfWidth)
         {
             foreach (float side in new[] { -1f, 1f })
                 Box("Traversenstütze", new Vector3(side * (halfWidth - 0.07f), 2.93f, 1.1f), new Vector3(0.14f, 0.42f, 0.23f), Ink, _steel);
@@ -161,24 +161,7 @@ namespace Deutschland.World
 
             var center = new Vector3(1.55f, 2.49f, 1.1f);
             Cylinder("Discokugel-Aufhängung", center + Vector3.up * 0.5f, 0.045f, 0.20f, Metal, _steel);
-            var ball = VehicleFactory.Prop(transform, "Discokugel", PrimitiveType.Sphere, _floor + center, Vector3.one * 0.79f, Metal);
-            var mirrorColors = new[] { new Color32(218, 228, 250, 255), new Color32(150, 164, 192, 255),
-                new Color32(205, 178, 240, 255), new Color32(164, 220, 229, 255) };
-            for (int row = -3; row <= 3; row++)
-            {
-                float latitude = row * 22f * Mathf.Deg2Rad;
-                float width = Mathf.Cos(latitude);
-                for (int tile = 0; tile < 16; tile++)
-                {
-                    float longitude = tile * 22.5f * Mathf.Deg2Rad;
-                    var normal = new Vector3(Mathf.Sin(longitude) * width, Mathf.Sin(latitude), Mathf.Cos(longitude) * width);
-                    var color = mirrorColors[(tile + row * row + row + 4) % mirrorColors.Length];
-                    var mirror = Box("Spiegelfliese", center + normal * 0.397f, new Vector3(0.15f * width, 0.146f, 0.011f),
-                        color, WorldMaterials.Lack(color, 0.94f));
-                    mirror.transform.rotation = Quaternion.LookRotation(normal);
-                    mirror.transform.SetParent(ball.transform, true);
-                }
-            }
+            return Mirrorball(transform, center, 0.86f);
         }
 
         void Knob(Vector3 center, float diameter, Color marker)
@@ -214,7 +197,7 @@ namespace Deutschland.World
             light.range = 4.5f;
         }
 
-        void Text(string caption, Vector3 center, float size, Color color)
+        TextMesh Text(string caption, Vector3 center, float size, Color color)
         {
             var label = new GameObject(caption);
             label.transform.SetParent(transform, false);
@@ -227,6 +210,8 @@ namespace Deutschland.World
             text.characterSize = size;
             text.fontSize = 96;
             text.color = color;
+            text.alignment = TextAlignment.Center;
+            return text;
         }
 
         static Material Glow(Color color) => WorldMaterials.Glow(color, color, alwaysOn: true);
