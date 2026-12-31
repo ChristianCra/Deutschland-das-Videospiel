@@ -74,6 +74,8 @@ namespace Deutschland.World
             return false;
         }
 
+        bool NothingGrowsAt(float x, float z) => _access.Contains(x, z) || HasBuildingAt(x, z) || AufBundestagsplatz(x, z);
+
         /// <summary>Treppe, Vorplatz und Baustelle aus StreetDetails.Bundestag, dort wächst nichts.</summary>
         bool AufBundestagsplatz(float x, float z)
         {
@@ -139,6 +141,7 @@ namespace Deutschland.World
             Landscape.Build(world != null ? world.transform : null, _landRoot, gm.Database.Traffic);
             _access = new SchanzendorfAccess(_map, gm.Database.Traffic, gm.Database.Wirtschaft, GenerateTile);
             _accessMesh = _access.Build(_landRoot);
+            _landRoot.gameObject.AddComponent<NearGrass>().Init(Landscape, NothingGrowsAt);
 
             // Sehr große Wahrzeichen (Gleise, Rheinpromenade, Hafenbecken) stehen immer,
             // kleine gehören zu der Kachel, in der ihre Mitte liegt.
@@ -304,7 +307,7 @@ namespace Deutschland.World
             foreach (var a in tile.root.GetComponentsInChildren<AreaTrigger>(true)) a.gameObject.SetActive(true);
 
             tile.details = CityMesher.Details(tile.content, _map, StyleColor, tile.root.transform, tile.detailMeshes);
-            tile.vegetation = Landscape.BuildVegetation(tile.coord, (x, z) => _access.Contains(x, z) || HasBuildingAt(x, z) || AufBundestagsplatz(x, z),
+            tile.vegetation = Landscape.BuildVegetation(tile.coord, NothingGrowsAt,
                 tile.details.transform, tile.detailMeshes);
             _vegetation.Enqueue((tile, tile.vegetation));
             WorldLife.AddWalkers(tile.details.transform, Landscape, tile.content.walks);

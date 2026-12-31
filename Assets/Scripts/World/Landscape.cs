@@ -15,6 +15,7 @@ namespace Deutschland.World
         internal static readonly Color Woodland = new Color32(72, 97, 55, 255);
         internal static readonly Color Limestone = new Color32(180, 157, 111, 255);
         internal static readonly Color Water = new Color32(40, 94, 92, 255);
+        static readonly Color TownMeadow = new Color32(114, 132, 80, 255);
         static readonly Color Gravel = new Color32(148, 129, 94, 255);
 
         readonly MapDatabase _map;
@@ -155,6 +156,32 @@ namespace Deutschland.World
                 : (1f - t.x) * _heights[a] + (t.x - t.y) * _heights[a + 1] + t.y * _heights[a + row + 1];
         }
 
+        internal bool InTownCenter(Vector2 p) => Mathf.Abs(p.x) < 75f && Mathf.Abs(p.y) < 65f;
+
+        /// <summary>Im ganzen Umkreis weder Straße noch Grundstück: spart die teure Prüfung je Punkt.</summary>
+        internal bool OpenLand(Vector2 p, float radius) =>
+            _lots.RoadClearance(p) > radius + 5.5f && _lots.ReservedClearance(p) > radius + 4f;
+
+        /// <summary>Wie dicht hier Gras steht (0 bis 1). Straßen, Wege, Felder, Ufer und Grundstücke bleiben frei.</summary>
+        internal float GrassAmount(Vector2 p, bool open)
+        {
+            if (!_map.Contains(p.x, p.y) || OnField(p) || _map.InHandmade(p.x, p.y, 0f) && !InTownCenter(p)) return 0f;
+            float amount = open ? 1f : Fade(_lots.RoadClearance(p), 3.4f, 5.5f);
+            if (!open && amount > 0f) amount *= Fade(_lots.ReservedClearance(p), 1.5f, 4f);
+            if (_map.river != null && _map.river.maxX > _map.river.minX) amount *= Fade(_map.river.BankDistance(p.x, p.y), 3f, 9f);
+            var color = GrassColor(p);
+            return amount * Mathf.InverseLerp(-0.06f, 0.03f, color.g - Mathf.Max(color.r, color.b));
+        }
+
+        /// <summary>Bodenfarbe ohne Schattierung. Im Ortskern liegt die eigene Wiese aus der Szene.</summary>
+        internal Color GrassColor(Vector2 p)
+        {
+            if (InTownCenter(p)) return TownMeadow;
+            var t = Sample(p.x, p.y, out int a);
+            int row = _cells + 1;
+            return Color.Lerp(Color.Lerp(_colors[a], _colors[a + 1], t.x), Color.Lerp(_colors[a + row], _colors[a + row + 1], t.x), t.y);
+        }
+
         public Vector3 RecoverSavedPosition(Vector3 position)
         {
             if (!_map.Contains(position.x, position.z)) return position;
@@ -201,7 +228,7 @@ namespace Deutschland.World
 
             var pavement = Material(shader, "Gehwegplatten", new Color32(166, 157, 140, 255), 1f);
             var asphalt = Material(shader, "Asphalt mit Splitt", new Color32(58, 60, 59, 255), 2f);
-            var verge = Material(shader, "Wiese im Ortskern", new Color32(114, 132, 80, 255), 2f);
+            var verge = Material(shader, "Wiese im Ortskern", TownMeadow, 2f);
             var curbs = new MeshBuilder();
             var walks = new List<Transform>();
             foreach (var renderer in world.GetComponentsInChildren<MeshRenderer>())
