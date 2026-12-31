@@ -77,7 +77,7 @@ namespace Deutschland.World
 
         void BuildBooth()
         {
-            // Rewoutside steht bei Z = 0 und blickt über das Pult zum Eingang.
+            // Das Pult zeigt zum Eingang. Rewoutside selbst steht draußen vor dem Studio (content.json).
             var booth = Vector3.back * 1.15f;
             Box("DJ-Pult", booth + Vector3.up * 0.52f, new Vector3(2.7f, 1.04f, 0.80f), Ink, collider: true);
             Box("Pultplatte", booth + Vector3.up * 1.04f, new Vector3(2.84f, 0.10f, 0.86f), Ink, _steel);

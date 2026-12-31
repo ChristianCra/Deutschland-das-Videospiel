@@ -1,5 +1,5 @@
 Rewoutside (rewoutside)
-13 Zeilen, Ordner Assets/StreamingAssets/Stimmen/rewoutside/
+49 Zeilen, Ordner Assets/StreamingAssets/Stimmen/rewoutside/
 
 --- greeting_1.mp3 (Begrüßung)
 Yo! Rewoutside hier. Streamer, DJ, Künstler.
@@ -22,11 +22,119 @@ Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst.
 --- idle_5.mp3 (Smalltalk)
 Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser.
 
+--- idle_6.mp3 (Smalltalk)
+Als Music Producer hab ich null Plays. Als Vermieter hab ich volle Bude. Ich red trotzdem lieber über die Musik.
+
+--- idle_7.mp3 (Smalltalk)
+Meine Mieter hören meine Tracks gratis. Durch die Wand. Das nenn ich Streaming.
+
 --- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
 Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- rewout_erster_play_offer_1.mp3 (Der erste echte Play: Angebot)
+Yo, gut, dass du da bist. Ich bin gerade live. Drei Zuschauer. Und mein Track Bass im Sauerkraut hat immer noch null Plays. Null!
+
+--- rewout_erster_play_offer_2.mp3 (Der erste echte Play: Angebot)
+Der Chat will Reaktionen sehen. Also der Bot. Spiel den Track drei Leuten vor. Ganz. Bis zum Drop. Der kommt nach neun Minuten.
+
+--- rewout_erster_play_offer_3.mp3 (Der erste echte Play: Angebot)
+Ich würde ja selber gehen. Aber wenn ich mit dem Mischpult komme, machen die Leute die Rollos runter.
+
+--- rewout_erster_play_accept_1.mp3 (Der erste echte Play: angenommen)
+Ehrenlos gut! Hier ist der Track. Bitte nicht im geschlossenen Auto abspielen.
+
+--- rewout_erster_play_decline_1.mp3 (Der erste echte Play: abgelehnt)
+Schon okay. Null Plays ist auch eine Zahl. Eine runde sogar.
+
+--- rewout_erster_play_inProgress_1.mp3 (Der erste echte Play: läuft noch)
+Und? Hat schon einer bis zum Drop durchgehalten?
+
+--- rewout_erster_play_complete_1.mp3 (Der erste echte Play: Abschluss)
+Einer wollte es leiser, einer hört es unfreiwillig und Dreimacs hat ausgemacht. Das sind drei Reaktionen! Drei!
+
+--- rewout_erster_play_complete_2.mp3 (Der erste echte Play: Abschluss)
+Das ist mein erfolgreichster Release. Hier, 200 Euro. Das ist mein ganzes Werbebudget. Bis 2031.
+
+--- rewout_samples_offer_1.mp3 (Goldene Schallplatte, bitte: Angebot)
+Heute bin ich nicht Streamer. Heute bin ich Music Producer. Das erkennst du an der Mütze. Und ich weiß jetzt, was dem Track gefehlt hat: Deutschland!
+
+--- rewout_samples_offer_2.mp3 (Goldene Schallplatte, bitte: Angebot)
+Nimm mir drei Geräusche auf: einen Laubbläser, Altglas und den Dom. Das wird die Hymne der Ruhestörung.
+
+--- rewout_samples_offer_3.mp3 (Goldene Schallplatte, bitte: Angebot)
+Arbeitstitel: Sonntags zwischen eins und drei.
+
+--- rewout_samples_accept_1.mp3 (Goldene Schallplatte, bitte: angenommen)
+Hier ist das Aufnahmegerät. Ich mische solange die Stille ab. Wenn jemand fragt: Das ist Kunst. Wenn das Ordnungsamt fragt: Das ist deins.
+
+--- rewout_samples_decline_1.mp3 (Goldene Schallplatte, bitte: abgelehnt)
+Dann nehm ich wieder meinen Kühlschrank auf. Der brummt wenigstens im Takt.
+
+--- rewout_samples_inProgress_1.mp3 (Goldene Schallplatte, bitte: läuft noch)
+Laubbläser, Altglas, Dom. Denk an den Pegel. Zu laut gibt es nicht.
+
+--- rewout_samples_complete_1.mp3 (Goldene Schallplatte, bitte: Abschluss)
+Hör dir das an! Der Laubbläser ist die Bassline, das Altglas die Snare, der Dom macht den Drop. Produced by Rewoutside. Mir kommen die Tränen.
+
+--- rewout_samples_complete_2.mp3 (Goldene Schallplatte, bitte: Abschluss)
+Mein Stream hat gerade vier Zuschauer. Vier! Der Neue ist vom Ordnungsamt, aber er bleibt dran. Hier sind 300 Euro.
+
+--- rewout_exit_tanz_offer_1.mp3 (Der Exit-Tanz: Angebot)
+Ich hab nachgedacht. Bei jedem Auftritt gehen die Leute. Aber alle gleichzeitig! Das schafft sonst keiner.
+
+--- rewout_exit_tanz_offer_2.mp3 (Der Exit-Tanz: Angebot)
+Vielleicht bin ich gar kein DJ. Vielleicht bin ich Feierabend.
+
+--- rewout_exit_tanz_offer_3.mp3 (Der Exit-Tanz: Angebot)
+Frag Security-Sven am Casino. Der kriegt seine Gäste nie raus. Ich krieg jeden raus.
+
+--- rewout_exit_tanz_accept_1.mp3 (Der Exit-Tanz: angenommen)
+Mein erster gebuchter Auftritt! Ich zieh die gute Jacke an. Die ohne Ketchup.
+
+--- rewout_exit_tanz_decline_1.mp3 (Der Exit-Tanz: abgelehnt)
+Verstehe. Dann spiel ich weiter für den Bot. Der ist wenigstens höflich.
+
+--- rewout_exit_tanz_inProgress_1.mp3 (Der Exit-Tanz: läuft noch)
+Boxen hinstellen, Pult an, zur Seite gehen. Die kommen alle auf einmal raus.
+
+--- rewout_exit_tanz_complete_1.mp3 (Der Exit-Tanz: Abschluss)
+Das Casino war in zwei Minuten leer? Und Sven will mich jetzt jeden Abend? Um kurz vor Schluss?
+
+--- rewout_exit_tanz_complete_2.mp3 (Der Exit-Tanz: Abschluss)
+Ich hab einen festen Job. Als Musiker! Hier sind 500 Euro. Du bist ab jetzt mein Tourmanager.
+
+--- rewout_exit_tanz_complete_3.mp3 (Der Exit-Tanz: Abschluss)
+Mama, Papa, wenn ihr zuguckt: Es hat sich gelohnt. Und du auch, Bot.
+
+--- rewout_betongold_offer_1.mp3 (Betongold mit Bass: Angebot)
+Kurz mal ohne Kopfhörer. Du kennst mich als Streamer, DJ und Music Producer. Aber ich bin auch Immobilienbesitzer. Betongold.
+
+--- rewout_betongold_offer_2.mp3 (Betongold mit Bass: Angebot)
+Meine Wohnungen laufen besser als meine Musik. Der Keller hat mehr Stammhörer als mein Kanal. Er hat halt Mieter.
+
+--- rewout_betongold_offer_3.mp3 (Betongold mit Bass: Angebot)
+Nur die Wohnung direkt neben dem Studio werd ich nicht los. Stell das Schild auf und find raus, woran es liegt. Ich hab keine Ahnung.
+
+--- rewout_betongold_accept_1.mp3 (Betongold mit Bass: angenommen)
+Stark! Schreib rein: musikalische Lage. Kernsaniert vom Subwoofer.
+
+--- rewout_betongold_decline_1.mp3 (Betongold mit Bass: abgelehnt)
+Okay. Dann zieh ich da selber ein. Dann hab ich wenigstens einen Mieter, der meine Tracks kennt.
+
+--- rewout_betongold_inProgress_1.mp3 (Betongold mit Bass: läuft noch)
+Und? Schon vierzig Leute im Treppenhaus? In dieser Stadt stehen sonst schon bei einer Abstellkammer vierzig Leute.
+
+--- rewout_betongold_complete_1.mp3 (Betongold mit Bass: Abschluss)
+Der Zähler zeigt keinen Strom an, sondern Dezibel? Und deshalb will da keiner wohnen? Wegen MIR?
+
+--- rewout_betongold_complete_2.mp3 (Betongold mit Bass: Abschluss)
+Moment. Als DJ krieg ich alle Leute raus, als Vermieter krieg ich keinen rein. Ich bin mein eigenes Mietproblem!
+
+--- rewout_betongold_complete_3.mp3 (Betongold mit Bass: Abschluss)
+Ich dämm das Studio. Und die Miete senk ich auch, ich bin ja kein Unmensch. Hier sind 600 Euro. Trag sie bei den Nebenkosten ein. Unter Bass.
 
 --- rendern_ist_hardde_arbeid_uebergabe_1.mp3 (rendern ist hardde arbeid: Zwischenziel)
 Zwei Platten? Okay. Ich zieh die Rohclips rüber und schneid das Wackeln am Anfang raus.

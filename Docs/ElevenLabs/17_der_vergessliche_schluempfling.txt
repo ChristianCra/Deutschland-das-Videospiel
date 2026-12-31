@@ -1,5 +1,5 @@
 Der Vergessliche Schlümpfling (der_vergessliche_schluempfling)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/der_vergessliche_schluempfling/
+11 Zeilen, Ordner Assets/StreamingAssets/Stimmen/der_vergessliche_schluempfling/
 
 --- greeting_1.mp3 (Begrüßung)
 Daran kann ich mich nicht erinnern.
@@ -12,3 +12,24 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- erinnerungsluecke_offer_1.mp3 (Die Erinnerungslücke: Angebot)
+Daran kann ich mich nicht erinnern. Verzeihung, Sie haben ja noch gar nichts gefragt.
+
+--- erinnerungsluecke_offer_2.mp3 (Die Erinnerungslücke: Angebot)
+Ich habe mir etwas sehr Wichtiges notiert. Auf drei Zettel. Einer davon erklärt, wo die anderen sind. Den habe ich auch verlegt.
+
+--- erinnerungsluecke_accept_1.mp3 (Die Erinnerungslücke: angenommen)
+Vielen Dank. Wofür noch mal?
+
+--- erinnerungsluecke_decline_1.mp3 (Die Erinnerungslücke: abgelehnt)
+Das macht nichts. Ich hätte es ohnehin vergessen.
+
+--- erinnerungsluecke_inProgress_1.mp3 (Die Erinnerungslücke: läuft noch)
+Kennen wir uns? Sie wirken, als hätte ich Sie um etwas gebeten.
+
+--- erinnerungsluecke_complete_1.mp3 (Die Erinnerungslücke: Abschluss)
+Milch, Brot, Regieren. Ach! Deshalb hatte ich ständig das Gefühl, etwas vergessen zu haben.
+
+--- erinnerungsluecke_complete_2.mp3 (Die Erinnerungslücke: Abschluss)
+Hier sind 200 Euro. Das ist der Wumms. Und hier sind 200 Euro. Habe ich Ihnen die schon gegeben? Egal. Doppel-Wumms.

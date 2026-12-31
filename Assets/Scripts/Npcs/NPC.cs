@@ -16,7 +16,7 @@ namespace Deutschland.Npcs
     /// 4. Quest gesperrt → Hinweis auf fehlende Voraussetzung
     /// 5. sonst Begrüßung bzw. Smalltalk
     /// </summary>
-    public class NPC : Interactable
+    public partial class NPC : Interactable
     {
         [Tooltip("ID aus characters.json, z. B. 'tassenbaron'.")]
         public string characterId;
@@ -55,9 +55,10 @@ namespace Deutschland.Npcs
         {
             get
             {
+                if (AtHome && !_visible) return $"Bei {DisplayName} klingeln";
                 var waiting = WaitingQuest;
                 var prompt = waiting != null ? GameManager.Instance.Quests.CurrentObjective(waiting)?.interactPrompt : null;
-                return string.IsNullOrEmpty(prompt) ? $"Sprechen mit {DisplayName}" : prompt;
+                return string.IsNullOrEmpty(prompt) ? $"Sprechen mit {DisplayName}" + (string.IsNullOrEmpty(Activity) ? "" : $" ({Activity})") : prompt;
             }
         }
 
@@ -80,14 +81,15 @@ namespace Deutschland.Npcs
                 nameTag.height = 1.35f;
             }
             nameTag.text = DisplayName;
+            BeginRoutine();
             if (Data == null) Debug.LogWarning($"[NPC] Unbekannte characterId '{characterId}' an {name}.");
         }
 
         void Update()
         {
-            if (Data == null || (!WanderNearby && Data.questIds.Length == 0)) return;
             var gm = GameManager.Instance;
-            if (gm == null || gm.Paused || gm.InCharacterSelect || gm.player == null) return;
+            if (Data == null || gm == null || gm.Paused || gm.InCharacterSelect || gm.player == null) return;
+            if (FollowRoutine(gm.player.transform.position) || (!WanderNearby && Data.questIds.Length == 0)) return;
             if (IsSchradinus)
             {
                 if (_hasScooter) DriveScooter(gm.player.transform.position);
@@ -104,7 +106,7 @@ namespace Deutschland.Npcs
                 return;
             }
 
-            if (Stationary || (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen && distance < 8f * 8f)) return;
+            if (Stationary || AtHome || (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen && distance < 8f * 8f)) return;
 
             if (!_walking)
             {
@@ -206,6 +208,7 @@ namespace Deutschland.Npcs
             var gm = GameManager.Instance;
             var dm = DialogueManager.Instance;
             if (gm == null || dm == null || Data == null) return;
+            if (!_visible) Show(true);
 
             var quests = gm.Quests;
             quests.ReconcileCollectionProgress();

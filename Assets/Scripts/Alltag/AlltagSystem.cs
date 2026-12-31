@@ -167,7 +167,7 @@ namespace Deutschland.Alltag
         {
             bool neu = state == null;
             State = state ?? new AlltagState();
-            // Die Uhrzeit steht nicht im Spielstand: ohne das zählte das Laden als neuer Tag.
+            // Das Laden stellt die Uhr um: ohne das zählte es als neuer Tag.
             State.letzteStunde = -1f;
             if (neu) Wetter.NeuesSpiel();
             if (State.dackel == null) State.dackel = new DackelState();

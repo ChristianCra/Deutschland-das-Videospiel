@@ -200,7 +200,11 @@ namespace Deutschland.World
             new Vector3(5.5f, 4.65f, 10.9f), new Vector3(5.5f, 0f, 1.2f), new Vector3(0f, 0f, 2f)
         };
 
+        /// <summary>Nachts: Bernd hat das Bett, Thorsten ist gerade erst eingezogen und nimmt das Sofa.</summary>
+        static readonly Vector3[] Sleep = { new Vector3(-4.6f, 4.65f, 4f), new Vector3(-3.85f, 0f, 3f) };
+
         Transform _house;
+        int _number;
         NavMeshAgent _agent;
         int _index;
         float _next, _patience;
@@ -208,6 +212,7 @@ namespace Deutschland.World
         public void Begin(Transform house, int number)
         {
             _house = house;
+            _number = number;
             // Mitbewohner starten versetzt, sonst laufen sie im Gänsemarsch.
             _index = number * 6 % Tour.Length;
             _agent = gameObject.AddComponent<NavMeshAgent>();
@@ -241,7 +246,9 @@ namespace Deutschland.World
                 _next = Time.time + Random.Range(1.5f, 5f);
                 return;
             }
-            if (NavMesh.SamplePosition(_house.TransformPoint(Tour[_index]), out var point, .6f, NavMesh.AllAreas))
+            float hour = DayNightCycle.Instance != null ? DayNightCycle.Instance.Hour : 12f;
+            var stop = hour >= 22f || hour < 6.5f ? Sleep[_number % Sleep.Length] : Tour[_index];
+            if (NavMesh.SamplePosition(_house.TransformPoint(stop), out var point, .6f, NavMesh.AllAreas))
                 _agent.SetDestination(point.position);
             _index = (_index + 1) % Tour.Length;
         }

@@ -94,7 +94,8 @@ namespace Deutschland.UI
             return access;
         }
 
-        static List<Vector3> Connect(MapDatabase map, WorldStreamer world, Vector3 start, Vector3 goal)
+        /// <summary>Fußweg um Häuser und Hindernisse herum, null wenn es keinen kurzen gibt.</summary>
+        internal static List<Vector3> Connect(MapDatabase map, WorldStreamer world, Vector3 start, Vector3 goal)
         {
             bool Free(Vector3 point)
             {

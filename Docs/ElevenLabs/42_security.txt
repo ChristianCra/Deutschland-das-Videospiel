@@ -1,5 +1,5 @@
 Security-Sven (security)
-6 Zeilen, Ordner Assets/StreamingAssets/Stimmen/security/
+10 Zeilen, Ordner Assets/StreamingAssets/Stimmen/security/
 
 --- greeting_1.mp3 (Begrüßung)
 Du kommst hier nicht rein.
@@ -18,3 +18,15 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- rewout_exit_tanz_sven_1.mp3 (Der Exit-Tanz: Zwischenziel)
+Einen DJ? Du kommst hier nicht rein. Moment. Rewoutside? Der, bei dem alle gehen?
+
+--- rewout_exit_tanz_sven_2.mp3 (Der Exit-Tanz: Zwischenziel)
+Seit Mittwoch wollen ein paar Gäste nicht nach Hause. Stell seine Boxen auf. Alle drei. Ich mach die Tür auf. Nach außen.
+
+--- schaerfegrad_zehn_sven_1.mp3 (Schärfegrad zehn: Zwischenziel)
+Die Soße kommt hier nicht rein. Na gut. Ein Löffel.
+
+--- schaerfegrad_zehn_sven_2.mp3 (Schärfegrad zehn: Zwischenziel)
+Ich weine nicht. Türsteher weinen nicht. Das ist Kondenswasser.

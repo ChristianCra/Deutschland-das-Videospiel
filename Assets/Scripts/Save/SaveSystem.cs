@@ -37,6 +37,8 @@ namespace Deutschland.Save
         public float spielzeit;
         /// <summary>Kalender, Wetter, Müll, Nachbarn (Alltag). Fehlt bei älteren Spielständen.</summary>
         public Alltag.AlltagState alltag;
+        /// <summary>Uhrzeit 0–24, daraus folgen auch die Orte aller Figuren. -1 bei älteren Spielständen.</summary>
+        public float uhrzeit = -1f;
     }
 
     [Serializable]

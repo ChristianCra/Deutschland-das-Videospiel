@@ -1,5 +1,5 @@
 Bernd Benziner (bernd_benziner)
-9 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bernd_benziner/
+17 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bernd_benziner/
 
 --- greeting_1.mp3 (Begrüßung)
 Guten Tag. Wir kleben hier für den Verbrennungsmotor.
@@ -27,3 +27,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- alles_kleber_oder_was_offer_1.mp3 (Technologieoffen bis zum letzten Tropfen: Angebot)
+Guten Tag. Uns geht der Kleber aus. Ein junger Kollege hat sich schon aus Versehen gelöst und ist Bus gefahren. Bus!
+
+--- alles_kleber_oder_was_offer_2.mp3 (Technologieoffen bis zum letzten Tropfen: Angebot)
+Am Autohof steht unser Spezialkleber. Auf Erdölbasis. Aus Prinzip. Holen Sie einen Kanister und stellen Sie unsere Plakate auf.
+
+--- alles_kleber_oder_was_offer_3.mp3 (Technologieoffen bis zum letzten Tropfen: Angebot)
+Und fragen Sie den Lokführer, wie sehr wir stören. Für die Presse. Die Presse bin ich.
+
+--- alles_kleber_oder_was_accept_1.mp3 (Technologieoffen bis zum letzten Tropfen: angenommen)
+Danke. Fahren Sie bitte mit dem Auto hin. Im ersten Gang. Das ist gut fürs Klima. Fürs Betriebsklima.
+
+--- alles_kleber_oder_was_decline_1.mp3 (Technologieoffen bis zum letzten Tropfen: abgelehnt)
+Dann kleben wir eben mit Honig. Aber E10-Honig.
+
+--- alles_kleber_oder_was_inProgress_1.mp3 (Technologieoffen bis zum letzten Tropfen: läuft noch)
+Der Kleber steht am Autohof. Nicht rauchen. Also Sie. Der Auspuff darf.
+
+--- alles_kleber_oder_was_complete_1.mp3 (Technologieoffen bis zum letzten Tropfen: Abschluss)
+Seit März abgesagt? Wir kleben seit Wochen vor einem Zug, der gar nicht fährt?
+
+--- alles_kleber_oder_was_complete_2.mp3 (Technologieoffen bis zum letzten Tropfen: Abschluss)
+Dann haben wir gewonnen. Null Prozent Bahn. Schreiben Sie: voller Erfolg. Hier sind 300 Euro. In Tankgutscheinen gedacht.

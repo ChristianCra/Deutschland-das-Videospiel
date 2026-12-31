@@ -1,5 +1,5 @@
 Bernd das Brot (bernd_brot)
-32 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bernd_brot/
+36 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bernd_brot/
 
 --- greeting_1.mp3 (Begrüßung)
 Mist.
@@ -39,6 +39,18 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- rewout_erster_play_nachbar_1.mp3 (Der erste echte Play: Zwischenziel)
+Bass im Sauerkraut. Ich kenne den Track. Meine Wand kennt den Track. Mist.
+
+--- rewout_erster_play_nachbar_2.mp3 (Der erste echte Play: Zwischenziel)
+Schreib einfach auf: Ein Brot hat zugehört. Unfreiwillig. Seit Wochen.
+
+--- rewout_betongold_nachbar_1.mp3 (Betongold mit Bass: Zwischenziel)
+Wohnen neben dem Studio. Fünf Sterne. Alle fünf sehe ich, wenn der Bass kommt. Mist.
+
+--- rewout_betongold_nachbar_2.mp3 (Betongold mit Bass: Zwischenziel)
+Schreib in die Anzeige: Möbel verrücken sich selbst. Das ist kein Mangel. Das ist Ausstattung.
 
 --- frisch_eingezogen_bernd_1.mp3 (Frisch eingezogen: Zwischenziel)
 Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist.

@@ -1,5 +1,5 @@
 Bruder Martin (Der erste Shitposter) (bruder_martin)
-3 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bruder_martin/
+15 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bruder_martin/
 
 --- greeting_1.mp3 (Begrüßung)
 Hast du einen Hammer? Ich habe 95 Memes.
@@ -9,3 +9,39 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- vater_war_bergmann_martin_1.mp3 (Mein Vater war Bergmann: Zwischenziel)
+Sein Vater war Bergmann? Meiner hatte auch mit Bergbau zu tun! Wirklich. In Mansfeld. Kupfer.
+
+--- vater_war_bergmann_martin_2.mp3 (Mein Vater war Bergmann: Zwischenziel)
+Sag ihm, ich kenne die Geschichte seit 1517. Sie steht bei mir unter These 96.
+
+--- kroenung_speedrun_zeuge_1.mp3 (Krönung, any Prozent: Zwischenziel)
+Eine Krönung? Jetzt? Ich hab gerade einen Hammer in der Hand. Na gut, im Namen des ... Ach, er ist schon fertig?
+
+--- kroenung_speedrun_zeuge_2.mp3 (Krönung, any Prozent: Zwischenziel)
+Ich bezeuge das. Hab nichts gesehen, war zu schnell. Aber der Kommentar steht.
+
+--- 95_memes_offer_1.mp3 (95 Memes: Angebot)
+Hast du einen Hammer? Ich habe 95 Memes. Und eine Kirche ohne Kommentarfunktion.
+
+--- 95_memes_offer_2.mp3 (95 Memes: Angebot)
+Früher ging Posten noch mit Nägeln. Das hatte Gewicht. Und Löcher.
+
+--- 95_memes_offer_3.mp3 (95 Memes: Angebot)
+Hol den Hammer und schlag drei an. Die besten. Den Rest poste ich, wenn die Reichweite stimmt.
+
+--- 95_memes_accept_1.mp3 (95 Memes: angenommen)
+Hier steh ich. Ich kann nicht anders. Mein Knie ist blockiert.
+
+--- 95_memes_decline_1.mp3 (95 Memes: abgelehnt)
+Dann schreib ich dir eine Nachricht. 40 Seiten. Auf Latein.
+
+--- 95_memes_inProgress_1.mp3 (95 Memes: läuft noch)
+Hängen sie schon? Schlag ruhig fest zu. Das ist ein Beitrag, kein Flüstern.
+
+--- 95_memes_complete_1.mp3 (95 Memes: Abschluss)
+Zu lang, nicht gelesen, aber geteilt? Genau so fängt es an! Warte ab, das geht viral. Gib dem Ganzen 500 Jahre.
+
+--- 95_memes_complete_2.mp3 (95 Memes: Abschluss)
+Hier sind 260 Euro. Ablass nehm ich keinen. Aber ein Like darfst du dalassen.

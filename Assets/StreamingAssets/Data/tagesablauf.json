@@ -1,0 +1,199 @@
+{
+  "figuren": [
+    { "characterId": "choleriker_andi", "orte": [
+      {"ab": 7, "was": "bewacht das Haus", "x": -120, "z": 40},
+      {"ab": 12.5, "was": "Mittagspause", "x": -100, "z": 32},
+      {"ab": 13.5, "was": "bewacht das Haus", "x": -120, "z": 40},
+      {"ab": 19, "zuhause": true, "x": -145.2, "z": 61.7}
+    ] },
+    { "characterId": "mr_geil", "orte": [
+      {"ab": 9, "was": "plant Einsätze", "x": 42, "z": 20},
+      {"ab": 13, "was": "Funkpause", "x": 48, "z": 34},
+      {"ab": 14, "was": "plant Einsätze", "x": 42, "z": 20},
+      {"ab": 22, "zuhause": true, "x": 48.6, "z": -20.6}
+    ] },
+    { "characterId": "herr_von_eierkopf", "orte": [
+      {"ab": 8, "was": "hält Hof", "x": -48, "z": 23},
+      {"ab": 12, "was": "Verdauungsspaziergang", "x": -35.7, "z": 29},
+      {"ab": 14, "was": "hält Hof", "x": -48, "z": 23},
+      {"ab": 20, "zuhause": true, "x": -45.3, "z": 11.5}
+    ] },
+    { "characterId": "oberwachtmeister_zollstock", "orte": [
+      {"ab": 6.5, "was": "im Dienst", "x": 6, "z": -4.5},
+      {"ab": 12, "was": "Kaffeepause", "x": -12.5, "z": 2.1},
+      {"ab": 13, "was": "im Dienst", "x": 6, "z": -4.5},
+      {"ab": 20, "was": "Feierabendbier", "x": 609, "z": -530},
+      {"ab": 23, "zuhause": true, "x": -3.2, "z": 0.6}
+    ] },
+    { "characterId": "kaeptn_sangria", "orte": [
+      {"ab": 1, "zuhause": true, "x": -1.5, "z": 29.5},
+      {"ab": 6, "was": "am Kai", "x": 30, "z": 54},
+      {"ab": 12, "was": "Landgang", "x": 36, "z": 64},
+      {"ab": 14, "was": "am Kai", "x": 30, "z": 54},
+      {"ab": 20, "was": "in der Kneipe", "x": 611.5, "z": -531.5}
+    ] },
+    { "characterId": "der_knaller", "orte": [
+      {"ab": 3, "zuhause": true, "x": 420, "z": -446},
+      {"ab": 10, "was": "probt seine Show", "x": 420, "z": -458},
+      {"ab": 13, "was": "Pause mit den Stammgästen", "x": 412, "z": -487},
+      {"ab": 14, "was": "auf Sendung", "x": 420, "z": -458}
+    ] },
+    { "characterId": "monti", "orte": [
+      {"ab": 4, "zuhause": true, "x": 394.1, "z": -444.5},
+      {"ab": 11, "was": "am Spielen", "x": 382, "z": -452},
+      {"ab": 14, "was": "holt sich Döner", "x": 338, "z": -539},
+      {"ab": 15.5, "was": "am Spielen", "x": 382, "z": -452}
+    ] },
+    { "characterId": "sponsor", "orte": [
+      {"ab": 8, "was": "verteilt Dosen", "x": 368, "z": -466},
+      {"ab": 12.5, "was": "Mittagspause", "x": 384, "z": -482},
+      {"ab": 13.5, "was": "verteilt Dosen", "x": 368, "z": -466},
+      {"ab": 19, "zuhause": true, "x": 355.9, "z": -488.9}
+    ] },
+    { "characterId": "security", "orte": [
+      {"ab": 6, "zuhause": true, "x": 390.6, "z": -527.1},
+      {"ab": 10, "was": "Einlasskontrolle", "x": 396, "z": -494},
+      {"ab": 15, "was": "Pause", "x": 384, "z": -508},
+      {"ab": 16, "was": "Einlasskontrolle", "x": 396, "z": -494}
+    ] },
+    { "characterId": "rene_reboot", "orte": [
+      {"ab": 1, "zuhause": true, "x": -449.2, "z": 15.6},
+      {"ab": 8, "was": "kocht", "x": -446, "z": 45},
+      {"ab": 14, "was": "kauft Zutaten ein", "x": -425, "z": 28},
+      {"ab": 15.5, "was": "kocht", "x": -446, "z": 45}
+    ] },
+    { "characterId": "doener_sultan", "orte": [
+      {"ab": 1, "zuhause": true, "x": 195.7, "z": -558.2},
+      {"ab": 9, "was": "am Spieß", "x": 230, "z": -560},
+      {"ab": 15, "was": "holt Nachschub", "x": 255, "z": -580},
+      {"ab": 16, "was": "am Spieß", "x": 230, "z": -560}
+    ] },
+    { "characterId": "doener_kaiser", "orte": [
+      {"ab": 1, "zuhause": true, "x": 330, "z": -522.8},
+      {"ab": 9, "was": "am Spieß", "x": 330, "z": -545},
+      {"ab": 15.5, "was": "wirbt vor dem Casino", "x": 364, "z": -510},
+      {"ab": 16.5, "was": "am Spieß", "x": 330, "z": -545}
+    ] },
+    { "characterId": "vorarbeiter_ronny", "orte": [
+      {"ab": 6, "was": "auf der Baustelle", "x": 1290, "z": 915},
+      {"ab": 12, "was": "Mittagspause mit der Schicht", "x": 1266, "z": 929},
+      {"ab": 13, "was": "auf der Baustelle", "x": 1290, "z": 915},
+      {"ab": 17, "was": "Feierabendbier", "x": 616, "z": -531},
+      {"ab": 21, "zuhause": true, "x": 1290, "z": 964.1}
+    ] },
+    { "characterId": "porsche_chris", "orte": [
+      {"ab": 8, "was": "verkauft Autos", "x": -20, "z": 725},
+      {"ab": 12.5, "was": "Geschäftsessen", "x": -45, "z": 692},
+      {"ab": 14, "was": "verkauft Autos", "x": -20, "z": 725},
+      {"ab": 20, "zuhause": true, "x": -34.4, "z": 756.4}
+    ] },
+    { "characterId": "lattenarsch", "orte": [
+      {"ab": 2, "zuhause": true, "x": -76.6, "z": 660},
+      {"ab": 11, "was": "streamt", "x": -60, "z": 660},
+      {"ab": 12.5, "was": "lässt sich zum Essen einladen", "x": -43, "z": 690},
+      {"ab": 14, "was": "streamt", "x": -60, "z": 660}
+    ] },
+    { "characterId": "oberamtsrat_mueller", "orte": [
+      {"ab": 8, "was": "im Dienst", "x": -655, "z": 598},
+      {"ab": 10, "was": "Frühstückspause", "x": -636, "z": 612},
+      {"ab": 10.5, "was": "im Dienst", "x": -655, "z": 598},
+      {"ab": 12, "was": "Mittagspause", "x": -636, "z": 612},
+      {"ab": 13.5, "was": "fast im Feierabend", "x": -655, "z": 598},
+      {"ab": 15.5, "zuhause": true, "x": -664.1, "z": 609.1}
+    ] },
+    { "characterId": "lokfuehrer_klaus", "orte": [
+      {"ab": 0, "zuhause": true, "x": 110, "z": -683.1},
+      {"ab": 4.5, "was": "wartet auf seinen Zug", "x": 110, "z": -650},
+      {"ab": 12, "was": "Pause", "x": 138, "z": -652},
+      {"ab": 13, "was": "wartet immer noch", "x": 110, "z": -650},
+      {"ab": 19, "was": "in der Kneipe", "x": 614, "z": -532.5}
+    ] },
+    { "characterId": "bernd_benziner", "orte": [
+      {"ab": 8, "was": "demonstriert", "x": 85, "z": -660},
+      {"ab": 12.5, "was": "Pressetermin", "x": 100, "z": -650},
+      {"ab": 13.5, "was": "demonstriert", "x": 85, "z": -660},
+      {"ab": 19, "zuhause": true, "x": 85, "z": -683.1}
+    ] },
+    { "characterId": "ultra_uwe", "orte": [
+      {"ab": 9, "was": "probt Fangesänge", "x": 1600, "z": 225},
+      {"ab": 13, "was": "Bratwurstpause", "x": 1622, "z": 240},
+      {"ab": 14, "was": "probt Fangesänge", "x": 1600, "z": 225},
+      {"ab": 23, "zuhause": true, "x": 1600, "z": 243.1}
+    ] },
+    { "characterId": "der_vergessliche_schluempfling", "orte": [
+      {"ab": 8, "was": "sucht etwas", "x": -560, "z": 850},
+      {"ab": 11, "was": "hat sich verlaufen", "x": -581, "z": 836},
+      {"ab": 15, "was": "sucht es immer noch", "x": -560, "z": 850},
+      {"ab": 20, "zuhause": true, "x": -560, "z": 868.6}
+    ] },
+    { "characterId": "prof_panik_karl", "orte": [
+      {"ab": 7, "was": "braut etwas", "x": -640, "z": 850},
+      {"ab": 12, "was": "Mittagspause mit Robbi", "x": -618, "z": 846},
+      {"ab": 13, "was": "braut etwas", "x": -640, "z": 850},
+      {"ab": 21, "zuhause": true, "x": -640, "z": 868.6}
+    ] },
+    { "characterId": "heizungs_robbi", "orte": [
+      {"ab": 7, "was": "berät Hausbesitzer", "x": -600, "z": 842},
+      {"ab": 12, "was": "Mittagspause mit Karl", "x": -615, "z": 844},
+      {"ab": 13, "was": "berät Hausbesitzer", "x": -600, "z": 842},
+      {"ab": 21, "zuhause": true, "x": -643, "z": 868.6}
+    ] },
+    { "characterId": "der_80jaehrige_praktikant", "orte": [
+      {"ab": 8, "was": "macht die Ablage", "x": -520, "z": 880},
+      {"ab": 12, "was": "Mittagsschlaf im Stehen", "x": -534, "z": 868},
+      {"ab": 14, "was": "macht die Ablage", "x": -520, "z": 880},
+      {"ab": 17, "zuhause": true, "x": -553.6, "z": 878.2}
+    ] },
+    { "characterId": "mutti_eternia", "orte": [
+      {"ab": 8, "was": "regiert einfach weiter", "x": -400, "z": 1120},
+      {"ab": 13, "was": "Kartoffelsuppe", "x": -416, "z": 1106},
+      {"ab": 14, "was": "regiert einfach weiter", "x": -400, "z": 1120},
+      {"ab": 21, "zuhause": true, "x": -404.6, "z": 1077}
+    ] },
+    { "characterId": "lachender_armin", "orte": [
+      {"ab": 9, "was": "lacht im falschen Moment", "x": -485, "z": -320},
+      {"ab": 14, "was": "auf dem Festplatz", "x": -458, "z": -320},
+      {"ab": 17, "was": "lacht im falschen Moment", "x": -485, "z": -320},
+      {"ab": 21, "zuhause": true, "x": -463, "z": -321.2}
+    ] },
+    { "characterId": "koenig_maggus", "orte": [
+      {"ab": 9, "was": "hält eine Rede", "x": 1420, "z": -1530},
+      {"ab": 12, "was": "Leberkäspause", "x": 1403, "z": -1610},
+      {"ab": 14, "was": "hält noch eine Rede", "x": 1420, "z": -1530},
+      {"ab": 18, "was": "am Maibaum", "x": 1428, "z": -1552},
+      {"ab": 22, "zuhause": true, "x": 1480.6, "z": -1496}
+    ] },
+    { "characterId": "koenig_xxl", "orte": [
+      {"ab": 10, "was": "regiert", "x": -1600, "z": 1650},
+      {"ab": 12, "was": "speist", "x": -1586, "z": 1658},
+      {"ab": 16, "was": "regiert satt", "x": -1600, "z": 1650},
+      {"ab": 20, "zuhause": true, "x": -1594.2, "z": 1670.8}
+    ] },
+    { "characterId": "albrecht_der_kurze", "orte": [
+      {"ab": 7, "was": "trainiert", "x": -600, "z": 100},
+      {"ab": 10, "was": "läuft Runden", "x": -572, "z": 104},
+      {"ab": 11, "was": "trainiert", "x": -600, "z": 100},
+      {"ab": 16, "was": "läuft noch eine Runde", "x": -572, "z": 104},
+      {"ab": 17, "was": "trainiert", "x": -600, "z": 100},
+      {"ab": 19, "zuhause": true, "x": -600, "z": 114.1}
+    ] },
+    { "characterId": "bruder_martin", "orte": [
+      {"ab": 6, "was": "predigt", "x": -570, "z": 150},
+      {"ab": 12, "was": "Mittagsgebet", "x": -566, "z": 130},
+      {"ab": 13, "was": "predigt", "x": -570, "z": 150},
+      {"ab": 20, "zuhause": true, "x": -582.1, "z": 150}
+    ] },
+    { "characterId": "eiserner_schnauzbart", "orte": [
+      {"ab": 8, "was": "regiert streng", "x": -715, "z": 1100},
+      {"ab": 13, "was": "Diplomatenessen", "x": -698, "z": 1086},
+      {"ab": 14.5, "was": "regiert streng", "x": -715, "z": 1100},
+      {"ab": 21, "zuhause": true, "x": -724.1, "z": 1105.1}
+    ] },
+    { "characterId": "dreimacs", "orte": [
+      {"ab": 3, "zuhause": true, "x": 880.2, "z": -432.4},
+      {"ab": 12, "was": "streamt vor der Tür", "x": 889, "z": -487},
+      {"ab": 16, "was": "holt Snacks", "x": 876, "z": -498},
+      {"ab": 17, "was": "streamt vor der Tür", "x": 889, "z": -487}
+    ] }
+  ]
+}

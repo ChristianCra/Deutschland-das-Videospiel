@@ -203,6 +203,7 @@ Comic-Stil (`UI/UiStyle.cs`): helle Papier-Karten mit dicken Tinten-Umrissen und
 ## Alltag: Wetter, Jahreszeiten, Feste, Mülltrennung, Nachbarn
 
 - **Kalender**: Jeder Spieltag hat Wochentag und Datum, ein Monat dauert 2 Spieltage (`alltag.json` → `kalender`). Neue Partien starten im Mai. Datum, Wetter und Temperatur stehen oben rechts unter der Quest-Karte.
+- **Tagesabläufe**: `tagesablauf.json` legt pro Figur Uhrzeit und Ort fest. In Sichtweite gehen sie zu Fuß, sonst werden sie umgesetzt. Mit `zuhause` sind sie im Haus, `x`/`z` ist dann die Tür zum Klingeln. Wer auf ein Questgespräch wartet, bleibt stehen. Ohne Eintrag bleibt die Figur an ihrem Platz.
 - **Wetter nach Jahreszeit**: Sonne, Hitzewelle, Wolken, Niesel, Regen, Gewitter (Blitze), Nebel (kurze Sicht) und Schnee. Regen und Schnee fallen als Partikel um den Spieler, Wolken dämpfen das Licht. Bei Frost nach Regen oder Schnee gibt es **Glatteis**: längere Bremswege, schwammige Lenkung, das Auto zieht zur Seite. Regen und Schnee machen die Straße schon etwas rutschig.
 - **Weihnachtsmarkt** in der Altstadt am Ring (nur im Dezember, 11–22 Uhr): Glühwein, Feuerzangenbowle, Bratwurst, Reibekuchen, gebrannte Mandeln, Kinderpunsch, Räuchermännchen, Schwibbogen. Buden stehen nur in der Saison.
 - **Sommerfest** am Südring (Juni bis August, 12–22 Uhr, fällt bei Gewitter aus): Bierwagen, Kuchenbuffet vom Turnverein und ein Grill. **Grillen**: Wurst auflegen, nach etwa 6 Sekunden mit [E] wenden. Zu früh roh, zu spät verkohlt. Einen Kugelgrill gibt es auch im Vorgarten an der Südallee 7.
@@ -265,6 +266,7 @@ Assets/
     content.json      Figuren, Quest-Zonen und Quest-Objekte in der Welt
     wirtschaft.json   Immobilien, Unternehmen, Ausbauten, Ereignisse, Steuern, Dividenden, Zinsen
     wohnen.json       Bewohnbare Immobilien, Grundrisse, Möbel, Gemütlichkeit, Schlafen
+    tagesablauf.json  Tagesabläufe der Figuren: Uhrzeit, Ort, zu Hause
 Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ```
 

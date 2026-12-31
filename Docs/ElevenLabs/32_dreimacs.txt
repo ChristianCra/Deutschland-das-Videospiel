@@ -1,5 +1,5 @@
 Dreimacs (dreimacs)
-9 Zeilen, Ordner Assets/StreamingAssets/Stimmen/dreimacs/
+19 Zeilen, Ordner Assets/StreamingAssets/Stimmen/dreimacs/
 
 --- greeting_1.mp3 (Begrüßung)
 Moin Leute, Dreimacs hier!
@@ -27,3 +27,33 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- rewout_erster_play_kollege_1.mp3 (Der erste echte Play: Zwischenziel)
+Moin Leute, Dreimacs hier! Wir hören heute rein in ... Moment. Ist das eine Triangel?
+
+--- rewout_erster_play_kollege_2.mp3 (Der erste echte Play: Zwischenziel)
+Der hat extra für mich eine Triangel eingebaut! Drei Ecken, ein Ton! Ich mach das aus!
+
+--- kein_dreieck_offer_1.mp3 (Ich bin kein Dreieck: Angebot)
+Moin Leute, Dreimacs hier! Heute leider kein Spaß. Im Wohnviertel stehen Warnschilder. Mit meinem Gesicht!
+
+--- kein_dreieck_offer_2.mp3 (Ich bin kein Dreieck: Angebot)
+Die Autos bremsen, wenn ich über die Straße gehe. Neulich hat mir ein Bus Vorfahrt gewährt.
+
+--- kein_dreieck_offer_3.mp3 (Ich bin kein Dreieck: Angebot)
+Bau die Schilder ab. Es sind drei. Natürlich sind es drei. Und frag bitte zwei neutrale Leute, wie ich aussehe.
+
+--- kein_dreieck_accept_1.mp3 (Ich bin kein Dreieck: angenommen)
+Stark! Und wenn einer Pythagoras sagt, gehst du einfach weiter.
+
+--- kein_dreieck_decline_1.mp3 (Ich bin kein Dreieck: abgelehnt)
+Moin Leute, Dreimacs hier. Heute: Wer mir alles nicht hilft. Teil eins.
+
+--- kein_dreieck_inProgress_1.mp3 (Ich bin kein Dreieck: läuft noch)
+Drei Schilder, zwei Meinungen. Bitte nicht im rechten Winkel laufen. Die Leute gucken schon.
+
+--- kein_dreieck_complete_1.mp3 (Ich bin kein Dreieck: Abschluss)
+Moin Leute, Dreimacs hier! Das Ergebnis ist da. Einmal Vorfahrt achten, einmal Zelt. Kein einziges Mal Dreieck!
+
+--- kein_dreieck_complete_2.mp3 (Ich bin kein Dreieck: Abschluss)
+Ein Zelt hat nämlich eine ganze Tiefe! Hier, 250 Euro. Runde Summe. Rund wie ich.

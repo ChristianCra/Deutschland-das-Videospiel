@@ -1,5 +1,5 @@
 Döner-Sultan (doener_sultan)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/doener_sultan/
+11 Zeilen, Ordner Assets/StreamingAssets/Stimmen/doener_sultan/
 
 --- greeting_1.mp3 (Begrüßung)
 Mit alles? Natürlich mit alles.
@@ -12,3 +12,24 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- tiefkuehlbrot_affaere_offer_1.mp3 (Die Tiefkühlbrot-Affäre: Angebot)
+Komm näher. Mit alles? Gut. Der Kaiser verwendet Tiefkühlbrot. Das weiß jeder. Aber keiner kann es beweisen.
+
+--- tiefkuehlbrot_affaere_offer_2.mp3 (Die Tiefkühlbrot-Affäre: Angebot)
+Hinter seiner Bude liegt der Müll. Such die Tüte. Eine Tüte lügt nicht.
+
+--- tiefkuehlbrot_affaere_accept_1.mp3 (Die Tiefkühlbrot-Affäre: angenommen)
+Sei leise. Und wenn er dir einen Döner anbietet: Nimm ihn. Als Beweismittel.
+
+--- tiefkuehlbrot_affaere_decline_1.mp3 (Die Tiefkühlbrot-Affäre: abgelehnt)
+Kein Problem. Die Wahrheit kommt raus. Wie die Soße. Unten.
+
+--- tiefkuehlbrot_affaere_inProgress_1.mp3 (Die Tiefkühlbrot-Affäre: läuft noch)
+Hinter der Bude vom Kaiser. Da, wo es nach Verrat riecht.
+
+--- tiefkuehlbrot_affaere_complete_1.mp3 (Die Tiefkühlbrot-Affäre: Abschluss)
+Lieferung Ost? Das bin ja ich! Wer hat meine Tüte beim Kaiser ... Wir haben denselben Bäcker? Seit wann?
+
+--- tiefkuehlbrot_affaere_complete_2.mp3 (Die Tiefkühlbrot-Affäre: Abschluss)
+Seit 1994. Gut. Dann ist es kein Tiefkühlbrot. Dann ist es Tradition. Hier sind 220 Euro. Du hast nichts gesehen. Mit alles.
