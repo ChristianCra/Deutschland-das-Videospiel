@@ -5775,7 +5775,7 @@
         },
         {
           "id": "uebergabe",
-          "description": "Die beiden Festplatten im Studio an Rewoutside übergeben",
+          "description": "Die beiden Festplatten vor dem Studio an Rewoutside übergeben",
           "type": "talk_to",
           "targetId": "rewoutside",
           "count": 1,
