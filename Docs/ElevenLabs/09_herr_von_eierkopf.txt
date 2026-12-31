@@ -1,5 +1,5 @@
 Herr von Eierkopf (herr_von_eierkopf)
-47 Zeilen, Ordner Assets/StreamingAssets/Stimmen/herr_von_eierkopf/
+49 Zeilen, Ordner Assets/StreamingAssets/Stimmen/herr_von_eierkopf/
 
 --- greeting_1.mp3 (Begrüßung)
 Es gibt zwei Arten von Menschen.
@@ -141,3 +141,9 @@ Sie besitzen jetzt Firmenanteile. Ab sofort verdient Ihr Geld Geld, während Sie
 
 --- die_uebernahme_complete_2.mp3 (Die Übernahme: Abschluss)
 So funktioniert Leistung. Leistung von anderen.
+
+--- umverteilung_mit_stil_eierkopf_1.mp3 (Umverteilung mit Stil: Zwischenziel)
+Lattenarsch trägt Arbeitskleidung? Um Gottes willen. Hat er etwa gearbeitet?
+
+--- umverteilung_mit_stil_eierkopf_2.mp3 (Umverteilung mit Stil: Zwischenziel)
+Nur für ein Foto? Dann bin ich beruhigt. Leistung muss sich lohnen. Aber bitte nicht anstrengend werden.

@@ -1,5 +1,5 @@
 Mutti Eternia (mutti_eternia)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/mutti_eternia/
+14 Zeilen, Ordner Assets/StreamingAssets/Stimmen/mutti_eternia/
 
 --- greeting_1.mp3 (Begrüßung)
 Wir schaffen das.
@@ -12,3 +12,33 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- erinnerungsluecke_mutti_1.mp3 (Die Erinnerungslücke: Zwischenziel)
+Der Kollege war lange bei mir. Er saß immer ganz still am Tisch. Ich dachte, das ist eine Zimmerpflanze.
+
+--- erinnerungsluecke_mutti_2.mp3 (Die Erinnerungslücke: Zwischenziel)
+Auf den Zetteln steht: Milch, Brot, Regieren. Sagen Sie ihm: Er schafft das.
+
+--- neuland_offer_1.mp3 (Neuland: Angebot)
+Schön, dass Sie da sind. Ich habe jetzt Zeit. Und ich habe mir überlegt: Ich möchte dieses Internet einmal ansehen.
+
+--- neuland_offer_2.mp3 (Neuland: Angebot)
+Bisher haben wir das per Fax gemacht. Das ging auch. Nur die Videos waren etwas ruckelig.
+
+--- neuland_offer_3.mp3 (Neuland: Angebot)
+Fragen Sie bitte den jungen Mann, der immer rülpst. Er soll sich mit Technik auskennen.
+
+--- neuland_accept_1.mp3 (Neuland: angenommen)
+Gut. Wir schaffen das. Also Sie. Ich warte hier und halte die Hände.
+
+--- neuland_decline_1.mp3 (Neuland: abgelehnt)
+Das ist alternativlos. Aber ich kann warten. Ich habe sechzehn Jahre Übung.
+
+--- neuland_inProgress_1.mp3 (Neuland: läuft noch)
+Gibt es schon Internet? Ich habe solange eine Kartoffelsuppe gemacht. Gestampft, nicht püriert.
+
+--- neuland_complete_1.mp3 (Neuland: Abschluss)
+Das ist es also. So viele Katzen. Und alle streiten. Das kenne ich vom Kabinett.
+
+--- neuland_complete_2.mp3 (Neuland: Abschluss)
+Ich glaube, ich habe genug gesehen. Stecken Sie das Fax bitte wieder ein. Hier sind 450 Euro. Sie kennen mich. Auf Wiedersehen.

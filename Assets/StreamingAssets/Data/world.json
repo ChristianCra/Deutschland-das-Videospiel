@@ -600,6 +600,101 @@
       "description": "Backfisch, Remoulade. Eine Möwe hat schon reingebissen."
     },
     {
+      "id": "designer_blaumann",
+      "name": "Designer-Blaumann",
+      "description": "1.900 Euro. Die Löcher sind limitiert."
+    },
+    {
+      "id": "brottuete",
+      "name": "Brottüte mit Etikett",
+      "description": "Fladenbrot, 80 Stück. Lieferung Ost. Riecht nach Skandal."
+    },
+    {
+      "id": "kaisersosse",
+      "name": "Eimer Kaisersoße",
+      "description": "Schärfegrad zehn von fünf. Der Eimer schwitzt."
+    },
+    {
+      "id": "kapitaensmuetze",
+      "name": "Kapitänsmütze",
+      "description": "Riecht nach Salz, Wind und Tetrapak."
+    },
+    {
+      "id": "ruettelplatte",
+      "name": "Rüttelplatte",
+      "description": "Verdichtet Boden, Kaffee und Backenzähne."
+    },
+    {
+      "id": "erdoelkleber",
+      "name": "Kanister Erdölkleber",
+      "description": "Hält alles auf. Außer Autos."
+    },
+    {
+      "id": "merkzettel",
+      "name": "Merkzettel",
+      "description": "Darauf steht: Nicht vergessen! Mehr nicht."
+    },
+    {
+      "id": "leberkaessemmel",
+      "name": "Leberkässemmel",
+      "description": "Fotogen von allen Seiten. Bitte nicht abbeißen."
+    },
+    {
+      "id": "kaltasphalt",
+      "name": "Sack Kaltasphalt",
+      "description": "Der Markt in Säcken. 25 Kilo."
+    },
+    {
+      "id": "waermepumpe",
+      "name": "Wärmepumpe",
+      "description": "Holt Wärme aus der Kälte und Puls aus den Nachbarn."
+    },
+    {
+      "id": "bierdeckel",
+      "name": "Bierdeckel",
+      "description": "Offizielles Steuerformular. Fast."
+    },
+    {
+      "id": "anlage_bierdeckel",
+      "name": "Anlage B (Bierdeckel)",
+      "description": "Vierzehn Seiten. Bitte in dreifacher Ausfertigung trocknen."
+    },
+    {
+      "id": "neuland_router",
+      "name": "Router fürs Neuland",
+      "description": "Passwort: Raote. Mit großem R."
+    },
+    {
+      "id": "grubenlampe",
+      "name": "Grubenlampe",
+      "description": "Gehörte einem Bergmann. Mehr dazu gleich. Und danach noch einmal."
+    },
+    {
+      "id": "reichsapfel",
+      "name": "Reichsapfel",
+      "description": "Gold, rund, ungenießbar."
+    },
+    {
+      "id": "leihkrone",
+      "name": "Leihkrone",
+      "description": "Rückgabe bis 18 Uhr. Keine Haftung für Dynastien."
+    },
+    {
+      "id": "thesenhammer",
+      "name": "Thesenhammer",
+      "description": "Postet seit 1517."
+    },
+    {
+      "id": "depesche",
+      "name": "Depesche",
+      "description": "Ein sehr freundlicher Brief. Noch."
+    },
+    {
+      "id": "sozialversicherungsausweis",
+      "name": "Sozialversicherungsausweis",
+      "description": "Bitte sorgfältig aufbewahren. Niemand weiß, wo."
+    },
+    {
       "id": "kaffee_to_go",
       "name": "Kaffee to go",
       "description": "Hafermilch, extra Shot, falsch geschriebener Name auf dem Becher."

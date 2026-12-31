@@ -1,5 +1,5 @@
 Oberwachtmeister Zollstock (oberwachtmeister_zollstock)
-28 Zeilen, Ordner Assets/StreamingAssets/Stimmen/oberwachtmeister_zollstock/
+30 Zeilen, Ordner Assets/StreamingAssets/Stimmen/oberwachtmeister_zollstock/
 
 --- greeting_1.mp3 (Begrüßung)
 Sie standen vier Zentimeter im Halteverbot.
@@ -84,3 +84,9 @@ Da kommt schon wieder einer! Warndreieck? Nicht griffbereit? Die Anzeige ist rau
 
 --- grosskontrolle_complete_2.mp3 (Großkontrolle: Abschluss (Anruf))
 Die Ordnung in diesem Land ist gerettet. Bis morgen früh um sechs.
+
+--- es_bleibt_alles_so_zollstock_1.mp3 (Es bleibt alles so: Zwischenziel)
+Die Pfähle? Das war ich. Ich wollte nur wissen, ob alles noch so ist, wie es ist.
+
+--- es_bleibt_alles_so_zollstock_2.mp3 (Es bleibt alles so: Zwischenziel)
+Es ist alles noch so. Auf den Zentimeter. Das können Sie dem Herrn schriftlich geben. Drei Durchschläge.

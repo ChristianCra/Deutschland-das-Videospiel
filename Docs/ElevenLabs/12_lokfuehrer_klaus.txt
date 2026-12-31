@@ -1,5 +1,5 @@
 Lokführer Klaus (lokfuehrer_klaus)
-37 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lokfuehrer_klaus/
+39 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lokfuehrer_klaus/
 
 --- greeting_1.mp3 (Begrüßung)
 Der Zug ist pünktlich.
@@ -111,3 +111,9 @@ Sehr geehrte Fahrgäste. Wir erreichen den Zielbahnhof. Pünktlich.
 
 --- der_puenktliche_ice_complete_2.mp3 (Der pünktliche ICE: Abschluss (Anruf))
 Ich... ich muss kurz weinen. Das war UNMÖGLICH. Und du hast es geschafft.
+
+--- alles_kleber_oder_was_klaus_1.mp3 (Technologieoffen bis zum letzten Tropfen: Zwischenziel)
+Sehr geehrte Fahrgäste, welche Blockade? Der Zug, den ihr blockiert, ist seit März abgesagt.
+
+--- alles_kleber_oder_was_klaus_2.mp3 (Technologieoffen bis zum letzten Tropfen: Zwischenziel)
+Wegen euch steht zum ersten Mal ein richtiger Grund an der Tafel. Die Fahrgäste sind begeistert.

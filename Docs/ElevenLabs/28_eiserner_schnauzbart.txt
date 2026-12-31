@@ -1,5 +1,5 @@
 Der Eiserne Schnauzbart (eiserner_schnauzbart)
-3 Zeilen, Ordner Assets/StreamingAssets/Stimmen/eiserner_schnauzbart/
+11 Zeilen, Ordner Assets/StreamingAssets/Stimmen/eiserner_schnauzbart/
 
 --- greeting_1.mp3 (Begrüßung)
 Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare.
@@ -9,3 +9,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- gekuerzte_depesche_offer_1.mp3 (Die gekürzte Depesche: Angebot)
+Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare. Und durch den Rotstift.
+
+--- gekuerzte_depesche_offer_2.mp3 (Die gekürzte Depesche: Angebot)
+Im Archiv liegt eine Depesche. Sie lautet: Lieber Kollege, rufen Sie gern irgendwann zurück, es eilt nicht, herzliche Grüße.
+
+--- gekuerzte_depesche_offer_3.mp3 (Die gekürzte Depesche: Angebot)
+Viel zu lang. Streichen Sie alles, was nett ist. Dann überbringen Sie den Rest.
+
+--- gekuerzte_depesche_accept_1.mp3 (Die gekürzte Depesche: angenommen)
+Vorzüglich. Setzen Sie den Stift dort an, wo es höflich wird.
+
+--- gekuerzte_depesche_decline_1.mp3 (Die gekürzte Depesche: abgelehnt)
+Bedauerlich. Nie wird so viel abgelehnt wie vor der Arbeit, während der Arbeit und nach der Arbeit.
+
+--- gekuerzte_depesche_inProgress_1.mp3 (Die gekürzte Depesche: läuft noch)
+Kürzen Sie noch? Ein guter Satz braucht kein Bitte. Bitte.
+
+--- gekuerzte_depesche_complete_1.mp3 (Die gekürzte Depesche: Abschluss)
+Er ist beleidigt? Und bildet eine Kommission? Das ist Diplomatie, junger Mensch. Niemand kämpft, alle tagen.
+
+--- gekuerzte_depesche_complete_2.mp3 (Die gekürzte Depesche: Abschluss)
+Hier sind 350 Euro und Ihr Sozialversicherungsausweis. Den hat man bei mir erfunden. Verlieren Sie ihn nicht. Das Ersatzformular hat elf Seiten.

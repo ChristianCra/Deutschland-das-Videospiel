@@ -1,5 +1,5 @@
 Stahlarbeiter (arbeiter)
-5 Zeilen, Ordner Assets/StreamingAssets/Stimmen/arbeiter/
+7 Zeilen, Ordner Assets/StreamingAssets/Stimmen/arbeiter/
 
 --- greeting_1.mp3 (Begrüßung)
 Seit sechs Uhr am Hochofen. Und du so?
@@ -15,3 +15,9 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- umverteilung_mit_stil_arbeiter_1.mp3 (Umverteilung mit Stil: Zwischenziel)
+1.900 Euro? Für einen Blaumann mit fertigen Löchern? Meiner hat die Löcher gratis.
+
+--- umverteilung_mit_stil_arbeiter_2.mp3 (Umverteilung mit Stil: Zwischenziel)
+Gib her. Ein Handabdruck Hochofen, fertig. Sag ihm, das ist Handarbeit. Stimmt ja.

@@ -1,5 +1,5 @@
 Mr. Geil (mr_geil)
-51 Zeilen, Ordner Assets/StreamingAssets/Stimmen/mr_geil/
+53 Zeilen, Ordner Assets/StreamingAssets/Stimmen/mr_geil/
 
 --- greeting_1.mp3 (Begrüßung)
 Bist do geil? Ich bin Mr. Geil, oder was?
@@ -144,6 +144,12 @@ Hier, 1.500 Euro, bar.
 
 --- geklaut_aber_geil_complete_5.mp3 (Geklaut, aber geil: Abschluss)
 Ond wie immer: Bleibt geil, oder was?
+
+--- neuland_geil_1.mp3 (Neuland: Zwischenziel)
+Motti will ins Internet? Jetzt? Ich schwöre auf alles, das ist der geilste Aoftrag des Jahres, oder was?
+
+--- neuland_geil_2.mp3 (Neuland: Zwischenziel)
+Nimm den Rooter da neben mir. Passwort ist Raote, groß geschrieben. Bleibt geil, oder was?
 
 --- ruelpser_1.mp3 (Rülpser (nur Geräusch, kein Text))
 *rülps*

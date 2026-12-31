@@ -1,5 +1,5 @@
 Oberamtsrat Müller (oberamtsrat_mueller)
-43 Zeilen, Ordner Assets/StreamingAssets/Stimmen/oberamtsrat_mueller/
+45 Zeilen, Ordner Assets/StreamingAssets/Stimmen/oberamtsrat_mueller/
 
 --- greeting_1.mp3 (Begrüßung)
 Für Formular A brauchen Sie Formular B.
@@ -129,3 +129,9 @@ Hier ist Ihr Gewerbeschein. Ich habe noch nie einen ausgegeben. Ich bin ein biss
 
 --- antrag_genehmigt_complete_2.mp3 (Antrag genehmigt: Abschluss)
 Sie sind jetzt offiziell selbstständig. Selbst und ständig. Willkommen in Deutschland.
+
+--- steuer_auf_dem_bierdeckel_mueller_1.mp3 (Die Steuer auf dem Bierdeckel: Zwischenziel)
+Eine Steuererklärung auf einem Bierdeckel? Zulässig. Sie brauchen dazu nur die Anlage B wie Bierdeckel.
+
+--- steuer_auf_dem_bierdeckel_mueller_2.mp3 (Die Steuer auf dem Bierdeckel: Zwischenziel)
+Die Anlage B hat vierzehn Seiten. Und der Rand muss trocken sein. Dieser hier hat einen Glasabdruck. Den werte ich als Unterschrift. Ich nehme ihn zu den Akten.

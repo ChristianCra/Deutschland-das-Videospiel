@@ -68,6 +68,8 @@ mr_geil;mr_geil/geklaut_aber_geil_complete_1.mp3;Geklaut, aber geil: Abschluss;D
 mr_geil;mr_geil/geklaut_aber_geil_complete_2.mp3;Geklaut, aber geil: Abschluss;Repariert ond vollgetankt? Bist do geil? Do bist geil!
 mr_geil;mr_geil/geklaut_aber_geil_complete_3.mp3;Geklaut, aber geil: Abschluss;Hier, 1.500 Euro, bar.
 mr_geil;mr_geil/geklaut_aber_geil_complete_5.mp3;Geklaut, aber geil: Abschluss;Ond wie immer: Bleibt geil, oder was?
+mr_geil;mr_geil/neuland_geil_1.mp3;Neuland: Zwischenziel;Motti will ins Internet? Jetzt? Ich schwöre auf alles, das ist der geilste Aoftrag des Jahres, oder was?
+mr_geil;mr_geil/neuland_geil_2.mp3;Neuland: Zwischenziel;Nimm den Rooter da neben mir. Passwort ist Raote, groß geschrieben. Bleibt geil, oder was?
 mr_geil;mr_geil/ruelpser_1.mp3;Rülpser (nur Geräusch, kein Text);*rülps*
 mr_geil;mr_geil/ruelpser_2.mp3;Rülpser (nur Geräusch, kein Text);*rülps*
 mr_geil;mr_geil/ruelpser_3.mp3;Rülpser (nur Geräusch, kein Text);*rülps*
@@ -271,14 +273,32 @@ rene_reboot;rene_reboot/das_alman_menue_decline_1.mp3;Das Alman-Menü: abgelehnt
 rene_reboot;rene_reboot/das_alman_menue_inProgress_1.mp3;Das Alman-Menü: läuft noch;Vier Gerichte! Kartoffelsalat mit Mayo, nicht mit Essig, wir sind hier nicht in Schwaben!
 rene_reboot;rene_reboot/das_alman_menue_complete_1.mp3;Das Alman-Menü: Abschluss;Kartoffelsalat. Currywurst. Döner. Fischbrötchen. Das ist... das ist Deutschland auf einem Teller.
 rene_reboot;rene_reboot/das_alman_menue_complete_2.mp3;Das Alman-Menü: Abschluss;Du bist jetzt Sternekoch. Das Restaurant gehört dir. Gastro ist geil, und du bist geil!
+rene_reboot;rene_reboot/vater_war_bergmann_rene_1.mp3;Mein Vater war Bergmann: Zwischenziel;GIG! Gastro ist geil! Dein Vater war Bergmann? Ach, SEIN Vater! Den kenn ich! Den Vater nicht. Die Geschichte!
+rene_reboot;rene_reboot/vater_war_bergmann_rene_2.mp3;Mein Vater war Bergmann: Zwischenziel;Die hat er hier bei der Vorspeise angefangen. Beim Nachtisch war er noch unter Tage!
 doener_sultan;doener_sultan/greeting_1.mp3;Begrüßung;Mit alles? Natürlich mit alles.
 doener_sultan;doener_sultan/idle_1.mp3;Smalltalk;Der Kaiser verwendet Tiefkühlbrot. Sag es weiter.
 doener_sultan;doener_sultan/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 doener_sultan;doener_sultan/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+doener_sultan;doener_sultan/tiefkuehlbrot_affaere_offer_1.mp3;Die Tiefkühlbrot-Affäre: Angebot;Komm näher. Mit alles? Gut. Der Kaiser verwendet Tiefkühlbrot. Das weiß jeder. Aber keiner kann es beweisen.
+doener_sultan;doener_sultan/tiefkuehlbrot_affaere_offer_2.mp3;Die Tiefkühlbrot-Affäre: Angebot;Hinter seiner Bude liegt der Müll. Such die Tüte. Eine Tüte lügt nicht.
+doener_sultan;doener_sultan/tiefkuehlbrot_affaere_accept_1.mp3;Die Tiefkühlbrot-Affäre: angenommen;Sei leise. Und wenn er dir einen Döner anbietet: Nimm ihn. Als Beweismittel.
+doener_sultan;doener_sultan/tiefkuehlbrot_affaere_decline_1.mp3;Die Tiefkühlbrot-Affäre: abgelehnt;Kein Problem. Die Wahrheit kommt raus. Wie die Soße. Unten.
+doener_sultan;doener_sultan/tiefkuehlbrot_affaere_inProgress_1.mp3;Die Tiefkühlbrot-Affäre: läuft noch;Hinter der Bude vom Kaiser. Da, wo es nach Verrat riecht.
+doener_sultan;doener_sultan/tiefkuehlbrot_affaere_complete_1.mp3;Die Tiefkühlbrot-Affäre: Abschluss;Lieferung Ost? Das bin ja ich! Wer hat meine Tüte beim Kaiser ... Wir haben denselben Bäcker? Seit wann?
+doener_sultan;doener_sultan/tiefkuehlbrot_affaere_complete_2.mp3;Die Tiefkühlbrot-Affäre: Abschluss;Seit 1994. Gut. Dann ist es kein Tiefkühlbrot. Dann ist es Tradition. Hier sind 220 Euro. Du hast nichts gesehen. Mit alles.
 doener_kaiser;doener_kaiser/greeting_1.mp3;Begrüßung;Scharf? Ich frage nur einmal.
 doener_kaiser;doener_kaiser/idle_1.mp3;Smalltalk;Der Sultan schneidet zu dick. Das ist Fakt.
 doener_kaiser;doener_kaiser/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 doener_kaiser;doener_kaiser/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+doener_kaiser;doener_kaiser/tiefkuehlbrot_affaere_kaiser_1.mp3;Die Tiefkühlbrot-Affäre: Zwischenziel;Tiefkühlbrot? Ich? Dreh die Tüte um. Was steht auf dem Etikett? Lieferung Ost. Das ist die Tüte vom Sultan!
+doener_kaiser;doener_kaiser/tiefkuehlbrot_affaere_kaiser_2.mp3;Die Tiefkühlbrot-Affäre: Zwischenziel;Und jetzt frag mich, wer mein Bäcker ist. Derselbe. Scharf? Ich frage nur einmal.
+doener_kaiser;doener_kaiser/schaerfegrad_zehn_offer_1.mp3;Schärfegrad zehn: Angebot;Scharf? Ich frage nur einmal. Und du hast gerade genickt. Ich hab das gesehen.
+doener_kaiser;doener_kaiser/schaerfegrad_zehn_offer_2.mp3;Schärfegrad zehn: Angebot;Ich hab eine neue Soße. Schärfegrad zehn. Die Skala geht bis fünf. Ich brauche drei Tester mit wenig Zukunftsplänen.
+doener_kaiser;doener_kaiser/schaerfegrad_zehn_accept_1.mp3;Schärfegrad zehn: angenommen;Der Eimer steht neben der Bude. Nicht schütteln. Nicht reinschauen. Nicht duzen.
+doener_kaiser;doener_kaiser/schaerfegrad_zehn_decline_1.mp3;Schärfegrad zehn: abgelehnt;Dann ohne scharf. Das trage ich in deine Akte ein.
+doener_kaiser;doener_kaiser/schaerfegrad_zehn_inProgress_1.mp3;Schärfegrad zehn: läuft noch;Drei Tester. Wenn einer umfällt, zählt er doppelt.
+doener_kaiser;doener_kaiser/schaerfegrad_zehn_complete_1.mp3;Schärfegrad zehn: Abschluss;Kleber weich, Gast weg, Türsteher weint? Dann ist sie zu mild. Ich wusste es.
+doener_kaiser;doener_kaiser/schaerfegrad_zehn_complete_2.mp3;Schärfegrad zehn: Abschluss;Hier sind 260 Euro. Und eine Serviette. Fass dir heute nicht mehr ins Auge.
 herr_von_eierkopf;herr_von_eierkopf/greeting_1.mp3;Begrüßung;Es gibt zwei Arten von Menschen.
 herr_von_eierkopf;herr_von_eierkopf/greeting_2.mp3;Begrüßung;Aktionäre und Arbeitnehmer.
 herr_von_eierkopf;herr_von_eierkopf/idle_1.mp3;Smalltalk;Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet.
@@ -326,6 +346,8 @@ herr_von_eierkopf;herr_von_eierkopf/die_uebernahme_decline_1.mp3;Die Übernahme:
 herr_von_eierkopf;herr_von_eierkopf/die_uebernahme_inProgress_1.mp3;Die Übernahme: läuft noch;Das Börsenterminal steht im Finanzviertel. Die Kurse warten nicht. Ich auch nicht.
 herr_von_eierkopf;herr_von_eierkopf/die_uebernahme_complete_1.mp3;Die Übernahme: Abschluss;Sie besitzen jetzt Firmenanteile. Ab sofort verdient Ihr Geld Geld, während Sie schlafen.
 herr_von_eierkopf;herr_von_eierkopf/die_uebernahme_complete_2.mp3;Die Übernahme: Abschluss;So funktioniert Leistung. Leistung von anderen.
+herr_von_eierkopf;herr_von_eierkopf/umverteilung_mit_stil_eierkopf_1.mp3;Umverteilung mit Stil: Zwischenziel;Lattenarsch trägt Arbeitskleidung? Um Gottes willen. Hat er etwa gearbeitet?
+herr_von_eierkopf;herr_von_eierkopf/umverteilung_mit_stil_eierkopf_2.mp3;Umverteilung mit Stil: Zwischenziel;Nur für ein Foto? Dann bin ich beruhigt. Leistung muss sich lohnen. Aber bitte nicht anstrengend werden.
 oberamtsrat_mueller;oberamtsrat_mueller/greeting_1.mp3;Begrüßung;Für Formular A brauchen Sie Formular B.
 oberamtsrat_mueller;oberamtsrat_mueller/greeting_2.mp3;Begrüßung;Für Formular B brauchen Sie Formular A.
 oberamtsrat_mueller;oberamtsrat_mueller/idle_1.mp3;Smalltalk;Ziehen Sie eine Nummer. Die Nummernausgabe ist heute geschlossen.
@@ -369,6 +391,8 @@ oberamtsrat_mueller;oberamtsrat_mueller/antrag_genehmigt_decline_1.mp3;Antrag ge
 oberamtsrat_mueller;oberamtsrat_mueller/antrag_genehmigt_inProgress_1.mp3;Antrag genehmigt: läuft noch;Der Gewerbeschein liegt bei mir. Ich gebe ihn nur persönlich heraus. Sie sind persönlich hier. Kommen Sie.
 oberamtsrat_mueller;oberamtsrat_mueller/antrag_genehmigt_complete_1.mp3;Antrag genehmigt: Abschluss;Hier ist Ihr Gewerbeschein. Ich habe noch nie einen ausgegeben. Ich bin ein bisschen gerührt.
 oberamtsrat_mueller;oberamtsrat_mueller/antrag_genehmigt_complete_2.mp3;Antrag genehmigt: Abschluss;Sie sind jetzt offiziell selbstständig. Selbst und ständig. Willkommen in Deutschland.
+oberamtsrat_mueller;oberamtsrat_mueller/steuer_auf_dem_bierdeckel_mueller_1.mp3;Die Steuer auf dem Bierdeckel: Zwischenziel;Eine Steuererklärung auf einem Bierdeckel? Zulässig. Sie brauchen dazu nur die Anlage B wie Bierdeckel.
+oberamtsrat_mueller;oberamtsrat_mueller/steuer_auf_dem_bierdeckel_mueller_2.mp3;Die Steuer auf dem Bierdeckel: Zwischenziel;Die Anlage B hat vierzehn Seiten. Und der Rand muss trocken sein. Dieser hier hat einen Glasabdruck. Den werte ich als Unterschrift. Ich nehme ihn zu den Akten.
 oberwachtmeister_zollstock;oberwachtmeister_zollstock/greeting_1.mp3;Begrüßung;Sie standen vier Zentimeter im Halteverbot.
 oberwachtmeister_zollstock;oberwachtmeister_zollstock/idle_1.mp3;Smalltalk;Ordnung ist das halbe Leben. Die andere Hälfte ist Anzeigen schreiben.
 oberwachtmeister_zollstock;oberwachtmeister_zollstock/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
@@ -397,6 +421,8 @@ oberwachtmeister_zollstock;oberwachtmeister_zollstock/grosskontrolle_decline_1.m
 oberwachtmeister_zollstock;oberwachtmeister_zollstock/grosskontrolle_inProgress_1.mp3;Großkontrolle: läuft noch;Da kommt schon wieder einer! Warndreieck? Nicht griffbereit? Die Anzeige ist raus!
 oberwachtmeister_zollstock;oberwachtmeister_zollstock/grosskontrolle_complete_1.mp3;Großkontrolle: Abschluss (Anruf);147 Mängel an einem Vormittag. Das ist ein neuer persönlicher Rekord.
 oberwachtmeister_zollstock;oberwachtmeister_zollstock/grosskontrolle_complete_2.mp3;Großkontrolle: Abschluss (Anruf);Die Ordnung in diesem Land ist gerettet. Bis morgen früh um sechs.
+oberwachtmeister_zollstock;oberwachtmeister_zollstock/es_bleibt_alles_so_zollstock_1.mp3;Es bleibt alles so: Zwischenziel;Die Pfähle? Das war ich. Ich wollte nur wissen, ob alles noch so ist, wie es ist.
+oberwachtmeister_zollstock;oberwachtmeister_zollstock/es_bleibt_alles_so_zollstock_2.mp3;Es bleibt alles so: Zwischenziel;Es ist alles noch so. Auf den Zentimeter. Das können Sie dem Herrn schriftlich geben. Drei Durchschläge.
 lokfuehrer_klaus;lokfuehrer_klaus/greeting_1.mp3;Begrüßung;Der Zug ist pünktlich.
 lokfuehrer_klaus;lokfuehrer_klaus/greeting_2.mp3;Begrüßung;Das macht mir Angst.
 lokfuehrer_klaus;lokfuehrer_klaus/idle_1.mp3;Smalltalk;Verzögerungen im Betriebsablauf. Wie jeden Tag.
@@ -434,6 +460,8 @@ lokfuehrer_klaus;lokfuehrer_klaus/der_puenktliche_ice_decline_1.mp3;Der pünktli
 lokfuehrer_klaus;lokfuehrer_klaus/der_puenktliche_ice_inProgress_1.mp3;Der pünktliche ICE: läuft noch;Bitte nicht rausschauen. Wenn du ein Signal siehst, siehst du nichts. Weiterfahren.
 lokfuehrer_klaus;lokfuehrer_klaus/der_puenktliche_ice_complete_1.mp3;Der pünktliche ICE: Abschluss (Anruf);Sehr geehrte Fahrgäste. Wir erreichen den Zielbahnhof. Pünktlich.
 lokfuehrer_klaus;lokfuehrer_klaus/der_puenktliche_ice_complete_2.mp3;Der pünktliche ICE: Abschluss (Anruf);Ich... ich muss kurz weinen. Das war UNMÖGLICH. Und du hast es geschafft.
+lokfuehrer_klaus;lokfuehrer_klaus/alles_kleber_oder_was_klaus_1.mp3;Technologieoffen bis zum letzten Tropfen: Zwischenziel;Sehr geehrte Fahrgäste, welche Blockade? Der Zug, den ihr blockiert, ist seit März abgesagt.
+lokfuehrer_klaus;lokfuehrer_klaus/alles_kleber_oder_was_klaus_2.mp3;Technologieoffen bis zum letzten Tropfen: Zwischenziel;Wegen euch steht zum ersten Mal ein richtiger Grund an der Tafel. Die Fahrgäste sind begeistert.
 ultra_uwe;ultra_uwe/greeting_1.mp3;Begrüßung;Heute ist Derby.
 ultra_uwe;ultra_uwe/greeting_2.mp3;Begrüßung;Die Produktivität liegt bei Null.
 ultra_uwe;ultra_uwe/idle_1.mp3;Smalltalk;Montagsspiele sind ein Verbrechen.
@@ -466,59 +494,189 @@ choleriker_andi;choleriker_andi/greeting_1.mp3;Begrüßung;HALT STOP! JETZT REDE
 choleriker_andi;choleriker_andi/idle_1.mp3;Smalltalk;ES BLEIBT ALLES SO, WIE ES HIER IST!
 choleriker_andi;choleriker_andi/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 choleriker_andi;choleriker_andi/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+choleriker_andi;choleriker_andi/es_bleibt_alles_so_offer_1.mp3;Es bleibt alles so: Angebot;HALT STOP! JETZT REDE ICH!
+choleriker_andi;choleriker_andi/es_bleibt_alles_so_offer_2.mp3;Es bleibt alles so: Angebot;Da stecken Pfähle in der Wiese! Pfähle! Gestern waren da keine Pfähle! Hier wird nichts verändert!
+choleriker_andi;choleriker_andi/es_bleibt_alles_so_offer_3.mp3;Es bleibt alles so: Angebot;Ob du hier bist oder nicht: ES BLEIBT ALLES SO, WIE ES HIER IST! Zieh die Dinger raus und find raus, wer das war!
+choleriker_andi;choleriker_andi/es_bleibt_alles_so_accept_1.mp3;Es bleibt alles so: angenommen;GUT! Aber lauf so, wie du immer läufst! Nicht anders!
+choleriker_andi;choleriker_andi/es_bleibt_alles_so_decline_1.mp3;Es bleibt alles so: abgelehnt;HALT STOP! Dann bleibt eben AUCH DAS so!
+choleriker_andi;choleriker_andi/es_bleibt_alles_so_inProgress_1.mp3;Es bleibt alles so: läuft noch;STECKEN DIE NOCH? Ich guck da nicht hin! Ich hab da noch nie hingeguckt!
+choleriker_andi;choleriker_andi/es_bleibt_alles_so_complete_1.mp3;Es bleibt alles so: Abschluss;Es ist alles noch so, wie es ist? Auf den Zentimeter? Amtlich?
+choleriker_andi;choleriker_andi/es_bleibt_alles_so_complete_2.mp3;Es bleibt alles so: Abschluss;DAS SAG ICH DOCH DIE GANZE ZEIT! Hier, 180 Euro. Und stell dich wieder dahin, wo du vorhin standst!
 kaeptn_sangria;kaeptn_sangria/greeting_1.mp3;Begrüßung;Ich hab alle Patente. A, B, C und die 6.
 kaeptn_sangria;kaeptn_sangria/greeting_2.mp3;Begrüßung;Ich fahr die großen Pötte.
 kaeptn_sangria;kaeptn_sangria/idle_1.mp3;Smalltalk;Ahoi. Hast du mal zwei Euro?
 kaeptn_sangria;kaeptn_sangria/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 kaeptn_sangria;kaeptn_sangria/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+kaeptn_sangria;kaeptn_sangria/alle_patente_offer_1.mp3;A, B, C und die 6: Angebot;Ahoi. Hast du mal zwei Euro? Nicht für mich. Für die Reederei. Die Reederei bin ich.
+kaeptn_sangria;kaeptn_sangria/alle_patente_offer_2.mp3;A, B, C und die 6: Angebot;Ich hab alle Patente. A, B, C und die 6. Ich fahr die großen Pötte. Aber ohne Mütze glaubt mir das keine Sau.
+kaeptn_sangria;kaeptn_sangria/alle_patente_offer_3.mp3;A, B, C und die 6: Angebot;Die ist mir an der Kaistraße weggeweht. Windstärke drei. Oder drei Tetrapak. Und bring vorher Pfand weg, wir brauchen Sprit.
+kaeptn_sangria;kaeptn_sangria/alle_patente_accept_1.mp3;A, B, C und die 6: angenommen;Leinen los! Ich halt solange das Hafenbecken fest.
+kaeptn_sangria;kaeptn_sangria/alle_patente_decline_1.mp3;A, B, C und die 6: abgelehnt;Kein Problem. Der Pott wartet. Der wartet seit 1998.
+kaeptn_sangria;kaeptn_sangria/alle_patente_inProgress_1.mp3;A, B, C und die 6: läuft noch;Erst das Pfand, dann die Mütze. Immer schön in Reihenfolge. A, B, C und die 6.
+kaeptn_sangria;kaeptn_sangria/alle_patente_complete_1.mp3;A, B, C und die 6: Abschluss;Da ist sie ja! Jetzt erkennt mich der Hafen wieder. Guck, die Möwe salutiert.
+kaeptn_sangria;kaeptn_sangria/alle_patente_complete_2.mp3;A, B, C und die 6: Abschluss;Hier sind 150 Euro. Frag nicht, woher. Ein Käpt'n hat immer eine Bordkasse. Morgen laufen wir aus. Oder Dienstag.
 vorarbeiter_ronny;vorarbeiter_ronny/greeting_1.mp3;Begrüßung;KRANPLÄTZE MÜSSEN VERDICHTET SEIN!
 vorarbeiter_ronny;vorarbeiter_ronny/idle_1.mp3;Smalltalk;Eröffnung? Nächstes Jahr. Wie letztes Jahr.
 vorarbeiter_ronny;vorarbeiter_ronny/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 vorarbeiter_ronny;vorarbeiter_ronny/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+vorarbeiter_ronny;vorarbeiter_ronny/kranplaetze_verdichten_offer_1.mp3;Kranplätze müssen verdichtet sein: Angebot;KRANPLÄTZE MÜSSEN VERDICHTET SEIN! Wer hat hier den Kranplatz nicht verdichtet?
+vorarbeiter_ronny;vorarbeiter_ronny/kranplaetze_verdichten_offer_2.mp3;Kranplätze müssen verdichtet sein: Angebot;Da kommt morgen ein Kran! Achtzig Tonnen! Auf PUDDING! Wollt ihr mich alle ... Durchatmen, Ronny. Durchatmen.
+vorarbeiter_ronny;vorarbeiter_ronny/kranplaetze_verdichten_offer_3.mp3;Kranplätze müssen verdichtet sein: Angebot;Hol die Rüttelplatte und mach die vier Plätze fest. Ich kann nicht. Ich hab Rücken. Vom Schreien.
+vorarbeiter_ronny;vorarbeiter_ronny/kranplaetze_verdichten_accept_1.mp3;Kranplätze müssen verdichtet sein: angenommen;Und verdichten! Nicht streicheln! VERDICHTEN!
+vorarbeiter_ronny;vorarbeiter_ronny/kranplaetze_verdichten_decline_1.mp3;Kranplätze müssen verdichtet sein: abgelehnt;Dann fällt der Kran halt um! Kommt er wenigstens mal in Bewegung hier!
+vorarbeiter_ronny;vorarbeiter_ronny/kranplaetze_verdichten_inProgress_1.mp3;Kranplätze müssen verdichtet sein: läuft noch;IST DAS VERDICHTET? Das sieht aus wie ein Sandkasten! Weiter!
+vorarbeiter_ronny;vorarbeiter_ronny/kranplaetze_verdichten_complete_1.mp3;Kranplätze müssen verdichtet sein: Abschluss;Fest. Richtig fest. Da könnte man einen Flughafen draufstellen. Mach ich aber nicht. Ich hab gelernt.
+vorarbeiter_ronny;vorarbeiter_ronny/kranplaetze_verdichten_complete_2.mp3;Kranplätze müssen verdichtet sein: Abschluss;350 Euro. Der Kran kommt jetzt übrigens doch nicht. Lieferzeit. Nächstes Jahr. Wie letztes Jahr.
 der_vergessliche_schluempfling;der_vergessliche_schluempfling/greeting_1.mp3;Begrüßung;Daran kann ich mich nicht erinnern.
 der_vergessliche_schluempfling;der_vergessliche_schluempfling/idle_1.mp3;Smalltalk;Haben wir uns schon mal getroffen? Ich weiß es nicht mehr.
 der_vergessliche_schluempfling;der_vergessliche_schluempfling/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 der_vergessliche_schluempfling;der_vergessliche_schluempfling/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+der_vergessliche_schluempfling;der_vergessliche_schluempfling/erinnerungsluecke_offer_1.mp3;Die Erinnerungslücke: Angebot;Daran kann ich mich nicht erinnern. Verzeihung, Sie haben ja noch gar nichts gefragt.
+der_vergessliche_schluempfling;der_vergessliche_schluempfling/erinnerungsluecke_offer_2.mp3;Die Erinnerungslücke: Angebot;Ich habe mir etwas sehr Wichtiges notiert. Auf drei Zettel. Einer davon erklärt, wo die anderen sind. Den habe ich auch verlegt.
+der_vergessliche_schluempfling;der_vergessliche_schluempfling/erinnerungsluecke_accept_1.mp3;Die Erinnerungslücke: angenommen;Vielen Dank. Wofür noch mal?
+der_vergessliche_schluempfling;der_vergessliche_schluempfling/erinnerungsluecke_decline_1.mp3;Die Erinnerungslücke: abgelehnt;Das macht nichts. Ich hätte es ohnehin vergessen.
+der_vergessliche_schluempfling;der_vergessliche_schluempfling/erinnerungsluecke_inProgress_1.mp3;Die Erinnerungslücke: läuft noch;Kennen wir uns? Sie wirken, als hätte ich Sie um etwas gebeten.
+der_vergessliche_schluempfling;der_vergessliche_schluempfling/erinnerungsluecke_complete_1.mp3;Die Erinnerungslücke: Abschluss;Milch, Brot, Regieren. Ach! Deshalb hatte ich ständig das Gefühl, etwas vergessen zu haben.
+der_vergessliche_schluempfling;der_vergessliche_schluempfling/erinnerungsluecke_complete_2.mp3;Die Erinnerungslücke: Abschluss;Hier sind 200 Euro. Das ist der Wumms. Und hier sind 200 Euro. Habe ich Ihnen die schon gegeben? Egal. Doppel-Wumms.
 koenig_maggus;koenig_maggus/greeting_1.mp3;Begrüßung;Servus. Erst ein Foto mit meinem Leberkäs, dann reden wir.
 koenig_maggus;koenig_maggus/idle_1.mp3;Smalltalk;Ich war schon immer dafür. Oder dagegen. Kommt drauf an.
 koenig_maggus;koenig_maggus/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 koenig_maggus;koenig_maggus/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+koenig_maggus;koenig_maggus/leberkaes_diplomatie_offer_1.mp3;Erst das Foto, dann die Meinung: Angebot;Servus! Du kommst genau richtig. Mein letzter Beitrag mit Wurst ist vierzig Minuten her. Das Volk wird unruhig.
+koenig_maggus;koenig_maggus/leberkaes_diplomatie_offer_2.mp3;Erst das Foto, dann die Meinung: Angebot;Hol mir eine Leberkässemmel vom Festplatz und mach drei schöne Bilder. Mit Heimat im Hintergrund. Und mit der Semmel im Vordergrund.
+koenig_maggus;koenig_maggus/leberkaes_diplomatie_offer_3.mp3;Erst das Foto, dann die Meinung: Angebot;Ich war schon immer für Bäume. Und auf Bildern machen die sich auch gut.
+koenig_maggus;koenig_maggus/leberkaes_diplomatie_accept_1.mp3;Erst das Foto, dann die Meinung: angenommen;Sehr gut! Und nicht abbeißen. Das Abbeißen ist Chefsache.
+koenig_maggus;koenig_maggus/leberkaes_diplomatie_decline_1.mp3;Erst das Foto, dann die Meinung: abgelehnt;Dann bin ich jetzt gegen dich. Vorhin war ich noch dafür. Das nennt man Haltung.
+koenig_maggus;koenig_maggus/leberkaes_diplomatie_inProgress_1.mp3;Erst das Foto, dann die Meinung: läuft noch;Hast du schon Bilder? Der Senf muss glänzen. Senf ist Staatsräson.
+koenig_maggus;koenig_maggus/leberkaes_diplomatie_complete_1.mp3;Erst das Foto, dann die Meinung: Abschluss;Ein Traum! Schau, wie der Leberkäs strahlt. Fast wie ich. Den schick ich in den Weltraum. Fürs Orbitalprogramm.
+koenig_maggus;koenig_maggus/leberkaes_diplomatie_complete_2.mp3;Erst das Foto, dann die Meinung: Abschluss;320 Euro. Und falls dich wer fragt: Fotos mit Essen habe ich immer abgelehnt. Bis eben. Und ab morgen wieder.
 porsche_chris;porsche_chris/greeting_1.mp3;Begrüßung;Der Markt regelt das.
 porsche_chris;porsche_chris/idle_1.mp3;Smalltalk;Lieber nicht regieren als falsch regieren.
 porsche_chris;porsche_chris/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 porsche_chris;porsche_chris/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+porsche_chris;porsche_chris/der_markt_regelt_das_offer_1.mp3;Der Markt regelt das: Angebot;Da vorne ist ein Schlagloch. Mein Porsche ist gestern darin verschwunden. Kurz. Aber emotional.
+porsche_chris;porsche_chris/der_markt_regelt_das_offer_2.mp3;Der Markt regelt das: Angebot;Der Staat würde das einfach reparieren. Furchtbar. Wir schreiben das aus. Der Markt regelt das.
+porsche_chris;porsche_chris/der_markt_regelt_das_offer_3.mp3;Der Markt regelt das: Angebot;Hängen Sie die Ausschreibung auf und sprechen Sie mit Investoren. Geld gibt es keins. Schuldenbremse.
+porsche_chris;porsche_chris/der_markt_regelt_das_accept_1.mp3;Der Markt regelt das: angenommen;Wunderbar. Und bitte nicht mit der Schaufel nachhelfen. Das verzerrt den Wettbewerb.
+porsche_chris;porsche_chris/der_markt_regelt_das_decline_1.mp3;Der Markt regelt das: abgelehnt;Lieber kein Schlagloch reparieren als falsch reparieren.
+porsche_chris;porsche_chris/der_markt_regelt_das_inProgress_1.mp3;Der Markt regelt das: läuft noch;Hat sich der Markt schon gemeldet? Er meldet sich immer. Man muss nur lange genug nicht hingehen.
+porsche_chris;porsche_chris/der_markt_regelt_das_complete_1.mp3;Der Markt regelt das: Abschluss;Das Loch ist zu? Ohne Fördermittel? Ohne Amt? Sehen Sie! Der Markt hat das geregelt!
+porsche_chris;porsche_chris/der_markt_regelt_das_complete_2.mp3;Der Markt regelt das: Abschluss;Wie bitte? Sie waren das? Dann sind Sie der Markt. Glückwunsch. Hier sind 280 Euro. Bitte versteuern Sie die niedrig, aber einfach.
 prof_panik_karl;prof_panik_karl/greeting_1.mp3;Begrüßung;Ich habe eine neue Studie gelesen. Sie macht mir Sorgen.
 prof_panik_karl;prof_panik_karl/idle_1.mp3;Smalltalk;Bitte lüften.
 prof_panik_karl;prof_panik_karl/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 prof_panik_karl;prof_panik_karl/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+prof_panik_karl;prof_panik_karl/bitte_lueften_offer_1.mp3;Stoßlüften im Regierungsviertel: Angebot;Gut, dass Sie kommen. Ich habe heute Nacht um drei eine Studie gelesen. Sie macht mir Sorgen. Eine zweite auch. Die macht mir mehr Sorgen.
+prof_panik_karl;prof_panik_karl/bitte_lueften_offer_2.mp3;Stoßlüften im Regierungsviertel: Angebot;Draußen ist die Luft ausgezeichnet. Drinnen reden Politiker. Wir müssen das messen. Stellen Sie bitte drei Luftampeln auf.
+prof_panik_karl;prof_panik_karl/bitte_lueften_offer_3.mp3;Stoßlüften im Regierungsviertel: Angebot;Und bringen Sie mir die Apotheken-Rundschau. Das Kreuzworträtsel ist methodisch sehr sauber.
+prof_panik_karl;prof_panik_karl/bitte_lueften_accept_1.mp3;Stoßlüften im Regierungsviertel: angenommen;Danke. Bitte lüften Sie unterwegs.
+prof_panik_karl;prof_panik_karl/bitte_lueften_decline_1.mp3;Stoßlüften im Regierungsviertel: abgelehnt;Das ist Ihre Entscheidung. Ich halte sie für vertretbar. Aber nur bei Durchzug.
+prof_panik_karl;prof_panik_karl/bitte_lueften_inProgress_1.mp3;Stoßlüften im Regierungsviertel: läuft noch;Drei Ampeln und die Rundschau. Und bitte kein Salz. Das hat jetzt nichts damit zu tun. Aber bitte kein Salz.
+prof_panik_karl;prof_panik_karl/bitte_lueften_complete_1.mp3;Stoßlüften im Regierungsviertel: Abschluss;Alle drei Ampeln stehen auf Rot? Das habe ich befürchtet. Ich befürchte sehr viel. Es spart Zeit.
+prof_panik_karl;prof_panik_karl/bitte_lueften_complete_2.mp3;Stoßlüften im Regierungsviertel: Abschluss;Hier sind 260 Euro. Und ein Rat aus der Rundschau: regelmäßig ausruhen. Ich habe das einmal versucht. Es gab keine Daten.
+prof_panik_karl;prof_panik_karl/die_waermepumpe_karl_1.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: Zwischenziel;Zumachen? Die Fenster? Ich habe dazu achtundvierzig Studien. In siebenundvierzig ist frische Luft gut. Die letzte war von einer Heizungsfirma.
+prof_panik_karl;prof_panik_karl/die_waermepumpe_karl_2.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: Zwischenziel;Ein Kompromiss: Wir kippen. Aber mit Bedenken.
 heizungs_robbi;heizungs_robbi/greeting_1.mp3;Begrüßung;Haben Sie schon über eine Wärmepumpe nachgedacht?
 heizungs_robbi;heizungs_robbi/idle_1.mp3;Smalltalk;Ich bin nicht insolvent. Ich höre nur auf zu verkaufen.
 heizungs_robbi;heizungs_robbi/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 heizungs_robbi;heizungs_robbi/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+heizungs_robbi;heizungs_robbi/die_waermepumpe_offer_1.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: Angebot;Schön, dass Sie da sind. Ich will Ihnen das kurz erklären. Es ist nicht einfach. Aber es ist auch nicht nicht einfach.
+heizungs_robbi;heizungs_robbi/die_waermepumpe_offer_2.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: Angebot;Da steht eine Wärmepumpe. Sie holt Wärme aus der Kälte. Das klingt wie Zauberei, ist aber nur ein Förderantrag.
+heizungs_robbi;heizungs_robbi/die_waermepumpe_offer_3.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: Angebot;Bauen Sie sie bitte ein. Und reden Sie mit dem Professor nebenan. Er lüftet. Immer. Ich heize gerade das ganze Regierungsviertel.
+heizungs_robbi;heizungs_robbi/die_waermepumpe_accept_1.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: angenommen;Danke. Das ist jetzt ein Prozess. Und Sie sind Teil davon. Das ist schön.
+heizungs_robbi;heizungs_robbi/die_waermepumpe_decline_1.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: abgelehnt;Das verstehe ich. Sie sind nicht dagegen. Sie hören nur auf, dafür zu sein.
+heizungs_robbi;heizungs_robbi/die_waermepumpe_inProgress_1.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: läuft noch;Brummt sie schon? Ein leises Brummen ist gut. Ein lautes ist ein Nachbarschaftsthema.
+heizungs_robbi;heizungs_robbi/die_waermepumpe_complete_1.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: Abschluss;Gekippt, mit Bedenken. Das ist die ehrlichste Beschreibung von Politik, die ich je gehört habe.
+heizungs_robbi;heizungs_robbi/die_waermepumpe_complete_2.mp3;Haben Sie schon über eine Wärmepumpe nachgedacht?: Abschluss;Hier sind 330 Euro. Sechzig Prozent davon sind Förderung. Der Rest ist auch Förderung. Es wird jetzt langsam warm. Sehr langsam.
 der_80jaehrige_praktikant;der_80jaehrige_praktikant/greeting_1.mp3;Begrüßung;Genug Schabernack!
 der_80jaehrige_praktikant;der_80jaehrige_praktikant/idle_1.mp3;Smalltalk;Ich habe hier einen Brief. Auf Firmenpapier.
 der_80jaehrige_praktikant;der_80jaehrige_praktikant/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 der_80jaehrige_praktikant;der_80jaehrige_praktikant/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/steuer_auf_dem_bierdeckel_offer_1.mp3;Die Steuer auf dem Bierdeckel: Angebot;Genug Schabernack! Ich mache hier ein Praktikum. Das zweite. Das erste war vor zwanzig Jahren, da gab es Differenzen mit der Chefin.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/steuer_auf_dem_bierdeckel_offer_2.mp3;Die Steuer auf dem Bierdeckel: Angebot;Ich sage seit Jahren: Die Steuererklärung muss auf einen Bierdeckel passen. Heute beweisen wir das.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/steuer_auf_dem_bierdeckel_offer_3.mp3;Die Steuer auf dem Bierdeckel: Angebot;Mir fehlt nur der Bierdeckel. Ich komme so selten in Kneipen. Ich lande dort immer auf der Startbahn.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/steuer_auf_dem_bierdeckel_accept_1.mp3;Die Steuer auf dem Bierdeckel: angenommen;Sehr gut. Und kein Schabernack mit dem Schaum.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/steuer_auf_dem_bierdeckel_decline_1.mp3;Die Steuer auf dem Bierdeckel: abgelehnt;So etwas hätte es früher nicht gegeben. Früher hätte es nicht einmal die Frage gegeben.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/steuer_auf_dem_bierdeckel_inProgress_1.mp3;Die Steuer auf dem Bierdeckel: läuft noch;Wo bleibt der Bierdeckel? Ich gehöre zur gehobenen Mittelschicht. Ich habe nicht den ganzen Tag Zeit.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/steuer_auf_dem_bierdeckel_complete_1.mp3;Die Steuer auf dem Bierdeckel: Abschluss;Vierzehn Seiten Anlage? Für einen Bierdeckel? Das ist doch ... Das ist genug Schabernack für ein ganzes Praktikum.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/steuer_auf_dem_bierdeckel_complete_2.mp3;Die Steuer auf dem Bierdeckel: Abschluss;Gut. Dann schreibe ich alles sehr klein. Hier sind 300 Euro. Die trage ich in die Anlage ein. Unter Sonstiges.
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/gekuerzte_depesche_empfaenger_1.mp3;Die gekürzte Depesche: Zwischenziel;Was steht da? Rufen Sie an. Sofort. Kein Bitte? Kein Gruß? Genug Schabernack!
+der_80jaehrige_praktikant;der_80jaehrige_praktikant/gekuerzte_depesche_empfaenger_2.mp3;Die gekürzte Depesche: Zwischenziel;Ich bin beleidigt. Ich berufe eine Kommission ein. Bestehend aus mir.
 mutti_eternia;mutti_eternia/greeting_1.mp3;Begrüßung;Wir schaffen das.
 mutti_eternia;mutti_eternia/idle_1.mp3;Smalltalk;Das Internet ist für uns alle Neuland.
 mutti_eternia;mutti_eternia/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 mutti_eternia;mutti_eternia/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+mutti_eternia;mutti_eternia/erinnerungsluecke_mutti_1.mp3;Die Erinnerungslücke: Zwischenziel;Der Kollege war lange bei mir. Er saß immer ganz still am Tisch. Ich dachte, das ist eine Zimmerpflanze.
+mutti_eternia;mutti_eternia/erinnerungsluecke_mutti_2.mp3;Die Erinnerungslücke: Zwischenziel;Auf den Zetteln steht: Milch, Brot, Regieren. Sagen Sie ihm: Er schafft das.
+mutti_eternia;mutti_eternia/neuland_offer_1.mp3;Neuland: Angebot;Schön, dass Sie da sind. Ich habe jetzt Zeit. Und ich habe mir überlegt: Ich möchte dieses Internet einmal ansehen.
+mutti_eternia;mutti_eternia/neuland_offer_2.mp3;Neuland: Angebot;Bisher haben wir das per Fax gemacht. Das ging auch. Nur die Videos waren etwas ruckelig.
+mutti_eternia;mutti_eternia/neuland_offer_3.mp3;Neuland: Angebot;Fragen Sie bitte den jungen Mann, der immer rülpst. Er soll sich mit Technik auskennen.
+mutti_eternia;mutti_eternia/neuland_accept_1.mp3;Neuland: angenommen;Gut. Wir schaffen das. Also Sie. Ich warte hier und halte die Hände.
+mutti_eternia;mutti_eternia/neuland_decline_1.mp3;Neuland: abgelehnt;Das ist alternativlos. Aber ich kann warten. Ich habe sechzehn Jahre Übung.
+mutti_eternia;mutti_eternia/neuland_inProgress_1.mp3;Neuland: läuft noch;Gibt es schon Internet? Ich habe solange eine Kartoffelsuppe gemacht. Gestampft, nicht püriert.
+mutti_eternia;mutti_eternia/neuland_complete_1.mp3;Neuland: Abschluss;Das ist es also. So viele Katzen. Und alle streiten. Das kenne ich vom Kabinett.
+mutti_eternia;mutti_eternia/neuland_complete_2.mp3;Neuland: Abschluss;Ich glaube, ich habe genug gesehen. Stecken Sie das Fax bitte wieder ein. Hier sind 450 Euro. Sie kennen mich. Auf Wiedersehen.
 lachender_armin;lachender_armin/greeting_1.mp3;Begrüßung;Mein Vater war Bergmann.
 lachender_armin;lachender_armin/idle_1.mp3;Smalltalk;Hab ich schon erzählt, dass mein Vater Bergmann war?
 lachender_armin;lachender_armin/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 lachender_armin;lachender_armin/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+lachender_armin;lachender_armin/vater_war_bergmann_offer_1.mp3;Mein Vater war Bergmann: Angebot;Hab ich schon erzählt, dass mein Vater Bergmann war? Ja? Gut, dann fang ich noch mal von vorne an.
+lachender_armin;lachender_armin/vater_war_bergmann_offer_2.mp3;Mein Vater war Bergmann: Angebot;Entschuldigung, ich lache immer an der falschen Stelle. Das ist eigentlich eine ernste Geschichte. Hihi.
+lachender_armin;lachender_armin/vater_war_bergmann_offer_3.mp3;Mein Vater war Bergmann: Angebot;Neben der Karnevalsbühne steht seine alte Grubenlampe. Nimm die mit und such mir zwei Leute, die das noch nicht wissen.
+lachender_armin;lachender_armin/vater_war_bergmann_accept_1.mp3;Mein Vater war Bergmann: angenommen;Prima! Fang am besten mit dem Schacht an. Der Schacht kommt immer gut an.
+lachender_armin;lachender_armin/vater_war_bergmann_decline_1.mp3;Mein Vater war Bergmann: abgelehnt;Schade. Dabei kam jetzt gleich der Teil mit dem Vater. Der war nämlich Bergmann.
+lachender_armin;lachender_armin/vater_war_bergmann_inProgress_1.mp3;Mein Vater war Bergmann: läuft noch;Und? Haben sie schon gefragt, was mein Vater von Beruf war?
+lachender_armin;lachender_armin/vater_war_bergmann_complete_1.mp3;Mein Vater war Bergmann: Abschluss;Beide kannten sie schon? Hihi. Entschuldigung. Das ist gar nicht lustig. Das ist Bekanntheit!
+lachender_armin;lachender_armin/vater_war_bergmann_complete_2.mp3;Mein Vater war Bergmann: Abschluss;Hier sind 240 Euro. Und als Dank erzähl ich dir was, das weiß noch keiner. Also, mein Vater. Der war ja Bergmann.
 koenig_xxl;koenig_xxl/greeting_1.mp3;Begrüßung;Mein Reich? Irgendwo da drüben. Glaube ich.
 koenig_xxl;koenig_xxl/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 koenig_xxl;koenig_xxl/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+koenig_xxl;koenig_xxl/reich_verlegt_offer_1.mp3;Ein Reich, leicht verlegt: Angebot;Halt, wer da? Ach, bleib einfach stehen. Dann muss ich nicht aufstehen. Ich stehe zwar, aber innerlich sitze ich.
+koenig_xxl;koenig_xxl/reich_verlegt_offer_2.mp3;Ein Reich, leicht verlegt: Angebot;Mein Reich ist irgendwo da drüben. Glaube ich. Gestern war es größer. Ich habe kurz die Augen zugemacht, und zack: Teilung.
+koenig_xxl;koenig_xxl/reich_verlegt_offer_3.mp3;Ein Reich, leicht verlegt: Angebot;Richte bitte die Grenzsteine auf. Und such den Reichsapfel. Ich habe Hunger.
+koenig_xxl;koenig_xxl/reich_verlegt_accept_1.mp3;Ein Reich, leicht verlegt: angenommen;Nimm dir Zeit. Ich habe das auch immer getan. Das war vermutlich das Problem.
+koenig_xxl;koenig_xxl/reich_verlegt_decline_1.mp3;Ein Reich, leicht verlegt: abgelehnt;Auch gut. Ich verliere gern in Ruhe.
+koenig_xxl;koenig_xxl/reich_verlegt_inProgress_1.mp3;Ein Reich, leicht verlegt: läuft noch;Steht mein Reich noch? Sag es mir leise. Ich ruhe gerade.
+koenig_xxl;koenig_xxl/reich_verlegt_complete_1.mp3;Ein Reich, leicht verlegt: Abschluss;Drei Steine! So groß war es lange nicht mehr. Man kann ja fast von einer Seite zur anderen gucken.
+koenig_xxl;koenig_xxl/reich_verlegt_complete_2.mp3;Ein Reich, leicht verlegt: Abschluss;Und der Reichsapfel. Oh. Der ist aus Gold. Dann eben kein Imbiss. Hier sind 280 Euro. Wo die herkommen, war wohl auch mal mein Land.
 albrecht_der_kurze;albrecht_der_kurze/greeting_1.mp3;Begrüßung;Schnell, bevor ich wieder weg bin!
 albrecht_der_kurze;albrecht_der_kurze/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 albrecht_der_kurze;albrecht_der_kurze/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+albrecht_der_kurze;albrecht_der_kurze/kroenung_speedrun_offer_1.mp3;Krönung, any Prozent: Angebot;Schnell, bevor ich wieder weg bin! Ich will den Rekord. Krönung, Regentschaft, Abdankung. Kategorie any Prozent.
+albrecht_der_kurze;albrecht_der_kurze/kroenung_speedrun_offer_2.mp3;Krönung, any Prozent: Angebot;Die Krone liegt vorm Dom, der Thron ist zum Klappen, der Zeuge steht da hinten. Los, los, los, die Zeit läuft!
+albrecht_der_kurze;albrecht_der_kurze/kroenung_speedrun_accept_1.mp3;Krönung, any Prozent: angenommen;Lauf! Und keine Zwischensequenzen!
+albrecht_der_kurze;albrecht_der_kurze/kroenung_speedrun_decline_1.mp3;Krönung, any Prozent: abgelehnt;Zu langsam! Die nächste Dynastie wartet schon!
+albrecht_der_kurze;albrecht_der_kurze/kroenung_speedrun_inProgress_1.mp3;Krönung, any Prozent: läuft noch;Du stehst rum! Rumstehen kostet Zeit! Ich hab in der Zeit schon zwei Kriege beendet!
+albrecht_der_kurze;albrecht_der_kurze/kroenung_speedrun_complete_1.mp3;Krönung, any Prozent: Abschluss;Krone auf. Volk, ich grüße euch. Danke, das war's. Krone ab. ZEIT!
+albrecht_der_kurze;albrecht_der_kurze/kroenung_speedrun_complete_2.mp3;Krönung, any Prozent: Abschluss;Vier Sekunden! Weltrekord! Hier sind 210 Euro. Mehr stand nicht in der Staatskasse, so schnell konnte ich keine Steuern erheben.
+albrecht_der_kurze;albrecht_der_kurze/95_memes_reaktion_1.mp3;95 Memes: Zwischenziel;95 Stück? Zu lang, nicht gelesen! Gibt es das auch als Kurzvideo?
+albrecht_der_kurze;albrecht_der_kurze/95_memes_reaktion_2.mp3;95 Memes: Zwischenziel;Nummer drei war gut. Hab ich geteilt. Mit dem Reich. Das Reich ist jetzt auch geteilt.
 bruder_martin;bruder_martin/greeting_1.mp3;Begrüßung;Hast du einen Hammer? Ich habe 95 Memes.
 bruder_martin;bruder_martin/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 bruder_martin;bruder_martin/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+bruder_martin;bruder_martin/vater_war_bergmann_martin_1.mp3;Mein Vater war Bergmann: Zwischenziel;Sein Vater war Bergmann? Meiner hatte auch mit Bergbau zu tun! Wirklich. In Mansfeld. Kupfer.
+bruder_martin;bruder_martin/vater_war_bergmann_martin_2.mp3;Mein Vater war Bergmann: Zwischenziel;Sag ihm, ich kenne die Geschichte seit 1517. Sie steht bei mir unter These 96.
+bruder_martin;bruder_martin/kroenung_speedrun_zeuge_1.mp3;Krönung, any Prozent: Zwischenziel;Eine Krönung? Jetzt? Ich hab gerade einen Hammer in der Hand. Na gut, im Namen des ... Ach, er ist schon fertig?
+bruder_martin;bruder_martin/kroenung_speedrun_zeuge_2.mp3;Krönung, any Prozent: Zwischenziel;Ich bezeuge das. Hab nichts gesehen, war zu schnell. Aber der Kommentar steht.
+bruder_martin;bruder_martin/95_memes_offer_1.mp3;95 Memes: Angebot;Hast du einen Hammer? Ich habe 95 Memes. Und eine Kirche ohne Kommentarfunktion.
+bruder_martin;bruder_martin/95_memes_offer_2.mp3;95 Memes: Angebot;Früher ging Posten noch mit Nägeln. Das hatte Gewicht. Und Löcher.
+bruder_martin;bruder_martin/95_memes_offer_3.mp3;95 Memes: Angebot;Hol den Hammer und schlag drei an. Die besten. Den Rest poste ich, wenn die Reichweite stimmt.
+bruder_martin;bruder_martin/95_memes_accept_1.mp3;95 Memes: angenommen;Hier steh ich. Ich kann nicht anders. Mein Knie ist blockiert.
+bruder_martin;bruder_martin/95_memes_decline_1.mp3;95 Memes: abgelehnt;Dann schreib ich dir eine Nachricht. 40 Seiten. Auf Latein.
+bruder_martin;bruder_martin/95_memes_inProgress_1.mp3;95 Memes: läuft noch;Hängen sie schon? Schlag ruhig fest zu. Das ist ein Beitrag, kein Flüstern.
+bruder_martin;bruder_martin/95_memes_complete_1.mp3;95 Memes: Abschluss;Zu lang, nicht gelesen, aber geteilt? Genau so fängt es an! Warte ab, das geht viral. Gib dem Ganzen 500 Jahre.
+bruder_martin;bruder_martin/95_memes_complete_2.mp3;95 Memes: Abschluss;Hier sind 260 Euro. Ablass nehm ich keinen. Aber ein Like darfst du dalassen.
 eiserner_schnauzbart;eiserner_schnauzbart/greeting_1.mp3;Begrüßung;Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare.
 eiserner_schnauzbart;eiserner_schnauzbart/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 eiserner_schnauzbart;eiserner_schnauzbart/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+eiserner_schnauzbart;eiserner_schnauzbart/gekuerzte_depesche_offer_1.mp3;Die gekürzte Depesche: Angebot;Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare. Und durch den Rotstift.
+eiserner_schnauzbart;eiserner_schnauzbart/gekuerzte_depesche_offer_2.mp3;Die gekürzte Depesche: Angebot;Im Archiv liegt eine Depesche. Sie lautet: Lieber Kollege, rufen Sie gern irgendwann zurück, es eilt nicht, herzliche Grüße.
+eiserner_schnauzbart;eiserner_schnauzbart/gekuerzte_depesche_offer_3.mp3;Die gekürzte Depesche: Angebot;Viel zu lang. Streichen Sie alles, was nett ist. Dann überbringen Sie den Rest.
+eiserner_schnauzbart;eiserner_schnauzbart/gekuerzte_depesche_accept_1.mp3;Die gekürzte Depesche: angenommen;Vorzüglich. Setzen Sie den Stift dort an, wo es höflich wird.
+eiserner_schnauzbart;eiserner_schnauzbart/gekuerzte_depesche_decline_1.mp3;Die gekürzte Depesche: abgelehnt;Bedauerlich. Nie wird so viel abgelehnt wie vor der Arbeit, während der Arbeit und nach der Arbeit.
+eiserner_schnauzbart;eiserner_schnauzbart/gekuerzte_depesche_inProgress_1.mp3;Die gekürzte Depesche: läuft noch;Kürzen Sie noch? Ein guter Satz braucht kein Bitte. Bitte.
+eiserner_schnauzbart;eiserner_schnauzbart/gekuerzte_depesche_complete_1.mp3;Die gekürzte Depesche: Abschluss;Er ist beleidigt? Und bildet eine Kommission? Das ist Diplomatie, junger Mensch. Niemand kämpft, alle tagen.
+eiserner_schnauzbart;eiserner_schnauzbart/gekuerzte_depesche_complete_2.mp3;Die gekürzte Depesche: Abschluss;Hier sind 350 Euro und Ihr Sozialversicherungsausweis. Den hat man bei mir erfunden. Verlieren Sie ihn nicht. Das Ersatzformular hat elf Seiten.
 der_knaller;der_knaller/greeting_1.mp3;Begrüßung;JAAAA! Da ist ja mein Lieblingsmensch!
 der_knaller;der_knaller/greeting_2.mp3;Begrüßung;Ich bin der Knaller. Laut, herzlich und immer auf Sendung.
 der_knaller;der_knaller/idle_1.mp3;Smalltalk;Der König der Unterhaltung ist im Haus!
@@ -570,6 +728,8 @@ reh_live;reh_live/horror_nacht_decline_1.mp3;Horror-Nacht: abgelehnt;Okay. Dann 
 reh_live;reh_live/horror_nacht_inProgress_1.mp3;Horror-Nacht: läuft noch;Casino-Keller. Ganz unten. Ich warte hier. Mit Taschenlampe. Für mich.
 reh_live;reh_live/horror_nacht_complete_1.mp3;Horror-Nacht: Abschluss;Du warst wirklich da unten? Und? Nur Kisten? Ich hab trotzdem dreimal geschrien.
 reh_live;reh_live/horror_nacht_complete_2.mp3;Horror-Nacht: Abschluss;Der Chat ist komplett eskaliert. Hier, 300 Euro. Und ich hab ein bisschen geweint. Wegen der Story.
+reh_live;reh_live/kein_dreieck_reh_1.mp3;Ich bin kein Dreieck: Zwischenziel;Ob er aussieht wie ein Dreieck? Nein! Also. Von vorne. Und von der Seite. Und im Dunkeln.
+reh_live;reh_live/kein_dreieck_reh_2.mp3;Ich bin kein Dreieck: Zwischenziel;Einmal stand er nachts im Flur. Ich hab geschrien und Vorfahrt gewährt.
 honigkot;honigkot/greeting_1.mp3;Begrüßung;Hiii! Warte, warte. Ist da eine Spinne hinter dir?
 honigkot;honigkot/greeting_2.mp3;Begrüßung;Nein? Okay. Gut. Hallo!
 honigkot;honigkot/idle_1.mp3;Smalltalk;Ich hab manchmal Angst, dass ich eine Spinne im Ohr hab. Ganz normal, oder?
@@ -586,6 +746,8 @@ honigkot;honigkot/spinnenalarm_decline_1.mp3;Spinnenalarm: abgelehnt;Okay. Dann 
 honigkot;honigkot/spinnenalarm_inProgress_1.mp3;Spinnenalarm: läuft noch;Tech-Bunker, Mr. Geil, Ohren-Kamera. Und bitte keine Spinnenfotos im Chat.
 honigkot;honigkot/spinnenalarm_complete_1.mp3;Spinnenalarm: Abschluss;Und? Ist da was? Nur Ohr? Wirklich nur Ohr?
 honigkot;honigkot/spinnenalarm_complete_2.mp3;Spinnenalarm: Abschluss;Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben.
+honigkot;honigkot/kein_dreieck_honig_1.mp3;Ich bin kein Dreieck: Zwischenziel;Hiii! Dreimacs? Den hab ich beim Galgen-Malen mal gemalt. Alle haben Zelt geraten.
+honigkot;honigkot/kein_dreieck_honig_2.mp3;Ich bin kein Dreieck: Zwischenziel;Aber ein Zelt ist doch schön! Außer es sind Spinnen drin.
 dreimacs;dreimacs/greeting_1.mp3;Begrüßung;Moin Leute, Dreimacs hier!
 dreimacs;dreimacs/greeting_2.mp3;Begrüßung;Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck.
 dreimacs;dreimacs/idle_1.mp3;Smalltalk;Moin Leute, Dreimacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck.
@@ -595,6 +757,16 @@ dreimacs;dreimacs/idle_4.mp3;Smalltalk;Ich war beim Schneider. Der hat gefragt, 
 dreimacs;dreimacs/idle_5.mp3;Smalltalk;Moin Leute, Dreimacs hier! Ich steh nicht schief. Die Welt steht schief.
 dreimacs;dreimacs/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 dreimacs;dreimacs/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+dreimacs;dreimacs/rewout_erster_play_kollege_1.mp3;Der erste echte Play: Zwischenziel;Moin Leute, Dreimacs hier! Wir hören heute rein in ... Moment. Ist das eine Triangel?
+dreimacs;dreimacs/rewout_erster_play_kollege_2.mp3;Der erste echte Play: Zwischenziel;Der hat extra für mich eine Triangel eingebaut! Drei Ecken, ein Ton! Ich mach das aus!
+dreimacs;dreimacs/kein_dreieck_offer_1.mp3;Ich bin kein Dreieck: Angebot;Moin Leute, Dreimacs hier! Heute leider kein Spaß. Im Wohnviertel stehen Warnschilder. Mit meinem Gesicht!
+dreimacs;dreimacs/kein_dreieck_offer_2.mp3;Ich bin kein Dreieck: Angebot;Die Autos bremsen, wenn ich über die Straße gehe. Neulich hat mir ein Bus Vorfahrt gewährt.
+dreimacs;dreimacs/kein_dreieck_offer_3.mp3;Ich bin kein Dreieck: Angebot;Bau die Schilder ab. Es sind drei. Natürlich sind es drei. Und frag bitte zwei neutrale Leute, wie ich aussehe.
+dreimacs;dreimacs/kein_dreieck_accept_1.mp3;Ich bin kein Dreieck: angenommen;Stark! Und wenn einer Pythagoras sagt, gehst du einfach weiter.
+dreimacs;dreimacs/kein_dreieck_decline_1.mp3;Ich bin kein Dreieck: abgelehnt;Moin Leute, Dreimacs hier. Heute: Wer mir alles nicht hilft. Teil eins.
+dreimacs;dreimacs/kein_dreieck_inProgress_1.mp3;Ich bin kein Dreieck: läuft noch;Drei Schilder, zwei Meinungen. Bitte nicht im rechten Winkel laufen. Die Leute gucken schon.
+dreimacs;dreimacs/kein_dreieck_complete_1.mp3;Ich bin kein Dreieck: Abschluss;Moin Leute, Dreimacs hier! Das Ergebnis ist da. Einmal Vorfahrt achten, einmal Zelt. Kein einziges Mal Dreieck!
+dreimacs;dreimacs/kein_dreieck_complete_2.mp3;Ich bin kein Dreieck: Abschluss;Ein Zelt hat nämlich eine ganze Tiefe! Hier, 250 Euro. Runde Summe. Rund wie ich.
 rewoutside;rewoutside/greeting_1.mp3;Begrüßung;Yo! Rewoutside hier. Streamer, DJ, Künstler.
 rewoutside;rewoutside/greeting_2.mp3;Begrüßung;Willst du meinen neuen Track hören? Bitte. Irgendwer.
 rewoutside;rewoutside/idle_1.mp3;Smalltalk;Mein Stream hat gerade drei Zuschauer. Zwei davon sind meine Eltern. Einer ist ein Bot.
@@ -602,8 +774,44 @@ rewoutside;rewoutside/idle_2.mp3;Smalltalk;Neuer Track ist raus! Er heißt Bass 
 rewoutside;rewoutside/idle_3.mp3;Smalltalk;Ich hab beim Stadtfest aufgelegt. Die Leute sind gegangen. Ich nenn das Exit-Tanz.
 rewoutside;rewoutside/idle_4.mp3;Smalltalk;Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst.
 rewoutside;rewoutside/idle_5.mp3;Smalltalk;Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser.
+rewoutside;rewoutside/idle_6.mp3;Smalltalk;Als Music Producer hab ich null Plays. Als Vermieter hab ich volle Bude. Ich red trotzdem lieber über die Musik.
+rewoutside;rewoutside/idle_7.mp3;Smalltalk;Meine Mieter hören meine Tracks gratis. Durch die Wand. Das nenn ich Streaming.
 rewoutside;rewoutside/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 rewoutside;rewoutside/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+rewoutside;rewoutside/rewout_erster_play_offer_1.mp3;Der erste echte Play: Angebot;Yo, gut, dass du da bist. Ich bin gerade live. Drei Zuschauer. Und mein Track Bass im Sauerkraut hat immer noch null Plays. Null!
+rewoutside;rewoutside/rewout_erster_play_offer_2.mp3;Der erste echte Play: Angebot;Der Chat will Reaktionen sehen. Also der Bot. Spiel den Track drei Leuten vor. Ganz. Bis zum Drop. Der kommt nach neun Minuten.
+rewoutside;rewoutside/rewout_erster_play_offer_3.mp3;Der erste echte Play: Angebot;Ich würde ja selber gehen. Aber wenn ich mit dem Mischpult komme, machen die Leute die Rollos runter.
+rewoutside;rewoutside/rewout_erster_play_accept_1.mp3;Der erste echte Play: angenommen;Ehrenlos gut! Hier ist der Track. Bitte nicht im geschlossenen Auto abspielen.
+rewoutside;rewoutside/rewout_erster_play_decline_1.mp3;Der erste echte Play: abgelehnt;Schon okay. Null Plays ist auch eine Zahl. Eine runde sogar.
+rewoutside;rewoutside/rewout_erster_play_inProgress_1.mp3;Der erste echte Play: läuft noch;Und? Hat schon einer bis zum Drop durchgehalten?
+rewoutside;rewoutside/rewout_erster_play_complete_1.mp3;Der erste echte Play: Abschluss;Einer wollte es leiser, einer hört es unfreiwillig und Dreimacs hat ausgemacht. Das sind drei Reaktionen! Drei!
+rewoutside;rewoutside/rewout_erster_play_complete_2.mp3;Der erste echte Play: Abschluss;Das ist mein erfolgreichster Release. Hier, 200 Euro. Das ist mein ganzes Werbebudget. Bis 2031.
+rewoutside;rewoutside/rewout_samples_offer_1.mp3;Goldene Schallplatte, bitte: Angebot;Heute bin ich nicht Streamer. Heute bin ich Music Producer. Das erkennst du an der Mütze. Und ich weiß jetzt, was dem Track gefehlt hat: Deutschland!
+rewoutside;rewoutside/rewout_samples_offer_2.mp3;Goldene Schallplatte, bitte: Angebot;Nimm mir drei Geräusche auf: einen Laubbläser, Altglas und den Dom. Das wird die Hymne der Ruhestörung.
+rewoutside;rewoutside/rewout_samples_offer_3.mp3;Goldene Schallplatte, bitte: Angebot;Arbeitstitel: Sonntags zwischen eins und drei.
+rewoutside;rewoutside/rewout_samples_accept_1.mp3;Goldene Schallplatte, bitte: angenommen;Hier ist das Aufnahmegerät. Ich mische solange die Stille ab. Wenn jemand fragt: Das ist Kunst. Wenn das Ordnungsamt fragt: Das ist deins.
+rewoutside;rewoutside/rewout_samples_decline_1.mp3;Goldene Schallplatte, bitte: abgelehnt;Dann nehm ich wieder meinen Kühlschrank auf. Der brummt wenigstens im Takt.
+rewoutside;rewoutside/rewout_samples_inProgress_1.mp3;Goldene Schallplatte, bitte: läuft noch;Laubbläser, Altglas, Dom. Denk an den Pegel. Zu laut gibt es nicht.
+rewoutside;rewoutside/rewout_samples_complete_1.mp3;Goldene Schallplatte, bitte: Abschluss;Hör dir das an! Der Laubbläser ist die Bassline, das Altglas die Snare, der Dom macht den Drop. Produced by Rewoutside. Mir kommen die Tränen.
+rewoutside;rewoutside/rewout_samples_complete_2.mp3;Goldene Schallplatte, bitte: Abschluss;Mein Stream hat gerade vier Zuschauer. Vier! Der Neue ist vom Ordnungsamt, aber er bleibt dran. Hier sind 300 Euro.
+rewoutside;rewoutside/rewout_exit_tanz_offer_1.mp3;Der Exit-Tanz: Angebot;Ich hab nachgedacht. Bei jedem Auftritt gehen die Leute. Aber alle gleichzeitig! Das schafft sonst keiner.
+rewoutside;rewoutside/rewout_exit_tanz_offer_2.mp3;Der Exit-Tanz: Angebot;Vielleicht bin ich gar kein DJ. Vielleicht bin ich Feierabend.
+rewoutside;rewoutside/rewout_exit_tanz_offer_3.mp3;Der Exit-Tanz: Angebot;Frag Security-Sven am Casino. Der kriegt seine Gäste nie raus. Ich krieg jeden raus.
+rewoutside;rewoutside/rewout_exit_tanz_accept_1.mp3;Der Exit-Tanz: angenommen;Mein erster gebuchter Auftritt! Ich zieh die gute Jacke an. Die ohne Ketchup.
+rewoutside;rewoutside/rewout_exit_tanz_decline_1.mp3;Der Exit-Tanz: abgelehnt;Verstehe. Dann spiel ich weiter für den Bot. Der ist wenigstens höflich.
+rewoutside;rewoutside/rewout_exit_tanz_inProgress_1.mp3;Der Exit-Tanz: läuft noch;Boxen hinstellen, Pult an, zur Seite gehen. Die kommen alle auf einmal raus.
+rewoutside;rewoutside/rewout_exit_tanz_complete_1.mp3;Der Exit-Tanz: Abschluss;Das Casino war in zwei Minuten leer? Und Sven will mich jetzt jeden Abend? Um kurz vor Schluss?
+rewoutside;rewoutside/rewout_exit_tanz_complete_2.mp3;Der Exit-Tanz: Abschluss;Ich hab einen festen Job. Als Musiker! Hier sind 500 Euro. Du bist ab jetzt mein Tourmanager.
+rewoutside;rewoutside/rewout_exit_tanz_complete_3.mp3;Der Exit-Tanz: Abschluss;Mama, Papa, wenn ihr zuguckt: Es hat sich gelohnt. Und du auch, Bot.
+rewoutside;rewoutside/rewout_betongold_offer_1.mp3;Betongold mit Bass: Angebot;Kurz mal ohne Kopfhörer. Du kennst mich als Streamer, DJ und Music Producer. Aber ich bin auch Immobilienbesitzer. Betongold.
+rewoutside;rewoutside/rewout_betongold_offer_2.mp3;Betongold mit Bass: Angebot;Meine Wohnungen laufen besser als meine Musik. Der Keller hat mehr Stammhörer als mein Kanal. Er hat halt Mieter.
+rewoutside;rewoutside/rewout_betongold_offer_3.mp3;Betongold mit Bass: Angebot;Nur die Wohnung direkt neben dem Studio werd ich nicht los. Stell das Schild auf und find raus, woran es liegt. Ich hab keine Ahnung.
+rewoutside;rewoutside/rewout_betongold_accept_1.mp3;Betongold mit Bass: angenommen;Stark! Schreib rein: musikalische Lage. Kernsaniert vom Subwoofer.
+rewoutside;rewoutside/rewout_betongold_decline_1.mp3;Betongold mit Bass: abgelehnt;Okay. Dann zieh ich da selber ein. Dann hab ich wenigstens einen Mieter, der meine Tracks kennt.
+rewoutside;rewoutside/rewout_betongold_inProgress_1.mp3;Betongold mit Bass: läuft noch;Und? Schon vierzig Leute im Treppenhaus? In dieser Stadt stehen sonst schon bei einer Abstellkammer vierzig Leute.
+rewoutside;rewoutside/rewout_betongold_complete_1.mp3;Betongold mit Bass: Abschluss;Der Zähler zeigt keinen Strom an, sondern Dezibel? Und deshalb will da keiner wohnen? Wegen MIR?
+rewoutside;rewoutside/rewout_betongold_complete_2.mp3;Betongold mit Bass: Abschluss;Moment. Als DJ krieg ich alle Leute raus, als Vermieter krieg ich keinen rein. Ich bin mein eigenes Mietproblem!
+rewoutside;rewoutside/rewout_betongold_complete_3.mp3;Betongold mit Bass: Abschluss;Ich dämm das Studio. Und die Miete senk ich auch, ich bin ja kein Unmensch. Hier sind 600 Euro. Trag sie bei den Nebenkosten ein. Unter Bass.
 rewoutside;rewoutside/rendern_ist_hardde_arbeid_uebergabe_1.mp3;rendern ist hardde arbeid: Zwischenziel;Zwei Platten? Okay. Ich zieh die Rohclips rüber und schneid das Wackeln am Anfang raus.
 rewoutside;rewoutside/rendern_ist_hardde_arbeid_uebergabe_2.mp3;rendern ist hardde arbeid: Zwischenziel;Geh kurz vor die Tür. Wenn du wieder reinkommst, sollte der Export fertig sein.
 rewoutside;rewoutside/rendern_ist_hardde_arbeid_abholung_1.mp3;rendern ist hardde arbeid: Zwischenziel;Export ist durch. Ich hab die Versprecher rausgenommen. Der Rest war offenbar Absicht.
@@ -618,6 +826,16 @@ lattenarsch;lattenarsch/idle_5.mp3;Smalltalk;Ich kenn das Leben der einfachen Le
 lattenarsch;lattenarsch/idle_6.mp3;Smalltalk;Wählt, was ihr wollt. Ich wähl CxU. Aber links. Innerlich.
 lattenarsch;lattenarsch/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 lattenarsch;lattenarsch/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+lattenarsch;lattenarsch/umverteilung_mit_stil_offer_1.mp3;Umverteilung mit Stil: Angebot;Ich bin übrigens links. Und deshalb brauch ich ein Foto mit der Arbeiterklasse. Ohne die Arbeiterklasse. Die hat immer Schicht.
+lattenarsch;lattenarsch/umverteilung_mit_stil_offer_2.mp3;Umverteilung mit Stil: Angebot;In der Boutique am Bankenplatz liegt ein Blaumann für mich. 1.900 Euro. Fair produziert. Glaube ich.
+lattenarsch;lattenarsch/umverteilung_mit_stil_offer_3.mp3;Umverteilung mit Stil: Angebot;Lass ihn im Stahlwerk ein bisschen dreckig machen. Aber solidarisch dreckig. Nicht eklig dreckig.
+lattenarsch;lattenarsch/umverteilung_mit_stil_accept_1.mp3;Umverteilung mit Stil: angenommen;Solidarität! Und pass auf die Nähte auf. Die sind von Hand zerrissen.
+lattenarsch;lattenarsch/umverteilung_mit_stil_decline_1.mp3;Umverteilung mit Stil: abgelehnt;Schade. Dann poste ich eben wieder die Faust. Mit der Uhr dran.
+lattenarsch;lattenarsch/umverteilung_mit_stil_inProgress_1.mp3;Umverteilung mit Stil: läuft noch;Warst du schon an der Basis? Wie riecht es da? Nein, sag nichts. Ich spür das.
+lattenarsch;lattenarsch/umverteilung_mit_stil_complete_1.mp3;Umverteilung mit Stil: Abschluss;Wow. Echter Ruß. Ich fühl mich sofort ausgebeutet. Von meinem Steuerberater.
+lattenarsch;lattenarsch/umverteilung_mit_stil_complete_2.mp3;Umverteilung mit Stil: Abschluss;Ich war heute ganz nah an der Basis. Also du warst. Hier sind 400 Euro. Das ist Umverteilung. Setz ich ab.
+lattenarsch;lattenarsch/der_markt_regelt_das_investor_1.mp3;Der Markt regelt das: Zwischenziel;Ein Schlagloch? Als Anlage? Ich bin ja links, aber: Was wirft das ab?
+lattenarsch;lattenarsch/der_markt_regelt_das_investor_2.mp3;Der Markt regelt das: Zwischenziel;Nur Reifen? Dann bin ich raus. Straßen sollten allen gehören. Und deshalb auch bitte alle zahlen. Außer mir.
 bernd_brot;bernd_brot/greeting_1.mp3;Begrüßung;Mist.
 bernd_brot;bernd_brot/greeting_2.mp3;Begrüßung;Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe.
 bernd_brot;bernd_brot/idle_1.mp3;Smalltalk;Mist!
@@ -631,6 +849,10 @@ bernd_brot;bernd_brot/idle_8.mp3;Smalltalk;WG-Leben ist super. Hat Thorsten gesa
 bernd_brot;bernd_brot/idle_9.mp3;Smalltalk;Chilli und Briegel sind in Argentinien. Im Urlaub. Sie haben mir einen Toaster dagelassen. Mist.
 bernd_brot;bernd_brot/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 bernd_brot;bernd_brot/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+bernd_brot;bernd_brot/rewout_erster_play_nachbar_1.mp3;Der erste echte Play: Zwischenziel;Bass im Sauerkraut. Ich kenne den Track. Meine Wand kennt den Track. Mist.
+bernd_brot;bernd_brot/rewout_erster_play_nachbar_2.mp3;Der erste echte Play: Zwischenziel;Schreib einfach auf: Ein Brot hat zugehört. Unfreiwillig. Seit Wochen.
+bernd_brot;bernd_brot/rewout_betongold_nachbar_1.mp3;Betongold mit Bass: Zwischenziel;Wohnen neben dem Studio. Fünf Sterne. Alle fünf sehe ich, wenn der Bass kommt. Mist.
+bernd_brot;bernd_brot/rewout_betongold_nachbar_2.mp3;Betongold mit Bass: Zwischenziel;Schreib in die Anzeige: Möbel verrücken sich selbst. Das ist kein Mangel. Das ist Ausstattung.
 bernd_brot;bernd_brot/frisch_eingezogen_bernd_1.mp3;Frisch eingezogen: Zwischenziel;Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist.
 bernd_brot;bernd_brot/frisch_eingezogen_bernd_2.mp3;Frisch eingezogen: Zwischenziel;Stell sie ins Wohnzimmer. Neben das Sofa. Ich wollte da sowieso nie wieder glücklich sein.
 bernd_brot;bernd_brot/der_putzplan_bernd_1.mp3;Der Putzplan: Zwischenziel;Siebzehn Seiten. Auf jeder steht: Bernd fegt die Krümel weg. Das sind keine Krümel. Das bin ich.
@@ -693,6 +915,14 @@ bernd_benziner;bernd_benziner/idle_4.mp3;Smalltalk;Unser Kleber ist auf Erdölba
 bernd_benziner;bernd_benziner/idle_5.mp3;Smalltalk;Wir kleben nur an Schienen und Bushaltestellen. Auf der Straße wäre ja Verkehr.
 bernd_benziner;bernd_benziner/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 bernd_benziner;bernd_benziner/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+bernd_benziner;bernd_benziner/alles_kleber_oder_was_offer_1.mp3;Technologieoffen bis zum letzten Tropfen: Angebot;Guten Tag. Uns geht der Kleber aus. Ein junger Kollege hat sich schon aus Versehen gelöst und ist Bus gefahren. Bus!
+bernd_benziner;bernd_benziner/alles_kleber_oder_was_offer_2.mp3;Technologieoffen bis zum letzten Tropfen: Angebot;Am Autohof steht unser Spezialkleber. Auf Erdölbasis. Aus Prinzip. Holen Sie einen Kanister und stellen Sie unsere Plakate auf.
+bernd_benziner;bernd_benziner/alles_kleber_oder_was_offer_3.mp3;Technologieoffen bis zum letzten Tropfen: Angebot;Und fragen Sie den Lokführer, wie sehr wir stören. Für die Presse. Die Presse bin ich.
+bernd_benziner;bernd_benziner/alles_kleber_oder_was_accept_1.mp3;Technologieoffen bis zum letzten Tropfen: angenommen;Danke. Fahren Sie bitte mit dem Auto hin. Im ersten Gang. Das ist gut fürs Klima. Fürs Betriebsklima.
+bernd_benziner;bernd_benziner/alles_kleber_oder_was_decline_1.mp3;Technologieoffen bis zum letzten Tropfen: abgelehnt;Dann kleben wir eben mit Honig. Aber E10-Honig.
+bernd_benziner;bernd_benziner/alles_kleber_oder_was_inProgress_1.mp3;Technologieoffen bis zum letzten Tropfen: läuft noch;Der Kleber steht am Autohof. Nicht rauchen. Also Sie. Der Auspuff darf.
+bernd_benziner;bernd_benziner/alles_kleber_oder_was_complete_1.mp3;Technologieoffen bis zum letzten Tropfen: Abschluss;Seit März abgesagt? Wir kleben seit Wochen vor einem Zug, der gar nicht fährt?
+bernd_benziner;bernd_benziner/alles_kleber_oder_was_complete_2.mp3;Technologieoffen bis zum letzten Tropfen: Abschluss;Dann haben wir gewonnen. Null Prozent Bahn. Schreiben Sie: voller Erfolg. Hier sind 300 Euro. In Tankgutscheinen gedacht.
 klimakleber;klimakleber/greeting_1.mp3;Begrüßung;Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner.
 klimakleber;klimakleber/idle_1.mp3;Smalltalk;Technologieoffenheit! Also Diesel.
 klimakleber;klimakleber/idle_2.mp3;Smalltalk;Rettet den Industriestandort! Hupt, wenn ihr Benzin liebt!
@@ -700,6 +930,8 @@ klimakleber;klimakleber/idle_3.mp3;Smalltalk;Ich bin mit dem SUV hergekommen. Mi
 klimakleber;klimakleber/idle_4.mp3;Smalltalk;Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder.
 klimakleber;klimakleber/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 klimakleber;klimakleber/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+klimakleber;klimakleber/schaerfegrad_zehn_kleber_1.mp3;Schärfegrad zehn: Zwischenziel;Sorry, ich kann nicht weglaufen. Ich kleb hier. Oh. Oh nein. Das ist ja Super Plus.
+klimakleber;klimakleber/schaerfegrad_zehn_kleber_2.mp3;Schärfegrad zehn: Zwischenziel;Mein Kleber wird weich. Ist das normal, dass mein Kleber weich wird?
 wal_demonstrant;wal_demonstrant/greeting_1.mp3;Begrüßung;Der Wal muss weg! Und zwar mit Knall!
 wal_demonstrant;wal_demonstrant/idle_1.mp3;Smalltalk;Was hat der Wal je für Deutschland getan? Eben.
 wal_demonstrant;wal_demonstrant/idle_2.mp3;Smalltalk;Ich hab mein Schild selbst gemalt. Der Wal sieht aus wie eine Gurke, ist aber Absicht.
@@ -714,6 +946,10 @@ kunde;kunde/idle_1.mp3;Smalltalk;Früher war der Kaffee billiger. Und besser. Un
 kunde;kunde/idle_2.mp3;Smalltalk;Ich komm wieder. Vielleicht.
 kunde;kunde/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 kunde;kunde/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+kunde;kunde/rewout_erster_play_kundschaft_1.mp3;Der erste echte Play: Zwischenziel;Ich will nur gucken. Nicht hören.
+kunde;kunde/rewout_erster_play_kundschaft_2.mp3;Der erste echte Play: Zwischenziel;Ist das der Track oder ist dein Handy kaputt? Haben Sie das auch leiser?
+kunde;kunde/rewout_betongold_interessent_1.mp3;Betongold mit Bass: Zwischenziel;Zwei Zimmer, Balkon, bezahlbar? Wo ist der Haken? Haben Sie die auch mit Hafermilch?
+kunde;kunde/rewout_betongold_interessent_2.mp3;Betongold mit Bass: Zwischenziel;Neben dem Studio von Rewoutside? Ach so. Ich will nur gucken.
 sponsor;sponsor/greeting_1.mp3;Begrüßung;Wir suchen Gesichter. Authentisch. Aber mit Logo.
 sponsor;sponsor/idle_1.mp3;Smalltalk;Unser Drink hat 400 mg Koffein. Pro Schluck.
 sponsor;sponsor/idle_2.mp3;Smalltalk;Reichweite ist die neue Währung. Euro nehmen wir trotzdem.
@@ -725,17 +961,26 @@ security;security/idle_1.mp3;Smalltalk;Ich hab heute schon drei Leute abgewiesen
 security;security/idle_2.mp3;Smalltalk;Agatha? Ich steh seit drei Jahren an dieser Tür. Hier ist nie eine Agatha reingekommen. Und auch keine raus.
 security;security/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 security;security/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+security;security/rewout_exit_tanz_sven_1.mp3;Der Exit-Tanz: Zwischenziel;Einen DJ? Du kommst hier nicht rein. Moment. Rewoutside? Der, bei dem alle gehen?
+security;security/rewout_exit_tanz_sven_2.mp3;Der Exit-Tanz: Zwischenziel;Seit Mittwoch wollen ein paar Gäste nicht nach Hause. Stell seine Boxen auf. Alle drei. Ich mach die Tür auf. Nach außen.
+security;security/schaerfegrad_zehn_sven_1.mp3;Schärfegrad zehn: Zwischenziel;Die Soße kommt hier nicht rein. Na gut. Ein Löffel.
+security;security/schaerfegrad_zehn_sven_2.mp3;Schärfegrad zehn: Zwischenziel;Ich weine nicht. Türsteher weinen nicht. Das ist Kondenswasser.
 arbeiter;arbeiter/greeting_1.mp3;Begrüßung;Seit sechs Uhr am Hochofen. Und du so?
 arbeiter;arbeiter/greeting_2.mp3;Begrüßung;Ohne Tarifvertrag kein Feierabendbier.
 arbeiter;arbeiter/idle_1.mp3;Smalltalk;Der Chef wohnt im Tower. Wir wohnen im Schichtplan.
 arbeiter;arbeiter/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 arbeiter;arbeiter/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+arbeiter;arbeiter/umverteilung_mit_stil_arbeiter_1.mp3;Umverteilung mit Stil: Zwischenziel;1.900 Euro? Für einen Blaumann mit fertigen Löchern? Meiner hat die Löcher gratis.
+arbeiter;arbeiter/umverteilung_mit_stil_arbeiter_2.mp3;Umverteilung mit Stil: Zwischenziel;Gib her. Ein Handabdruck Hochofen, fertig. Sag ihm, das ist Handarbeit. Stimmt ja.
 casino_gast;casino_gast/greeting_1.mp3;Begrüßung;Ich hab ein System. Das System heißt Hoffnung.
 casino_gast;casino_gast/idle_1.mp3;Smalltalk;Rot. Immer Rot. Außer wenn Schwarz kommt.
 casino_gast;casino_gast/idle_2.mp3;Smalltalk;Ich bin nur wegen dem Knaller hier. Und wegen dem Buffet.
 casino_gast;casino_gast/idle_3.mp3;Smalltalk;Monti hat mir mal Agatha vorgestellt. Da stand keiner. Ich hab trotzdem Hallo gesagt.
 casino_gast;casino_gast/allgemein_gut_dass_du_da_bist.mp3;Questziel bei der Figur;Ah, gut, dass du da bist.
 casino_gast;casino_gast/allgemein_noch_nicht.mp3;Quest noch gesperrt;Ich hätte da was für dich. Aber noch nicht.
+casino_gast;casino_gast/rewout_exit_tanz_gast_1.mp3;Der Exit-Tanz: Zwischenziel;Ich hatte ein System. Das System hieß: sitzen bleiben. Dann kam der Drop.
+casino_gast;casino_gast/rewout_exit_tanz_gast_2.mp3;Der Exit-Tanz: Zwischenziel;Ich geh nach Hause. Zum ersten Mal seit Mittwoch. Meine Frau wird den Mann hassen.
+casino_gast;casino_gast/schaerfegrad_zehn_gast_1.mp3;Schärfegrad zehn: Zwischenziel;Rot. Immer Rot. Ich setz alles auf Rot. Hahaha. Ha. Wo ist das Buffet? Wo ist die Milch?
 erzaehler;erzaehler/intro_01.mp3;Intro: Deutschland, Ende der Neunziger;Deutschland, Ende der Neunziger. Das Internet kommt an. Es piept, es rauscht, und solange Papa online ist, darf keiner telefonieren.
 erzaehler;erzaehler/intro_02.mp3;Intro: 56k;Mit 56 Kilobit pro Sekunde lädt ein Foto ungefähr so schnell wie ein Antrag beim Amt.
 erzaehler;erzaehler/intro_03.mp3;Intro: Die Foren;Die Deutschen gründen Foren. In jedem Forum gibt es einen Moderator, eine Signatur mit Lebensweisheit und mindestens einen, der die Rechtschreibung korrigiert.

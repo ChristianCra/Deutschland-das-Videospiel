@@ -1,5 +1,5 @@
 Der 80-jährige Praktikant (der_80jaehrige_praktikant)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/der_80jaehrige_praktikant/
+14 Zeilen, Ordner Assets/StreamingAssets/Stimmen/der_80jaehrige_praktikant/
 
 --- greeting_1.mp3 (Begrüßung)
 Genug Schabernack!
@@ -12,3 +12,33 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- steuer_auf_dem_bierdeckel_offer_1.mp3 (Die Steuer auf dem Bierdeckel: Angebot)
+Genug Schabernack! Ich mache hier ein Praktikum. Das zweite. Das erste war vor zwanzig Jahren, da gab es Differenzen mit der Chefin.
+
+--- steuer_auf_dem_bierdeckel_offer_2.mp3 (Die Steuer auf dem Bierdeckel: Angebot)
+Ich sage seit Jahren: Die Steuererklärung muss auf einen Bierdeckel passen. Heute beweisen wir das.
+
+--- steuer_auf_dem_bierdeckel_offer_3.mp3 (Die Steuer auf dem Bierdeckel: Angebot)
+Mir fehlt nur der Bierdeckel. Ich komme so selten in Kneipen. Ich lande dort immer auf der Startbahn.
+
+--- steuer_auf_dem_bierdeckel_accept_1.mp3 (Die Steuer auf dem Bierdeckel: angenommen)
+Sehr gut. Und kein Schabernack mit dem Schaum.
+
+--- steuer_auf_dem_bierdeckel_decline_1.mp3 (Die Steuer auf dem Bierdeckel: abgelehnt)
+So etwas hätte es früher nicht gegeben. Früher hätte es nicht einmal die Frage gegeben.
+
+--- steuer_auf_dem_bierdeckel_inProgress_1.mp3 (Die Steuer auf dem Bierdeckel: läuft noch)
+Wo bleibt der Bierdeckel? Ich gehöre zur gehobenen Mittelschicht. Ich habe nicht den ganzen Tag Zeit.
+
+--- steuer_auf_dem_bierdeckel_complete_1.mp3 (Die Steuer auf dem Bierdeckel: Abschluss)
+Vierzehn Seiten Anlage? Für einen Bierdeckel? Das ist doch ... Das ist genug Schabernack für ein ganzes Praktikum.
+
+--- steuer_auf_dem_bierdeckel_complete_2.mp3 (Die Steuer auf dem Bierdeckel: Abschluss)
+Gut. Dann schreibe ich alles sehr klein. Hier sind 300 Euro. Die trage ich in die Anlage ein. Unter Sonstiges.
+
+--- gekuerzte_depesche_empfaenger_1.mp3 (Die gekürzte Depesche: Zwischenziel)
+Was steht da? Rufen Sie an. Sofort. Kein Bitte? Kein Gruß? Genug Schabernack!
+
+--- gekuerzte_depesche_empfaenger_2.mp3 (Die gekürzte Depesche: Zwischenziel)
+Ich bin beleidigt. Ich berufe eine Kommission ein. Bestehend aus mir.

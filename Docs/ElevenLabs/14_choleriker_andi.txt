@@ -1,5 +1,5 @@
 Choleriker-Andi (choleriker_andi)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/choleriker_andi/
+12 Zeilen, Ordner Assets/StreamingAssets/Stimmen/choleriker_andi/
 
 --- greeting_1.mp3 (Begrüßung)
 HALT STOP! JETZT REDE ICH!
@@ -12,3 +12,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- es_bleibt_alles_so_offer_1.mp3 (Es bleibt alles so: Angebot)
+HALT STOP! JETZT REDE ICH!
+
+--- es_bleibt_alles_so_offer_2.mp3 (Es bleibt alles so: Angebot)
+Da stecken Pfähle in der Wiese! Pfähle! Gestern waren da keine Pfähle! Hier wird nichts verändert!
+
+--- es_bleibt_alles_so_offer_3.mp3 (Es bleibt alles so: Angebot)
+Ob du hier bist oder nicht: ES BLEIBT ALLES SO, WIE ES HIER IST! Zieh die Dinger raus und find raus, wer das war!
+
+--- es_bleibt_alles_so_accept_1.mp3 (Es bleibt alles so: angenommen)
+GUT! Aber lauf so, wie du immer läufst! Nicht anders!
+
+--- es_bleibt_alles_so_decline_1.mp3 (Es bleibt alles so: abgelehnt)
+HALT STOP! Dann bleibt eben AUCH DAS so!
+
+--- es_bleibt_alles_so_inProgress_1.mp3 (Es bleibt alles so: läuft noch)
+STECKEN DIE NOCH? Ich guck da nicht hin! Ich hab da noch nie hingeguckt!
+
+--- es_bleibt_alles_so_complete_1.mp3 (Es bleibt alles so: Abschluss)
+Es ist alles noch so, wie es ist? Auf den Zentimeter? Amtlich?
+
+--- es_bleibt_alles_so_complete_2.mp3 (Es bleibt alles so: Abschluss)
+DAS SAG ICH DOCH DIE GANZE ZEIT! Hier, 180 Euro. Und stell dich wieder dahin, wo du vorhin standst!

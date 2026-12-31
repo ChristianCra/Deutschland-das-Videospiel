@@ -2799,6 +2799,2123 @@
       }
     },
     {
+      "id": "rewout_erster_play",
+      "title": "Der erste echte Play",
+      "giverId": "rewoutside",
+      "faction": "streamer",
+      "summary": "Rewoutside braucht Content für den Stream: drei echte Reaktionen auf seinen Track mit null Plays.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "rewoutside"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kundschaft",
+          "description": "Der Laufkundschaft an der Weststraße den Track vorspielen",
+          "type": "talk_to",
+          "targetId": "kunde",
+          "count": 1,
+          "interactPrompt": "Track vorspielen",
+          "dialogue": [
+            "Ich will nur gucken. Nicht hören.",
+            "Ist das der Track oder ist dein Handy kaputt? Haben Sie das auch leiser?"
+          ]
+        },
+        {
+          "id": "nachbar",
+          "description": "Bernd das Brot nebenan in Haus 27 den Track vorspielen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Track vorspielen",
+          "dialogue": [
+            "Bass im Sauerkraut. Ich kenne den Track. Meine Wand kennt den Track. Mist.",
+            "Schreib einfach auf: Ein Brot hat zugehört. Unfreiwillig. Seit Wochen."
+          ]
+        },
+        {
+          "id": "kollege",
+          "description": "Dreimacs im Wohnviertel den Track vorspielen",
+          "type": "talk_to",
+          "targetId": "dreimacs",
+          "count": 1,
+          "interactPrompt": "Track vorspielen",
+          "dialogue": [
+            "Moin Leute, Dreimacs hier! Wir hören heute rein in ... Moment. Ist das eine Triangel?",
+            "Der hat extra für mich eine Triangel eingebaut! Drei Ecken, ein Ton! Ich mach das aus!"
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Rewoutside die Reaktionen berichten",
+          "type": "talk_to",
+          "targetId": "rewoutside",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 200,
+        "almanLevel": 0,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "streamer",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Yo, gut, dass du da bist. Ich bin gerade live. Drei Zuschauer. Und mein Track Bass im Sauerkraut hat immer noch null Plays. Null!",
+          "Der Chat will Reaktionen sehen. Also der Bot. Spiel den Track drei Leuten vor. Ganz. Bis zum Drop. Der kommt nach neun Minuten.",
+          "Ich würde ja selber gehen. Aber wenn ich mit dem Mischpult komme, machen die Leute die Rollos runter."
+        ],
+        "accept": [
+          "Ehrenlos gut! Hier ist der Track. Bitte nicht im geschlossenen Auto abspielen."
+        ],
+        "decline": [
+          "Schon okay. Null Plays ist auch eine Zahl. Eine runde sogar."
+        ],
+        "inProgress": [
+          "Und? Hat schon einer bis zum Drop durchgehalten?"
+        ],
+        "complete": [
+          "Einer wollte es leiser, einer hört es unfreiwillig und Dreimacs hat ausgemacht. Das sind drei Reaktionen! Drei!",
+          "Das ist mein erfolgreichster Release. Hier, 200 Euro. Das ist mein ganzes Werbebudget. Bis 2031."
+        ],
+        "acceptAnswer": "Ich spiel ihn vor.",
+        "declineAnswer": "Ich hab empfindliche Ohren."
+      }
+    },
+    {
+      "id": "rewout_samples",
+      "title": "Goldene Schallplatte, bitte",
+      "giverId": "rewoutside",
+      "faction": "streamer",
+      "summary": "Music Producer Rewoutside baut einen neuen Beat. Dafür braucht er drei echte deutsche Geräusche.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "rewout_erster_play"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "laubblaeser",
+          "description": "Den Laubbläser am Stadtpark aufnehmen",
+          "type": "interact",
+          "targetId": "sample_laubblaeser",
+          "count": 1
+        },
+        {
+          "id": "altglas",
+          "description": "Den Altglascontainer am Supermarkt aufnehmen",
+          "type": "interact",
+          "targetId": "sample_altglas",
+          "count": 1
+        },
+        {
+          "id": "glocke",
+          "description": "Das Läuten am Dom aufnehmen",
+          "type": "interact",
+          "targetId": "sample_glocke",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Rewoutside die Aufnahmen bringen",
+          "type": "talk_to",
+          "targetId": "rewoutside",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 300,
+        "almanLevel": 0,
+        "ruf": 3,
+        "factionRep": [
+          {
+            "faction": "streamer",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Heute bin ich nicht Streamer. Heute bin ich Music Producer. Das erkennst du an der Mütze. Und ich weiß jetzt, was dem Track gefehlt hat: Deutschland!",
+          "Nimm mir drei Geräusche auf: einen Laubbläser, Altglas und den Dom. Das wird die Hymne der Ruhestörung.",
+          "Arbeitstitel: Sonntags zwischen eins und drei."
+        ],
+        "accept": [
+          "Hier ist das Aufnahmegerät. Ich mische solange die Stille ab. Wenn jemand fragt: Das ist Kunst. Wenn das Ordnungsamt fragt: Das ist deins."
+        ],
+        "decline": [
+          "Dann nehm ich wieder meinen Kühlschrank auf. Der brummt wenigstens im Takt."
+        ],
+        "inProgress": [
+          "Laubbläser, Altglas, Dom. Denk an den Pegel. Zu laut gibt es nicht."
+        ],
+        "complete": [
+          "Hör dir das an! Der Laubbläser ist die Bassline, das Altglas die Snare, der Dom macht den Drop. Produced by Rewoutside. Mir kommen die Tränen.",
+          "Mein Stream hat gerade vier Zuschauer. Vier! Der Neue ist vom Ordnungsamt, aber er bleibt dran. Hier sind 300 Euro."
+        ],
+        "acceptAnswer": "Ich nehm die Geräusche auf.",
+        "declineAnswer": "Sonntags ist Ruhe."
+      }
+    },
+    {
+      "id": "rewout_exit_tanz",
+      "title": "Der Exit-Tanz",
+      "giverId": "rewoutside",
+      "faction": "streamer",
+      "summary": "Rewoutsides Musik vertreibt jeden. Im Casino braucht Security-Sven genau das: Feierabend.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "rewout_samples"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "sven",
+          "description": "Security-Sven am Casino fragen, ob er einen DJ braucht",
+          "type": "talk_to",
+          "targetId": "security",
+          "count": 1,
+          "interactPrompt": "Nach einem Auftritt fragen",
+          "dialogue": [
+            "Einen DJ? Du kommst hier nicht rein. Moment. Rewoutside? Der, bei dem alle gehen?",
+            "Seit Mittwoch wollen ein paar Gäste nicht nach Hause. Stell seine Boxen auf. Alle drei. Ich mach die Tür auf. Nach außen."
+          ]
+        },
+        {
+          "id": "boxen",
+          "description": "Drei Lautsprecher vor dem Casino aufstellen",
+          "type": "interact",
+          "targetId": "exit_box",
+          "count": 3
+        },
+        {
+          "id": "pult",
+          "description": "Am Mischpult Bass im Sauerkraut starten",
+          "type": "interact",
+          "targetId": "exit_pult",
+          "count": 1
+        },
+        {
+          "id": "gast",
+          "description": "Einen Casino-Gast fragen, wie es ihm gefällt",
+          "type": "talk_to",
+          "targetId": "casino_gast",
+          "count": 1,
+          "interactPrompt": "Nach der Musik fragen",
+          "dialogue": [
+            "Ich hatte ein System. Das System hieß: sitzen bleiben. Dann kam der Drop.",
+            "Ich geh nach Hause. Zum ersten Mal seit Mittwoch. Meine Frau wird den Mann hassen."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Rewoutside vom ausverkauften Heimweg erzählen",
+          "type": "talk_to",
+          "targetId": "rewoutside",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 500,
+        "almanLevel": 0,
+        "ruf": 8,
+        "factionRep": [
+          {
+            "faction": "streamer",
+            "amount": 15
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "Tourmanager"
+        ],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Ich hab nachgedacht. Bei jedem Auftritt gehen die Leute. Aber alle gleichzeitig! Das schafft sonst keiner.",
+          "Vielleicht bin ich gar kein DJ. Vielleicht bin ich Feierabend.",
+          "Frag Security-Sven am Casino. Der kriegt seine Gäste nie raus. Ich krieg jeden raus."
+        ],
+        "accept": [
+          "Mein erster gebuchter Auftritt! Ich zieh die gute Jacke an. Die ohne Ketchup."
+        ],
+        "decline": [
+          "Verstehe. Dann spiel ich weiter für den Bot. Der ist wenigstens höflich."
+        ],
+        "inProgress": [
+          "Boxen hinstellen, Pult an, zur Seite gehen. Die kommen alle auf einmal raus."
+        ],
+        "complete": [
+          "Das Casino war in zwei Minuten leer? Und Sven will mich jetzt jeden Abend? Um kurz vor Schluss?",
+          "Ich hab einen festen Job. Als Musiker! Hier sind 500 Euro. Du bist ab jetzt mein Tourmanager.",
+          "Mama, Papa, wenn ihr zuguckt: Es hat sich gelohnt. Und du auch, Bot."
+        ],
+        "acceptAnswer": "Ich buch dir den Auftritt.",
+        "declineAnswer": "Lass die Leute sitzen."
+      }
+    },
+    {
+      "id": "rewout_betongold",
+      "title": "Betongold mit Bass",
+      "giverId": "rewoutside",
+      "faction": "streamer",
+      "summary": "Rewoutside ist auch Immobilienbesitzer. Eine Wohnung neben dem Studio steht leer. Warum nur?",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "rewout_exit_tanz"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "schild",
+          "description": "Das Vermietungsschild neben dem Studio aufstellen",
+          "type": "interact",
+          "targetId": "wohnung_schild",
+          "count": 1
+        },
+        {
+          "id": "interessent",
+          "description": "Der Laufkundschaft an der Weststraße die Wohnung anbieten",
+          "type": "talk_to",
+          "targetId": "kunde",
+          "count": 1,
+          "interactPrompt": "Wohnung anbieten",
+          "dialogue": [
+            "Zwei Zimmer, Balkon, bezahlbar? Wo ist der Haken? Haben Sie die auch mit Hafermilch?",
+            "Neben dem Studio von Rewoutside? Ach so. Ich will nur gucken."
+          ]
+        },
+        {
+          "id": "nachbar",
+          "description": "Bernd das Brot fragen, wie laut es nebenan wirklich ist",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Nach der Wohnlage fragen",
+          "dialogue": [
+            "Wohnen neben dem Studio. Fünf Sterne. Alle fünf sehe ich, wenn der Bass kommt. Mist.",
+            "Schreib in die Anzeige: Möbel verrücken sich selbst. Das ist kein Mangel. Das ist Ausstattung."
+          ]
+        },
+        {
+          "id": "zaehler",
+          "description": "Den Zähler am Studio ablesen",
+          "type": "interact",
+          "targetId": "bass_zaehler",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Rewoutside als Vermieter Bericht erstatten",
+          "type": "talk_to",
+          "targetId": "rewoutside",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 600,
+        "almanLevel": 1,
+        "ruf": 5,
+        "factionRep": [
+          {
+            "faction": "streamer",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "Hausverwalter mit Taktgefühl"
+        ],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Kurz mal ohne Kopfhörer. Du kennst mich als Streamer, DJ und Music Producer. Aber ich bin auch Immobilienbesitzer. Betongold.",
+          "Meine Wohnungen laufen besser als meine Musik. Der Keller hat mehr Stammhörer als mein Kanal. Er hat halt Mieter.",
+          "Nur die Wohnung direkt neben dem Studio werd ich nicht los. Stell das Schild auf und find raus, woran es liegt. Ich hab keine Ahnung."
+        ],
+        "accept": [
+          "Stark! Schreib rein: musikalische Lage. Kernsaniert vom Subwoofer."
+        ],
+        "decline": [
+          "Okay. Dann zieh ich da selber ein. Dann hab ich wenigstens einen Mieter, der meine Tracks kennt."
+        ],
+        "inProgress": [
+          "Und? Schon vierzig Leute im Treppenhaus? In dieser Stadt stehen sonst schon bei einer Abstellkammer vierzig Leute."
+        ],
+        "complete": [
+          "Der Zähler zeigt keinen Strom an, sondern Dezibel? Und deshalb will da keiner wohnen? Wegen MIR?",
+          "Moment. Als DJ krieg ich alle Leute raus, als Vermieter krieg ich keinen rein. Ich bin mein eigenes Mietproblem!",
+          "Ich dämm das Studio. Und die Miete senk ich auch, ich bin ja kein Unmensch. Hier sind 600 Euro. Trag sie bei den Nebenkosten ein. Unter Bass."
+        ],
+        "acceptAnswer": "Ich vermiete die Bude.",
+        "declineAnswer": "Ich such selber was Bezahlbares."
+      }
+    },
+    {
+      "id": "kein_dreieck",
+      "title": "Ich bin kein Dreieck",
+      "giverId": "dreimacs",
+      "faction": "streamer",
+      "summary": "Jemand hat Warnschilder mit Dreimacs' Gesicht aufgestellt. Weg damit, und zwar alle drei.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "dreimacs"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "schilder",
+          "description": "Drei Warnschilder im Wohnviertel abbauen",
+          "type": "interact",
+          "targetId": "dreieck_schild",
+          "count": 3
+        },
+        {
+          "id": "reh",
+          "description": "Reh_Live fragen, ob Dreimacs wie ein Dreieck aussieht",
+          "type": "talk_to",
+          "targetId": "reh_live",
+          "count": 1,
+          "interactPrompt": "Nach Dreimacs fragen",
+          "dialogue": [
+            "Ob er aussieht wie ein Dreieck? Nein! Also. Von vorne. Und von der Seite. Und im Dunkeln.",
+            "Einmal stand er nachts im Flur. Ich hab geschrien und Vorfahrt gewährt."
+          ]
+        },
+        {
+          "id": "honig",
+          "description": "Honigkot um eine zweite Meinung bitten",
+          "type": "talk_to",
+          "targetId": "honigkot",
+          "count": 1,
+          "interactPrompt": "Nach Dreimacs fragen",
+          "dialogue": [
+            "Hiii! Dreimacs? Den hab ich beim Galgen-Malen mal gemalt. Alle haben Zelt geraten.",
+            "Aber ein Zelt ist doch schön! Außer es sind Spinnen drin."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Dreimacs schonend das Ergebnis mitteilen",
+          "type": "talk_to",
+          "targetId": "dreimacs",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 250,
+        "almanLevel": 0,
+        "ruf": 4,
+        "factionRep": [
+          {
+            "faction": "streamer",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Moin Leute, Dreimacs hier! Heute leider kein Spaß. Im Wohnviertel stehen Warnschilder. Mit meinem Gesicht!",
+          "Die Autos bremsen, wenn ich über die Straße gehe. Neulich hat mir ein Bus Vorfahrt gewährt.",
+          "Bau die Schilder ab. Es sind drei. Natürlich sind es drei. Und frag bitte zwei neutrale Leute, wie ich aussehe."
+        ],
+        "accept": [
+          "Stark! Und wenn einer Pythagoras sagt, gehst du einfach weiter."
+        ],
+        "decline": [
+          "Moin Leute, Dreimacs hier. Heute: Wer mir alles nicht hilft. Teil eins."
+        ],
+        "inProgress": [
+          "Drei Schilder, zwei Meinungen. Bitte nicht im rechten Winkel laufen. Die Leute gucken schon."
+        ],
+        "complete": [
+          "Moin Leute, Dreimacs hier! Das Ergebnis ist da. Einmal Vorfahrt achten, einmal Zelt. Kein einziges Mal Dreieck!",
+          "Ein Zelt hat nämlich eine ganze Tiefe! Hier, 250 Euro. Runde Summe. Rund wie ich."
+        ],
+        "acceptAnswer": "Ich bau die Schilder ab.",
+        "declineAnswer": "Achtung, Baustelle."
+      }
+    },
+    {
+      "id": "umverteilung_mit_stil",
+      "title": "Umverteilung mit Stil",
+      "giverId": "lattenarsch",
+      "faction": "industrie",
+      "summary": "Lattenarsch will Nähe zur Arbeiterklasse zeigen. Ohne hinzugehen.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "lattenarsch"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "blaumann",
+          "description": "Den Designer-Blaumann aus der Boutique am Bankenplatz holen",
+          "type": "collect_item",
+          "targetId": "designer_blaumann",
+          "count": 1
+        },
+        {
+          "id": "arbeiter",
+          "description": "Den Blaumann im Stahlwerk echt aussehen lassen",
+          "type": "talk_to",
+          "targetId": "arbeiter",
+          "count": 1,
+          "interactPrompt": "Blaumann zeigen",
+          "dialogue": [
+            "1.900 Euro? Für einen Blaumann mit fertigen Löchern? Meiner hat die Löcher gratis.",
+            "Gib her. Ein Handabdruck Hochofen, fertig. Sag ihm, das ist Handarbeit. Stimmt ja."
+          ]
+        },
+        {
+          "id": "eierkopf",
+          "description": "Herrn von Eierkopf fragen, was er vom Blaumann hält",
+          "type": "talk_to",
+          "targetId": "herr_von_eierkopf",
+          "count": 1,
+          "interactPrompt": "Vom Blaumann erzählen",
+          "dialogue": [
+            "Lattenarsch trägt Arbeitskleidung? Um Gottes willen. Hat er etwa gearbeitet?",
+            "Nur für ein Foto? Dann bin ich beruhigt. Leistung muss sich lohnen. Aber bitte nicht anstrengend werden."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Lattenarsch den Blaumann bringen",
+          "type": "talk_to",
+          "targetId": "lattenarsch",
+          "count": 1,
+          "consumeItemId": "designer_blaumann",
+          "interactPrompt": "Blaumann übergeben"
+        }
+      ],
+      "reward": {
+        "money": 400,
+        "almanLevel": 0,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "industrie",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Ich bin übrigens links. Und deshalb brauch ich ein Foto mit der Arbeiterklasse. Ohne die Arbeiterklasse. Die hat immer Schicht.",
+          "In der Boutique am Bankenplatz liegt ein Blaumann für mich. 1.900 Euro. Fair produziert. Glaube ich.",
+          "Lass ihn im Stahlwerk ein bisschen dreckig machen. Aber solidarisch dreckig. Nicht eklig dreckig."
+        ],
+        "accept": [
+          "Solidarität! Und pass auf die Nähte auf. Die sind von Hand zerrissen."
+        ],
+        "decline": [
+          "Schade. Dann poste ich eben wieder die Faust. Mit der Uhr dran."
+        ],
+        "inProgress": [
+          "Warst du schon an der Basis? Wie riecht es da? Nein, sag nichts. Ich spür das."
+        ],
+        "complete": [
+          "Wow. Echter Ruß. Ich fühl mich sofort ausgebeutet. Von meinem Steuerberater.",
+          "Ich war heute ganz nah an der Basis. Also du warst. Hier sind 400 Euro. Das ist Umverteilung. Setz ich ab."
+        ],
+        "acceptAnswer": "Ich geh für dich zur Basis.",
+        "declineAnswer": "Geh doch selbst arbeiten."
+      }
+    },
+    {
+      "id": "tiefkuehlbrot_affaere",
+      "title": "Die Tiefkühlbrot-Affäre",
+      "giverId": "doener_sultan",
+      "faction": "gastronomie",
+      "summary": "Der Döner-Sultan behauptet, der Kaiser nehme Tiefkühlbrot. Jetzt braucht er einen Beweis.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "doener_sultan"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "tuete",
+          "description": "Hinter der Bude des Döner-Kaisers nach einer Brottüte suchen",
+          "type": "collect_item",
+          "targetId": "brottuete",
+          "count": 1
+        },
+        {
+          "id": "kaiser",
+          "description": "Den Döner-Kaiser mit der Brottüte konfrontieren",
+          "type": "talk_to",
+          "targetId": "doener_kaiser",
+          "count": 1,
+          "interactPrompt": "Brottüte zeigen",
+          "dialogue": [
+            "Tiefkühlbrot? Ich? Dreh die Tüte um. Was steht auf dem Etikett? Lieferung Ost. Das ist die Tüte vom Sultan!",
+            "Und jetzt frag mich, wer mein Bäcker ist. Derselbe. Scharf? Ich frage nur einmal."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Döner-Sultan das Etikett zeigen",
+          "type": "talk_to",
+          "targetId": "doener_sultan",
+          "count": 1,
+          "consumeItemId": "brottuete",
+          "interactPrompt": "Brottüte auf den Tresen legen"
+        }
+      ],
+      "reward": {
+        "money": 220,
+        "almanLevel": 0,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "gastronomie",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Komm näher. Mit alles? Gut. Der Kaiser verwendet Tiefkühlbrot. Das weiß jeder. Aber keiner kann es beweisen.",
+          "Hinter seiner Bude liegt der Müll. Such die Tüte. Eine Tüte lügt nicht."
+        ],
+        "accept": [
+          "Sei leise. Und wenn er dir einen Döner anbietet: Nimm ihn. Als Beweismittel."
+        ],
+        "decline": [
+          "Kein Problem. Die Wahrheit kommt raus. Wie die Soße. Unten."
+        ],
+        "inProgress": [
+          "Hinter der Bude vom Kaiser. Da, wo es nach Verrat riecht."
+        ],
+        "complete": [
+          "Lieferung Ost? Das bin ja ich! Wer hat meine Tüte beim Kaiser ... Wir haben denselben Bäcker? Seit wann?",
+          "Seit 1994. Gut. Dann ist es kein Tiefkühlbrot. Dann ist es Tradition. Hier sind 220 Euro. Du hast nichts gesehen. Mit alles."
+        ],
+        "acceptAnswer": "Ich such die Tüte.",
+        "declineAnswer": "Ich ess lieber Lahmacun."
+      }
+    },
+    {
+      "id": "schaerfegrad_zehn",
+      "title": "Schärfegrad zehn",
+      "giverId": "doener_kaiser",
+      "faction": "gastronomie",
+      "summary": "Der Döner-Kaiser hat eine neue scharfe Soße. Drei Freiwillige sollen probieren.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "doener_kaiser"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "sosse",
+          "description": "Den Eimer Kaisersoße neben der Bude mitnehmen",
+          "type": "collect_item",
+          "targetId": "kaisersosse",
+          "count": 1
+        },
+        {
+          "id": "kleber",
+          "description": "Einen Klimakleber am Hauptbahnhof probieren lassen",
+          "type": "talk_to",
+          "targetId": "klimakleber",
+          "count": 1,
+          "interactPrompt": "Kaisersoße anbieten",
+          "dialogue": [
+            "Sorry, ich kann nicht weglaufen. Ich kleb hier. Oh. Oh nein. Das ist ja Super Plus.",
+            "Mein Kleber wird weich. Ist das normal, dass mein Kleber weich wird?"
+          ]
+        },
+        {
+          "id": "gast",
+          "description": "Einen Casino-Gast probieren lassen",
+          "type": "talk_to",
+          "targetId": "casino_gast",
+          "count": 1,
+          "interactPrompt": "Kaisersoße anbieten",
+          "dialogue": [
+            "Rot. Immer Rot. Ich setz alles auf Rot. Hahaha. Ha. Wo ist das Buffet? Wo ist die Milch?"
+          ]
+        },
+        {
+          "id": "sven",
+          "description": "Security-Sven probieren lassen",
+          "type": "talk_to",
+          "targetId": "security",
+          "count": 1,
+          "interactPrompt": "Kaisersoße anbieten",
+          "dialogue": [
+            "Die Soße kommt hier nicht rein. Na gut. Ein Löffel.",
+            "Ich weine nicht. Türsteher weinen nicht. Das ist Kondenswasser."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Döner-Kaiser vom Test berichten",
+          "type": "talk_to",
+          "targetId": "doener_kaiser",
+          "count": 1,
+          "consumeItemId": "kaisersosse",
+          "interactPrompt": "Soßeneimer zurückgeben"
+        }
+      ],
+      "reward": {
+        "money": 260,
+        "almanLevel": 0,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "gastronomie",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Scharf? Ich frage nur einmal. Und du hast gerade genickt. Ich hab das gesehen.",
+          "Ich hab eine neue Soße. Schärfegrad zehn. Die Skala geht bis fünf. Ich brauche drei Tester mit wenig Zukunftsplänen."
+        ],
+        "accept": [
+          "Der Eimer steht neben der Bude. Nicht schütteln. Nicht reinschauen. Nicht duzen."
+        ],
+        "decline": [
+          "Dann ohne scharf. Das trage ich in deine Akte ein."
+        ],
+        "inProgress": [
+          "Drei Tester. Wenn einer umfällt, zählt er doppelt."
+        ],
+        "complete": [
+          "Kleber weich, Gast weg, Türsteher weint? Dann ist sie zu mild. Ich wusste es.",
+          "Hier sind 260 Euro. Und eine Serviette. Fass dir heute nicht mehr ins Auge."
+        ],
+        "acceptAnswer": "Einmal mit scharf.",
+        "declineAnswer": "Nur Kräutersoße, bitte."
+      }
+    },
+    {
+      "id": "es_bleibt_alles_so",
+      "title": "Es bleibt alles so",
+      "giverId": "choleriker_andi",
+      "faction": "community",
+      "summary": "Vor Andis Haus stecken Vermessungspfähle. Andi möchte, dass alles so bleibt, wie es ist.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "choleriker_andi"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "pfaehle",
+          "description": "Drei Vermessungspfähle rausziehen",
+          "type": "interact",
+          "targetId": "vermessungspfahl",
+          "count": 3
+        },
+        {
+          "id": "zollstock",
+          "description": "Bei Oberwachtmeister Zollstock nachfragen, wer vermessen hat",
+          "type": "talk_to",
+          "targetId": "oberwachtmeister_zollstock",
+          "count": 1,
+          "interactPrompt": "Nach den Pfählen fragen",
+          "dialogue": [
+            "Die Pfähle? Das war ich. Ich wollte nur wissen, ob alles noch so ist, wie es ist.",
+            "Es ist alles noch so. Auf den Zentimeter. Das können Sie dem Herrn schriftlich geben. Drei Durchschläge."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Andi beruhigen",
+          "type": "talk_to",
+          "targetId": "choleriker_andi",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 180,
+        "almanLevel": 2,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "community",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "HALT STOP! JETZT REDE ICH!",
+          "Da stecken Pfähle in der Wiese! Pfähle! Gestern waren da keine Pfähle! Hier wird nichts verändert!",
+          "Ob du hier bist oder nicht: ES BLEIBT ALLES SO, WIE ES HIER IST! Zieh die Dinger raus und find raus, wer das war!"
+        ],
+        "accept": [
+          "GUT! Aber lauf so, wie du immer läufst! Nicht anders!"
+        ],
+        "decline": [
+          "HALT STOP! Dann bleibt eben AUCH DAS so!"
+        ],
+        "inProgress": [
+          "STECKEN DIE NOCH? Ich guck da nicht hin! Ich hab da noch nie hingeguckt!"
+        ],
+        "complete": [
+          "Es ist alles noch so, wie es ist? Auf den Zentimeter? Amtlich?",
+          "DAS SAG ICH DOCH DIE GANZE ZEIT! Hier, 180 Euro. Und stell dich wieder dahin, wo du vorhin standst!"
+        ],
+        "acceptAnswer": "Ich zieh die Pfähle raus.",
+        "declineAnswer": "Veränderung ist doch schön."
+      }
+    },
+    {
+      "id": "alle_patente",
+      "title": "A, B, C und die 6",
+      "giverId": "kaeptn_sangria",
+      "faction": "community",
+      "summary": "Der Käpt'n zur See will wieder auslaufen. Ihm fehlen nur das Pfandgeld und die Mütze.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "kaeptn_sangria"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "flaschen",
+          "description": "Fünf Pfandflaschen am Straßenrand sammeln",
+          "type": "collect_item",
+          "targetId": "pfandflasche",
+          "count": 5
+        },
+        {
+          "id": "pfand",
+          "description": "Die Flaschen im Supermarkt abgeben",
+          "type": "interact",
+          "targetId": "pfand_abgegeben",
+          "count": 1
+        },
+        {
+          "id": "muetze",
+          "description": "Die Kapitänsmütze an der Kaistraße im großen Hafen finden",
+          "type": "collect_item",
+          "targetId": "kapitaensmuetze",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Käpt'n die Mütze bringen",
+          "type": "talk_to",
+          "targetId": "kaeptn_sangria",
+          "count": 1,
+          "consumeItemId": "kapitaensmuetze",
+          "interactPrompt": "Kapitänsmütze übergeben"
+        }
+      ],
+      "reward": {
+        "money": 150,
+        "almanLevel": 1,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "community",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Ahoi. Hast du mal zwei Euro? Nicht für mich. Für die Reederei. Die Reederei bin ich.",
+          "Ich hab alle Patente. A, B, C und die 6. Ich fahr die großen Pötte. Aber ohne Mütze glaubt mir das keine Sau.",
+          "Die ist mir an der Kaistraße weggeweht. Windstärke drei. Oder drei Tetrapak. Und bring vorher Pfand weg, wir brauchen Sprit."
+        ],
+        "accept": [
+          "Leinen los! Ich halt solange das Hafenbecken fest."
+        ],
+        "decline": [
+          "Kein Problem. Der Pott wartet. Der wartet seit 1998."
+        ],
+        "inProgress": [
+          "Erst das Pfand, dann die Mütze. Immer schön in Reihenfolge. A, B, C und die 6."
+        ],
+        "complete": [
+          "Da ist sie ja! Jetzt erkennt mich der Hafen wieder. Guck, die Möwe salutiert.",
+          "Hier sind 150 Euro. Frag nicht, woher. Ein Käpt'n hat immer eine Bordkasse. Morgen laufen wir aus. Oder Dienstag."
+        ],
+        "acceptAnswer": "Aye, Käpt'n.",
+        "declineAnswer": "Ich werd seekrank."
+      }
+    },
+    {
+      "id": "kranplaetze_verdichten",
+      "title": "Kranplätze müssen verdichtet sein",
+      "giverId": "vorarbeiter_ronny",
+      "faction": "industrie",
+      "summary": "Auf Ronnys Baustelle steht ein Kran auf lockerem Boden. Ronny hat Puls.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "vorarbeiter_ronny"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "ruettler",
+          "description": "Die Rüttelplatte neben dem Bauwagen holen",
+          "type": "collect_item",
+          "targetId": "ruettelplatte",
+          "count": 1
+        },
+        {
+          "id": "plaetze",
+          "description": "Vier Kranplätze verdichten",
+          "type": "interact",
+          "targetId": "kranplatz",
+          "count": 4
+        },
+        {
+          "id": "probe",
+          "description": "Am Prüfstab testen, ob der Boden hält",
+          "type": "interact",
+          "targetId": "kranprobe",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Ronny den verdichteten Boden melden",
+          "type": "talk_to",
+          "targetId": "vorarbeiter_ronny",
+          "count": 1,
+          "consumeItemId": "ruettelplatte",
+          "interactPrompt": "Rüttelplatte zurückgeben"
+        }
+      ],
+      "reward": {
+        "money": 350,
+        "almanLevel": 0,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "industrie",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "KRANPLÄTZE MÜSSEN VERDICHTET SEIN! Wer hat hier den Kranplatz nicht verdichtet?",
+          "Da kommt morgen ein Kran! Achtzig Tonnen! Auf PUDDING! Wollt ihr mich alle ... Durchatmen, Ronny. Durchatmen.",
+          "Hol die Rüttelplatte und mach die vier Plätze fest. Ich kann nicht. Ich hab Rücken. Vom Schreien."
+        ],
+        "accept": [
+          "Und verdichten! Nicht streicheln! VERDICHTEN!"
+        ],
+        "decline": [
+          "Dann fällt der Kran halt um! Kommt er wenigstens mal in Bewegung hier!"
+        ],
+        "inProgress": [
+          "IST DAS VERDICHTET? Das sieht aus wie ein Sandkasten! Weiter!"
+        ],
+        "complete": [
+          "Fest. Richtig fest. Da könnte man einen Flughafen draufstellen. Mach ich aber nicht. Ich hab gelernt.",
+          "350 Euro. Der Kran kommt jetzt übrigens doch nicht. Lieferzeit. Nächstes Jahr. Wie letztes Jahr."
+        ],
+        "acceptAnswer": "Ich verdichte das.",
+        "declineAnswer": "Passt schon so."
+      }
+    },
+    {
+      "id": "alles_kleber_oder_was",
+      "title": "Technologieoffen bis zum letzten Tropfen",
+      "giverId": "bernd_benziner",
+      "faction": "klimakleber",
+      "summary": "Den Klimaklebern für Verbrenner geht der Kleber aus. Natürlich der auf Erdölbasis.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "bernd_benziner"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kleber",
+          "description": "Einen Kanister Kleber hinter dem Autohof an der A 0815 holen",
+          "type": "collect_item",
+          "targetId": "erdoelkleber",
+          "count": 1
+        },
+        {
+          "id": "plakate",
+          "description": "Drei Plakate am Bahnhofsvorplatz aufstellen",
+          "type": "interact",
+          "targetId": "benziner_plakat",
+          "count": 3
+        },
+        {
+          "id": "klaus",
+          "description": "Lokführer Klaus fragen, wie schlimm die Blockade ist",
+          "type": "talk_to",
+          "targetId": "lokfuehrer_klaus",
+          "count": 1,
+          "interactPrompt": "Nach der Blockade fragen",
+          "dialogue": [
+            "Sehr geehrte Fahrgäste, welche Blockade? Der Zug, den ihr blockiert, ist seit März abgesagt.",
+            "Wegen euch steht zum ersten Mal ein richtiger Grund an der Tafel. Die Fahrgäste sind begeistert."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Bernd Benziner die Lage schildern",
+          "type": "talk_to",
+          "targetId": "bernd_benziner",
+          "count": 1,
+          "consumeItemId": "erdoelkleber",
+          "interactPrompt": "Kleber übergeben"
+        }
+      ],
+      "reward": {
+        "money": 300,
+        "almanLevel": 0,
+        "ruf": 1,
+        "factionRep": [
+          {
+            "faction": "klimakleber",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Guten Tag. Uns geht der Kleber aus. Ein junger Kollege hat sich schon aus Versehen gelöst und ist Bus gefahren. Bus!",
+          "Am Autohof steht unser Spezialkleber. Auf Erdölbasis. Aus Prinzip. Holen Sie einen Kanister und stellen Sie unsere Plakate auf.",
+          "Und fragen Sie den Lokführer, wie sehr wir stören. Für die Presse. Die Presse bin ich."
+        ],
+        "accept": [
+          "Danke. Fahren Sie bitte mit dem Auto hin. Im ersten Gang. Das ist gut fürs Klima. Fürs Betriebsklima."
+        ],
+        "decline": [
+          "Dann kleben wir eben mit Honig. Aber E10-Honig."
+        ],
+        "inProgress": [
+          "Der Kleber steht am Autohof. Nicht rauchen. Also Sie. Der Auspuff darf."
+        ],
+        "complete": [
+          "Seit März abgesagt? Wir kleben seit Wochen vor einem Zug, der gar nicht fährt?",
+          "Dann haben wir gewonnen. Null Prozent Bahn. Schreiben Sie: voller Erfolg. Hier sind 300 Euro. In Tankgutscheinen gedacht."
+        ],
+        "acceptAnswer": "Ich hol den Kleber.",
+        "declineAnswer": "Ich nehm den Zug."
+      }
+    },
+    {
+      "id": "erinnerungsluecke",
+      "title": "Die Erinnerungslücke",
+      "giverId": "der_vergessliche_schluempfling",
+      "faction": "politik",
+      "summary": "Der Vergessliche Schlümpfling hat sich etwas Wichtiges aufgeschrieben. Er weiß nur nicht mehr, wo.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "der_vergessliche_schluempfling"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "zettel",
+          "description": "Drei Merkzettel vor dem Bundestag einsammeln",
+          "type": "collect_item",
+          "targetId": "merkzettel",
+          "count": 3
+        },
+        {
+          "id": "mutti",
+          "description": "Mutti Eternia fragen, was die Zettel bedeuten",
+          "type": "talk_to",
+          "targetId": "mutti_eternia",
+          "count": 1,
+          "interactPrompt": "Merkzettel zeigen",
+          "dialogue": [
+            "Der Kollege war lange bei mir. Er saß immer ganz still am Tisch. Ich dachte, das ist eine Zimmerpflanze.",
+            "Auf den Zetteln steht: Milch, Brot, Regieren. Sagen Sie ihm: Er schafft das."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Schlümpfling seine Zettel zurückgeben",
+          "type": "talk_to",
+          "targetId": "der_vergessliche_schluempfling",
+          "count": 1,
+          "consumeItemId": "merkzettel",
+          "consumeItemCount": 3,
+          "interactPrompt": "Merkzettel übergeben"
+        }
+      ],
+      "reward": {
+        "money": 400,
+        "almanLevel": 0,
+        "ruf": 3,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Daran kann ich mich nicht erinnern. Verzeihung, Sie haben ja noch gar nichts gefragt.",
+          "Ich habe mir etwas sehr Wichtiges notiert. Auf drei Zettel. Einer davon erklärt, wo die anderen sind. Den habe ich auch verlegt."
+        ],
+        "accept": [
+          "Vielen Dank. Wofür noch mal?"
+        ],
+        "decline": [
+          "Das macht nichts. Ich hätte es ohnehin vergessen."
+        ],
+        "inProgress": [
+          "Kennen wir uns? Sie wirken, als hätte ich Sie um etwas gebeten."
+        ],
+        "complete": [
+          "Milch, Brot, Regieren. Ach! Deshalb hatte ich ständig das Gefühl, etwas vergessen zu haben.",
+          "Hier sind 200 Euro. Das ist der Wumms. Und hier sind 200 Euro. Habe ich Ihnen die schon gegeben? Egal. Doppel-Wumms."
+        ],
+        "acceptAnswer": "Ich suche die Zettel.",
+        "declineAnswer": "Daran erinnere ich mich nicht."
+      }
+    },
+    {
+      "id": "leberkaes_diplomatie",
+      "title": "Erst das Foto, dann die Meinung",
+      "giverId": "koenig_maggus",
+      "faction": "politik",
+      "summary": "König Maggus braucht Bilder mit Essen. Viele Bilder. Mit viel Essen.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "koenig_maggus"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "semmel",
+          "description": "Eine frische Leberkässemmel am Festplatz besorgen",
+          "type": "collect_item",
+          "targetId": "leberkaessemmel",
+          "count": 1
+        },
+        {
+          "id": "fotos",
+          "description": "Die Semmel an drei Aussichtspunkten in Bayerndorf fotografieren",
+          "type": "interact",
+          "targetId": "maggus_foto",
+          "count": 3
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem König Fotos und Semmel bringen",
+          "type": "talk_to",
+          "targetId": "koenig_maggus",
+          "count": 1,
+          "consumeItemId": "leberkaessemmel",
+          "interactPrompt": "Leberkässemmel überreichen"
+        }
+      ],
+      "reward": {
+        "money": 320,
+        "almanLevel": 1,
+        "ruf": 3,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Servus! Du kommst genau richtig. Mein letzter Beitrag mit Wurst ist vierzig Minuten her. Das Volk wird unruhig.",
+          "Hol mir eine Leberkässemmel vom Festplatz und mach drei schöne Bilder. Mit Heimat im Hintergrund. Und mit der Semmel im Vordergrund.",
+          "Ich war schon immer für Bäume. Und auf Bildern machen die sich auch gut."
+        ],
+        "accept": [
+          "Sehr gut! Und nicht abbeißen. Das Abbeißen ist Chefsache."
+        ],
+        "decline": [
+          "Dann bin ich jetzt gegen dich. Vorhin war ich noch dafür. Das nennt man Haltung."
+        ],
+        "inProgress": [
+          "Hast du schon Bilder? Der Senf muss glänzen. Senf ist Staatsräson."
+        ],
+        "complete": [
+          "Ein Traum! Schau, wie der Leberkäs strahlt. Fast wie ich. Den schick ich in den Weltraum. Fürs Orbitalprogramm.",
+          "320 Euro. Und falls dich wer fragt: Fotos mit Essen habe ich immer abgelehnt. Bis eben. Und ab morgen wieder."
+        ],
+        "acceptAnswer": "Ich fotografier die Semmel.",
+        "declineAnswer": "Ich bin Vegetarier."
+      }
+    },
+    {
+      "id": "der_markt_regelt_das",
+      "title": "Der Markt regelt das",
+      "giverId": "porsche_chris",
+      "faction": "politik",
+      "summary": "Vor den Banken klafft ein Schlagloch. Porsche-Chris will es nicht reparieren, sondern ausschreiben.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "porsche_chris"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "ausschreibung",
+          "description": "Die Ausschreibung am Schlagloch aufhängen",
+          "type": "interact",
+          "targetId": "schlagloch_schild",
+          "count": 1
+        },
+        {
+          "id": "investor",
+          "description": "Lattenarsch als Investor gewinnen",
+          "type": "talk_to",
+          "targetId": "lattenarsch",
+          "count": 1,
+          "interactPrompt": "Schlagloch anbieten",
+          "dialogue": [
+            "Ein Schlagloch? Als Anlage? Ich bin ja links, aber: Was wirft das ab?",
+            "Nur Reifen? Dann bin ich raus. Straßen sollten allen gehören. Und deshalb auch bitte alle zahlen. Außer mir."
+          ]
+        },
+        {
+          "id": "asphalt",
+          "description": "Einen Sack Kaltasphalt von der Palette am Bankenplatz holen",
+          "type": "collect_item",
+          "targetId": "kaltasphalt",
+          "count": 1
+        },
+        {
+          "id": "fuellen",
+          "description": "Das Schlagloch selbst zuschaufeln",
+          "type": "interact",
+          "targetId": "schlagloch_fuellen",
+          "count": 1,
+          "consumeItemId": "kaltasphalt"
+        },
+        {
+          "id": "zurueck",
+          "description": "Porsche-Chris vom Erfolg des Marktes berichten",
+          "type": "talk_to",
+          "targetId": "porsche_chris",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 280,
+        "almanLevel": 0,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Da vorne ist ein Schlagloch. Mein Porsche ist gestern darin verschwunden. Kurz. Aber emotional.",
+          "Der Staat würde das einfach reparieren. Furchtbar. Wir schreiben das aus. Der Markt regelt das.",
+          "Hängen Sie die Ausschreibung auf und sprechen Sie mit Investoren. Geld gibt es keins. Schuldenbremse."
+        ],
+        "accept": [
+          "Wunderbar. Und bitte nicht mit der Schaufel nachhelfen. Das verzerrt den Wettbewerb."
+        ],
+        "decline": [
+          "Lieber kein Schlagloch reparieren als falsch reparieren."
+        ],
+        "inProgress": [
+          "Hat sich der Markt schon gemeldet? Er meldet sich immer. Man muss nur lange genug nicht hingehen."
+        ],
+        "complete": [
+          "Das Loch ist zu? Ohne Fördermittel? Ohne Amt? Sehen Sie! Der Markt hat das geregelt!",
+          "Wie bitte? Sie waren das? Dann sind Sie der Markt. Glückwunsch. Hier sind 280 Euro. Bitte versteuern Sie die niedrig, aber einfach."
+        ],
+        "acceptAnswer": "Ich frag den Markt.",
+        "declineAnswer": "Einfach reparieren?"
+      }
+    },
+    {
+      "id": "bitte_lueften",
+      "title": "Stoßlüften im Regierungsviertel",
+      "giverId": "prof_panik_karl",
+      "faction": "politik",
+      "summary": "Prof. Dr. Panik-Karl hat schlechte Werte gemessen. Überall. Es muss gelüftet werden.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "prof_panik_karl"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "ampeln",
+          "description": "Drei Luftampeln vor dem Bundestag aufstellen",
+          "type": "interact",
+          "targetId": "co2_ampel",
+          "count": 3
+        },
+        {
+          "id": "rundschau",
+          "description": "Die neue Apotheken-Rundschau aus der Apotheke in der Altstadt holen",
+          "type": "collect_item",
+          "targetId": "apotheken_rundschau",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Professor die Lektüre bringen",
+          "type": "talk_to",
+          "targetId": "prof_panik_karl",
+          "count": 1,
+          "consumeItemId": "apotheken_rundschau",
+          "interactPrompt": "Apotheken-Rundschau übergeben"
+        }
+      ],
+      "reward": {
+        "money": 260,
+        "almanLevel": 0,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [
+          "traubenzucker"
+        ],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Gut, dass Sie kommen. Ich habe heute Nacht um drei eine Studie gelesen. Sie macht mir Sorgen. Eine zweite auch. Die macht mir mehr Sorgen.",
+          "Draußen ist die Luft ausgezeichnet. Drinnen reden Politiker. Wir müssen das messen. Stellen Sie bitte drei Luftampeln auf.",
+          "Und bringen Sie mir die Apotheken-Rundschau. Das Kreuzworträtsel ist methodisch sehr sauber."
+        ],
+        "accept": [
+          "Danke. Bitte lüften Sie unterwegs."
+        ],
+        "decline": [
+          "Das ist Ihre Entscheidung. Ich halte sie für vertretbar. Aber nur bei Durchzug."
+        ],
+        "inProgress": [
+          "Drei Ampeln und die Rundschau. Und bitte kein Salz. Das hat jetzt nichts damit zu tun. Aber bitte kein Salz."
+        ],
+        "complete": [
+          "Alle drei Ampeln stehen auf Rot? Das habe ich befürchtet. Ich befürchte sehr viel. Es spart Zeit.",
+          "Hier sind 260 Euro. Und ein Rat aus der Rundschau: regelmäßig ausruhen. Ich habe das einmal versucht. Es gab keine Daten."
+        ],
+        "acceptAnswer": "Ich stell die Ampeln auf.",
+        "declineAnswer": "Es zieht doch jetzt schon."
+      }
+    },
+    {
+      "id": "die_waermepumpe",
+      "title": "Haben Sie schon über eine Wärmepumpe nachgedacht?",
+      "giverId": "heizungs_robbi",
+      "faction": "politik",
+      "summary": "Heizungs-Robbi will seine erste Wärmepumpe anschließen. Es fehlt nur alles.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "heizungs_robbi"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "pumpe",
+          "description": "Die Wärmepumpe von der Palette hinter dem Bundestag holen",
+          "type": "collect_item",
+          "targetId": "waermepumpe",
+          "count": 1
+        },
+        {
+          "id": "anschluss",
+          "description": "Die Wärmepumpe am Haustechnik-Anschluss einbauen",
+          "type": "interact",
+          "targetId": "waermepumpe_anschluss",
+          "count": 1,
+          "consumeItemId": "waermepumpe"
+        },
+        {
+          "id": "karl",
+          "description": "Prof. Panik-Karl bitten, die Fenster zuzumachen",
+          "type": "talk_to",
+          "targetId": "prof_panik_karl",
+          "count": 1,
+          "interactPrompt": "Wegen der Fenster verhandeln",
+          "dialogue": [
+            "Zumachen? Die Fenster? Ich habe dazu achtundvierzig Studien. In siebenundvierzig ist frische Luft gut. Die letzte war von einer Heizungsfirma.",
+            "Ein Kompromiss: Wir kippen. Aber mit Bedenken."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Heizungs-Robbi vom Kompromiss erzählen",
+          "type": "talk_to",
+          "targetId": "heizungs_robbi",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 330,
+        "almanLevel": 0,
+        "ruf": 3,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Schön, dass Sie da sind. Ich will Ihnen das kurz erklären. Es ist nicht einfach. Aber es ist auch nicht nicht einfach.",
+          "Da steht eine Wärmepumpe. Sie holt Wärme aus der Kälte. Das klingt wie Zauberei, ist aber nur ein Förderantrag.",
+          "Bauen Sie sie bitte ein. Und reden Sie mit dem Professor nebenan. Er lüftet. Immer. Ich heize gerade das ganze Regierungsviertel."
+        ],
+        "accept": [
+          "Danke. Das ist jetzt ein Prozess. Und Sie sind Teil davon. Das ist schön."
+        ],
+        "decline": [
+          "Das verstehe ich. Sie sind nicht dagegen. Sie hören nur auf, dafür zu sein."
+        ],
+        "inProgress": [
+          "Brummt sie schon? Ein leises Brummen ist gut. Ein lautes ist ein Nachbarschaftsthema."
+        ],
+        "complete": [
+          "Gekippt, mit Bedenken. Das ist die ehrlichste Beschreibung von Politik, die ich je gehört habe.",
+          "Hier sind 330 Euro. Sechzig Prozent davon sind Förderung. Der Rest ist auch Förderung. Es wird jetzt langsam warm. Sehr langsam."
+        ],
+        "acceptAnswer": "Ich bau sie ein.",
+        "declineAnswer": "Ich hab noch einen Kamin."
+      }
+    },
+    {
+      "id": "steuer_auf_dem_bierdeckel",
+      "title": "Die Steuer auf dem Bierdeckel",
+      "giverId": "der_80jaehrige_praktikant",
+      "faction": "politik",
+      "summary": "Der 80-jährige Praktikant will die Steuererklärung auf einen Bierdeckel schreiben. Endlich.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "der_80jaehrige_praktikant"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "deckel",
+          "description": "Einen sauberen Bierdeckel vor der Kneipe im Bahnhofsviertel holen",
+          "type": "collect_item",
+          "targetId": "bierdeckel",
+          "count": 1
+        },
+        {
+          "id": "mueller",
+          "description": "Oberamtsrat Müller den Bierdeckel vorlegen",
+          "type": "talk_to",
+          "targetId": "oberamtsrat_mueller",
+          "count": 1,
+          "consumeItemId": "bierdeckel",
+          "interactPrompt": "Bierdeckel einreichen",
+          "dialogue": [
+            "Eine Steuererklärung auf einem Bierdeckel? Zulässig. Sie brauchen dazu nur die Anlage B wie Bierdeckel.",
+            "Die Anlage B hat vierzehn Seiten. Und der Rand muss trocken sein. Dieser hier hat einen Glasabdruck. Den werte ich als Unterschrift. Ich nehme ihn zu den Akten."
+          ]
+        },
+        {
+          "id": "anlage",
+          "description": "Die Anlage B vom Stapel vor dem Bürgeramt mitnehmen",
+          "type": "collect_item",
+          "targetId": "anlage_bierdeckel",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Praktikanten den Bescheid bringen",
+          "type": "talk_to",
+          "targetId": "der_80jaehrige_praktikant",
+          "count": 1,
+          "consumeItemId": "anlage_bierdeckel",
+          "interactPrompt": "Anlage B übergeben"
+        }
+      ],
+      "reward": {
+        "money": 300,
+        "almanLevel": 3,
+        "ruf": 0,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Genug Schabernack! Ich mache hier ein Praktikum. Das zweite. Das erste war vor zwanzig Jahren, da gab es Differenzen mit der Chefin.",
+          "Ich sage seit Jahren: Die Steuererklärung muss auf einen Bierdeckel passen. Heute beweisen wir das.",
+          "Mir fehlt nur der Bierdeckel. Ich komme so selten in Kneipen. Ich lande dort immer auf der Startbahn."
+        ],
+        "accept": [
+          "Sehr gut. Und kein Schabernack mit dem Schaum."
+        ],
+        "decline": [
+          "So etwas hätte es früher nicht gegeben. Früher hätte es nicht einmal die Frage gegeben."
+        ],
+        "inProgress": [
+          "Wo bleibt der Bierdeckel? Ich gehöre zur gehobenen Mittelschicht. Ich habe nicht den ganzen Tag Zeit."
+        ],
+        "complete": [
+          "Vierzehn Seiten Anlage? Für einen Bierdeckel? Das ist doch ... Das ist genug Schabernack für ein ganzes Praktikum.",
+          "Gut. Dann schreibe ich alles sehr klein. Hier sind 300 Euro. Die trage ich in die Anlage ein. Unter Sonstiges."
+        ],
+        "acceptAnswer": "Ich hol den Bierdeckel.",
+        "declineAnswer": "Ich nehm lieber Elster."
+      }
+    },
+    {
+      "id": "neuland",
+      "title": "Neuland",
+      "giverId": "mutti_eternia",
+      "faction": "politik",
+      "summary": "Mutti Eternia möchte ins Internet. Es ist für uns alle Neuland.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "mutti_eternia"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "fax",
+          "description": "Das Faxgerät neben Mutti Eternia ausstecken",
+          "type": "interact",
+          "targetId": "neuland_fax",
+          "count": 1
+        },
+        {
+          "id": "geil",
+          "description": "Mr. Geil nach einem Router fragen",
+          "type": "talk_to",
+          "targetId": "mr_geil",
+          "count": 1,
+          "interactPrompt": "Nach einem Router fragen",
+          "dialogue": [
+            "Motti will ins Internet? Jetzt? Ich schwöre auf alles, das ist der geilste Aoftrag des Jahres, oder was?",
+            "Nimm den Rooter da neben mir. Passwort ist Raote, groß geschrieben. Bleibt geil, oder was?"
+          ]
+        },
+        {
+          "id": "router",
+          "description": "Den Router bei Mr. Geil mitnehmen",
+          "type": "collect_item",
+          "targetId": "neuland_router",
+          "count": 1
+        },
+        {
+          "id": "anschluss",
+          "description": "Den Router am Fernsehturm anschließen",
+          "type": "interact",
+          "targetId": "neuland_anschluss",
+          "count": 1,
+          "consumeItemId": "neuland_router"
+        },
+        {
+          "id": "zurueck",
+          "description": "Mutti Eternia ins Internet begleiten",
+          "type": "talk_to",
+          "targetId": "mutti_eternia",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 450,
+        "almanLevel": 0,
+        "ruf": 5,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "Neuland-Entdecker"
+        ],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Schön, dass Sie da sind. Ich habe jetzt Zeit. Und ich habe mir überlegt: Ich möchte dieses Internet einmal ansehen.",
+          "Bisher haben wir das per Fax gemacht. Das ging auch. Nur die Videos waren etwas ruckelig.",
+          "Fragen Sie bitte den jungen Mann, der immer rülpst. Er soll sich mit Technik auskennen."
+        ],
+        "accept": [
+          "Gut. Wir schaffen das. Also Sie. Ich warte hier und halte die Hände."
+        ],
+        "decline": [
+          "Das ist alternativlos. Aber ich kann warten. Ich habe sechzehn Jahre Übung."
+        ],
+        "inProgress": [
+          "Gibt es schon Internet? Ich habe solange eine Kartoffelsuppe gemacht. Gestampft, nicht püriert."
+        ],
+        "complete": [
+          "Das ist es also. So viele Katzen. Und alle streiten. Das kenne ich vom Kabinett.",
+          "Ich glaube, ich habe genug gesehen. Stecken Sie das Fax bitte wieder ein. Hier sind 450 Euro. Sie kennen mich. Auf Wiedersehen."
+        ],
+        "acceptAnswer": "Wir schaffen das.",
+        "declineAnswer": "Ein Fax reicht doch."
+      }
+    },
+    {
+      "id": "vater_war_bergmann",
+      "title": "Mein Vater war Bergmann",
+      "giverId": "lachender_armin",
+      "faction": "politik",
+      "summary": "Armin sucht Menschen, die seine Lieblingsgeschichte noch nicht kennen.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "lachender_armin"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "lampe",
+          "description": "Die Grubenlampe neben der Karnevalsbühne holen",
+          "type": "collect_item",
+          "targetId": "grubenlampe",
+          "count": 1
+        },
+        {
+          "id": "rene",
+          "description": "René Reboot die Geschichte erzählen",
+          "type": "talk_to",
+          "targetId": "rene_reboot",
+          "count": 1,
+          "interactPrompt": "Von Armins Vater erzählen",
+          "dialogue": [
+            "GIG! Gastro ist geil! Dein Vater war Bergmann? Ach, SEIN Vater! Den kenn ich! Den Vater nicht. Die Geschichte!",
+            "Die hat er hier bei der Vorspeise angefangen. Beim Nachtisch war er noch unter Tage!"
+          ]
+        },
+        {
+          "id": "martin",
+          "description": "Bruder Martin die Geschichte erzählen",
+          "type": "talk_to",
+          "targetId": "bruder_martin",
+          "count": 1,
+          "interactPrompt": "Von Armins Vater erzählen",
+          "dialogue": [
+            "Sein Vater war Bergmann? Meiner hatte auch mit Bergbau zu tun! Wirklich. In Mansfeld. Kupfer.",
+            "Sag ihm, ich kenne die Geschichte seit 1517. Sie steht bei mir unter These 96."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Armin die Lampe bringen",
+          "type": "talk_to",
+          "targetId": "lachender_armin",
+          "count": 1,
+          "consumeItemId": "grubenlampe",
+          "interactPrompt": "Grubenlampe übergeben"
+        }
+      ],
+      "reward": {
+        "money": 240,
+        "almanLevel": 1,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Hab ich schon erzählt, dass mein Vater Bergmann war? Ja? Gut, dann fang ich noch mal von vorne an.",
+          "Entschuldigung, ich lache immer an der falschen Stelle. Das ist eigentlich eine ernste Geschichte. Hihi.",
+          "Neben der Karnevalsbühne steht seine alte Grubenlampe. Nimm die mit und such mir zwei Leute, die das noch nicht wissen."
+        ],
+        "accept": [
+          "Prima! Fang am besten mit dem Schacht an. Der Schacht kommt immer gut an."
+        ],
+        "decline": [
+          "Schade. Dabei kam jetzt gleich der Teil mit dem Vater. Der war nämlich Bergmann."
+        ],
+        "inProgress": [
+          "Und? Haben sie schon gefragt, was mein Vater von Beruf war?"
+        ],
+        "complete": [
+          "Beide kannten sie schon? Hihi. Entschuldigung. Das ist gar nicht lustig. Das ist Bekanntheit!",
+          "Hier sind 240 Euro. Und als Dank erzähl ich dir was, das weiß noch keiner. Also, mein Vater. Der war ja Bergmann."
+        ],
+        "acceptAnswer": "Glück auf!",
+        "declineAnswer": "Die kenn ich schon."
+      }
+    },
+    {
+      "id": "reich_verlegt",
+      "title": "Ein Reich, leicht verlegt",
+      "giverId": "koenig_xxl",
+      "faction": "politik",
+      "summary": "König XXL weiß nicht mehr genau, wo sein Königreich aufhört. Oder anfängt.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "koenig_xxl"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "steine",
+          "description": "Drei umgekippte Grenzsteine vor der Burg aufrichten",
+          "type": "interact",
+          "targetId": "grenzstein",
+          "count": 3
+        },
+        {
+          "id": "apfel",
+          "description": "Den Reichsapfel an der Burgmauer finden",
+          "type": "collect_item",
+          "targetId": "reichsapfel",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "König XXL den Reichsapfel bringen",
+          "type": "talk_to",
+          "targetId": "koenig_xxl",
+          "count": 1,
+          "consumeItemId": "reichsapfel",
+          "interactPrompt": "Reichsapfel überreichen"
+        }
+      ],
+      "reward": {
+        "money": 280,
+        "almanLevel": 0,
+        "ruf": 3,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Halt, wer da? Ach, bleib einfach stehen. Dann muss ich nicht aufstehen. Ich stehe zwar, aber innerlich sitze ich.",
+          "Mein Reich ist irgendwo da drüben. Glaube ich. Gestern war es größer. Ich habe kurz die Augen zugemacht, und zack: Teilung.",
+          "Richte bitte die Grenzsteine auf. Und such den Reichsapfel. Ich habe Hunger."
+        ],
+        "accept": [
+          "Nimm dir Zeit. Ich habe das auch immer getan. Das war vermutlich das Problem."
+        ],
+        "decline": [
+          "Auch gut. Ich verliere gern in Ruhe."
+        ],
+        "inProgress": [
+          "Steht mein Reich noch? Sag es mir leise. Ich ruhe gerade."
+        ],
+        "complete": [
+          "Drei Steine! So groß war es lange nicht mehr. Man kann ja fast von einer Seite zur anderen gucken.",
+          "Und der Reichsapfel. Oh. Der ist aus Gold. Dann eben kein Imbiss. Hier sind 280 Euro. Wo die herkommen, war wohl auch mal mein Land."
+        ],
+        "acceptAnswer": "Ich such dein Reich, Majestät.",
+        "declineAnswer": "Das wurde gerade geteilt."
+      }
+    },
+    {
+      "id": "kroenung_speedrun",
+      "title": "Krönung, any Prozent",
+      "giverId": "albrecht_der_kurze",
+      "faction": "politik",
+      "summary": "Albrecht der Kurze will den Weltrekord: krönen, regieren, abtreten. So schnell wie möglich.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "albrecht_der_kurze"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "krone",
+          "description": "Die Leihkrone vor dem Dom schnappen",
+          "type": "collect_item",
+          "targetId": "leihkrone",
+          "count": 1
+        },
+        {
+          "id": "thron",
+          "description": "Den Klappthron aufstellen",
+          "type": "interact",
+          "targetId": "klappthron",
+          "count": 1
+        },
+        {
+          "id": "zeuge",
+          "description": "Bruder Martin als Zeugen holen",
+          "type": "talk_to",
+          "targetId": "bruder_martin",
+          "count": 1,
+          "interactPrompt": "Als Zeugen holen",
+          "dialogue": [
+            "Eine Krönung? Jetzt? Ich hab gerade einen Hammer in der Hand. Na gut, im Namen des ... Ach, er ist schon fertig?",
+            "Ich bezeuge das. Hab nichts gesehen, war zu schnell. Aber der Kommentar steht."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Albrecht die Krone aufsetzen",
+          "type": "talk_to",
+          "targetId": "albrecht_der_kurze",
+          "count": 1,
+          "consumeItemId": "leihkrone",
+          "interactPrompt": "Albrecht krönen"
+        }
+      ],
+      "reward": {
+        "money": 210,
+        "almanLevel": 0,
+        "ruf": 3,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "Königsmacher"
+        ],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Schnell, bevor ich wieder weg bin! Ich will den Rekord. Krönung, Regentschaft, Abdankung. Kategorie any Prozent.",
+          "Die Krone liegt vorm Dom, der Thron ist zum Klappen, der Zeuge steht da hinten. Los, los, los, die Zeit läuft!"
+        ],
+        "accept": [
+          "Lauf! Und keine Zwischensequenzen!"
+        ],
+        "decline": [
+          "Zu langsam! Die nächste Dynastie wartet schon!"
+        ],
+        "inProgress": [
+          "Du stehst rum! Rumstehen kostet Zeit! Ich hab in der Zeit schon zwei Kriege beendet!"
+        ],
+        "complete": [
+          "Krone auf. Volk, ich grüße euch. Danke, das war's. Krone ab. ZEIT!",
+          "Vier Sekunden! Weltrekord! Hier sind 210 Euro. Mehr stand nicht in der Staatskasse, so schnell konnte ich keine Steuern erheben."
+        ],
+        "acceptAnswer": "Drei, zwei, eins, los!",
+        "declineAnswer": "Ich lauf lieber gemütlich."
+      }
+    },
+    {
+      "id": "95_memes",
+      "title": "95 Memes",
+      "giverId": "bruder_martin",
+      "faction": "community",
+      "summary": "Bruder Martin will seine 95 Memes posten. Dafür braucht er eine Tür und einen Hammer.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "bruder_martin"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "hammer",
+          "description": "Den Hammer am Dom holen",
+          "type": "collect_item",
+          "targetId": "thesenhammer",
+          "count": 1
+        },
+        {
+          "id": "posten",
+          "description": "Drei Thesen-Memes an die Holztüren vor dem Dom nageln",
+          "type": "interact",
+          "targetId": "thesentuer",
+          "count": 3
+        },
+        {
+          "id": "reaktion",
+          "description": "Albrecht den Kurzen nach seiner Reaktion fragen",
+          "type": "talk_to",
+          "targetId": "albrecht_der_kurze",
+          "count": 1,
+          "interactPrompt": "Nach den Memes fragen",
+          "dialogue": [
+            "95 Stück? Zu lang, nicht gelesen! Gibt es das auch als Kurzvideo?",
+            "Nummer drei war gut. Hab ich geteilt. Mit dem Reich. Das Reich ist jetzt auch geteilt."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Bruder Martin die Reaktionen melden",
+          "type": "talk_to",
+          "targetId": "bruder_martin",
+          "count": 1,
+          "consumeItemId": "thesenhammer",
+          "interactPrompt": "Hammer zurückgeben"
+        }
+      ],
+      "reward": {
+        "money": 260,
+        "almanLevel": 0,
+        "ruf": 5,
+        "factionRep": [
+          {
+            "faction": "community",
+            "amount": 10
+          }
+        ],
+        "items": [],
+        "buffs": [],
+        "titles": [
+          "Türsteher der Reformation"
+        ],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Hast du einen Hammer? Ich habe 95 Memes. Und eine Kirche ohne Kommentarfunktion.",
+          "Früher ging Posten noch mit Nägeln. Das hatte Gewicht. Und Löcher.",
+          "Hol den Hammer und schlag drei an. Die besten. Den Rest poste ich, wenn die Reichweite stimmt."
+        ],
+        "accept": [
+          "Hier steh ich. Ich kann nicht anders. Mein Knie ist blockiert."
+        ],
+        "decline": [
+          "Dann schreib ich dir eine Nachricht. 40 Seiten. Auf Latein."
+        ],
+        "inProgress": [
+          "Hängen sie schon? Schlag ruhig fest zu. Das ist ein Beitrag, kein Flüstern."
+        ],
+        "complete": [
+          "Zu lang, nicht gelesen, aber geteilt? Genau so fängt es an! Warte ab, das geht viral. Gib dem Ganzen 500 Jahre.",
+          "Hier sind 260 Euro. Ablass nehm ich keinen. Aber ein Like darfst du dalassen."
+        ],
+        "acceptAnswer": "Ich hau sie an die Tür.",
+        "declineAnswer": "Schick mir lieber den Link."
+      }
+    },
+    {
+      "id": "gekuerzte_depesche",
+      "title": "Die gekürzte Depesche",
+      "giverId": "eiserner_schnauzbart",
+      "faction": "politik",
+      "summary": "Der Eiserne Schnauzbart redigiert eine Nachricht. Kürzer heißt nicht freundlicher.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "eiserner_schnauzbart"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "depesche",
+          "description": "Die Depesche vor dem Archiv im Regierungsviertel abholen",
+          "type": "collect_item",
+          "targetId": "depesche",
+          "count": 1
+        },
+        {
+          "id": "rotstift",
+          "description": "Am Stehpult die Höflichkeiten streichen",
+          "type": "interact",
+          "targetId": "rotstift",
+          "count": 1
+        },
+        {
+          "id": "empfaenger",
+          "description": "Dem 80-jährigen Praktikanten die gekürzte Fassung vorlesen",
+          "type": "talk_to",
+          "targetId": "der_80jaehrige_praktikant",
+          "count": 1,
+          "consumeItemId": "depesche",
+          "interactPrompt": "Depesche vorlesen",
+          "dialogue": [
+            "Was steht da? Rufen Sie an. Sofort. Kein Bitte? Kein Gruß? Genug Schabernack!",
+            "Ich bin beleidigt. Ich berufe eine Kommission ein. Bestehend aus mir."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Eisernen Schnauzbart die Wirkung melden",
+          "type": "talk_to",
+          "targetId": "eiserner_schnauzbart",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 350,
+        "almanLevel": 3,
+        "ruf": 2,
+        "factionRep": [
+          {
+            "faction": "politik",
+            "amount": 5
+          }
+        ],
+        "items": [
+          "sozialversicherungsausweis"
+        ],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare. Und durch den Rotstift.",
+          "Im Archiv liegt eine Depesche. Sie lautet: Lieber Kollege, rufen Sie gern irgendwann zurück, es eilt nicht, herzliche Grüße.",
+          "Viel zu lang. Streichen Sie alles, was nett ist. Dann überbringen Sie den Rest."
+        ],
+        "accept": [
+          "Vorzüglich. Setzen Sie den Stift dort an, wo es höflich wird."
+        ],
+        "decline": [
+          "Bedauerlich. Nie wird so viel abgelehnt wie vor der Arbeit, während der Arbeit und nach der Arbeit."
+        ],
+        "inProgress": [
+          "Kürzen Sie noch? Ein guter Satz braucht kein Bitte. Bitte."
+        ],
+        "complete": [
+          "Er ist beleidigt? Und bildet eine Kommission? Das ist Diplomatie, junger Mensch. Niemand kämpft, alle tagen.",
+          "Hier sind 350 Euro und Ihr Sozialversicherungsausweis. Den hat man bei mir erfunden. Verlieren Sie ihn nicht. Das Ersatzformular hat elf Seiten."
+        ],
+        "acceptAnswer": "Ich hol den Rotstift.",
+        "declineAnswer": "Ich schreib lieber freundlich."
+      }
+    },
+    {
       "id": "frisch_eingezogen",
       "title": "Frisch eingezogen",
       "giverId": "thorsten_toaster",

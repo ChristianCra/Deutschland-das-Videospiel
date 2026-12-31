@@ -1,5 +1,5 @@
 Albrecht der Kurze (albrecht_der_kurze)
-3 Zeilen, Ordner Assets/StreamingAssets/Stimmen/albrecht_der_kurze/
+12 Zeilen, Ordner Assets/StreamingAssets/Stimmen/albrecht_der_kurze/
 
 --- greeting_1.mp3 (Begrüßung)
 Schnell, bevor ich wieder weg bin!
@@ -9,3 +9,30 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- kroenung_speedrun_offer_1.mp3 (Krönung, any Prozent: Angebot)
+Schnell, bevor ich wieder weg bin! Ich will den Rekord. Krönung, Regentschaft, Abdankung. Kategorie any Prozent.
+
+--- kroenung_speedrun_offer_2.mp3 (Krönung, any Prozent: Angebot)
+Die Krone liegt vorm Dom, der Thron ist zum Klappen, der Zeuge steht da hinten. Los, los, los, die Zeit läuft!
+
+--- kroenung_speedrun_accept_1.mp3 (Krönung, any Prozent: angenommen)
+Lauf! Und keine Zwischensequenzen!
+
+--- kroenung_speedrun_decline_1.mp3 (Krönung, any Prozent: abgelehnt)
+Zu langsam! Die nächste Dynastie wartet schon!
+
+--- kroenung_speedrun_inProgress_1.mp3 (Krönung, any Prozent: läuft noch)
+Du stehst rum! Rumstehen kostet Zeit! Ich hab in der Zeit schon zwei Kriege beendet!
+
+--- kroenung_speedrun_complete_1.mp3 (Krönung, any Prozent: Abschluss)
+Krone auf. Volk, ich grüße euch. Danke, das war's. Krone ab. ZEIT!
+
+--- kroenung_speedrun_complete_2.mp3 (Krönung, any Prozent: Abschluss)
+Vier Sekunden! Weltrekord! Hier sind 210 Euro. Mehr stand nicht in der Staatskasse, so schnell konnte ich keine Steuern erheben.
+
+--- 95_memes_reaktion_1.mp3 (95 Memes: Zwischenziel)
+95 Stück? Zu lang, nicht gelesen! Gibt es das auch als Kurzvideo?
+
+--- 95_memes_reaktion_2.mp3 (95 Memes: Zwischenziel)
+Nummer drei war gut. Hab ich geteilt. Mit dem Reich. Das Reich ist jetzt auch geteilt.
