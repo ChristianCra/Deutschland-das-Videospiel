@@ -154,14 +154,14 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/idle_5.mp3` ✓ | Smalltalk | Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router. |
 | `schradinus/idle_6.mp3` ✓ | Smalltalk | Das ist kein Rollator. Das ist ein mobiles Sendestudio mit Sitzfläche. |
 | `schradinus/idle_7.mp3` ✓ | Smalltalk | Der Lautsprecher? Den hat mir das Kompetenzteam eingebaut. Ausschalten kann ihn keiner. |
-| `schradinus/ambient_1.mp3` | Zuruf (Sprechblase in der Welt) | Hallo, hallo, liebe Zuschauer! Wir sind live! Vom Gehweg! |
-| `schradinus/ambient_2.mp3` | Zuruf (Sprechblase in der Welt) | Chat, wir fahren gerade sagenhafte neun Stundenkilometer. Neuer Rekord fürs Kompetenzteam! |
-| `schradinus/ambient_3.mp3` | Zuruf (Sprechblase in der Welt) | Der Akku hat noch zwölf Prozent. Das reicht bis zum Bäcker. Oder bis zur Notaufnahme. |
-| `schradinus/ambient_4.mp3` | Zuruf (Sprechblase in der Welt) | Jetzt anrufen, die Leitungen sind frei! Ach nee, das war bei 9Live. Heute schreibt ihr einfach in den Chat. |
-| `schradinus/ambient_5.mp3` | Zuruf (Sprechblase in der Welt) | Achtung, Bordstein! Kompetenzteam, festhalten! |
-| `schradinus/ambient_6.mp3` | Zuruf (Sprechblase in der Welt) | Wer hat schon wieder den Lautsprecher angemacht? Ich find den Knopf nicht. |
-| `schradinus/ambient_7.mp3` | Zuruf (Sprechblase in der Welt) | Rentner-Tour, Etappe eins: einmal um den Block. Die Bodyguards auf den E-Bikes haben wir leider abgehängt. |
-| `schradinus/ambient_8.mp3` | Zuruf (Sprechblase in der Welt) | Bei 9Live hatte ich ein Studio. Heute hab ich einen Rollator. Ist auch ein Studio. Mit Bremse. |
+| `schradinus/ambient_1.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Hallo, hallo, liebe Zuschauer! Wir sind live! Vom Gehweg! |
+| `schradinus/ambient_2.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Chat, wir fahren gerade sagenhafte neun Stundenkilometer. Neuer Rekord fürs Kompetenzteam! |
+| `schradinus/ambient_3.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Der Akku hat noch zwölf Prozent. Das reicht bis zum Bäcker. Oder bis zur Notaufnahme. |
+| `schradinus/ambient_4.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Jetzt anrufen, die Leitungen sind frei! Ach nee, das war bei 9Live. Heute schreibt ihr einfach in den Chat. |
+| `schradinus/ambient_5.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Achtung, Bordstein! Kompetenzteam, festhalten! |
+| `schradinus/ambient_6.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Wer hat schon wieder den Lautsprecher angemacht? Ich find den Knopf nicht. |
+| `schradinus/ambient_7.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Rentner-Tour, Etappe eins: einmal um den Block. Die Bodyguards auf den E-Bikes haben wir leider abgehängt. |
+| `schradinus/ambient_8.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Bei 9Live hatte ich ein Studio. Heute hab ich einen Rollator. Ist auch ein Studio. Mit Bremse. |
 | `schradinus/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
 | `schradinus/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 | `schradinus/technikproblem_offer_1.mp3` ✓ | Technikproblem: Angebot | Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder. |
