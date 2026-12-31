@@ -278,7 +278,7 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ## Inhaltliche Leitplanken
 
 - Reale Politiker nur als Satire mit fiktiven Namen.
-- Keine realen Privatpersonen als Zielscheibe. Deshalb sind „Lord von Altschauerberg“ samt Schanzendorf-Quests und der „Köthener Clan“ nicht übernommen. Schanzendorf ist ein normales Dorf mit Burg und Skisprungschanze.
+- Keine realen Privatpersonen als Zielscheibe. Der Drachenlord in Schanzendorf ist abgesprochen: Der Spieler hilft ihm nur, echter Name und echter Ort kommen nicht vor. Der „Köthener Clan“ ist nicht übernommen.
 - „Mr. Burns“ heißt **Herr von Eierkopf** (Eierkopf Tower), damit keine fremde Marke im Spiel steckt.
 - Das Kapitel 1933–45 ist nicht Teil des Prototyps.
 
