@@ -72,6 +72,12 @@ namespace Deutschland.World
             ApplyNow();
         }
 
+        public void SetHour(float hour)
+        {
+            Hour = Mathf.Repeat(hour, 24f);
+            ApplyNow();
+        }
+
         public void ApplyNow()
         {
             if (_data == null) return;

@@ -197,6 +197,7 @@ namespace Deutschland.Core
             _metCharacters.Clear();
             PlayTime = 0f;
             _autosaveTimer = 0f;
+            World.DayNightCycle.Instance?.SetHour(Database.Grafik.tageszeit.startStunde);
             Alltag.AlltagSystem.Import(null);
             RestoreQuestObjects(null);
             // Aus dem Hauptmenü neu gestartet: nicht dort weitermachen, wo das alte Spiel stand.
@@ -309,7 +310,8 @@ namespace Deutschland.Core
                 figur = PlayerCharacter != null ? PlayerCharacter.name : Stats.playerCharacterId,
                 aussehen = PlayerAppearance,
                 spielzeit = PlayTime,
-                alltag = Alltag.AlltagSystem.Export()
+                alltag = Alltag.AlltagSystem.Export(),
+                uhrzeit = World.DayNightCycle.Instance != null ? World.DayNightCycle.Instance.Hour : -1f
             };
             foreach (var entry in _questObjects)
                 if (entry.Value.UseCount > 0)
@@ -364,6 +366,7 @@ namespace Deutschland.Core
             foreach (var id in data.metCharacters) _metCharacters.Add(id);
             PlayTime = data.spielzeit;
             _autosaveTimer = 0f;
+            if (data.uhrzeit >= 0f) World.DayNightCycle.Instance?.SetHour(data.uhrzeit);
             // Spielstände ohne Alltag starten mit frischem Kalender und Sonne.
             Alltag.AlltagSystem.Import(data.alltag != null && data.alltag.zaehler != null ? data.alltag : null);
             RestoreQuestObjects(data.questObjectUses);

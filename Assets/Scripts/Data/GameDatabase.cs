@@ -26,6 +26,8 @@ namespace Deutschland.Data
         public StadtDatabase Stadt { get; private set; } = new StadtDatabase();
         /// <summary>Eigenes Zuhause: Wohnungen, Grundrisse, Möbel (optional, wohnen.json).</summary>
         public WohnenDatabase Wohnen { get; private set; } = new WohnenDatabase();
+        /// <summary>Wer wann wo ist (optional, tagesablauf.json).</summary>
+        public TagesablaufDatabase Tagesablauf { get; private set; } = new TagesablaufDatabase();
 
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
@@ -51,6 +53,7 @@ namespace Deutschland.Data
             db.Wirtschaft = Load<WirtschaftDatabase>("wirtschaft.json") ?? new WirtschaftDatabase();
             db.Grafik = Load<GrafikDatabase>("grafik.json", optional: true) ?? new GrafikDatabase();
             db.Stadt = Load<StadtDatabase>("stadt.json") ?? new StadtDatabase();
+            db.Tagesablauf = Load<TagesablaufDatabase>("tagesablauf.json", optional: true) ?? new TagesablaufDatabase();
             db.Wohnen = Load<WohnenDatabase>("wohnen.json", optional: true) ?? new WohnenDatabase();
             db.BuildIndex();
             return db;
@@ -151,6 +154,7 @@ namespace Deutschland.Data
             ValidateMap(errors);
             ValidateFactions(errors);
             ValidateContent(errors);
+            ValidateTagesablauf(errors);
             ValidateWirtschaft(errors);
             ValidateStadt(errors);
             return errors;
@@ -376,6 +380,18 @@ namespace Deutschland.Data
                             break;
                     }
                 }
+            }
+        }
+
+        void ValidateTagesablauf(List<string> errors)
+        {
+            foreach (var f in Tagesablauf.figuren)
+            {
+                if (GetCharacter(f.characterId) == null) errors.Add($"Tagesablauf: Figur '{f.characterId}' existiert nicht.");
+                if (f.orte.Length == 0) errors.Add($"Tagesablauf '{f.characterId}' hat keine Orte.");
+                for (int i = 0; i < f.orte.Length; i++)
+                    if (f.orte[i].ab < 0f || f.orte[i].ab >= 24f || (i > 0 && f.orte[i].ab <= f.orte[i - 1].ab))
+                        errors.Add($"Tagesablauf '{f.characterId}': Uhrzeit {f.orte[i].ab} ist nicht aufsteigend zwischen 0 und 24.");
             }
         }
 
