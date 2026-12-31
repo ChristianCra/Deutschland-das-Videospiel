@@ -73,6 +73,15 @@ namespace Deutschland.World
             }
             return false;
         }
+
+        /// <summary>Treppe und Vorplatz aus StreetDetails.Bundestag, dort wächst nichts.</summary>
+        bool AufBundestagsplatz(float x, float z)
+        {
+            foreach (var l in _map.landmarks)
+                if (l.id == "bundestag") return Mathf.Abs(x - l.x) < 22.5f && z > l.z - 58f && z < l.z - 30f;
+            return false;
+        }
+
         readonly Dictionary<Vector2Int, Tile> _tiles = new Dictionary<Vector2Int, Tile>();
         readonly Dictionary<Vector2Int, List<LandmarkData>> _landmarksByTile = new Dictionary<Vector2Int, List<LandmarkData>>();
         Transform _root;
@@ -295,7 +304,7 @@ namespace Deutschland.World
             foreach (var a in tile.root.GetComponentsInChildren<AreaTrigger>(true)) a.gameObject.SetActive(true);
 
             tile.details = CityMesher.Details(tile.content, _map, StyleColor, tile.root.transform, tile.detailMeshes);
-            tile.vegetation = Landscape.BuildVegetation(tile.coord, (x, z) => _access.Contains(x, z) || HasBuildingAt(x, z),
+            tile.vegetation = Landscape.BuildVegetation(tile.coord, (x, z) => _access.Contains(x, z) || HasBuildingAt(x, z) || AufBundestagsplatz(x, z),
                 tile.details.transform, tile.detailMeshes);
             _vegetation.Enqueue((tile, tile.vegetation));
             WorldLife.AddWalkers(tile.details.transform, Landscape, tile.content.walks);
@@ -429,6 +438,17 @@ namespace Deutschland.World
 
             if (l.id == "hauptbahnhof" || l.id == "regionalbahnhof" || l.id == "dorfbahnhof")
                 StreetDetails.RailwayStation(root.transform, l.id, l.name);
+
+            if (l.id == "bundestag")
+            {
+                StreetDetails.Bundestag(root.transform);
+                if (tile != null)
+                    foreach (var solid in root.transform.Find("Bundestag-Details").GetComponentsInChildren<Collider>())
+                    {
+                        solid.enabled = false;
+                        tile.colliders.Add(solid);
+                    }
+            }
 
             if (l.id == "krankenhaus")
             {
