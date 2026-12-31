@@ -1,5 +1,5 @@
 Heizungs-Robbi (heizungs_robbi)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/heizungs_robbi/
+12 Zeilen, Ordner Assets/StreamingAssets/Stimmen/heizungs_robbi/
 
 --- greeting_1.mp3 (Begrüßung)
 Haben Sie schon über eine Wärmepumpe nachgedacht?
@@ -12,3 +12,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- die_waermepumpe_offer_1.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: Angebot)
+Schön, dass Sie da sind. Ich will Ihnen das kurz erklären. Es ist nicht einfach. Aber es ist auch nicht nicht einfach.
+
+--- die_waermepumpe_offer_2.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: Angebot)
+Da steht eine Wärmepumpe. Sie holt Wärme aus der Kälte. Das klingt wie Zauberei, ist aber nur ein Förderantrag.
+
+--- die_waermepumpe_offer_3.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: Angebot)
+Bauen Sie sie bitte ein. Und reden Sie mit dem Professor nebenan. Er lüftet. Immer. Ich heize gerade das ganze Regierungsviertel.
+
+--- die_waermepumpe_accept_1.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: angenommen)
+Danke. Das ist jetzt ein Prozess. Und Sie sind Teil davon. Das ist schön.
+
+--- die_waermepumpe_decline_1.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: abgelehnt)
+Das verstehe ich. Sie sind nicht dagegen. Sie hören nur auf, dafür zu sein.
+
+--- die_waermepumpe_inProgress_1.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: läuft noch)
+Brummt sie schon? Ein leises Brummen ist gut. Ein lautes ist ein Nachbarschaftsthema.
+
+--- die_waermepumpe_complete_1.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: Abschluss)
+Gekippt, mit Bedenken. Das ist die ehrlichste Beschreibung von Politik, die ich je gehört habe.
+
+--- die_waermepumpe_complete_2.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: Abschluss)
+Hier sind 330 Euro. Sechzig Prozent davon sind Förderung. Der Rest ist auch Förderung. Es wird jetzt langsam warm. Sehr langsam.

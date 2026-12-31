@@ -1,5 +1,5 @@
 Porsche-Chris (porsche_chris)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/porsche_chris/
+12 Zeilen, Ordner Assets/StreamingAssets/Stimmen/porsche_chris/
 
 --- greeting_1.mp3 (Begrüßung)
 Der Markt regelt das.
@@ -12,3 +12,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- der_markt_regelt_das_offer_1.mp3 (Der Markt regelt das: Angebot)
+Da vorne ist ein Schlagloch. Mein Porsche ist gestern darin verschwunden. Kurz. Aber emotional.
+
+--- der_markt_regelt_das_offer_2.mp3 (Der Markt regelt das: Angebot)
+Der Staat würde das einfach reparieren. Furchtbar. Wir schreiben das aus. Der Markt regelt das.
+
+--- der_markt_regelt_das_offer_3.mp3 (Der Markt regelt das: Angebot)
+Hängen Sie die Ausschreibung auf und sprechen Sie mit Investoren. Geld gibt es keins. Schuldenbremse.
+
+--- der_markt_regelt_das_accept_1.mp3 (Der Markt regelt das: angenommen)
+Wunderbar. Und bitte nicht mit der Schaufel nachhelfen. Das verzerrt den Wettbewerb.
+
+--- der_markt_regelt_das_decline_1.mp3 (Der Markt regelt das: abgelehnt)
+Lieber kein Schlagloch reparieren als falsch reparieren.
+
+--- der_markt_regelt_das_inProgress_1.mp3 (Der Markt regelt das: läuft noch)
+Hat sich der Markt schon gemeldet? Er meldet sich immer. Man muss nur lange genug nicht hingehen.
+
+--- der_markt_regelt_das_complete_1.mp3 (Der Markt regelt das: Abschluss)
+Das Loch ist zu? Ohne Fördermittel? Ohne Amt? Sehen Sie! Der Markt hat das geregelt!
+
+--- der_markt_regelt_das_complete_2.mp3 (Der Markt regelt das: Abschluss)
+Wie bitte? Sie waren das? Dann sind Sie der Markt. Glückwunsch. Hier sind 280 Euro. Bitte versteuern Sie die niedrig, aber einfach.

@@ -1,5 +1,5 @@
 Reh_Live (reh_live)
-17 Zeilen, Ordner Assets/StreamingAssets/Stimmen/reh_live/
+19 Zeilen, Ordner Assets/StreamingAssets/Stimmen/reh_live/
 
 --- greeting_1.mp3 (Begrüßung)
 Hey, hallo! Pssst. Ich bin gerade in einem Horrorspiel.
@@ -51,3 +51,9 @@ Du warst wirklich da unten? Und? Nur Kisten? Ich hab trotzdem dreimal geschrien.
 
 --- horror_nacht_complete_2.mp3 (Horror-Nacht: Abschluss)
 Der Chat ist komplett eskaliert. Hier, 300 Euro. Und ich hab ein bisschen geweint. Wegen der Story.
+
+--- kein_dreieck_reh_1.mp3 (Ich bin kein Dreieck: Zwischenziel)
+Ob er aussieht wie ein Dreieck? Nein! Also. Von vorne. Und von der Seite. Und im Dunkeln.
+
+--- kein_dreieck_reh_2.mp3 (Ich bin kein Dreieck: Zwischenziel)
+Einmal stand er nachts im Flur. Ich hab geschrien und Vorfahrt gewährt.

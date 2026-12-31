@@ -1,5 +1,5 @@
 Döner-Kaiser (doener_kaiser)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/doener_kaiser/
+13 Zeilen, Ordner Assets/StreamingAssets/Stimmen/doener_kaiser/
 
 --- greeting_1.mp3 (Begrüßung)
 Scharf? Ich frage nur einmal.
@@ -12,3 +12,30 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- tiefkuehlbrot_affaere_kaiser_1.mp3 (Die Tiefkühlbrot-Affäre: Zwischenziel)
+Tiefkühlbrot? Ich? Dreh die Tüte um. Was steht auf dem Etikett? Lieferung Ost. Das ist die Tüte vom Sultan!
+
+--- tiefkuehlbrot_affaere_kaiser_2.mp3 (Die Tiefkühlbrot-Affäre: Zwischenziel)
+Und jetzt frag mich, wer mein Bäcker ist. Derselbe. Scharf? Ich frage nur einmal.
+
+--- schaerfegrad_zehn_offer_1.mp3 (Schärfegrad zehn: Angebot)
+Scharf? Ich frage nur einmal. Und du hast gerade genickt. Ich hab das gesehen.
+
+--- schaerfegrad_zehn_offer_2.mp3 (Schärfegrad zehn: Angebot)
+Ich hab eine neue Soße. Schärfegrad zehn. Die Skala geht bis fünf. Ich brauche drei Tester mit wenig Zukunftsplänen.
+
+--- schaerfegrad_zehn_accept_1.mp3 (Schärfegrad zehn: angenommen)
+Der Eimer steht neben der Bude. Nicht schütteln. Nicht reinschauen. Nicht duzen.
+
+--- schaerfegrad_zehn_decline_1.mp3 (Schärfegrad zehn: abgelehnt)
+Dann ohne scharf. Das trage ich in deine Akte ein.
+
+--- schaerfegrad_zehn_inProgress_1.mp3 (Schärfegrad zehn: läuft noch)
+Drei Tester. Wenn einer umfällt, zählt er doppelt.
+
+--- schaerfegrad_zehn_complete_1.mp3 (Schärfegrad zehn: Abschluss)
+Kleber weich, Gast weg, Türsteher weint? Dann ist sie zu mild. Ich wusste es.
+
+--- schaerfegrad_zehn_complete_2.mp3 (Schärfegrad zehn: Abschluss)
+Hier sind 260 Euro. Und eine Serviette. Fass dir heute nicht mehr ins Auge.

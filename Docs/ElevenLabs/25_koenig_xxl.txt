@@ -1,5 +1,5 @@
 König XXL (koenig_xxl)
-3 Zeilen, Ordner Assets/StreamingAssets/Stimmen/koenig_xxl/
+11 Zeilen, Ordner Assets/StreamingAssets/Stimmen/koenig_xxl/
 
 --- greeting_1.mp3 (Begrüßung)
 Mein Reich? Irgendwo da drüben. Glaube ich.
@@ -9,3 +9,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- reich_verlegt_offer_1.mp3 (Ein Reich, leicht verlegt: Angebot)
+Halt, wer da? Ach, bleib einfach stehen. Dann muss ich nicht aufstehen. Ich stehe zwar, aber innerlich sitze ich.
+
+--- reich_verlegt_offer_2.mp3 (Ein Reich, leicht verlegt: Angebot)
+Mein Reich ist irgendwo da drüben. Glaube ich. Gestern war es größer. Ich habe kurz die Augen zugemacht, und zack: Teilung.
+
+--- reich_verlegt_offer_3.mp3 (Ein Reich, leicht verlegt: Angebot)
+Richte bitte die Grenzsteine auf. Und such den Reichsapfel. Ich habe Hunger.
+
+--- reich_verlegt_accept_1.mp3 (Ein Reich, leicht verlegt: angenommen)
+Nimm dir Zeit. Ich habe das auch immer getan. Das war vermutlich das Problem.
+
+--- reich_verlegt_decline_1.mp3 (Ein Reich, leicht verlegt: abgelehnt)
+Auch gut. Ich verliere gern in Ruhe.
+
+--- reich_verlegt_inProgress_1.mp3 (Ein Reich, leicht verlegt: läuft noch)
+Steht mein Reich noch? Sag es mir leise. Ich ruhe gerade.
+
+--- reich_verlegt_complete_1.mp3 (Ein Reich, leicht verlegt: Abschluss)
+Drei Steine! So groß war es lange nicht mehr. Man kann ja fast von einer Seite zur anderen gucken.
+
+--- reich_verlegt_complete_2.mp3 (Ein Reich, leicht verlegt: Abschluss)
+Und der Reichsapfel. Oh. Der ist aus Gold. Dann eben kein Imbiss. Hier sind 280 Euro. Wo die herkommen, war wohl auch mal mein Land.

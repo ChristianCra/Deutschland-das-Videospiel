@@ -1,5 +1,5 @@
 Honigkot (honigkot)
-16 Zeilen, Ordner Assets/StreamingAssets/Stimmen/honigkot/
+18 Zeilen, Ordner Assets/StreamingAssets/Stimmen/honigkot/
 
 --- greeting_1.mp3 (Begrüßung)
 Hiii! Warte, warte. Ist da eine Spinne hinter dir?
@@ -48,3 +48,9 @@ Und? Ist da was? Nur Ohr? Wirklich nur Ohr?
 
 --- spinnenalarm_complete_2.mp3 (Spinnenalarm: Abschluss)
 Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben.
+
+--- kein_dreieck_honig_1.mp3 (Ich bin kein Dreieck: Zwischenziel)
+Hiii! Dreimacs? Den hab ich beim Galgen-Malen mal gemalt. Alle haben Zelt geraten.
+
+--- kein_dreieck_honig_2.mp3 (Ich bin kein Dreieck: Zwischenziel)
+Aber ein Zelt ist doch schön! Außer es sind Spinnen drin.

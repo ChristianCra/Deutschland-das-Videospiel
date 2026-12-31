@@ -1,5 +1,5 @@
 Prof. Dr. Panik-Karl (prof_panik_karl)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/prof_panik_karl/
+14 Zeilen, Ordner Assets/StreamingAssets/Stimmen/prof_panik_karl/
 
 --- greeting_1.mp3 (Begrüßung)
 Ich habe eine neue Studie gelesen. Sie macht mir Sorgen.
@@ -12,3 +12,33 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- bitte_lueften_offer_1.mp3 (Stoßlüften im Regierungsviertel: Angebot)
+Gut, dass Sie kommen. Ich habe heute Nacht um drei eine Studie gelesen. Sie macht mir Sorgen. Eine zweite auch. Die macht mir mehr Sorgen.
+
+--- bitte_lueften_offer_2.mp3 (Stoßlüften im Regierungsviertel: Angebot)
+Draußen ist die Luft ausgezeichnet. Drinnen reden Politiker. Wir müssen das messen. Stellen Sie bitte drei Luftampeln auf.
+
+--- bitte_lueften_offer_3.mp3 (Stoßlüften im Regierungsviertel: Angebot)
+Und bringen Sie mir die Apotheken-Rundschau. Das Kreuzworträtsel ist methodisch sehr sauber.
+
+--- bitte_lueften_accept_1.mp3 (Stoßlüften im Regierungsviertel: angenommen)
+Danke. Bitte lüften Sie unterwegs.
+
+--- bitte_lueften_decline_1.mp3 (Stoßlüften im Regierungsviertel: abgelehnt)
+Das ist Ihre Entscheidung. Ich halte sie für vertretbar. Aber nur bei Durchzug.
+
+--- bitte_lueften_inProgress_1.mp3 (Stoßlüften im Regierungsviertel: läuft noch)
+Drei Ampeln und die Rundschau. Und bitte kein Salz. Das hat jetzt nichts damit zu tun. Aber bitte kein Salz.
+
+--- bitte_lueften_complete_1.mp3 (Stoßlüften im Regierungsviertel: Abschluss)
+Alle drei Ampeln stehen auf Rot? Das habe ich befürchtet. Ich befürchte sehr viel. Es spart Zeit.
+
+--- bitte_lueften_complete_2.mp3 (Stoßlüften im Regierungsviertel: Abschluss)
+Hier sind 260 Euro. Und ein Rat aus der Rundschau: regelmäßig ausruhen. Ich habe das einmal versucht. Es gab keine Daten.
+
+--- die_waermepumpe_karl_1.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: Zwischenziel)
+Zumachen? Die Fenster? Ich habe dazu achtundvierzig Studien. In siebenundvierzig ist frische Luft gut. Die letzte war von einer Heizungsfirma.
+
+--- die_waermepumpe_karl_2.mp3 (Haben Sie schon über eine Wärmepumpe nachgedacht?: Zwischenziel)
+Ein Kompromiss: Wir kippen. Aber mit Bedenken.

@@ -1,5 +1,5 @@
 Casino-Gast (casino_gast)
-6 Zeilen, Ordner Assets/StreamingAssets/Stimmen/casino_gast/
+9 Zeilen, Ordner Assets/StreamingAssets/Stimmen/casino_gast/
 
 --- greeting_1.mp3 (Begrüßung)
 Ich hab ein System. Das System heißt Hoffnung.
@@ -18,3 +18,12 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- rewout_exit_tanz_gast_1.mp3 (Der Exit-Tanz: Zwischenziel)
+Ich hatte ein System. Das System hieß: sitzen bleiben. Dann kam der Drop.
+
+--- rewout_exit_tanz_gast_2.mp3 (Der Exit-Tanz: Zwischenziel)
+Ich geh nach Hause. Zum ersten Mal seit Mittwoch. Meine Frau wird den Mann hassen.
+
+--- schaerfegrad_zehn_gast_1.mp3 (Schärfegrad zehn: Zwischenziel)
+Rot. Immer Rot. Ich setz alles auf Rot. Hahaha. Ha. Wo ist das Buffet? Wo ist die Milch?

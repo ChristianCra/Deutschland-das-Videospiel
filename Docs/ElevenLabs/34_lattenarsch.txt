@@ -1,5 +1,5 @@
 Lattenarsch (lattenarsch)
-10 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lattenarsch/
+20 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lattenarsch/
 
 --- greeting_1.mp3 (Begrüßung)
 Hi. Ich bin übrigens links. Nur damit das klar ist.
@@ -30,3 +30,33 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- umverteilung_mit_stil_offer_1.mp3 (Umverteilung mit Stil: Angebot)
+Ich bin übrigens links. Und deshalb brauch ich ein Foto mit der Arbeiterklasse. Ohne die Arbeiterklasse. Die hat immer Schicht.
+
+--- umverteilung_mit_stil_offer_2.mp3 (Umverteilung mit Stil: Angebot)
+In der Boutique am Bankenplatz liegt ein Blaumann für mich. 1.900 Euro. Fair produziert. Glaube ich.
+
+--- umverteilung_mit_stil_offer_3.mp3 (Umverteilung mit Stil: Angebot)
+Lass ihn im Stahlwerk ein bisschen dreckig machen. Aber solidarisch dreckig. Nicht eklig dreckig.
+
+--- umverteilung_mit_stil_accept_1.mp3 (Umverteilung mit Stil: angenommen)
+Solidarität! Und pass auf die Nähte auf. Die sind von Hand zerrissen.
+
+--- umverteilung_mit_stil_decline_1.mp3 (Umverteilung mit Stil: abgelehnt)
+Schade. Dann poste ich eben wieder die Faust. Mit der Uhr dran.
+
+--- umverteilung_mit_stil_inProgress_1.mp3 (Umverteilung mit Stil: läuft noch)
+Warst du schon an der Basis? Wie riecht es da? Nein, sag nichts. Ich spür das.
+
+--- umverteilung_mit_stil_complete_1.mp3 (Umverteilung mit Stil: Abschluss)
+Wow. Echter Ruß. Ich fühl mich sofort ausgebeutet. Von meinem Steuerberater.
+
+--- umverteilung_mit_stil_complete_2.mp3 (Umverteilung mit Stil: Abschluss)
+Ich war heute ganz nah an der Basis. Also du warst. Hier sind 400 Euro. Das ist Umverteilung. Setz ich ab.
+
+--- der_markt_regelt_das_investor_1.mp3 (Der Markt regelt das: Zwischenziel)
+Ein Schlagloch? Als Anlage? Ich bin ja links, aber: Was wirft das ab?
+
+--- der_markt_regelt_das_investor_2.mp3 (Der Markt regelt das: Zwischenziel)
+Nur Reifen? Dann bin ich raus. Straßen sollten allen gehören. Und deshalb auch bitte alle zahlen. Außer mir.

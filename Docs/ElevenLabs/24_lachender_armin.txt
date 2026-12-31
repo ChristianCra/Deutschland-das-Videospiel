@@ -1,5 +1,5 @@
 Lachender Armin (lachender_armin)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lachender_armin/
+12 Zeilen, Ordner Assets/StreamingAssets/Stimmen/lachender_armin/
 
 --- greeting_1.mp3 (Begrüßung)
 Mein Vater war Bergmann.
@@ -12,3 +12,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- vater_war_bergmann_offer_1.mp3 (Mein Vater war Bergmann: Angebot)
+Hab ich schon erzählt, dass mein Vater Bergmann war? Ja? Gut, dann fang ich noch mal von vorne an.
+
+--- vater_war_bergmann_offer_2.mp3 (Mein Vater war Bergmann: Angebot)
+Entschuldigung, ich lache immer an der falschen Stelle. Das ist eigentlich eine ernste Geschichte. Hihi.
+
+--- vater_war_bergmann_offer_3.mp3 (Mein Vater war Bergmann: Angebot)
+Neben der Karnevalsbühne steht seine alte Grubenlampe. Nimm die mit und such mir zwei Leute, die das noch nicht wissen.
+
+--- vater_war_bergmann_accept_1.mp3 (Mein Vater war Bergmann: angenommen)
+Prima! Fang am besten mit dem Schacht an. Der Schacht kommt immer gut an.
+
+--- vater_war_bergmann_decline_1.mp3 (Mein Vater war Bergmann: abgelehnt)
+Schade. Dabei kam jetzt gleich der Teil mit dem Vater. Der war nämlich Bergmann.
+
+--- vater_war_bergmann_inProgress_1.mp3 (Mein Vater war Bergmann: läuft noch)
+Und? Haben sie schon gefragt, was mein Vater von Beruf war?
+
+--- vater_war_bergmann_complete_1.mp3 (Mein Vater war Bergmann: Abschluss)
+Beide kannten sie schon? Hihi. Entschuldigung. Das ist gar nicht lustig. Das ist Bekanntheit!
+
+--- vater_war_bergmann_complete_2.mp3 (Mein Vater war Bergmann: Abschluss)
+Hier sind 240 Euro. Und als Dank erzähl ich dir was, das weiß noch keiner. Also, mein Vater. Der war ja Bergmann.

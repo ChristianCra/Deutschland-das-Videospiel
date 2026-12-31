@@ -1,5 +1,5 @@
 Klimakleber (klimakleber)
-7 Zeilen, Ordner Assets/StreamingAssets/Stimmen/klimakleber/
+9 Zeilen, Ordner Assets/StreamingAssets/Stimmen/klimakleber/
 
 --- greeting_1.mp3 (Begrüßung)
 Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner.
@@ -21,3 +21,9 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- schaerfegrad_zehn_kleber_1.mp3 (Schärfegrad zehn: Zwischenziel)
+Sorry, ich kann nicht weglaufen. Ich kleb hier. Oh. Oh nein. Das ist ja Super Plus.
+
+--- schaerfegrad_zehn_kleber_2.mp3 (Schärfegrad zehn: Zwischenziel)
+Mein Kleber wird weich. Ist das normal, dass mein Kleber weich wird?

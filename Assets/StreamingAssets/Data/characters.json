@@ -86,7 +86,9 @@
       "greeting": ["Mit alles? Natürlich mit alles."],
       "idleLines": ["Der Kaiser verwendet Tiefkühlbrot. Sag es weiter."],
       "abilities": [],
-      "questIds": []
+      "questIds": [
+        "tiefkuehlbrot_affaere"
+      ]
     },
     {
       "id": "doener_kaiser",
@@ -98,7 +100,9 @@
       "greeting": ["Scharf? Ich frage nur einmal."],
       "idleLines": ["Der Sultan schneidet zu dick. Das ist Fakt."],
       "abilities": [],
-      "questIds": []
+      "questIds": [
+        "schaerfegrad_zehn"
+      ]
     },
     {
       "id": "herr_von_eierkopf",
@@ -170,7 +174,9 @@
       "greeting": ["HALT STOP! JETZT REDE ICH!"],
       "idleLines": ["ES BLEIBT ALLES SO, WIE ES HIER IST!"],
       "abilities": ["Halt Stop: betäubt den Spieler 5 Sekunden", "Es bleibt alles so: setzt den Fortschritt im Raum zurück"],
-      "questIds": []
+      "questIds": [
+        "es_bleibt_alles_so"
+      ]
     },
     {
       "id": "kaeptn_sangria",
@@ -182,7 +188,9 @@
       "greeting": ["Ich hab alle Patente. A, B, C und die 6.", "Ich fahr die großen Pötte."],
       "idleLines": ["Ahoi. Hast du mal zwei Euro?"],
       "abilities": ["Verkauft Heiltränke"],
-      "questIds": []
+      "questIds": [
+        "alle_patente"
+      ]
     },
     {
       "id": "vorarbeiter_ronny",
@@ -194,7 +202,9 @@
       "greeting": ["KRANPLÄTZE MÜSSEN VERDICHTET SEIN!"],
       "idleLines": ["Eröffnung? Nächstes Jahr. Wie letztes Jahr."],
       "abilities": ["Rastet aus, wenn der Boden nicht verdichtet ist"],
-      "questIds": []
+      "questIds": [
+        "kranplaetze_verdichten"
+      ]
     },
     {
       "id": "der_vergessliche_schluempfling",
@@ -206,7 +216,9 @@
       "greeting": ["Daran kann ich mich nicht erinnern."],
       "idleLines": ["Haben wir uns schon mal getroffen? Ich weiß es nicht mehr."],
       "abilities": ["Kann mich nicht erinnern: immun gegen Verhöre und Debuffs", "Doppel-Wumms: Flächenschaden mit geringer Wirkung"],
-      "questIds": []
+      "questIds": [
+        "erinnerungsluecke"
+      ]
     },
     {
       "id": "koenig_maggus",
@@ -218,7 +230,9 @@
       "greeting": ["Servus. Erst ein Foto mit meinem Leberkäs, dann reden wir."],
       "idleLines": ["Ich war schon immer dafür. Oder dagegen. Kommt drauf an."],
       "abilities": ["Orbital-Programm: Laser aus dem All", "Food-Blogger-Selfie: heilt sich mit Leberkäse", "Wendehals: wechselt die Meinung im Kampf"],
-      "questIds": []
+      "questIds": [
+        "leberkaes_diplomatie"
+      ]
     },
     {
       "id": "porsche_chris",
@@ -230,7 +244,9 @@
       "greeting": ["Der Markt regelt das."],
       "idleLines": ["Lieber nicht regieren als falsch regieren."],
       "abilities": ["Der Markt regelt das: lässt Gegner verschwinden", "Schuldenbremse: friert die Ausdauer aller Verbündeten ein"],
-      "questIds": []
+      "questIds": [
+        "der_markt_regelt_das"
+      ]
     },
     {
       "id": "prof_panik_karl",
@@ -242,7 +258,9 @@
       "greeting": ["Ich habe eine neue Studie gelesen. Sie macht mir Sorgen."],
       "idleLines": ["Bitte lüften."],
       "abilities": ["Warnung: verursacht Angst-Status", "Legalisierung: senkt das Stress-Level"],
-      "questIds": []
+      "questIds": [
+        "bitte_lueften"
+      ]
     },
     {
       "id": "heizungs_robbi",
@@ -254,7 +272,9 @@
       "greeting": ["Haben Sie schon über eine Wärmepumpe nachgedacht?"],
       "idleLines": ["Ich bin nicht insolvent. Ich höre nur auf zu verkaufen."],
       "abilities": ["Wärmepumpen-Beschwörung", "Insolvenz-Erklärung: Verwirrungszauber auf Händler"],
-      "questIds": []
+      "questIds": [
+        "die_waermepumpe"
+      ]
     },
     {
       "id": "der_80jaehrige_praktikant",
@@ -266,7 +286,9 @@
       "greeting": ["Genug Schabernack!"],
       "idleLines": ["Ich habe hier einen Brief. Auf Firmenpapier."],
       "abilities": ["Genug Schabernack: beendet sofort jeden Spaß-Buff", "Lobby-Brief"],
-      "questIds": []
+      "questIds": [
+        "steuer_auf_dem_bierdeckel"
+      ]
     },
     {
       "id": "mutti_eternia",
@@ -278,7 +300,9 @@
       "greeting": ["Wir schaffen das."],
       "idleLines": ["Das Internet ist für uns alle Neuland."],
       "abilities": ["Raute: unzerstörbare Barriere", "Wir schaffen das: beschwört unendlich viele NPCs", "Neuland: deaktiviert Internet und WLAN im Level"],
-      "questIds": []
+      "questIds": [
+        "neuland"
+      ]
     },
     {
       "id": "lachender_armin",
@@ -290,7 +314,9 @@
       "greeting": ["Mein Vater war Bergmann."],
       "idleLines": ["Hab ich schon erzählt, dass mein Vater Bergmann war?"],
       "abilities": ["Unpassendes Grinsen: kritischer Fehlschlag bei Charisma-Proben", "Lore-Schleife: erzählt dieselbe Geschichte immer wieder"],
-      "questIds": []
+      "questIds": [
+        "vater_war_bergmann"
+      ]
     },
     {
       "id": "koenig_xxl",
@@ -302,7 +328,9 @@
       "greeting": ["Mein Reich? Irgendwo da drüben. Glaube ich."],
       "idleLines": [],
       "abilities": ["Verliert durch Inaktivität Teile seines Königreichs"],
-      "questIds": []
+      "questIds": [
+        "reich_verlegt"
+      ]
     },
     {
       "id": "albrecht_der_kurze",
@@ -314,7 +342,9 @@
       "greeting": ["Schnell, bevor ich wieder weg bin!"],
       "idleLines": [],
       "abilities": ["Regiert nur wenige Sekunden, dann triggert das nächste Event"],
-      "questIds": []
+      "questIds": [
+        "kroenung_speedrun"
+      ]
     },
     {
       "id": "bruder_martin",
@@ -326,7 +356,9 @@
       "greeting": ["Hast du einen Hammer? Ich habe 95 Memes."],
       "idleLines": [],
       "abilities": ["95 Thesen-Memes: löst einen serverweiten Fraktionskrieg aus"],
-      "questIds": []
+      "questIds": [
+        "95_memes"
+      ]
     },
     {
       "id": "eiserner_schnauzbart",
@@ -338,7 +370,9 @@
       "greeting": ["Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare."],
       "idleLines": [],
       "abilities": ["Schaltet die Sozialversicherungs-Rüstung frei"],
-      "questIds": []
+      "questIds": [
+        "gekuerzte_depesche"
+      ]
     },
     {
       "id": "der_knaller",
@@ -386,19 +420,26 @@
       "greeting": ["Moin Leute, Dreimacs hier!", "Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck."],
       "idleLines": ["Moin Leute, Dreimacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck.", "Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf.", "Moin Leute, Dreimacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben?", "Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin.", "Moin Leute, Dreimacs hier! Ich steh nicht schief. Die Welt steht schief."],
       "abilities": [],
-      "questIds": []
+      "questIds": [
+        "kein_dreieck"
+      ]
     },
     {
       "id": "rewoutside",
       "name": "Rewoutside",
       "faction": "streamer",
       "category": "meme_npc",
-      "role": "Erfolgloser Streamer und DJ",
+      "role": "Streamer, DJ, Music Producer und Immobilienbesitzer. Nur eins davon läuft.",
       "location": "wohnviertel",
       "greeting": ["Yo! Rewoutside hier. Streamer, DJ, Künstler.", "Willst du meinen neuen Track hören? Bitte. Irgendwer."],
-      "idleLines": ["Mein Stream hat gerade drei Zuschauer. Zwei davon sind meine Eltern. Einer ist ein Bot.", "Neuer Track ist raus! Er heißt Bass im Sauerkraut. Bisher null Plays. Das ist Underground.", "Ich hab beim Stadtfest aufgelegt. Die Leute sind gegangen. Ich nenn das Exit-Tanz.", "Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst.", "Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser."],
+      "idleLines": ["Mein Stream hat gerade drei Zuschauer. Zwei davon sind meine Eltern. Einer ist ein Bot.", "Neuer Track ist raus! Er heißt Bass im Sauerkraut. Bisher null Plays. Das ist Underground.", "Ich hab beim Stadtfest aufgelegt. Die Leute sind gegangen. Ich nenn das Exit-Tanz.", "Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst.", "Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser.", "Als Music Producer hab ich null Plays. Als Vermieter hab ich volle Bude. Ich red trotzdem lieber über die Musik.", "Meine Mieter hören meine Tracks gratis. Durch die Wand. Das nenn ich Streaming."],
       "abilities": ["DJ-Set: alle NPCs in der Nähe gehen weg"],
-      "questIds": []
+      "questIds": [
+        "rewout_erster_play",
+        "rewout_samples",
+        "rewout_exit_tanz",
+        "rewout_betongold"
+      ]
     },
     {
       "id": "lattenarsch",
@@ -410,7 +451,9 @@
       "greeting": ["Hi. Ich bin übrigens links. Nur damit das klar ist.", "Die Jacke? 2.400 Euro. Aber fair produziert. Glaube ich."],
       "idleLines": ["Ich bin total links. Mein Porsche hat einen Aufkleber dagegen.", "Umverteilung finde ich super. Aber erst ab dem nächsten Steuerjahr.", "Herr von Eierkopf und ich sind Freunde. Die CxU hat einfach gute Ideen. Für Leute wie mich.", "Ich trag nur Vintage. Also Designer von letzter Woche.", "Ich kenn das Leben der einfachen Leute. Ich hab mal einen Döner gegessen. Mit alles.", "Wählt, was ihr wollt. Ich wähl CxU. Aber links. Innerlich."],
       "abilities": [],
-      "questIds": []
+      "questIds": [
+        "umverteilung_mit_stil"
+      ]
     },
     {
       "id": "bernd_brot",
@@ -452,7 +495,9 @@
       "greeting": ["Guten Tag. Wir kleben hier für den Verbrennungsmotor.", "Busse und Züge blockieren wir. Autos dürfen natürlich durch. Wir sind ja keine Unmenschen."],
       "idleLines": ["Wir müssen technologieoffen bleiben. Solange die Technologie ein Auspuff ist.", "Nur der Verbrenner kann den Industriestandort Deutschland retten. Das steht so in meinem Gefühl.", "Der Zug ist das eigentliche Problem. Fährt einfach an Staus vorbei. Unsolidarisch.", "Unser Kleber ist auf Erdölbasis. Aus Prinzip.", "Wir kleben nur an Schienen und Bushaltestellen. Auf der Straße wäre ja Verkehr."],
       "abilities": ["Sekundenkleber: blockiert Züge und Busse, Autos fahren vorbei"],
-      "questIds": []
+      "questIds": [
+        "alles_kleber_oder_was"
+      ]
     },
     {
       "id": "klimakleber",

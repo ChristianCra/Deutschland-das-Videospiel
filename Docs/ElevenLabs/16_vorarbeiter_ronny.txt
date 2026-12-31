@@ -1,5 +1,5 @@
 Vorarbeiter Ronny (vorarbeiter_ronny)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/vorarbeiter_ronny/
+12 Zeilen, Ordner Assets/StreamingAssets/Stimmen/vorarbeiter_ronny/
 
 --- greeting_1.mp3 (Begrüßung)
 KRANPLÄTZE MÜSSEN VERDICHTET SEIN!
@@ -12,3 +12,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- kranplaetze_verdichten_offer_1.mp3 (Kranplätze müssen verdichtet sein: Angebot)
+KRANPLÄTZE MÜSSEN VERDICHTET SEIN! Wer hat hier den Kranplatz nicht verdichtet?
+
+--- kranplaetze_verdichten_offer_2.mp3 (Kranplätze müssen verdichtet sein: Angebot)
+Da kommt morgen ein Kran! Achtzig Tonnen! Auf PUDDING! Wollt ihr mich alle ... Durchatmen, Ronny. Durchatmen.
+
+--- kranplaetze_verdichten_offer_3.mp3 (Kranplätze müssen verdichtet sein: Angebot)
+Hol die Rüttelplatte und mach die vier Plätze fest. Ich kann nicht. Ich hab Rücken. Vom Schreien.
+
+--- kranplaetze_verdichten_accept_1.mp3 (Kranplätze müssen verdichtet sein: angenommen)
+Und verdichten! Nicht streicheln! VERDICHTEN!
+
+--- kranplaetze_verdichten_decline_1.mp3 (Kranplätze müssen verdichtet sein: abgelehnt)
+Dann fällt der Kran halt um! Kommt er wenigstens mal in Bewegung hier!
+
+--- kranplaetze_verdichten_inProgress_1.mp3 (Kranplätze müssen verdichtet sein: läuft noch)
+IST DAS VERDICHTET? Das sieht aus wie ein Sandkasten! Weiter!
+
+--- kranplaetze_verdichten_complete_1.mp3 (Kranplätze müssen verdichtet sein: Abschluss)
+Fest. Richtig fest. Da könnte man einen Flughafen draufstellen. Mach ich aber nicht. Ich hab gelernt.
+
+--- kranplaetze_verdichten_complete_2.mp3 (Kranplätze müssen verdichtet sein: Abschluss)
+350 Euro. Der Kran kommt jetzt übrigens doch nicht. Lieferzeit. Nächstes Jahr. Wie letztes Jahr.

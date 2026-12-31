@@ -1,5 +1,5 @@
 König Maggus I. von Weißwurstien (koenig_maggus)
-4 Zeilen, Ordner Assets/StreamingAssets/Stimmen/koenig_maggus/
+12 Zeilen, Ordner Assets/StreamingAssets/Stimmen/koenig_maggus/
 
 --- greeting_1.mp3 (Begrüßung)
 Servus. Erst ein Foto mit meinem Leberkäs, dann reden wir.
@@ -12,3 +12,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- leberkaes_diplomatie_offer_1.mp3 (Erst das Foto, dann die Meinung: Angebot)
+Servus! Du kommst genau richtig. Mein letzter Beitrag mit Wurst ist vierzig Minuten her. Das Volk wird unruhig.
+
+--- leberkaes_diplomatie_offer_2.mp3 (Erst das Foto, dann die Meinung: Angebot)
+Hol mir eine Leberkässemmel vom Festplatz und mach drei schöne Bilder. Mit Heimat im Hintergrund. Und mit der Semmel im Vordergrund.
+
+--- leberkaes_diplomatie_offer_3.mp3 (Erst das Foto, dann die Meinung: Angebot)
+Ich war schon immer für Bäume. Und auf Bildern machen die sich auch gut.
+
+--- leberkaes_diplomatie_accept_1.mp3 (Erst das Foto, dann die Meinung: angenommen)
+Sehr gut! Und nicht abbeißen. Das Abbeißen ist Chefsache.
+
+--- leberkaes_diplomatie_decline_1.mp3 (Erst das Foto, dann die Meinung: abgelehnt)
+Dann bin ich jetzt gegen dich. Vorhin war ich noch dafür. Das nennt man Haltung.
+
+--- leberkaes_diplomatie_inProgress_1.mp3 (Erst das Foto, dann die Meinung: läuft noch)
+Hast du schon Bilder? Der Senf muss glänzen. Senf ist Staatsräson.
+
+--- leberkaes_diplomatie_complete_1.mp3 (Erst das Foto, dann die Meinung: Abschluss)
+Ein Traum! Schau, wie der Leberkäs strahlt. Fast wie ich. Den schick ich in den Weltraum. Fürs Orbitalprogramm.
+
+--- leberkaes_diplomatie_complete_2.mp3 (Erst das Foto, dann die Meinung: Abschluss)
+320 Euro. Und falls dich wer fragt: Fotos mit Essen habe ich immer abgelehnt. Bis eben. Und ab morgen wieder.

@@ -335,6 +335,7 @@
     },
     {
       "characterId": "rewoutside",
+      "stationary": true,
       "x": 180,
       "z": -70,
       "rotY": 180,
@@ -1885,6 +1886,833 @@
       "positions": [],
       "repeat": false,
       "hideAfterUse": false
+    },
+    {
+      "id": "sample_laubblaeser",
+      "kind": "objekt",
+      "questId": "rewout_samples",
+      "eventId": "sample_laubblaeser",
+      "prompt": "Laubbläser aufnehmen",
+      "message": "WRRRRRUUUMMM. Ein einzelnes Blatt wurde bewegt. Aufnahme läuft.",
+      "label": "Laubbläser",
+      "shape": "cube",
+      "color": "#E67E22",
+      "x": -78,
+      "z": -207,
+      "sx": 1,
+      "sy": 1,
+      "sz": 0.6,
+      "alignToTerrain": true
+    },
+    {
+      "id": "sample_altglas",
+      "kind": "objekt",
+      "questId": "rewout_samples",
+      "eventId": "sample_altglas",
+      "prompt": "Altglas aufnehmen",
+      "message": "KLIRR. Braunglas im Grünglas. Irgendwo weint ein Rentner. Aufnahme läuft.",
+      "label": "Altglas",
+      "shape": "cube",
+      "color": "#2E8B57",
+      "x": -60,
+      "z": -318,
+      "sx": 1.6,
+      "sy": 1.6,
+      "sz": 1.4,
+      "alignToTerrain": true
+    },
+    {
+      "id": "sample_glocke",
+      "kind": "objekt",
+      "questId": "rewout_samples",
+      "eventId": "sample_glocke",
+      "prompt": "Glockenläuten aufnehmen",
+      "message": "DONG. Um 14:37 Uhr. Niemand weiß, warum. Aufnahme läuft.",
+      "label": "Aufnahmepunkt Domglocke",
+      "shape": "cube",
+      "color": "#7F8C8D",
+      "x": -560,
+      "z": 108,
+      "sx": 0.6,
+      "sy": 1.4,
+      "sz": 0.6,
+      "alignToTerrain": true
+    },
+    {
+      "id": "exit_box",
+      "kind": "objekt",
+      "questId": "rewout_exit_tanz",
+      "eventId": "exit_box",
+      "prompt": "Lautsprecher aufstellen",
+      "message": "Steht. Ein Casino-Gast hat vorsorglich die Jacke geholt.",
+      "label": "Lautsprecher",
+      "shape": "cube",
+      "color": "#2B2533",
+      "positions": [
+        {
+          "x": 384,
+          "z": -492
+        },
+        {
+          "x": 408,
+          "z": -498
+        },
+        {
+          "x": 456,
+          "z": -492
+        }
+      ],
+      "sx": 1,
+      "sy": 1.8,
+      "sz": 0.8,
+      "alignToTerrain": true
+    },
+    {
+      "id": "exit_pult",
+      "kind": "objekt",
+      "questId": "rewout_exit_tanz",
+      "eventId": "exit_pult",
+      "prompt": "Bass im Sauerkraut starten",
+      "message": "Der Drop kommt. Die Tür geht auf. Vierzig Leute haben plötzlich einen Termin.",
+      "label": "Rewouts Mischpult",
+      "shape": "cube",
+      "color": "#9B59B6",
+      "x": 432,
+      "z": -498,
+      "sx": 2,
+      "sy": 1.1,
+      "sz": 0.8,
+      "alignToTerrain": true
+    },
+    {
+      "id": "dreieck_schild",
+      "kind": "objekt",
+      "questId": "kein_dreieck",
+      "eventId": "dreieck_schild",
+      "prompt": "Warnschild abbauen",
+      "message": "Darunter stand: Achtung, Dreimacs. Jemand hat sich Mühe gegeben.",
+      "shape": "cube",
+      "color": "#FDFEFE",
+      "positions": [
+        {
+          "x": 912,
+          "z": -484
+        },
+        {
+          "x": 938,
+          "z": -484
+        },
+        {
+          "x": 960,
+          "z": -484
+        }
+      ],
+      "sx": 1,
+      "sy": 2,
+      "sz": 0.2,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "designer_blaumann",
+      "kind": "objekt",
+      "questId": "umverteilung_mit_stil",
+      "grantItemId": "designer_blaumann",
+      "prompt": "Designer-Blaumann abholen",
+      "message": "Die Verkäuferin flüstert: Der ist schon getragen. Von einem Model. Kurz.",
+      "label": "Boutique Klassenkampf",
+      "shape": "cube",
+      "color": "#3B6EA5",
+      "x": -66,
+      "z": 672,
+      "sx": 1.2,
+      "sy": 1.8,
+      "sz": 0.6,
+      "alignToTerrain": true
+    },
+    {
+      "id": "brottuete",
+      "kind": "objekt",
+      "questId": "tiefkuehlbrot_affaere",
+      "grantItemId": "brottuete",
+      "prompt": "Im Müll nach der Tüte suchen",
+      "message": "Zwischen zwei Zwiebeln liegt die Wahrheit.",
+      "label": "Müll vom Kaiser",
+      "shape": "cube",
+      "color": "#5D6D7E",
+      "x": 338,
+      "z": -552,
+      "sx": 0.9,
+      "sy": 1.3,
+      "sz": 0.9,
+      "alignToTerrain": true
+    },
+    {
+      "id": "kaisersosse",
+      "kind": "objekt",
+      "questId": "schaerfegrad_zehn",
+      "grantItemId": "kaisersosse",
+      "prompt": "Eimer Kaisersoße nehmen",
+      "message": "Der Henkel ist warm. Der Rest auch.",
+      "label": "Nicht anfassen",
+      "shape": "cylinder",
+      "color": "#C0392B",
+      "x": 322,
+      "z": -549,
+      "sx": 0.6,
+      "sy": 0.6,
+      "sz": 0.6,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "vermessungspfahl",
+      "kind": "objekt",
+      "questId": "es_bleibt_alles_so",
+      "eventId": "vermessungspfahl",
+      "prompt": "Vermessungspfahl rausziehen",
+      "message": "Plopp. Alles wieder so, wie es war.",
+      "shape": "cube",
+      "color": "#F39C12",
+      "positions": [
+        {
+          "x": -127,
+          "z": 34
+        },
+        {
+          "x": -131,
+          "z": 42
+        },
+        {
+          "x": -124,
+          "z": 48
+        }
+      ],
+      "sx": 0.3,
+      "sy": 1.2,
+      "sz": 0.3,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "kapitaensmuetze",
+      "kind": "objekt",
+      "questId": "alle_patente",
+      "grantItemId": "kapitaensmuetze",
+      "prompt": "Kapitänsmütze aufheben",
+      "message": "Eine Möwe saß drauf. Sie hat jetzt auch ein Patent.",
+      "label": "Mütze",
+      "shape": "cube",
+      "color": "#1F3A5F",
+      "x": 1130,
+      "z": 549,
+      "sx": 0.6,
+      "sy": 0.5,
+      "sz": 0.6,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "ruettelplatte",
+      "kind": "objekt",
+      "questId": "kranplaetze_verdichten",
+      "grantItemId": "ruettelplatte",
+      "prompt": "Rüttelplatte nehmen",
+      "message": "Sie vibriert schon vor Vorfreude.",
+      "label": "Rüttelplatte",
+      "shape": "cube",
+      "color": "#F1C40F",
+      "x": 1296,
+      "z": 908,
+      "sx": 0.9,
+      "sy": 1,
+      "sz": 0.7,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "kranplatz",
+      "kind": "objekt",
+      "questId": "kranplaetze_verdichten",
+      "eventId": "kranplatz",
+      "prompt": "Kranplatz verdichten",
+      "message": "BRRRRRRR. Verdichtet. Ronny nickt aus der Ferne.",
+      "shape": "cube",
+      "color": "#8D6E4B",
+      "positions": [
+        {
+          "x": 1304,
+          "z": 918
+        },
+        {
+          "x": 1312,
+          "z": 918
+        },
+        {
+          "x": 1304,
+          "z": 926
+        },
+        {
+          "x": 1312,
+          "z": 926
+        }
+      ],
+      "sx": 2.4,
+      "sy": 0.12,
+      "sz": 2.4,
+      "alignToTerrain": true
+    },
+    {
+      "id": "kranprobe",
+      "kind": "objekt",
+      "questId": "kranplaetze_verdichten",
+      "eventId": "kranprobe",
+      "prompt": "Boden prüfen",
+      "message": "Der Prüfstab bricht ab. Der Boden hat gewonnen.",
+      "label": "Prüfstab",
+      "shape": "cube",
+      "color": "#E74C3C",
+      "x": 1308,
+      "z": 912,
+      "sx": 0.4,
+      "sy": 1.6,
+      "sz": 0.4,
+      "alignToTerrain": true
+    },
+    {
+      "id": "erdoelkleber",
+      "kind": "objekt",
+      "questId": "alles_kleber_oder_was",
+      "grantItemId": "erdoelkleber",
+      "prompt": "Kanister Kleber nehmen",
+      "message": "Aufschrift: Von Autofahrern für Autofahrer.",
+      "label": "Spezialkleber",
+      "shape": "cube",
+      "color": "#27AE60",
+      "x": 128,
+      "z": 16,
+      "sx": 0.6,
+      "sy": 0.7,
+      "sz": 0.4,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "benziner_plakat",
+      "kind": "objekt",
+      "questId": "alles_kleber_oder_was",
+      "eventId": "benziner_plakat",
+      "prompt": "Plakat aufstellen",
+      "message": "TECHNOLOGIEOFFEN! (Gemeint ist der Auspuff.)",
+      "shape": "cube",
+      "color": "#F7DC6F",
+      "positions": [
+        {
+          "x": 76,
+          "z": -652
+        },
+        {
+          "x": 76,
+          "z": -640
+        },
+        {
+          "x": 84,
+          "z": -634
+        }
+      ],
+      "sx": 1.4,
+      "sy": 1.9,
+      "sz": 0.3,
+      "alignToTerrain": true
+    },
+    {
+      "id": "merkzettel",
+      "kind": "objekt",
+      "questId": "erinnerungsluecke",
+      "grantItemId": "merkzettel",
+      "prompt": "Merkzettel aufheben",
+      "message": "Darauf steht: Zettel nicht verlieren.",
+      "shape": "cube",
+      "color": "#F9E79F",
+      "positions": [
+        {
+          "x": -566,
+          "z": 838
+        },
+        {
+          "x": -548,
+          "z": 842
+        },
+        {
+          "x": -538,
+          "z": 858
+        }
+      ],
+      "sx": 0.5,
+      "sy": 0.3,
+      "sz": 0.5,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "leberkaes_stand",
+      "kind": "objekt",
+      "questId": "leberkaes_diplomatie",
+      "grantItemId": "leberkaessemmel",
+      "prompt": "Leberkässemmel holen",
+      "message": "Drei Zentimeter dick. Das ist die dünne.",
+      "label": "Leberkäs-Standl",
+      "shape": "cube",
+      "color": "#D98880",
+      "x": 1406,
+      "z": -1614,
+      "sx": 2.2,
+      "sy": 2.3,
+      "sz": 1.6,
+      "alignToTerrain": true
+    },
+    {
+      "id": "maggus_foto",
+      "kind": "objekt",
+      "questId": "leberkaes_diplomatie",
+      "eventId": "maggus_foto",
+      "prompt": "Semmel fotografieren",
+      "message": "Klick. Der Senf glänzt. Bayern auch.",
+      "label": "Fotopunkt",
+      "shape": "cube",
+      "color": "#2E86C1",
+      "positions": [
+        {
+          "x": 1428,
+          "z": -1553
+        },
+        {
+          "x": 1406,
+          "z": -1534
+        },
+        {
+          "x": 1440,
+          "z": -1532
+        }
+      ],
+      "sx": 0.7,
+      "sy": 1.6,
+      "sz": 0.7,
+      "alignToTerrain": true
+    },
+    {
+      "id": "schlagloch_schild",
+      "kind": "objekt",
+      "questId": "der_markt_regelt_das",
+      "eventId": "schlagloch_schild",
+      "prompt": "Ausschreibung aufhängen",
+      "message": "Gesucht: Schlagloch-Beseitigung. Vergütung: Sichtbarkeit.",
+      "label": "Ausschreibung",
+      "shape": "cube",
+      "color": "#ECF0F1",
+      "x": -17,
+      "z": 714,
+      "sx": 1.1,
+      "sy": 1.8,
+      "sz": 0.3,
+      "alignToTerrain": true
+    },
+    {
+      "id": "kaltasphalt",
+      "kind": "objekt",
+      "questId": "der_markt_regelt_das",
+      "grantItemId": "kaltasphalt",
+      "prompt": "Sack Kaltasphalt nehmen",
+      "message": "Der Sack lag hier die ganze Zeit. Direkt daneben.",
+      "label": "Kaltasphalt",
+      "shape": "cube",
+      "color": "#34495E",
+      "x": -24,
+      "z": 712,
+      "sx": 1,
+      "sy": 0.5,
+      "sz": 0.8,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "schlagloch",
+      "kind": "objekt",
+      "questId": "der_markt_regelt_das",
+      "eventId": "schlagloch_fuellen",
+      "prompt": "Schlagloch zuschaufeln",
+      "message": "Zu. Der Markt bedankt sich bei dir. Also bei sich.",
+      "shape": "cube",
+      "color": "#2C2C2C",
+      "x": -20,
+      "z": 712,
+      "sx": 1.8,
+      "sy": 0.1,
+      "sz": 1.5,
+      "alignToTerrain": true
+    },
+    {
+      "id": "co2_ampel",
+      "kind": "objekt",
+      "questId": "bitte_lueften",
+      "eventId": "co2_ampel",
+      "prompt": "Luftampel aufstellen",
+      "message": "Sie springt sofort auf Rot. Es wurde gerade geredet.",
+      "shape": "cube",
+      "color": "#2ECC71",
+      "positions": [
+        {
+          "x": -632,
+          "z": 838
+        },
+        {
+          "x": -617,
+          "z": 836
+        },
+        {
+          "x": -650,
+          "z": 840
+        }
+      ],
+      "sx": 0.5,
+      "sy": 1.7,
+      "sz": 0.4,
+      "alignToTerrain": true
+    },
+    {
+      "id": "waermepumpe",
+      "kind": "objekt",
+      "questId": "die_waermepumpe",
+      "grantItemId": "waermepumpe",
+      "prompt": "Wärmepumpe mitnehmen",
+      "message": "82 Kilo. Der Förderantrag wiegt mehr.",
+      "label": "Wärmepumpe",
+      "shape": "cube",
+      "color": "#D5D8DC",
+      "x": -592,
+      "z": 832,
+      "sx": 1.2,
+      "sy": 1,
+      "sz": 0.6,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "waermepumpe_anschluss",
+      "kind": "objekt",
+      "questId": "die_waermepumpe",
+      "eventId": "waermepumpe_anschluss",
+      "prompt": "Wärmepumpe anschließen",
+      "message": "Sie brummt in B-Dur. Eine Taube zieht um.",
+      "label": "Haustechnik",
+      "shape": "cube",
+      "color": "#95A5A6",
+      "x": -606,
+      "z": 834,
+      "sx": 1.4,
+      "sy": 1.2,
+      "sz": 0.7,
+      "alignToTerrain": true
+    },
+    {
+      "id": "bierdeckel",
+      "kind": "objekt",
+      "questId": "steuer_auf_dem_bierdeckel",
+      "grantItemId": "bierdeckel",
+      "prompt": "Bierdeckel nehmen",
+      "message": "Auf der Rückseite steht: 4 Pils, 1 Rentenreform.",
+      "label": "Stehtisch",
+      "shape": "cylinder",
+      "color": "#D4AC6E",
+      "x": 602,
+      "z": -530,
+      "sx": 0.9,
+      "sy": 1.1,
+      "sz": 0.9,
+      "alignToTerrain": true
+    },
+    {
+      "id": "anlage_bierdeckel",
+      "kind": "objekt",
+      "questId": "steuer_auf_dem_bierdeckel",
+      "grantItemId": "anlage_bierdeckel",
+      "prompt": "Anlage B mitnehmen",
+      "message": "Seite 1 von 14: Allgemeine Hinweise zum Schaum.",
+      "label": "Anlage B",
+      "shape": "cube",
+      "color": "#F7F3E3",
+      "x": -650,
+      "z": 592,
+      "sx": 0.7,
+      "sy": 0.9,
+      "sz": 0.7,
+      "alignToTerrain": true
+    },
+    {
+      "id": "neuland_fax",
+      "kind": "objekt",
+      "questId": "neuland",
+      "eventId": "neuland_fax",
+      "prompt": "Faxgerät ausstecken",
+      "message": "Es piept ein letztes Mal. Irgendwo in einem Amt wird eine Schweigeminute eingelegt.",
+      "label": "Faxgerät",
+      "shape": "cube",
+      "color": "#BDC3C7",
+      "x": -394,
+      "z": 1118,
+      "sx": 0.9,
+      "sy": 1.1,
+      "sz": 0.6,
+      "alignToTerrain": true
+    },
+    {
+      "id": "neuland_router",
+      "kind": "objekt",
+      "questId": "neuland",
+      "grantItemId": "neuland_router",
+      "prompt": "Router mitnehmen",
+      "message": "Auf dem Aufkleber steht: Öberwacht, aber schnell.",
+      "label": "Router",
+      "shape": "cube",
+      "color": "#ECF0F1",
+      "x": 37,
+      "z": 24,
+      "sx": 0.6,
+      "sy": 0.8,
+      "sz": 0.5,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "neuland_anschluss",
+      "kind": "objekt",
+      "questId": "neuland",
+      "eventId": "neuland_anschluss",
+      "prompt": "Router anschließen",
+      "message": "Es blinkt. Es verbindet. Es ist Neuland.",
+      "label": "Anschluss Neuland",
+      "shape": "cube",
+      "color": "#7F8C8D",
+      "x": -406,
+      "z": 1118,
+      "sx": 1,
+      "sy": 1.5,
+      "sz": 0.5,
+      "alignToTerrain": true
+    },
+    {
+      "id": "grubenlampe",
+      "kind": "objekt",
+      "questId": "vater_war_bergmann",
+      "grantItemId": "grubenlampe",
+      "prompt": "Grubenlampe nehmen",
+      "message": "Sie leuchtet noch. Glück auf.",
+      "label": "Grubenlampe",
+      "shape": "cylinder",
+      "color": "#B7950B",
+      "x": -478,
+      "z": -326,
+      "sx": 0.4,
+      "sy": 0.6,
+      "sz": 0.4,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "grenzstein",
+      "kind": "objekt",
+      "questId": "reich_verlegt",
+      "eventId": "grenzstein",
+      "prompt": "Grenzstein aufrichten",
+      "message": "Steht. Hier endet das Reich. Bis zum nächsten Nickerchen.",
+      "shape": "cube",
+      "color": "#A6A18F",
+      "positions": [
+        {
+          "x": -1612,
+          "z": 1644
+        },
+        {
+          "x": -1590,
+          "z": 1640
+        },
+        {
+          "x": -1576,
+          "z": 1650
+        }
+      ],
+      "sx": 0.7,
+      "sy": 1.1,
+      "sz": 0.5,
+      "alignToTerrain": true
+    },
+    {
+      "id": "reichsapfel",
+      "kind": "objekt",
+      "questId": "reich_verlegt",
+      "grantItemId": "reichsapfel",
+      "prompt": "Reichsapfel aufheben",
+      "message": "Schwer, golden, kein Kerngehäuse.",
+      "label": "Reichsapfel",
+      "shape": "sphere",
+      "color": "#F1C40F",
+      "x": -1622,
+      "z": 1656,
+      "sx": 0.45,
+      "sy": 0.5,
+      "sz": 0.45,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "leihkrone",
+      "kind": "objekt",
+      "questId": "kroenung_speedrun",
+      "grantItemId": "leihkrone",
+      "prompt": "Leihkrone schnappen",
+      "message": "Zeit läuft. Kaution: ein Herzogtum.",
+      "label": "Kronenverleih",
+      "shape": "cube",
+      "color": "#F4D03F",
+      "x": -592,
+      "z": 90,
+      "sx": 0.6,
+      "sy": 0.8,
+      "sz": 0.6,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "klappthron",
+      "kind": "objekt",
+      "questId": "kroenung_speedrun",
+      "eventId": "klappthron",
+      "prompt": "Klappthron aufstellen",
+      "message": "Klapp. Getränkehalter links, Zepterhalter rechts.",
+      "label": "Klappthron",
+      "shape": "cube",
+      "color": "#A93226",
+      "x": -606,
+      "z": 92,
+      "sx": 0.9,
+      "sy": 1.4,
+      "sz": 0.8,
+      "alignToTerrain": true
+    },
+    {
+      "id": "thesenhammer",
+      "kind": "objekt",
+      "questId": "95_memes",
+      "grantItemId": "thesenhammer",
+      "prompt": "Hammer nehmen",
+      "message": "Am Stiel klebt noch These 12.",
+      "label": "Hammer",
+      "shape": "cube",
+      "color": "#8E5A2B",
+      "x": -563,
+      "z": 146,
+      "sx": 0.7,
+      "sy": 0.7,
+      "sz": 0.5,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "thesentuer",
+      "kind": "objekt",
+      "questId": "95_memes",
+      "eventId": "thesentuer",
+      "prompt": "Meme annageln",
+      "message": "Klopf, klopf, klopf. Gepostet. Erster Kommentar: Erster!",
+      "shape": "cube",
+      "color": "#7B5230",
+      "positions": [
+        {
+          "x": -563,
+          "z": 158
+        },
+        {
+          "x": -563,
+          "z": 164
+        },
+        {
+          "x": -563,
+          "z": 170
+        }
+      ],
+      "sx": 1.3,
+      "sy": 2.3,
+      "sz": 0.3,
+      "rotY": 90,
+      "alignToTerrain": true
+    },
+    {
+      "id": "depesche",
+      "kind": "objekt",
+      "questId": "gekuerzte_depesche",
+      "grantItemId": "depesche",
+      "prompt": "Depesche abholen",
+      "message": "Liebe Grüße, dreimal unterstrichen. Das kann so nicht bleiben.",
+      "label": "Postausgang Archiv",
+      "shape": "cube",
+      "color": "#F5E6C8",
+      "x": -768,
+      "z": 1052,
+      "sx": 0.7,
+      "sy": 1,
+      "sz": 0.5,
+      "alignToTerrain": true
+    },
+    {
+      "id": "rotstift",
+      "kind": "objekt",
+      "questId": "gekuerzte_depesche",
+      "eventId": "rotstift",
+      "prompt": "Höflichkeiten streichen",
+      "message": "Übrig bleibt: RUFEN SIE AN. Sogar das Papier zuckt zusammen.",
+      "label": "Stehpult",
+      "shape": "cube",
+      "color": "#6E4B2A",
+      "x": -708,
+      "z": 1104,
+      "sx": 1,
+      "sy": 1.2,
+      "sz": 0.7,
+      "alignToTerrain": true
+    },
+    {
+      "id": "wohnung_schild",
+      "kind": "objekt",
+      "questId": "rewout_betongold",
+      "eventId": "wohnung_schild",
+      "prompt": "Vermietungsschild aufstellen",
+      "message": "ZU VERMIETEN. 2 Zimmer, Balkon, Bass. Provision: ein Follow.",
+      "label": "Zu vermieten",
+      "shape": "cube",
+      "color": "#FDFEFE",
+      "x": 192,
+      "z": -80,
+      "sx": 1.6,
+      "sy": 1.9,
+      "sz": 0.3,
+      "alignToTerrain": true
+    },
+    {
+      "id": "bass_zaehler",
+      "kind": "objekt",
+      "questId": "rewout_betongold",
+      "eventId": "bass_zaehler",
+      "prompt": "Zähler ablesen",
+      "message": "118 Dezibel. Pro Quadratmeter.",
+      "label": "Zähler",
+      "shape": "cube",
+      "color": "#7F8C8D",
+      "x": 195,
+      "z": -77,
+      "sx": 0.9,
+      "sy": 1.5,
+      "sz": 0.5,
+      "alignToTerrain": true
     },
     {
       "kind": "objekt",

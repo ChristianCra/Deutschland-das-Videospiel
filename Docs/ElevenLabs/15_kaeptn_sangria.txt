@@ -1,5 +1,5 @@
 Käpt'n zur See (kaeptn_sangria)
-5 Zeilen, Ordner Assets/StreamingAssets/Stimmen/kaeptn_sangria/
+13 Zeilen, Ordner Assets/StreamingAssets/Stimmen/kaeptn_sangria/
 
 --- greeting_1.mp3 (Begrüßung)
 Ich hab alle Patente. A, B, C und die 6.
@@ -15,3 +15,27 @@ Ah, gut, dass du da bist.
 
 --- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
 Ich hätte da was für dich. Aber noch nicht.
+
+--- alle_patente_offer_1.mp3 (A, B, C und die 6: Angebot)
+Ahoi. Hast du mal zwei Euro? Nicht für mich. Für die Reederei. Die Reederei bin ich.
+
+--- alle_patente_offer_2.mp3 (A, B, C und die 6: Angebot)
+Ich hab alle Patente. A, B, C und die 6. Ich fahr die großen Pötte. Aber ohne Mütze glaubt mir das keine Sau.
+
+--- alle_patente_offer_3.mp3 (A, B, C und die 6: Angebot)
+Die ist mir an der Kaistraße weggeweht. Windstärke drei. Oder drei Tetrapak. Und bring vorher Pfand weg, wir brauchen Sprit.
+
+--- alle_patente_accept_1.mp3 (A, B, C und die 6: angenommen)
+Leinen los! Ich halt solange das Hafenbecken fest.
+
+--- alle_patente_decline_1.mp3 (A, B, C und die 6: abgelehnt)
+Kein Problem. Der Pott wartet. Der wartet seit 1998.
+
+--- alle_patente_inProgress_1.mp3 (A, B, C und die 6: läuft noch)
+Erst das Pfand, dann die Mütze. Immer schön in Reihenfolge. A, B, C und die 6.
+
+--- alle_patente_complete_1.mp3 (A, B, C und die 6: Abschluss)
+Da ist sie ja! Jetzt erkennt mich der Hafen wieder. Guck, die Möwe salutiert.
+
+--- alle_patente_complete_2.mp3 (A, B, C und die 6: Abschluss)
+Hier sind 150 Euro. Frag nicht, woher. Ein Käpt'n hat immer eine Bordkasse. Morgen laufen wir aus. Oder Dienstag.

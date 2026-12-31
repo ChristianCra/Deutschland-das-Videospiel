@@ -415,7 +415,7 @@ namespace Deutschland.World
                     Part(r, "Vordach", 0f, 2.95f, f - .8f, 4.4f, .2f, 1.8f, Ink);
                     foreach (float x in new[] { -1.9f, 1.9f }) Part(r, "Säule", x, 1.45f, f - 1.45f, .24f, 2.9f, .24f, Ivory, PrimitiveType.Cylinder);
                     return main.GetComponent<Renderer>();
-                default: return null;
+                default: return BaueNebenfigurRequisite(r, o, tint);
             }
         }
 
