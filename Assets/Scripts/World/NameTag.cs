@@ -18,15 +18,15 @@ namespace Deutschland.World
             go.transform.SetParent(transform, false);
             go.transform.localPosition = Vector3.up * height;
             _mesh = go.AddComponent<TextMesh>();
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var font = Resources.Load<Font>("Grafik/Schrift") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             _mesh.font = font;
-            _mesh.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+            _mesh.GetComponent<MeshRenderer>().sharedMaterial = Vehicles.Modell.Fahrzeugmodelle.SchriftMaterial(font);
             _mesh.text = text;
             _mesh.color = color;
             _mesh.anchor = TextAnchor.LowerCenter;
             _mesh.alignment = TextAlignment.Center;
-            _mesh.characterSize = 0.12f;
-            _mesh.fontSize = 48;
+            _mesh.characterSize = 0.041f;
+            _mesh.fontSize = 96;
             if (Camera.main != null) _cam = Camera.main.transform;
         }
 
@@ -39,7 +39,7 @@ namespace Deutschland.World
         void LateUpdate()
         {
             if (_mesh == null || _cam == null) return;
-            _mesh.transform.rotation = Quaternion.LookRotation(_mesh.transform.position - _cam.position);
+            _mesh.transform.rotation = _cam.rotation;
         }
     }
 }

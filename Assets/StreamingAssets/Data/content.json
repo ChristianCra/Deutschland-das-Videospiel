@@ -21,6 +21,7 @@
   "npcs": [
     {
       "characterId": "kunde",
+      "wander": true,
       "x": -150,
       "z": -36,
       "rotY": 0,
@@ -28,6 +29,7 @@
     },
     {
       "characterId": "kunde",
+      "wander": true,
       "x": -208,
       "z": 20,
       "rotY": 180,
@@ -35,6 +37,7 @@
     },
     {
       "characterId": "kunde",
+      "wander": true,
       "x": -168,
       "z": 9,
       "rotY": 180,
@@ -49,9 +52,9 @@
     },
     {
       "characterId": "mr_geil",
-      "x": 300,
-      "z": 545,
-      "rotY": 180,
+      "x": 42,
+      "z": 20,
+      "rotY": 240,
       "color": "#2D9CDB"
     },
     {
@@ -105,10 +108,18 @@
     },
     {
       "characterId": "schradinus",
-      "x": 120,
-      "z": -70,
-      "rotY": 180,
+      "x": 56.5,
+      "z": -4.75,
+      "rotY": 90,
       "color": "#16A085"
+    },
+    {
+      "characterId": "drachenlord",
+      "x": -1553.34,
+      "z": 1358.056,
+      "rotY": 78,
+      "stationary": true,
+      "color": "#705D50"
     },
     {
       "characterId": "rene_reboot",
@@ -266,17 +277,19 @@
     },
     {
       "characterId": "reh_live",
-      "x": 140,
-      "z": -70,
+      "x": 870,
+      "z": -492,
       "rotY": 180,
-      "color": "#E67E22"
+      "color": "#E67E22",
+      "house": "Rehs Streaming-Zimmer"
     },
     {
       "characterId": "honigkot",
-      "x": 100,
-      "z": -70,
+      "x": 955,
+      "z": -565,
       "rotY": 180,
-      "color": "#F7C948"
+      "color": "#F7C948",
+      "house": "Honigkots Haus"
     },
     {
       "characterId": "bernd_benziner",
@@ -315,8 +328,8 @@
     },
     {
       "characterId": "dreimacs",
-      "x": 160,
-      "z": -70,
+      "x": 889,
+      "z": -487,
       "rotY": 180,
       "color": "#3498DB"
     },
@@ -351,7 +364,7 @@
     {
       "characterId": "wal_demonstrant",
       "x": -878,
-      "z": -8,
+      "z": -23,
       "rotY": 270,
       "color": "#2ECC71"
     },
@@ -364,27 +377,45 @@
     },
     {
       "characterId": "bernd_brot",
-      "x": 200,
-      "z": -70,
+      "x": 163.5,
+      "z": -71,
       "rotY": 180,
+      "house": "Haus 27",
       "color": "#C68E4E"
     },
     {
       "characterId": "thorsten_toaster",
-      "x": 206,
-      "z": -68,
-      "rotY": 200,
+      "x": 159.9,
+      "z": -65,
+      "rotY": 180,
+      "house": "Haus 27",
       "color": "#BDC3C7"
     }
   ],
   "areas": [
     {
+      "areaId": "rewout_renderpause",
+      "name": "",
+      "x": 180,
+      "z": -79.6,
+      "sx": 4,
+      "sz": 4
+    },
+    {
+      "areaId": "rewout_studio",
+      "name": "",
+      "x": 180,
+      "z": -70,
+      "sx": 9,
+      "sz": 8
+    },
+    {
       "areaId": "tech_viertel",
-      "name": "Tech-Viertel",
-      "x": 300,
-      "z": 560,
-      "sx": 80,
-      "sz": 50
+      "name": "Tech-Treffpunkt am Hafen",
+      "x": 42,
+      "z": 20,
+      "sx": 18,
+      "sz": 12
     },
     {
       "areaId": "rechenzentrum",
@@ -564,16 +595,16 @@
       "spread": 4,
       "positions": [
         {
-          "x": -130,
-          "z": -25
+          "x": -137.65,
+          "z": -31.15
         },
         {
-          "x": -190,
-          "z": 13
+          "x": -197.65,
+          "z": 6.85
         },
         {
-          "x": -228,
-          "z": -27
+          "x": -235.65,
+          "z": -33.15
         }
       ],
       "repeat": false,
@@ -1062,19 +1093,19 @@
     },
     {
       "id": "troll",
-      "kind": "objekt",
+      "kind": "chat_terminal",
       "eventId": "troll",
       "grantItemId": "",
       "prompt": "Troll bannen",
       "message": "Gebannt. Er kommt mit Account Nummer 47 wieder.",
-      "label": "Troll-Kommentar",
+      "label": "Stream-Chat",
       "shape": "cube",
       "color": "#27AE60",
-      "x": 155,
-      "z": -80,
-      "sx": 1,
-      "sy": 1.4,
-      "sz": 0.2,
+      "x": 122,
+      "z": -86,
+      "sx": 1.8,
+      "sy": 1.7,
+      "sz": 0.9,
       "rotY": 0,
       "questId": "vierundzwanzig_stunden_chaos",
       "copies": 5,
@@ -1957,7 +1988,7 @@
       "shape": "cube",
       "color": "#FDFEFE",
       "x": -880,
-      "z": -10,
+      "z": -23,
       "sx": 1.6,
       "sy": 1.1,
       "sz": 0.1,
@@ -1994,6 +2025,324 @@
       "id": "wal_schild_4"
     },
     {
+      "id": "drachenschanze_zaun",
+      "kind": "zaun_reparatur",
+      "eventId": "drachenschanze_zaun_repariert",
+      "questId": "zaun_auf_halbmast",
+      "prompt": "Zaun reparieren",
+      "message": "Das Zaunfeld sitzt wieder fest.",
+      "x": -1553.22,
+      "z": 1363.06,
+      "hideAfterUse": true
+    },
+    {
+      "id": "schanzendorf_haggebuddne",
+      "kind": "haggebuddne_strauch",
+      "grantItemId": "haggebuddne",
+      "questId": "rote_haggebuddne",
+      "prompt": "Haggebuddne pflücken",
+      "sx": 1.9,
+      "sz": 1.9,
+      "positions": [
+        { "x": -1530.5, "z": 1342.8 },
+        { "x": -1540.8, "z": 1322.2 },
+        { "x": -1523.0, "z": 1307.6 },
+        { "x": -1533.3, "z": 1287.0 },
+        { "x": -1515.5, "z": 1272.4 },
+        { "x": -1525.8, "z": 1251.8 }
+      ],
+      "hideAfterUse": true
+    },
+    {
+      "id": "schanzendorf_mettigel",
+      "kind": "objekt",
+      "grantItemId": "mettigel",
+      "questId": "mettigel_rettung",
+      "prompt": "Mettigel aufnehmen",
+      "label": "Mettigel",
+      "shape": "capsule",
+      "color": "#A96852",
+      "sx": 0.65,
+      "sy": 0.48,
+      "sz": 0.55,
+      "alignToTerrain": true,
+      "hideAfterUse": true,
+      "positions": [
+        {
+          "x": -1538.5,
+          "z": 1318.6
+        },
+        {
+          "x": -1464,
+          "z": 1466
+        },
+        {
+          "x": -1594,
+          "z": 1667
+        }
+      ]
+    },
+    {
+      "id": "innenstadt_haider_hinweise",
+      "kind": "objekt",
+      "eventId": "haider_hinweis",
+      "questId": "haider_meldung",
+      "prompt": "Sachschaden notieren",
+      "label": "Beschädigtes Schild",
+      "shape": "cube",
+      "color": "#D5B651",
+      "sx": 0.8,
+      "sy": 0.75,
+      "sz": 0.22,
+      "rotY": 28,
+      "alignToTerrain": true,
+      "positions": [
+        {
+          "x": -24,
+          "z": 189
+        },
+        {
+          "x": -24,
+          "z": 220
+        },
+        {
+          "x": -24,
+          "z": 252
+        }
+      ]
+    },
+    {
+      "id": "ofen_before_checkout",
+      "kind": "objekt",
+      "grantItemId": "ofenkaese",
+      "questId": "ofenkaese_notstand",
+      "prompt": "Ofenkäse mitnehmen",
+      "label": "Ofenkäse",
+      "shape": "cylinder",
+      "color": "#ECC772",
+      "x": -93.8,
+      "z": -299.5,
+      "sx": 0.48,
+      "sy": 0.23,
+      "sz": 0.48,
+      "alignToTerrain": true,
+      "hideAfterUse": true
+    },
+    {
+      "id": "schanzendorf_raenga_parkbucht",
+      "kind": "objekt",
+      "eventId": "raenga_abgestellt",
+      "questId": "raenga_abholen",
+      "prompt": "Rückgabe bestätigen",
+      "label": "Ränga-Parkbucht",
+      "shape": "cylinder",
+      "color": "#79AADA",
+      "x": -1533.8,
+      "z": 1360.6,
+      "sx": 0.3,
+      "sy": 1.15,
+      "sz": 0.3,
+      "alignToTerrain": true,
+      "requiredParkedVehicleId": "drachenschanze_pickup"
+    },
+    {
+      "id": "drachenschanze_warnhinweis",
+      "kind": "warnhinweis",
+      "eventId": "schanze_warnhinweis",
+      "questId": "warnung_fuer_die_schanze",
+      "prompt": "Hinweis am Zaun aushängen",
+      "x": -1552.5,
+      "z": 1360.75,
+      "rotY": 78,
+      "hideAfterUse": true
+    },
+    {
+      "id": "drachenschanze_zimmermannshammer",
+      "kind": "zimmermannshammer",
+      "questId": "dachdegger",
+      "grantItemId": "zimmermannshammer",
+      "prompt": "Zimmermannshammer aufnehmen",
+      "x": -1553.5,
+      "z": 1355.8,
+      "sx": 0.72,
+      "sz": 0.45,
+      "hideAfterUse": true
+    },
+    {
+      "id": "drachenschanze_ersatzschindeln",
+      "kind": "dachschindeln",
+      "questId": "dachdegger",
+      "grantItemId": "dachschindeln",
+      "prompt": "Dachschindeln aufnehmen",
+      "x": -1558.2,
+      "z": 1364.5,
+      "sx": 0.72,
+      "sz": 0.64,
+      "hideAfterUse": true
+    },
+    {
+      "id": "drachenschanze_dach",
+      "kind": "dach_reparatur",
+      "questId": "dachdegger",
+      "eventId": "drachenschanze_dach_repariert",
+      "prompt": "Dachschindeln ersetzen",
+      "message": "Die neuen Dachschindeln sitzen. Die Plane ist abgenommen.",
+      "x": -1560.25,
+      "z": 1364.25,
+      "hideAfterUse": true
+    },
+    {
+      "id": "drachenschanze_festplatten_rohclips",
+      "kind": "festplatte",
+      "questId": "rendern_ist_hardde_arbeid",
+      "grantItemId": "festplatte_rohclips",
+      "prompt": "Festplatte mit Rohclips mitnehmen",
+      "color": "#496277",
+      "sx": 0.33,
+      "sy": 0.085,
+      "sz": 0.24,
+      "rotY": 28,
+      "positions": [
+        {
+          "x": -1553.2,
+          "z": 1355.1
+        },
+        {
+          "x": -1553.7,
+          "z": 1355.1
+        }
+      ],
+      "hideAfterUse": true
+    },
+    {
+      "id": "rewoutside_fertiger_export",
+      "kind": "festplatte",
+      "questId": "rendern_ist_hardde_arbeid",
+      "grantItemId": "festplatte_geschnittene_clips",
+      "prompt": "Festplatte mit geschnittenen Clips abholen",
+      "color": "#785478",
+      "x": 178.99,
+      "z": -71.14,
+      "sx": 0.32,
+      "sy": 0.075,
+      "sz": 0.23,
+      "heightOffset": 1.09,
+      "hideAfterUse": true
+    },
+    {
+      "id": "umzugskarton",
+      "kind": "objekt",
+      "questId": "frisch_eingezogen",
+      "grantItemId": "umzugskarton",
+      "prompt": "Umzugskarton mitnehmen",
+      "color": "#B98A55",
+      "sx": 0.75,
+      "sy": 0.6,
+      "sz": 0.6,
+      "rotY": 12,
+      "positions": [
+        {
+          "x": 159.2,
+          "z": -75.6
+        },
+        {
+          "x": 160.4,
+          "z": -75.3
+        },
+        {
+          "x": 159.7,
+          "z": -76.4
+        }
+      ],
+      "hideAfterUse": true
+    },
+    {
+      "id": "wg_kartonplatz",
+      "kind": "objekt",
+      "questId": "frisch_eingezogen",
+      "eventId": "wg_kartons_abstellen",
+      "prompt": "Umzugskartons abstellen",
+      "message": "Drei Kartons, ordentlich gestapelt. Bernd hat hingesehen. Mist.",
+      "color": "#E0C050",
+      "x": 161.6,
+      "z": -72.8,
+      "sx": 1,
+      "sy": 0.04,
+      "sz": 0.9,
+      "heightOffset": 2.22
+    },
+    {
+      "id": "wg_putzplan",
+      "kind": "objekt",
+      "questId": "der_putzplan",
+      "grantItemId": "wg_putzplan",
+      "prompt": "Putzplan mitnehmen",
+      "color": "#F4F1E6",
+      "x": 165.8,
+      "z": -65.65,
+      "sx": 0.34,
+      "sy": 0.05,
+      "sz": 0.46,
+      "heightOffset": 3.05,
+      "rotY": 10,
+      "hideAfterUse": true
+    },
+    {
+      "id": "wg_kruemel",
+      "kind": "objekt",
+      "questId": "der_putzplan",
+      "eventId": "kruemelhaufen",
+      "prompt": "Krümel wegfegen",
+      "color": "#B8793F",
+      "sx": 0.6,
+      "sy": 0.14,
+      "sz": 0.6,
+      "heightOffset": 2.22,
+      "positions": [
+        {
+          "x": 167.1,
+          "z": -70.4
+        },
+        {
+          "x": 161.1,
+          "z": -68.8
+        },
+        {
+          "x": 163.3,
+          "z": -63.6
+        }
+      ],
+      "hideAfterUse": true
+    },
+    {
+      "id": "wg_briefkasten",
+      "kind": "objekt",
+      "questId": "toastfreier_dienstag",
+      "grantItemId": "postkarte_argentinien",
+      "prompt": "Postkarte aus dem Briefkasten nehmen",
+      "color": "#E8B923",
+      "x": 161.5,
+      "z": -78.3,
+      "sx": 0.5,
+      "sy": 1.35,
+      "sz": 0.38
+    },
+    {
+      "id": "wg_schild_dienstag",
+      "kind": "objekt",
+      "questId": "toastfreier_dienstag",
+      "eventId": "wg_schild_dienstag",
+      "prompt": "Schild „Toastfreier Dienstag“ aufhängen",
+      "message": "Toastfreier Dienstag. Mit vier Herzchen.",
+      "color": "#F4F1E6",
+      "x": 160.4,
+      "z": -63.4,
+      "sx": 0.6,
+      "sy": 0.45,
+      "sz": 0.05,
+      "heightOffset": 3.47
+    },
+    {
       "id": "wg_bernd_thorsten",
       "kind": "objekt",
       "eventId": "",
@@ -2003,10 +2352,10 @@
       "label": "WG Bernd & Thorsten",
       "shape": "cube",
       "color": "#F5CBA7",
-      "x": 203,
-      "z": -60,
-      "sx": 3,
-      "sy": 2.5,
+      "x": 158.6,
+      "z": -78,
+      "sx": 2,
+      "sy": 1.8,
       "sz": 0.3,
       "rotY": 0,
       "questId": "",
@@ -2049,63 +2398,5 @@
       "hideAfterUse": false
     }
   ],
-  "rollatorFahrten": [
-    {
-      "characterId": "schradinus",
-      "tempoKmh": 9,
-      "radius": 450,
-      "strassenarten": [
-        "innerorts"
-      ],
-      "anhalteAbstand": 4.5,
-      "schild": "KOMPETENZTEAM MOBIL",
-      "sound": "krater",
-      "soundBlase": "KRATER!",
-      "soundPauseMin": 25,
-      "soundPauseMax": 50,
-      "zuschauer": 1337,
-      "chatNamen": [
-        "Rentnerfan58",
-        "OmaHilde_live",
-        "xX_Kompetenz_Xx",
-        "Hueftgold99",
-        "BuzzerBernd",
-        "Neunlive4ever",
-        "Sparfuchs_NRW",
-        "Rollator_Ronny",
-        "Leitungsfrei",
-        "Trollinger"
-      ],
-      "chat": [
-        "Opa, Kamera!!",
-        "ist das live?",
-        "der fährt schneller als die Bahn",
-        "BREMSE!!!",
-        "Gruß aus Buxtehude",
-        "LEITUNGEN SIND FREI",
-        "Hot Button!!!",
-        "wo ist das Kompetenzteam?",
-        "Akku 12 % xD",
-        "der Rollator hat mehr PS als mein Golf",
-        "Ehrenmann",
-        "Rentner-Tour 2027 wann?",
-        "Mr. Geil schaut auch zu oder was",
-        "Monti sagt, Agatha lässt grüßen",
-        "Rentner on tour",
-        "links ist ein Bordstein!!",
-        "nicht in die Hecke fahren",
-        "kann man den Lautsprecher leiser machen?",
-        "Brille ist modern, lasst ihn"
-      ],
-      "soundChat": [
-        "KRATER!!!",
-        "KRAAAAATER",
-        "nicht schon wieder der Krater xD",
-        "KRATER KRATER KRATER",
-        "Lautstärke 100 % Krater",
-        "der Lautsprecher hat wieder Krater gesagt",
-        "Clip des Jahres"
-      ]
-    }
-  ]
+  "rollatorFahrten": []
 }

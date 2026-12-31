@@ -11,7 +11,7 @@ namespace Deutschland.Characters
     /// Andocken, damit es auch mit Christians eigenen Modellen klappt (Reihenfolge):
     ///   1. Leeres Objekt "VapeHalter" irgendwo im Modell (z. B. als Kind der rechten Hand) → Vape sitzt genau dort.
     ///   2. Humanoid-Rig → rechte Hand.
-    ///   3. Knochen mit üblichem Namen (RightHand, Hand_R, hand.R, mixamorig:RightHand).
+    ///   3. Knochen mit üblichem Namen (RightHand, Right_Hand, Hand_R, hand.R, mixamorig:RightHand).
     ///   4. Sonst (Kapsel oder Modell ohne Knochen) → vor dem Körper, auf Hüfthöhe rechts.
     /// Bei 1–3 bewegt die Animation die Hand (Animator-Trigger "Vape", siehe Docs/Figuren.md),
     /// bei 4 schwebt die Vape selbst zum Mund und zurück.
@@ -20,7 +20,7 @@ namespace Deutschland.Characters
     {
         public const string AnkerName = "VapeHalter";
         const string VapeName = "Dauer-Vape";
-        static readonly string[] HandNamen = { "RightHand", "Hand_R", "hand.R", "Hand.R", "hand_r", "mixamorig:RightHand", "R_Hand", "Bip01 R Hand" };
+        static readonly string[] HandNamen = { "RightHand", "Right_Hand", "Hand_R", "hand.R", "Hand.R", "hand_r", "mixamorig:RightHand", "R_Hand", "Bip01 R Hand" };
         static readonly string[] KopfNamen = { "Head", "head", "mixamorig:Head", "Bip01 Head" };
 
         public Color farbe = new Color(0.56f, 0.27f, 0.68f);
@@ -31,7 +31,7 @@ namespace Deutschland.Characters
         /// <summary>Bis zu diesem Abstand hört man das Ziehen.</summary>
         public float hoerweite = 14f;
 
-        const float ZugDauer = 1.8f;
+        internal const float ZugDauer = 1.8f;
         const float Ausatmen = 0.72f;
         static readonly Vector3 GroesseVape = new Vector3(0.06f, 0.14f, 0.03f);
 
@@ -74,8 +74,7 @@ namespace Deutschland.Characters
             if (_zug >= 0f)
             {
                 _zug += dt / ZugDauer;
-                // 0–0.3 zum Mund, 0.3–0.6 ziehen, 0.6–1 zurück.
-                float amMund = _zug < 0.3f ? Glatt(_zug / 0.3f) : _zug < 0.6f ? 1f : 1f - Glatt((_zug - 0.6f) / 0.4f);
+                float amMund = AmMund(_zug);
                 ziehen = _zug >= 0.25f && _zug < 0.62f ? 1f : 0f;
                 if (_schwebt)
                 {
@@ -105,6 +104,10 @@ namespace Deutschland.Characters
                 _led.SetColor("_EmissionColor", ledFarbe * flackern);
             }
         }
+
+        /// <summary>Hand am Mund (0..1) während eines Zugs: 0–0.3 hin, 0.3–0.6 ziehen, 0.6–1 zurück.</summary>
+        internal static float AmMund(float zug) =>
+            zug < 0.3f ? Glatt(zug / 0.3f) : zug < 0.6f ? 1f : 1f - Glatt((zug - 0.6f) / 0.4f);
 
         static float Glatt(float t) => Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
 
@@ -156,6 +159,12 @@ namespace Deutschland.Characters
                 _vape.localPosition = Vector3.zero;
                 _vape.localRotation = Quaternion.identity;
                 Weltgroesse(_vape, _anker);
+                if (_anker.name != AnkerName)
+                {
+                    // Handknochen sitzen am Handgelenk: Vape in die Finger, Mundstück nach vorn (am Mund zeigt es zum Gesicht).
+                    _vape.position = _anker.position + modell.TransformVector(new Vector3(0f, -0.1f, 0.06f));
+                    _vape.rotation = Quaternion.LookRotation(-modell.up, modell.forward);
+                }
                 return;
             }
 

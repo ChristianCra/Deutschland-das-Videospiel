@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Deutschland.Characters;
 using Deutschland.Data;
 using Deutschland.Law;
 using Deutschland.Player;
@@ -42,6 +43,7 @@ namespace Deutschland.Core
         /// <summary>Bußgeldstelle, Flensburg und Führerschein (Phase 3).</summary>
         public Bussgeldstelle Ordnung { get; private set; }
         public PlayableCharacterData PlayerCharacter { get; private set; }
+        public PlayerLook PlayerAppearance { get; private set; }
 
         /// <summary>True, solange kein Spiel läuft (Hauptmenü oder Charakterauswahl).</summary>
         public bool InCharacterSelect { get; private set; } = true;
@@ -57,8 +59,21 @@ namespace Deutschland.Core
         float _autosaveTimer;
 
         readonly HashSet<string> _metCharacters = new HashSet<string>();
+        Vector3 _startPosition;
 
+        readonly Dictionary<string, World.WorldInteractable> _questObjects = new Dictionary<string, World.WorldInteractable>();
         public event System.Action GameStarted;
+
+        internal void RegisterQuestObject(string id, World.WorldInteractable target) => _questObjects.Add(id, target);
+
+        void RestoreQuestObjects(List<QuestObjectUse> uses)
+        {
+            foreach (var target in _questObjects.Values) target.RestoreUseCount(0);
+            if (uses == null) return;
+            foreach (var use in uses)
+                if (!string.IsNullOrEmpty(use.id) && _questObjects.TryGetValue(use.id, out var target))
+                    target.RestoreUseCount(use.count);
+        }
 
         void Awake()
         {
@@ -74,6 +89,7 @@ namespace Deutschland.Core
                 Debug.LogWarning("[Daten] " + error);
 
             if (player == null) player = FindFirstObjectByType<PlayerController>();
+            if (player != null) _startPosition = player.transform.position;
 
             GameSettings.Apply();
             // Szenen, die vor den Menüs gebaut wurden, bekommen das Menü hier dazu.
@@ -91,11 +107,26 @@ namespace Deutschland.Core
             InCharacterSelect = true;
             if (player != null) player.InputLocked = true;
 
+            foreach (var target in FindObjectsByType<World.WorldInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (!target.oneShot || string.IsNullOrEmpty(target.requiredActiveQuestId)) continue;
+                var position = target.transform.position;
+                string id = System.FormattableString.Invariant(
+                    $"scene:{target.gameObject.scene.name}:{target.requiredActiveQuestId}:{target.eventId}:{position.x:R}:{position.y:R}:{position.z:R}");
+                RegisterQuestObject(id, target);
+            }
+
+            var characters = Database.World.playableCharacters;
+            var first = characters.Length > 0 ? characters[0] : null;
+
             // Ohne Menü und Auswahlbildschirm in der Szene direkt mit der ersten Figur starten.
             if (FindFirstObjectByType<UI.MenuSystem>() == null && FindFirstObjectByType<UI.CharacterSelectScreen>() == null)
             {
-                var first = Database.World.playableCharacters.Length > 0 ? Database.World.playableCharacters[0] : null;
                 StartNewGame(first);
+            }
+            else if (player != null)
+            {
+                player.ApplyAppearance(first);
             }
         }
 
@@ -132,7 +163,11 @@ namespace Deutschland.Core
                 bool unterwegs = driver != null && driver.IsDriving && driver.Current.SpeedKmh > 15f;
                 Ordnung.Tick(Time.deltaTime, unterwegs);
             }
-            if (InputReader.SavePressed) SaveGame();
+            if (InputReader.SavePressed)
+            {
+                if (CanSaveNow) SaveGame();
+                else GameEvents.RaiseToast("Gerade kann nicht gespeichert werden.");
+            }
             if (InputReader.LoadPressed) LoadGame();
             if (InputReader.PayFinesPressed)
             {
@@ -143,10 +178,11 @@ namespace Deutschland.Core
         }
 
         /// <summary>Wird von der Charakterauswahl aufgerufen.</summary>
-        public void StartNewGame(PlayableCharacterData character)
+        public void StartNewGame(PlayableCharacterData character, PlayerLook look = default)
         {
             Audio.Sfx.ResetTracking();
             PlayerCharacter = character;
+            PlayerAppearance = look;
             ExitVehicleNow();
             Quests?.Unbind();
             Stats = PlayerStats.CreateNew(Database.World, character);
@@ -162,6 +198,9 @@ namespace Deutschland.Core
             PlayTime = 0f;
             _autosaveTimer = 0f;
             Alltag.AlltagSystem.Import(null);
+            RestoreQuestObjects(null);
+            // Aus dem Hauptmenü neu gestartet: nicht dort weitermachen, wo das alte Spiel stand.
+            if (player != null) player.Teleport(_startPosition);
             BeginPlay();
             if (character != null)
                 GameEvents.RaiseToast($"Du spielst {character.name} ({Database.FactionName(character.faction)}).");
@@ -175,7 +214,7 @@ namespace Deutschland.Core
             if (player != null)
             {
                 player.InputLocked = false;
-                player.ApplyAppearance(PlayerCharacter);
+                player.ApplyAppearance(PlayerCharacter, PlayerAppearance);
             }
             if (UI.HUD.Instance != null) UI.HUD.Instance.SetGameplayVisible(true);
             GameStarted?.Invoke();
@@ -188,6 +227,12 @@ namespace Deutschland.Core
             Factions?.Unbind();
             Factions = new Deutschland.Factions.FactionSystem(Database, Stats);
             Factions.Bind();
+        }
+
+        public void ChangeAppearance(PlayerLook look)
+        {
+            PlayerAppearance = look;
+            if (player != null) player.ApplyAppearance(PlayerCharacter, PlayerAppearance);
         }
 
         void SetOrdnung(DriverRecord record)
@@ -209,7 +254,7 @@ namespace Deutschland.Core
             Paused = paused;
             Time.timeScale = paused ? 0f : 1f;
             bool dialog = Dialogue.DialogueManager.Instance != null && Dialogue.DialogueManager.Instance.IsOpen;
-            if (player != null && !InCharacterSelect) player.InputLocked = paused || dialog;
+            if (player != null && !InCharacterSelect) player.InputLocked = paused || dialog || Alltag.MinispielFenster.Offen != null;
         }
 
         /// <summary>Laufendes Spiel verlassen und zurück ins Hauptmenü. Nicht gespeicherter Fortschritt geht verloren.</summary>
@@ -228,8 +273,11 @@ namespace Deutschland.Core
             }
         }
 
+        /// <summary>Bahnfahrt oder Schlaf läuft: Pause, Speichern und Laden würden den Ablauf zerreißen.</summary>
+        public bool AblaufLaeuft => BahnAutomat.Unterwegs || Deutschland.Wohnen.ZuhauseWelt.Instance?.Schlaeft == true;
+
         /// <summary>Während eines Dialogs wird nicht gespeichert.</summary>
-        public bool CanSaveNow => Stats != null && !InCharacterSelect && (Dialogue.DialogueManager.Instance == null || !Dialogue.DialogueManager.Instance.IsOpen);
+        public bool CanSaveNow => !AblaufLaeuft && Stats != null && !InCharacterSelect && player?.IsClimbing != true && (Dialogue.DialogueManager.Instance == null || !Dialogue.DialogueManager.Instance.IsOpen);
 
         public bool HasMet(string characterId) => _metCharacters.Contains(characterId);
         public void MarkMet(string characterId) => _metCharacters.Add(characterId);
@@ -238,7 +286,7 @@ namespace Deutschland.Core
 
         public void SaveGame(int slot, bool quiet = false)
         {
-            if (Stats == null) return;
+            if (Stats == null || player?.IsClimbing == true) return;
             if (TrafficManager.Instance != null) TrafficManager.Instance.WriteBackOwned();
             var driver = PlayerDriver.Instance;
             Vector3 position = player != null ? player.transform.position : Vector3.zero;
@@ -259,10 +307,18 @@ namespace Deutschland.Core
                 wirtschaft = Wirtschaft != null ? Wirtschaft.State : null,
                 zuhause = Zuhause != null ? Zuhause.State : null,
                 figur = PlayerCharacter != null ? PlayerCharacter.name : Stats.playerCharacterId,
+                aussehen = PlayerAppearance,
                 spielzeit = PlayTime,
                 alltag = Alltag.AlltagSystem.Export()
             };
-            SaveSystem.Write(data, slot);
+            foreach (var entry in _questObjects)
+                if (entry.Value.UseCount > 0)
+                    data.questObjectUses.Add(new QuestObjectUse { id = entry.Key, count = entry.Value.UseCount });
+            if (!SaveSystem.Write(data, slot))
+            {
+                GameEvents.RaiseToast($"Speichern fehlgeschlagen: {SaveSystem.SlotName(slot)}.");
+                return;
+            }
             if (!quiet) GameEvents.RaiseToast($"Gespeichert: {SaveSystem.SlotName(slot)}.");
         }
 
@@ -270,15 +326,19 @@ namespace Deutschland.Core
 
         public bool LoadGame(int slot)
         {
-            Audio.Sfx.ResetTracking();
-            UI.Tutorial.Stop();
+            if (player?.IsClimbing == true || AblaufLaeuft) return false;
             var data = SaveSystem.Read(slot);
-            if (data == null || data.stats == null)
+            if (data == null)
             {
                 GameEvents.RaiseToast("Kein Spielstand gefunden.");
                 return false;
             }
 
+            Audio.Sfx.ResetTracking();
+            UI.Tutorial.Stop();
+            // Sonst wirken die Antworten eines offenen Gesprächs auf den geladenen Spielstand.
+            if (Dialogue.DialogueManager.Instance != null) Dialogue.DialogueManager.Instance.Abort();
+            Alltag.MinispielFenster.Offen?.Schliessen();
             ExitVehicleNow();
             Quests?.Unbind();
             Stats = data.stats;
@@ -299,14 +359,21 @@ namespace Deutschland.Core
             // Ältere Spielstände haben noch kein Zuhause: dann leer.
             Zuhause = new Deutschland.Wohnen.Zuhause(Database, Stats, Wirtschaft, data.zuhause);
             PlayerCharacter = Database.GetPlayable(Stats.playerCharacterId);
+            PlayerAppearance = data.aussehen;
             _metCharacters.Clear();
             foreach (var id in data.metCharacters) _metCharacters.Add(id);
             PlayTime = data.spielzeit;
             _autosaveTimer = 0f;
             // Spielstände ohne Alltag starten mit frischem Kalender und Sonne.
             Alltag.AlltagSystem.Import(data.alltag != null && data.alltag.zaehler != null ? data.alltag : null);
-            if (player != null) player.Teleport(data.playerPosition);
+            RestoreQuestObjects(data.questObjectUses);
+            if (player != null)
+            {
+                var landscape = World.WorldStreamer.Instance?.Landscape;
+                player.Teleport(landscape != null ? landscape.RecoverSavedPosition(data.playerPosition) : data.playerPosition);
+            }
 
+            Quests.ReconcileCollectionProgress();
             BeginPlay();
             GameEvents.RaiseToast($"Spielstand vom {data.savedAt} geladen.");
             return true;

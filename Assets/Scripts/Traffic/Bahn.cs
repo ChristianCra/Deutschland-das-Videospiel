@@ -22,6 +22,7 @@ namespace Deutschland.Traffic
         BahnData _bahn;
         BahnStationData _station;
         static bool _unterwegs;
+        public static bool Unterwegs => _unterwegs;
 
         public override string Prompt => _station != null ? $"Fahrkarte kaufen ({_station.name})" : "Fahrkarte kaufen";
         public override bool CanInteract => base.CanInteract && !_unterwegs;

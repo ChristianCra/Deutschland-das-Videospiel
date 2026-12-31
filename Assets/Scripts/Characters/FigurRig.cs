@@ -26,9 +26,11 @@ namespace Deutschland.Characters
         Transform _visual;
         Vector3 _visualBasePos, _visualBaseScale;
         Animator _animator;
+        FigurenPose _pose;
         PlayerController _pc;
         float _phase;
         float _speedSmoothed;
+        float _vapeZug = 1f;
         Vector3 _lastPos;
 
         static readonly int PTempo = Animator.StringToHash("Tempo");
@@ -45,17 +47,17 @@ namespace Deutschland.Characters
         public int ModellVersion { get; private set; }
 
         /// <summary>Rig an eine Figur hängen (Spieler oder NPC). Mehrfach aufrufen ist ok, z. B. nach Figurenwechsel.</summary>
-        public static FigurRig Attach(GameObject go, string id, bool player)
+        public static FigurRig Attach(GameObject go, string id, bool player, PlayerLook look = default)
         {
             var rig = go.GetComponent<FigurRig>();
             if (rig == null) rig = go.AddComponent<FigurRig>();
             rig.figurId = id;
             rig.isPlayer = player;
-            rig.Setup();
+            rig.Setup(look);
             return rig;
         }
 
-        void Setup()
+        void Setup(PlayerLook look)
         {
             _pc = isPlayer ? GetComponent<PlayerController>() : null;
             _lastPos = transform.position;
@@ -69,10 +71,12 @@ namespace Deutschland.Characters
                 Destroy(old.gameObject);
             }
 
-            var prefab = Load(figurId);
+            var custom = isPlayer ? look.LoadModel() : null;
+            var prefab = custom != null ? custom : LoadModel(figurId);
             if (prefab != null)
             {
                 var model = Instantiate(prefab, transform);
+                if (custom != null) look.Apply(model);
                 model.name = "Modell";
                 model.transform.localPosition = new Vector3(0f, -FootOffset(), 0f);
                 model.transform.localRotation = Quaternion.identity;
@@ -93,12 +97,39 @@ namespace Deutschland.Characters
                 _visualBasePos = _visual.localPosition;
                 _visualBaseScale = _visual.localScale;
             }
+            _pose = prefab != null && (_animator == null || _animator.runtimeAnimatorController == null)
+                ? FigurenPose.For(_visual, handsInPockets: figurId == "tassenbaron") : null;
+            _pose?.Animate(0f, 0f, false, false);
             ReadParameters();
             _phase = Random.value * 10f;
             ModellVersion++;
         }
 
-        static GameObject Load(string id)
+        internal void AlignModelToFeet()
+        {
+            if (_visual == null) return;
+            float lowest = float.PositiveInfinity;
+            foreach (var renderer in _visual.GetComponentsInChildren<Renderer>())
+            {
+                if (renderer is SkinnedMeshRenderer skin)
+                {
+                    var mesh = new Mesh();
+                    skin.BakeMesh(mesh);
+                    foreach (var vertex in mesh.vertices)
+                        lowest = Mathf.Min(lowest, skin.transform.TransformPoint(vertex).y);
+                    Destroy(mesh);
+                }
+                else
+                    lowest = Mathf.Min(lowest, renderer.bounds.min.y);
+            }
+            if (float.IsInfinity(lowest)) return;
+            var position = _visual.position;
+            position.y += transform.position.y - FootOffset() - lowest;
+            _visual.position = position;
+            _visualBasePos = _visual.localPosition;
+        }
+
+        public static GameObject LoadModel(string id)
         {
             GameObject p = null;
             if (!string.IsNullOrEmpty(id)) p = Resources.Load<GameObject>(Folder + "/" + id);
@@ -181,11 +212,16 @@ namespace Deutschland.Characters
             if (_hasVape) _animator.SetTrigger(PVape);
         }
 
-        /// <summary>Vape-Animation abspielen, falls der Animator den Trigger "Vape" hat (z. B. Montis Dauer-Vape).</summary>
+        /// <summary>Vape-Zug abspielen: über den Animator-Trigger "Vape" oder über das Skelett ohne Animator (z. B. Monti).</summary>
         public bool SpieleVape()
         {
-            if (!_hasVape || _animator == null) return false;
-            _animator.SetTrigger(PVape);
+            if (_hasVape && _animator != null)
+            {
+                _animator.SetTrigger(PVape);
+                return true;
+            }
+            if (_pose == null) return false;
+            _vapeZug = 0f;
             return true;
         }
 
@@ -201,7 +237,7 @@ namespace Deutschland.Characters
 
         void Update()
         {
-            if (_visual == null) return;
+            if (_visual == null || (!isPlayer && figurId == "schradinus")) return;
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
 
@@ -225,7 +261,9 @@ namespace Deutschland.Characters
                 if (_hasRedet) _animator.SetBool(PRedet, talking);
                 return;
             }
-            Wobble(dt, talking);
+            _vapeZug = Mathf.Min(1f, _vapeZug + dt / DauerVape.ZugDauer);
+            if (_pose != null) _pose.Animate(dt, _speedSmoothed, sprint, talking, _pc != null && _pc.InAir, DauerVape.AmMund(_vapeZug));
+            else Wobble(dt, talking);
         }
 
         /// <summary>Comic-Bewegung ohne Animationen: hüpfen, quetschen, atmen, nicken.</summary>

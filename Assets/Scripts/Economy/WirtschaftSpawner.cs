@@ -38,7 +38,19 @@ namespace Deutschland.Economy
         {
             var haus = VehicleFactory.Prop(root, d.name, PrimitiveType.Cube, new Vector3(d.x, d.sy * 0.5f, d.z), new Vector3(d.sx, d.sy, d.sz), Color.white, keepCollider: true);
             haus.transform.rotation = Quaternion.Euler(0f, d.rotY, 0f);
-            haus.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(VehicleFactory.ParseColor(d.color, new Color(0.75f, 0.72f, 0.66f)));
+            var tint = VehicleFactory.ParseColor(d.color, new Color(0.75f, 0.72f, 0.66f));
+            if (d is UnternehmenData cafe && cafe.typ == "cafe")
+                StreetDetails.Cafe(haus, new Vector3(d.sx, d.sy, d.sz), tint, "KAFFEE-KARTELL");
+            else if (d.id == "ferienhaus")
+                StreetDetails.Cottage(haus, new Vector3(d.sx, d.sy, d.sz), tint);
+            else
+                StreetDetails.Gebaeude(haus, new Vector3(d.sx, d.sy, d.sz), d.id switch
+                {
+                    "wohnung_bahnhof" or "altbau_dom" => "altbau",
+                    "penthouse" => "buero",
+                    "lagerhalle_hafen" => "lager",
+                    _ => unternehmen ? "" : "bauernhaus"
+                }, tint);
 
             // Schild vor der Fassade in Richtung schildRichtung.
             var dir = Quaternion.Euler(0f, d.schildRichtung, 0f) * Vector3.forward;

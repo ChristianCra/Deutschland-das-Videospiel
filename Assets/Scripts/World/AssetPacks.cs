@@ -66,7 +66,11 @@ namespace Deutschland.World
             go.name = id;
             var baseScale = go.transform.localScale;
             // Eigene Kollision haben die Spielobjekte schon. Physik aus dem Modell würde stören.
-            foreach (var c in go.GetComponentsInChildren<Collider>(true)) Object.Destroy(c);
+            foreach (var c in go.GetComponentsInChildren<Collider>(true))
+            {
+                c.enabled = false;
+                Object.Destroy(c);
+            }
             foreach (var r in go.GetComponentsInChildren<Rigidbody>(true)) Object.Destroy(r);
 
             float scale = Mathf.Max(0.0001f, data.skala);

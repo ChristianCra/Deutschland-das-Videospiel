@@ -1,0 +1,104 @@
+Thorsten Toaster (thorsten_toaster)
+34 Zeilen, Ordner Assets/StreamingAssets/Stimmen/thorsten_toaster/
+
+--- greeting_1.mp3 (Begrüßung)
+Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt!
+
+--- greeting_2.mp3 (Begrüßung)
+Er weiß es nur noch nicht.
+
+--- idle_1.mp3 (Smalltalk)
+Bernd, Frühstück? Ich bin schon vorgeheizt!
+
+--- idle_2.mp3 (Smalltalk)
+Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung.
+
+--- idle_3.mp3 (Smalltalk)
+WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof.
+
+--- idle_4.mp3 (Smalltalk)
+Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen.
+
+--- idle_5.mp3 (Smalltalk)
+Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme.
+
+--- idle_6.mp3 (Smalltalk)
+Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier.
+
+--- idle_7.mp3 (Smalltalk)
+Ich bin erst seit Kurzem hier. Bernd sagt, es fühlt sich an wie zehn Jahre. So gut verstehen wir uns!
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- frisch_eingezogen_offer_1.mp3 (Frisch eingezogen: Angebot)
+Hallo, Nachbar! Ich bin ganz frisch bei Bernd eingezogen. Chilli das Schaf und Briegel der Busch machen Urlaub in Argentinien, bei deutschen Auswanderern. Da war plötzlich ein Zimmer frei!
+
+--- frisch_eingezogen_offer_2.mp3 (Frisch eingezogen: Angebot)
+Meine drei Umzugskartons stehen noch vor dem Haus. Bernd wollte beim Tragen helfen. Dann hat er von innen abgeschlossen.
+
+--- frisch_eingezogen_accept_1.mp3 (Frisch eingezogen: angenommen)
+Super! Frag Bernd, wo sie hinsollen. Er freut sich. Man sieht es nur nicht.
+
+--- frisch_eingezogen_decline_1.mp3 (Frisch eingezogen: abgelehnt)
+Kein Problem! Dann wohne ich noch ein bisschen aus dem Karton. Das ist wie Camping!
+
+--- frisch_eingezogen_inProgress_1.mp3 (Frisch eingezogen: läuft noch)
+Drei Kartons, vor dem Haus. Auf einem steht Vorsicht, heiß. Das bin ich!
+
+--- frisch_eingezogen_complete_1.mp3 (Frisch eingezogen: Abschluss)
+Alles drin! Jetzt ist es offiziell: Ich wohne hier! Bernd hat vor Freude die Augen zugemacht.
+
+--- frisch_eingezogen_complete_2.mp3 (Frisch eingezogen: Abschluss)
+Hier sind 120 Euro. Und eine Scheibe Toast. Nein, die war für Bernd. Als Überraschung.
+
+--- der_putzplan_offer_1.mp3 (Der Putzplan: Angebot)
+Eine gute WG braucht einen Putzplan! Ich habe einen geschrieben. Siebzehn Seiten, mit Inhaltsverzeichnis. Er liegt auf dem Esstisch.
+
+--- der_putzplan_offer_2.mp3 (Der Putzplan: Angebot)
+Bernd muss nur noch unterschreiben. Wenn ich ihn frage, stellt er sich tot. Das kann er richtig gut!
+
+--- der_putzplan_accept_1.mp3 (Der Putzplan: angenommen)
+Danke! Frag ihn freundlich. Und nicht vor dem Frühstück. Und nicht danach.
+
+--- der_putzplan_decline_1.mp3 (Der Putzplan: abgelehnt)
+Na gut. Dann mache ich noch Seite achtzehn. Lüften!
+
+--- der_putzplan_inProgress_1.mp3 (Der Putzplan: läuft noch)
+Seite eins: Wer krümelt, der fegt. Da habe ich extra keinen Namen hingeschrieben. Nur ein Bild von Bernd.
+
+--- der_putzplan_complete_1.mp3 (Der Putzplan: Abschluss)
+Er hat unterschrieben! Da steht: Mist, Komma, Bernd. Das rahme ich ein!
+
+--- der_putzplan_complete_2.mp3 (Der Putzplan: Abschluss)
+Hier sind 150 Euro aus der Haushaltskasse. Bernd weiß noch nicht, dass wir eine haben.
+
+--- toastfreier_dienstag_offer_1.mp3 (Toastfreier Dienstag: Angebot)
+Bernd redet nicht mehr mit mir. Also noch weniger als sonst. Dabei wollte ich ihn heute früh nur sanft wecken. Auf Stufe zwei!
+
+--- toastfreier_dienstag_offer_2.mp3 (Toastfreier Dienstag: Angebot)
+Im Briefkasten vor dem Haus liegt Post aus Argentinien. Lies sie ihm vor, ja? Über Chilli und Briegel freut er sich bestimmt.
+
+--- toastfreier_dienstag_accept_1.mp3 (Toastfreier Dienstag: angenommen)
+Du bist ein Schatz! Ich warte hier und kühle so lange ab.
+
+--- toastfreier_dienstag_decline_1.mp3 (Toastfreier Dienstag: abgelehnt)
+Schon gut. Dann schweigen wir eben zusammen. Das ist ja auch ein Hobby.
+
+--- toastfreier_dienstag_inProgress_1.mp3 (Toastfreier Dienstag: läuft noch)
+Hat er was gesagt? Mist zählt auch!
+
+--- toastfreier_dienstag_vorschlag_1.mp3 (Toastfreier Dienstag: Zwischenziel)
+Ein ganzer Tag ohne Toast? Puh. Da wird mir ganz kalt in den Schlitzen.
+
+--- toastfreier_dienstag_vorschlag_2.mp3 (Toastfreier Dienstag: Zwischenziel)
+Aber für Bernd mache ich das! Ich habe sogar schon ein Schild gemalt. Häng es bitte in der Küche an den Kühlschrank.
+
+--- toastfreier_dienstag_complete_1.mp3 (Toastfreier Dienstag: Abschluss)
+Ich darf bleiben? Mir wird ganz warm! Das ist das Heizelement. Aber auch die Freude!
+
+--- toastfreier_dienstag_complete_2.mp3 (Toastfreier Dienstag: Abschluss)
+Hier sind 250 Euro. Und am Mittwoch gibt es Toast. Sag Bernd nichts, das wird eine Überraschung!

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using Deutschland.Law;
 using Deutschland.Quests;
 using Deutschland.Stats;
@@ -22,6 +23,7 @@ namespace Deutschland.Save
         public PlayerStats stats;
         public Inventory inventory;
         public List<QuestRuntime> quests = new List<QuestRuntime>();
+        public List<QuestObjectUse> questObjectUses = new List<QuestObjectUse>();
         public Vector3 playerPosition;
         public List<string> metCharacters = new List<string>();
         public Garage garage;
@@ -31,9 +33,17 @@ namespace Deutschland.Save
         public Wohnen.ZuhauseState zuhause;
         /// <summary>Für die Speicherplatz-Liste: Name der Figur und Spielzeit in Sekunden (ab den Menüs).</summary>
         public string figur;
+        public Characters.PlayerLook aussehen;
         public float spielzeit;
         /// <summary>Kalender, Wetter, Müll, Nachbarn (Alltag). Fehlt bei älteren Spielständen.</summary>
         public Alltag.AlltagState alltag;
+    }
+
+    [Serializable]
+    public struct QuestObjectUse
+    {
+        public string id;
+        public int count;
     }
 
     /// <summary>Was die Speicherplatz-Liste über einen Platz zeigt.</summary>
@@ -72,19 +82,11 @@ namespace Deutschland.Save
 
         public static bool Exists(int slot) => File.Exists(PathFor(slot));
 
-        public static bool HasSave => Exists(QuickSlot);
+        public static bool HasSave => Read(QuickSlot, logErrors: false) != null;
 
-        public static bool HasAnySave
-        {
-            get
-            {
-                for (int i = 0; i < SlotCount; i++)
-                    if (Exists(i)) return true;
-                return false;
-            }
-        }
+        public static bool HasAnySave => LatestSlot >= 0;
 
-        /// <summary>Zuletzt geschriebener Platz, -1 wenn keiner existiert.</summary>
+        /// <summary>Neuester lesbarer Platz, -1 wenn keiner lesbar ist.</summary>
         public static int LatestSlot
         {
             get
@@ -95,28 +97,61 @@ namespace Deutschland.Save
                 {
                     if (!Exists(i)) continue;
                     var t = File.GetLastWriteTimeUtc(PathFor(i));
-                    if (t > bestTime) { bestTime = t; best = i; }
+                    if (t <= bestTime || Read(i, logErrors: false) == null) continue;
+                    bestTime = t;
+                    best = i;
                 }
                 return best;
             }
         }
 
-        public static void Write(SaveData data, int slot = QuickSlot)
+        public static bool Write(SaveData data, int slot = QuickSlot)
         {
-            data.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
-            File.WriteAllText(PathFor(slot), JsonUtility.ToJson(data, true));
+            string path = PathFor(slot);
+            string tempPath = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                data.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+                byte[] json = Encoding.UTF8.GetBytes(JsonUtility.ToJson(data, true));
+                Directory.CreateDirectory(Application.persistentDataPath);
+                using (var stream = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    stream.Write(json, 0, json.Length);
+                    stream.Flush(flushToDisk: true);
+                }
+
+                if (File.Exists(path)) File.Replace(tempPath, path, null);
+                else File.Move(tempPath, path);
+                return true;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogError($"[SaveSystem] {SlotName(slot)} konnte nicht gespeichert werden: {e.Message}");
+                return false;
+            }
+            finally
+            {
+                try { File.Delete(tempPath); }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    Debug.LogWarning($"[SaveSystem] Temporäre Datei konnte nicht entfernt werden: {e.Message}");
+                }
+            }
         }
 
-        public static SaveData Read(int slot = QuickSlot)
+        public static SaveData Read(int slot = QuickSlot) => Read(slot, logErrors: true);
+
+        static SaveData Read(int slot, bool logErrors)
         {
             if (!Exists(slot)) return null;
             try
             {
-                return JsonUtility.FromJson<SaveData>(File.ReadAllText(PathFor(slot)));
+                var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(PathFor(slot)));
+                return data?.stats != null ? data : null;
             }
             catch (Exception e)
             {
-                Debug.LogError($"[SaveSystem] {SlotName(slot)} konnte nicht gelesen werden: {e.Message}");
+                if (logErrors) Debug.LogError($"[SaveSystem] {SlotName(slot)} konnte nicht gelesen werden: {e.Message}");
                 return null;
             }
         }
@@ -124,8 +159,8 @@ namespace Deutschland.Save
         public static SaveSlotInfo Info(int slot)
         {
             var info = new SaveSlotInfo { slot = slot };
-            var data = Read(slot);
-            if (data == null || data.stats == null) return info;
+            var data = Read(slot, logErrors: false);
+            if (data == null) return info;
             info.exists = true;
             info.savedAt = data.savedAt;
             info.figur = !string.IsNullOrEmpty(data.figur) ? data.figur : data.stats.playerCharacterId;

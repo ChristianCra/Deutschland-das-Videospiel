@@ -1,0 +1,41 @@
+Rewoutside (rewoutside)
+13 Zeilen, Ordner Assets/StreamingAssets/Stimmen/rewoutside/
+
+--- greeting_1.mp3 (Begrüßung)
+Yo! Rewoutside hier. Streamer, DJ, Künstler.
+
+--- greeting_2.mp3 (Begrüßung)
+Willst du meinen neuen Track hören? Bitte. Irgendwer.
+
+--- idle_1.mp3 (Smalltalk)
+Mein Stream hat gerade drei Zuschauer. Zwei davon sind meine Eltern. Einer ist ein Bot.
+
+--- idle_2.mp3 (Smalltalk)
+Neuer Track ist raus! Er heißt Bass im Sauerkraut. Bisher null Plays. Das ist Underground.
+
+--- idle_3.mp3 (Smalltalk)
+Ich hab beim Stadtfest aufgelegt. Die Leute sind gegangen. Ich nenn das Exit-Tanz.
+
+--- idle_4.mp3 (Smalltalk)
+Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst.
+
+--- idle_5.mp3 (Smalltalk)
+Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- rendern_ist_hardde_arbeid_uebergabe_1.mp3 (rendern ist hardde arbeid: Zwischenziel)
+Zwei Platten? Okay. Ich zieh die Rohclips rüber und schneid das Wackeln am Anfang raus.
+
+--- rendern_ist_hardde_arbeid_uebergabe_2.mp3 (rendern ist hardde arbeid: Zwischenziel)
+Geh kurz vor die Tür. Wenn du wieder reinkommst, sollte der Export fertig sein.
+
+--- rendern_ist_hardde_arbeid_abholung_1.mp3 (rendern ist hardde arbeid: Zwischenziel)
+Export ist durch. Ich hab die Versprecher rausgenommen. Der Rest war offenbar Absicht.
+
+--- rendern_ist_hardde_arbeid_abholung_2.mp3 (rendern ist hardde arbeid: Zwischenziel)
+Die Festplatte mit den fertigen Clips liegt auf dem Pult. Kannst du mitnehmen.

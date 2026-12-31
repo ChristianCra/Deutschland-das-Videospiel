@@ -62,7 +62,8 @@ namespace Deutschland.EditorTools
 
             var optionen = new BuildPlayerOptions
             {
-                scenes = new[] { Szene },
+                // Reihenfolge aus den Build-Einstellungen: Ladebildschirm mit Cover zuerst, dann das Spiel.
+                scenes = EditorBuildSettings.scenes.Where(x => x.enabled).Select(x => x.path).ToArray(),
                 locationPathName = Path.Combine(Ausgabe, ExeName),
                 target = BuildTarget.StandaloneWindows64,
                 targetGroup = BuildTargetGroup.Standalone,

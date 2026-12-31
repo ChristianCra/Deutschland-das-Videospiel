@@ -125,6 +125,13 @@
           "type": "talk_to",
           "targetId": "kunde",
           "count": 5
+        },
+        {
+          "id": "bericht",
+          "description": "Dem Tassenbaron Bericht erstatten",
+          "type": "talk_to",
+          "targetId": "tassenbaron",
+          "count": 1
         }
       ],
       "reward": {
@@ -145,10 +152,19 @@
           "Drei Cafés in der Innenstadt machen mir die Preise kaputt.",
           "Finde sie. Ändere ihre Preisschilder. Hol mir ihre Kunden."
         ],
-        "accept": [],
-        "decline": [],
-        "inProgress": [],
-        "complete": []
+        "accept": [
+          "Gut. Und denk dran: Wir sabotieren nicht. Wir korrigieren den Markt."
+        ],
+        "decline": [
+          "Dann trink weiter für 1,20 €. Aus Pappe. Ich verurteile dich nur innerlich."
+        ],
+        "inProgress": [
+          "Drei Cafés, drei Preisschilder, fünf Kunden. Das ist kein Krieg. Das ist Buchhaltung."
+        ],
+        "complete": [
+          "Die Kundschaft trinkt wieder aus Porzellan. Die Ordnung ist wiederhergestellt.",
+          "1.500 Euro für dich. Und willkommen im Kaffee-Kartell. Offiziell sind wir ein Leseverein."
+        ]
       }
     },
     {
@@ -164,7 +180,7 @@
       },
       "requirements": [
         {
-          "stat": "level",
+          "stat": "ruf",
           "op": ">=",
           "value": 5
         }
@@ -1401,7 +1417,7 @@
         {
           "stat": "rep:industrie",
           "op": ">=",
-          "value": 50
+          "value": 40
         }
       ],
       "objectives": [
@@ -1512,7 +1528,7 @@
         ],
         "complete": [
           "Formular A. Vollständig. Hm. Das hatten wir lange nicht.",
-          "Sie haben gerade ein bisschen deutscher geatmet. Alman-Level steigt."
+          "Sie haben gerade ein bisschen deutscher geatmet. Alman level steigt."
         ],
         "acceptAnswer": "Ich zieh eine Nummer.",
         "declineAnswer": "Ich komm morgen wieder."
@@ -1759,8 +1775,8 @@
       "requirements": [
         {
           "stat": "rep:polizei",
-          "op": ">",
-          "value": 10
+          "op": ">=",
+          "value": -5
         }
       ],
       "objectives": [
@@ -2152,7 +2168,7 @@
         {
           "stat": "rep:bahn",
           "op": ">=",
-          "value": 100
+          "value": 20
         }
       ],
       "objectives": [
@@ -2783,6 +2799,287 @@
       }
     },
     {
+      "id": "frisch_eingezogen",
+      "title": "Frisch eingezogen",
+      "giverId": "thorsten_toaster",
+      "faction": "streamer",
+      "summary": "Thorsten ist neu bei Bernd eingezogen. Seine drei Umzugskartons stehen noch vor Haus 27.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "thorsten_toaster"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kartons",
+          "description": "Drei Umzugskartons vor Haus 27 einsammeln",
+          "type": "collect_item",
+          "targetId": "umzugskarton",
+          "count": 3
+        },
+        {
+          "id": "bernd",
+          "description": "Bernd fragen, wo die Kartons hinsollen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Bernd nach einem Platz für die Kartons fragen",
+          "dialogue": [
+            "Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist.",
+            "Stell sie ins Wohnzimmer. Neben das Sofa. Ich wollte da sowieso nie wieder glücklich sein."
+          ]
+        },
+        {
+          "id": "abstellen",
+          "description": "Die Kartons im Wohnzimmer abstellen",
+          "type": "interact",
+          "targetId": "wg_kartons_abstellen",
+          "count": 1,
+          "consumeItemId": "umzugskarton",
+          "consumeItemCount": 3
+        },
+        {
+          "id": "zurueck",
+          "description": "Thorsten Bescheid sagen",
+          "type": "talk_to",
+          "targetId": "thorsten_toaster",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 120,
+        "almanLevel": 1,
+        "ruf": 1,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "der_putzplan",
+      "dialogue": {
+        "offer": [
+          "Hallo, Nachbar! Ich bin ganz frisch bei Bernd eingezogen. Chilli das Schaf und Briegel der Busch machen Urlaub in Argentinien, bei deutschen Auswanderern. Da war plötzlich ein Zimmer frei!",
+          "Meine drei Umzugskartons stehen noch vor dem Haus. Bernd wollte beim Tragen helfen. Dann hat er von innen abgeschlossen."
+        ],
+        "accept": [
+          "Super! Frag Bernd, wo sie hinsollen. Er freut sich. Man sieht es nur nicht."
+        ],
+        "decline": [
+          "Kein Problem! Dann wohne ich noch ein bisschen aus dem Karton. Das ist wie Camping!"
+        ],
+        "inProgress": [
+          "Drei Kartons, vor dem Haus. Auf einem steht Vorsicht, heiß. Das bin ich!"
+        ],
+        "complete": [
+          "Alles drin! Jetzt ist es offiziell: Ich wohne hier! Bernd hat vor Freude die Augen zugemacht.",
+          "Hier sind 120 Euro. Und eine Scheibe Toast. Nein, die war für Bernd. Als Überraschung."
+        ],
+        "acceptAnswer": "Ich trage deine Kartons rein.",
+        "declineAnswer": "Ich hab Rücken."
+      }
+    },
+    {
+      "id": "der_putzplan",
+      "title": "Der Putzplan",
+      "giverId": "thorsten_toaster",
+      "faction": "streamer",
+      "summary": "Thorsten hat für die WG einen Putzplan geschrieben. Bernd soll unterschreiben. Bernd will nicht.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "frisch_eingezogen"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "plan",
+          "description": "Den Putzplan vom Esstisch holen",
+          "type": "collect_item",
+          "targetId": "wg_putzplan",
+          "count": 1
+        },
+        {
+          "id": "bernd",
+          "description": "Bernd um seine Unterschrift bitten",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Bernd den Putzplan zeigen",
+          "dialogue": [
+            "Siebzehn Seiten. Auf jeder steht: Bernd fegt die Krümel weg. Das sind keine Krümel. Das bin ich.",
+            "Feg du. Dann unterschreibe ich. Drei Haufen, hier unten. Ich gucke solange die Raufaser an."
+          ]
+        },
+        {
+          "id": "kruemel",
+          "description": "Drei Krümelhaufen im Erdgeschoss wegfegen",
+          "type": "interact",
+          "targetId": "kruemelhaufen",
+          "count": 3
+        },
+        {
+          "id": "unterschrift",
+          "description": "Bernd den Putzplan unterschreiben lassen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Bernd unterschreiben lassen",
+          "dialogue": [
+            "Es ist sauber. Man sieht jetzt den Boden. Er ist noch trauriger, als ich dachte.",
+            "Hier. Unterschrieben. Mit Kugelschreiber. Jetzt komme ich da nie wieder raus. Mist."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Thorsten den unterschriebenen Plan bringen",
+          "type": "talk_to",
+          "targetId": "thorsten_toaster",
+          "count": 1,
+          "consumeItemId": "wg_putzplan"
+        }
+      ],
+      "reward": {
+        "money": 150,
+        "almanLevel": 1,
+        "ruf": 1,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "toastfreier_dienstag",
+      "dialogue": {
+        "offer": [
+          "Eine gute WG braucht einen Putzplan! Ich habe einen geschrieben. Siebzehn Seiten, mit Inhaltsverzeichnis. Er liegt auf dem Esstisch.",
+          "Bernd muss nur noch unterschreiben. Wenn ich ihn frage, stellt er sich tot. Das kann er richtig gut!"
+        ],
+        "accept": [
+          "Danke! Frag ihn freundlich. Und nicht vor dem Frühstück. Und nicht danach."
+        ],
+        "decline": [
+          "Na gut. Dann mache ich noch Seite achtzehn. Lüften!"
+        ],
+        "inProgress": [
+          "Seite eins: Wer krümelt, der fegt. Da habe ich extra keinen Namen hingeschrieben. Nur ein Bild von Bernd."
+        ],
+        "complete": [
+          "Er hat unterschrieben! Da steht: Mist, Komma, Bernd. Das rahme ich ein!",
+          "Hier sind 150 Euro aus der Haushaltskasse. Bernd weiß noch nicht, dass wir eine haben."
+        ],
+        "acceptAnswer": "Ich hole die Unterschrift.",
+        "declineAnswer": "Siebzehn Seiten? Nein."
+      }
+    },
+    {
+      "id": "toastfreier_dienstag",
+      "title": "Toastfreier Dienstag",
+      "giverId": "thorsten_toaster",
+      "faction": "streamer",
+      "summary": "Bernd spricht nicht mehr mit Thorsten. Vielleicht hilft die Post aus Argentinien.",
+      "prototype": true,
+      "trigger": {
+        "type": "quest_completed",
+        "target": "der_putzplan"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "karte",
+          "description": "Die Postkarte aus dem Briefkasten vor Haus 27 holen",
+          "type": "collect_item",
+          "targetId": "postkarte_argentinien",
+          "count": 1
+        },
+        {
+          "id": "vorlesen",
+          "description": "Bernd die Postkarte vorlesen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "consumeItemId": "postkarte_argentinien",
+          "interactPrompt": "Bernd die Postkarte vorlesen",
+          "dialogue": [
+            "Chilli und Briegel bleiben länger. Die Auswanderer haben einen Kegelverein. Chilli ist jetzt Kassenwart. Mist.",
+            "Dann bleibt der Toaster auch länger. Heute früh stand er vorgeheizt neben meinem Bett. Er hat gelächelt.",
+            "Ich will einen Tag in der Woche, an dem mich niemand toastet. Dienstag. Dienstag ist sowieso nichts mehr zu retten."
+          ]
+        },
+        {
+          "id": "vorschlag",
+          "description": "Thorsten Bernds Bedingung überbringen",
+          "type": "talk_to",
+          "targetId": "thorsten_toaster",
+          "count": 1,
+          "interactPrompt": "Thorsten vom toastfreien Dienstag erzählen",
+          "dialogue": [
+            "Ein ganzer Tag ohne Toast? Puh. Da wird mir ganz kalt in den Schlitzen.",
+            "Aber für Bernd mache ich das! Ich habe sogar schon ein Schild gemalt. Häng es bitte in der Küche an den Kühlschrank."
+          ]
+        },
+        {
+          "id": "schild",
+          "description": "Das Schild in der Küche aufhängen",
+          "type": "interact",
+          "targetId": "wg_schild_dienstag",
+          "count": 1
+        },
+        {
+          "id": "zeigen",
+          "description": "Bernd das Schild zeigen",
+          "type": "talk_to",
+          "targetId": "bernd_brot",
+          "count": 1,
+          "interactPrompt": "Bernd vom Schild erzählen",
+          "dialogue": [
+            "Toastfreier Dienstag. Mit Herzchen. Er hat Herzchen gemalt. Mist.",
+            "Sag ihm, er kann bleiben. Aber leise. Und das hast du nicht von mir."
+          ]
+        },
+        {
+          "id": "zurueck",
+          "description": "Thorsten die gute Nachricht bringen",
+          "type": "talk_to",
+          "targetId": "thorsten_toaster",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 250,
+        "almanLevel": 1,
+        "ruf": 2,
+        "factionRep": [],
+        "items": [],
+        "buffs": [],
+        "titles": [],
+        "unlocks": []
+      },
+      "nextQuestId": "",
+      "dialogue": {
+        "offer": [
+          "Bernd redet nicht mehr mit mir. Also noch weniger als sonst. Dabei wollte ich ihn heute früh nur sanft wecken. Auf Stufe zwei!",
+          "Im Briefkasten vor dem Haus liegt Post aus Argentinien. Lies sie ihm vor, ja? Über Chilli und Briegel freut er sich bestimmt."
+        ],
+        "accept": [
+          "Du bist ein Schatz! Ich warte hier und kühle so lange ab."
+        ],
+        "decline": [
+          "Schon gut. Dann schweigen wir eben zusammen. Das ist ja auch ein Hobby."
+        ],
+        "inProgress": [
+          "Hat er was gesagt? Mist zählt auch!"
+        ],
+        "complete": [
+          "Ich darf bleiben? Mir wird ganz warm! Das ist das Heizelement. Aber auch die Freude!",
+          "Hier sind 250 Euro. Und am Mittwoch gibt es Toast. Sag Bernd nichts, das wird eine Überraschung!"
+        ],
+        "acceptAnswer": "Ich vermittle zwischen euch.",
+        "declineAnswer": "Klärt das unter euch."
+      }
+    },
+    {
       "id": "einfach_nur_ruhe",
       "title": "Einfach nur Ruhe",
       "giverId": "bernd_brot",
@@ -2825,7 +3122,7 @@
         "offer": [
           "Mist.",
           "Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot.",
-          "Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber ich hab keine Beine. Mist."
+          "Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber dann müsste ich mit jemandem reden. Mist."
         ],
         "accept": [
           "Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht."
@@ -2842,6 +3139,597 @@
         ],
         "acceptAnswer": "Ich red mit dem DJ.",
         "declineAnswer": "Ich mag den Track."
+      }
+    },
+    {
+      "id": "zaun_auf_halbmast",
+      "title": "Zaun auf Halbmast",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "An der Drachenschanze in Schanzendorf hängt ein Zaunfeld schief. Werkzeug liegt vor Ort bereit.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "zaun",
+          "description": "Beschädigten Zaun an der Drachenschanze reparieren",
+          "type": "interact",
+          "targetId": "drachenschanze_zaun_repariert",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 120,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort!",
+          "Hier vorne hängt ein Zaunfeld schief. Kannst du das wieder festmachen?",
+          "Das Werkzeug steht direkt beim kaputten Stück an der Straßenseite."
+        ],
+        "accept": ["Danke dir. Das verbogene Gitter ist gleich neben der Einfahrt."],
+        "decline": ["Alles klar. Der Zaun läuft mir eh nicht weg."],
+        "inProgress": ["Vorne an der Straße, gleich rechts neben dem Eingang hängt das Feld schief."],
+        "complete": ["Der Zaun steht wieder. Danke für die Hilfe. Die 120 Euro sind unterwegs."],
+        "acceptAnswer": "Ich mache den Zaun wieder fest.",
+        "declineAnswer": "Heute nicht."
+      }
+    },
+    {
+      "id": "rote_haggebuddne",
+      "title": "Rote Haggebuddne",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Sammle an sechs Sträuchern am Ortseingang von Schanzendorf rote Haggebuddne und bring sie zum Drachenlord.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "pfluecken",
+          "description": "Rote Haggebuddne an den Sträuchern am Ortseingang pflücken",
+          "type": "collect_item",
+          "targetId": "haggebuddne",
+          "count": 6
+        },
+        {
+          "id": "zurueck",
+          "description": "Sechs Handvoll beim Drachenlord abgeben",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1,
+          "consumeItemId": "haggebuddne",
+          "consumeItemCount": 6,
+          "interactPrompt": "6 Handvoll Haggebuddne abgeben"
+        }
+      ],
+      "reward": {
+        "money": 90,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Alda... überall liegen Haggebuddne rum. Sammel die ein, bevor die Haider wieder alles verwüschdn.",
+          "Kannst du mir ein paar rote Haggebuddne pflücken? Am Ortseingang stehen sechs Sträucher an der Landstraße."
+        ],
+        "accept": ["Bring mir von jedem Strauch eine Handvoll."],
+        "decline": ["Alles klar, dann später."],
+        "inProgress": ["Schau auf beiden Seiten der Landstraße. Die roten Haggebuddne hängen unter den Blättern."],
+        "complete": ["Sechs Handvoll, passt. Danke fürs Pflücken! Hier sind deine 90 Euro."],
+        "acceptAnswer": "Ich sammle die Haggebuddne.",
+        "declineAnswer": "Vielleicht später."
+      }
+    },
+    {
+      "id": "mettigel_rettung",
+      "title": "Mettigel-Rettung",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Sammle drei ausgesetzte Mettigel in Schanzendorf ein und bring sie zur Schanze.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "sammeln",
+          "description": "Mettigel in Schanzendorf einsammeln",
+          "type": "collect_item",
+          "targetId": "mettigel",
+          "count": 3
+        },
+        {
+          "id": "zurueck",
+          "description": "Die drei Mettigel zur Schanze bringen",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 120,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum. Sammel die ein und bring sie zur Schanze, bevor noch einer auf dumme Ideen kommt.",
+          "Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg."
+        ],
+        "accept": [
+          "Danke dir. Heb sie vorsichtig auf, die sind empfindlich."
+        ],
+        "decline": [
+          "Alles klar. Dann such ich später selber."
+        ],
+        "inProgress": [
+          "Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg."
+        ],
+        "complete": [
+          "Alle drei sind wieder da. Ich pass auf sie auf."
+        ],
+        "acceptAnswer": "Mach ich.",
+        "declineAnswer": "Vielleicht später."
+      }
+    },
+    {
+      "id": "haider_meldung",
+      "title": "Haider-Meldung",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Sammle drei Hinweise zu Sachschäden in der Innenstadt und gib sie bei Oberwachtmeister Zollstock ab.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "notieren",
+          "description": "Drei Hinweise zu den Sachschäden in der Innenstadt aufnehmen",
+          "type": "interact",
+          "targetId": "haider_hinweis",
+          "count": 3
+        },
+        {
+          "id": "melden",
+          "description": "Die Hinweise Oberwachtmeister Zollstock melden",
+          "type": "talk_to",
+          "targetId": "oberwachtmeister_zollstock",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Drachenlord von der Meldung erzählen",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 140,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen.",
+          "Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock."
+        ],
+        "accept": [
+          "Schreib nur die Schäden auf. Den Rest macht der Wachtmeister."
+        ],
+        "decline": [
+          "Passt schon. Die Schilder laufen nicht weg."
+        ],
+        "inProgress": [
+          "Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock."
+        ],
+        "complete": [
+          "Gut, dann kümmert sich der Wachtmeister drum."
+        ],
+        "acceptAnswer": "Mach ich.",
+        "declineAnswer": "Vielleicht später."
+      }
+    },
+    {
+      "id": "ofenkaese_notstand",
+      "title": "Ofenkäse-Notstand",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Hol Ofenkäse aus dem Knausermarkt im Bahnhofsviertel und bring ihn zur Schanze.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kaese",
+          "description": "Ofenkäse im Knausermarkt holen",
+          "type": "collect_item",
+          "targetId": "ofenkaese",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Ofenkäse zum Drachenlord bringen",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 110,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe.",
+          "Im Knausermarkt steht eine Packung in der Kühltheke."
+        ],
+        "accept": [
+          "Danke. Ich heiz schon mal vor."
+        ],
+        "decline": [
+          "Na gut. Dann gibt's heute halt Brot."
+        ],
+        "inProgress": [
+          "Im Knausermarkt steht eine Packung in der Kühltheke."
+        ],
+        "complete": [
+          "Da isser ja. Der Ofen kann wieder an."
+        ],
+        "acceptAnswer": "Mach ich.",
+        "declineAnswer": "Vielleicht später."
+      }
+    },
+    {
+      "id": "raenga_abholen",
+      "title": "Rettet den Ränga",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Hol den blauen Pickup beim Kfz-Meisterbetrieb Schraubgott ab und stell ihn an der Drachenschanze ab.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "abholen",
+          "description": "Den blauen Pickup bei Schraubgott abholen",
+          "type": "interact",
+          "targetId": "gefunden:drachenschanze_pickup",
+          "count": 1
+        },
+        {
+          "id": "abstellen",
+          "description": "Den Pickup in der markierten Parkbucht abstellen und die Rückgabe am Schild bestätigen",
+          "type": "interact",
+          "targetId": "raenga_abgestellt",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Drachenlord Bescheid geben",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 180,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben.",
+          "Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze."
+        ],
+        "accept": [
+          "Fahr vorsichtig. Der hat schon genug mitgemacht."
+        ],
+        "decline": [
+          "Alles klar, der steht da noch länger."
+        ],
+        "inProgress": [
+          "Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze."
+        ],
+        "complete": [
+          "Der Ränga steht wieder da. Danke dir."
+        ],
+        "acceptAnswer": "Mach ich.",
+        "declineAnswer": "Vielleicht später."
+      }
+    },
+    {
+      "id": "warnung_fuer_die_schanze",
+      "title": "Warnung für die Schanze",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Informiere Oberwachtmeister Zollstock über die Warnung und bringe einen Hinweis am Zugang zur Schanze an.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "warnen",
+          "description": "Oberwachtmeister Zollstock über die Warnung informieren",
+          "type": "talk_to",
+          "targetId": "oberwachtmeister_zollstock",
+          "count": 1
+        },
+        {
+          "id": "aushang",
+          "description": "Hinweis am Zugang zur Schanze aushängen",
+          "type": "interact",
+          "targetId": "schanze_warnhinweis",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Dem Drachenlord Bescheid geben",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 180,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze.",
+          "Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe."
+        ],
+        "accept": [
+          "Danke. Ruhig bleiben und Bescheid sagen, mehr braucht's nicht."
+        ],
+        "decline": [
+          "Alles klar. Dann häng ich den Zettel später selber auf."
+        ],
+        "inProgress": [
+          "Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe."
+        ],
+        "complete": [
+          "Der Hinweis hängt. Jetzt lassen wir den Wachtmeister seine Arbeit machen."
+        ],
+        "acceptAnswer": "Mach ich.",
+        "declineAnswer": "Vielleicht später."
+      }
+    },
+    {
+      "id": "dachdegger",
+      "title": "Ich hob scho mal als Dachdegger gearbeitet",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Hol den Zimmermannshammer und die Ersatzschindeln an der Drachenschanze. Repariere die beschädigte Stelle und melde dich danach beim Lord.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "hammer",
+          "description": "Zimmermannshammer am Eingang holen",
+          "type": "collect_item",
+          "targetId": "zimmermannshammer",
+          "count": 1
+        },
+        {
+          "id": "schindeln",
+          "description": "Ersatzschindeln neben der Leiter holen",
+          "type": "collect_item",
+          "targetId": "dachschindeln",
+          "count": 1
+        },
+        {
+          "id": "reparieren",
+          "description": "Die Leiter hinaufsteigen und die kaputten Dachschindeln auf dem Dach ersetzen",
+          "type": "interact",
+          "targetId": "drachenschanze_dach_repariert",
+          "count": 1,
+          "consumeItemId": "dachschindeln"
+        },
+        {
+          "id": "melden",
+          "description": "Dem Lord die fertige Reparatur melden",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1
+        }
+      ],
+      "reward": {
+        "money": 160,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Ich hob scho mal als Dachdegger gearbeitet.",
+          "Seit dem letzten Sturm tropft mir das Dach direkt auf den Schreibtisch. Kannst du die kaputten Schindeln ersetzen?"
+        ],
+        "accept": [
+          "Der Zimmermannshammer liegt am Eingang und die Ersatzschindeln neben der Leiter. Steig danach bei der Leiter aufs Dach. Die blaue Plane zeigt dir die kaputte Stelle."
+        ],
+        "decline": [
+          "Na gut. Dann stell ich noch ’nen Eimer drunter."
+        ],
+        "inProgress": [
+          "Hol Hammer und Schindeln. Steig an der Leiter hoch und ersetze die Schindeln dort, wo die blaue Plane liegt. Die Leiter bringt dich auch wieder runter."
+        ],
+        "complete": [
+          "Die neuen Schindeln sitzen. Jetzt brauch ich den Eimer bloß noch zum Putzen. Hier, deine 160 Euro."
+        ],
+        "acceptAnswer": "Ich repariere das Dach.",
+        "declineAnswer": "Vielleicht später."
+      }
+    },
+    {
+      "id": "warumnae_brille",
+      "title": "warumnä trage ich eine brille?",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Kauf im Knausermarkt im Bahnhofsviertel eine Lesebrille für 19 Euro und bring sie dem Lord.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "kaufen",
+          "description": "Lesebrille im Knausermarkt für 19 € kaufen",
+          "type": "collect_item",
+          "targetId": "lesebrille_lord",
+          "count": 1
+        },
+        {
+          "id": "abgeben",
+          "description": "Dem Lord die Lesebrille geben",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1,
+          "consumeItemId": "lesebrille_lord"
+        }
+      ],
+      "reward": {
+        "money": 70,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Warumnä trage ich eine Brille? Weil ich ohne die Chatnachrichten bloß noch als grauen Brei seh, Alda.",
+          "Meine alte ist hin. Hol mir bitte eine neue Lesebrille ausm Knausermarkt."
+        ],
+        "accept": [
+          "Frag Jacqueline an der Kasse. Die Brille kostet 19 Euro. Ich zahl dir den Einkauf zurück."
+        ],
+        "decline": [
+          "Dann muss ich die Schrift halt noch größer stellen."
+        ],
+        "inProgress": [
+          "Im Knausermarkt im Bahnhofsviertel, an der Kasse. Bring die Brille danach zu mir."
+        ],
+        "complete": [
+          "Aha, da steht „Ton aus“. Des hätt ich vor zehn Minuten lesen sollen. Danke! Hier sind 70 Euro, die Brille ist da schon mit drin."
+        ],
+        "acceptAnswer": "Ich kaufe dir eine Lesebrille.",
+        "declineAnswer": "Heute nicht."
+      }
+    },
+    {
+      "id": "rendern_ist_hardde_arbeid",
+      "title": "rendern ist hardde arbeid",
+      "giverId": "drachenlord",
+      "faction": "internet_legenden",
+      "summary": "Bring zwei Festplatten mit Rohclips zu Rewoutside. Warte vor dem Studio, hol die Festplatte mit dem fertigen Schnitt ab und bring sie zum Lord.",
+      "prototype": true,
+      "trigger": {
+        "type": "talk_to_giver",
+        "target": "drachenlord"
+      },
+      "requirements": [],
+      "objectives": [
+        {
+          "id": "rohclips",
+          "description": "Zwei Festplatten an der Drachenschanze mitnehmen",
+          "type": "collect_item",
+          "targetId": "festplatte_rohclips",
+          "count": 2
+        },
+        {
+          "id": "uebergabe",
+          "description": "Die beiden Festplatten im Studio an Rewoutside übergeben",
+          "type": "talk_to",
+          "targetId": "rewoutside",
+          "count": 1,
+          "consumeItemId": "festplatte_rohclips",
+          "consumeItemCount": 2,
+          "interactPrompt": "Festplatten an Rewoutside übergeben",
+          "dialogue": [
+            "Zwei Platten? Okay. Ich zieh die Rohclips rüber und schneid das Wackeln am Anfang raus.",
+            "Geh kurz vor die Tür. Wenn du wieder reinkommst, sollte der Export fertig sein."
+          ]
+        },
+        {
+          "id": "warten",
+          "description": "Während des Schnitts kurz vor das Studio gehen",
+          "type": "reach_area",
+          "targetId": "rewout_renderpause",
+          "count": 1
+        },
+        {
+          "id": "abholung",
+          "description": "Bei Rewoutside nach dem fertigen Schnitt fragen",
+          "type": "talk_to",
+          "targetId": "rewoutside",
+          "count": 1,
+          "interactPrompt": "Bei Rewoutside nach dem Export fragen",
+          "dialogue": [
+            "Export ist durch. Ich hab die Versprecher rausgenommen. Der Rest war offenbar Absicht.",
+            "Die Festplatte mit den fertigen Clips liegt auf dem Pult. Kannst du mitnehmen."
+          ]
+        },
+        {
+          "id": "fertige_clips",
+          "description": "Die Festplatte mit den fertigen Clips vom Pult abholen",
+          "type": "collect_item",
+          "targetId": "festplatte_geschnittene_clips",
+          "count": 1
+        },
+        {
+          "id": "zurueck",
+          "description": "Die bearbeiteten Clips dem Drachenlord bringen",
+          "type": "talk_to",
+          "targetId": "drachenlord",
+          "count": 1,
+          "consumeItemId": "festplatte_geschnittene_clips",
+          "interactPrompt": "Festplatte mit den fertigen Clips abgeben"
+        }
+      ],
+      "reward": {
+        "money": 220,
+        "almanLevel": 1
+      },
+      "dialogue": {
+        "offer": [
+          "Rendern ist hardde arbeid, Alda. Mein Rechner hört sich schon beim Anschalten an wie der Ränga im zweiten Gang.",
+          "Nimm die zwei Festplatten mit den Rohclips und bring sie zu Rewoutside. Der kann die zusammenschneiden."
+        ],
+        "accept": [
+          "Die Platten liegen hier vorne am Eingang. Bring mir am Ende die mit den fertigen Clips zurück."
+        ],
+        "decline": [
+          "Na gut. Dann lass ich den Rechner noch bissl vor sich hin rödeln."
+        ],
+        "inProgress": [
+          "Rewoutside sitzt in seinem Studio. Gib ihm die zwei Platten und hol bei ihm den fertigen Export ab."
+        ],
+        "complete": [
+          "Gib her. Aha, das Video fängt ja direkt an. Sonst sieht man erst zehn Sekunden lang meinen Fußboden.",
+          "Danke dir. Hier sind deine 220 Euro."
+        ],
+        "acceptAnswer": "Ich bringe die Festplatten zu Rewoutside.",
+        "declineAnswer": "Das wird heute nichts."
       }
     }
   ]

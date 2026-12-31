@@ -38,6 +38,7 @@ namespace Deutschland.World
             public readonly List<Prop> fields = new List<Prop>();
             /// <summary>Bäume, Container, Laternen, Bänke: nur in voll geladenen Kacheln.</summary>
             public readonly List<Prop> details = new List<Prop>();
+            public readonly List<(Vector2 from, Vector2 to)> walks = new List<(Vector2, Vector2)>();
         }
 
         struct Segment
@@ -114,8 +115,45 @@ namespace Deutschland.World
 
             // Grafik: Laternen, Bänke und Leitpfosten entlang der Straßen.
             if (_deko != null) AddStreetDeco(content, rect, nearRoads, nearLandmarks);
+            AddWalks(content, rect, nearRoads);
 
             return content;
+        }
+
+        void AddWalks(TileContent content, Rect rect, List<Segment> roads)
+        {
+            foreach (var road in roads)
+            {
+                if (road.roadType != "innerorts") continue;
+                Vector2 line = road.b - road.a;
+                float length = line.magnitude;
+                float margin = road.halfWidth + 9f;
+                if (length < 2f * margin) continue;
+                Vector2 direction = line / length;
+                Vector2 side = new Vector2(direction.y, -direction.x) * (road.halfWidth + 1.65f);
+                int index = 0;
+                for (float distance = margin; distance <= length - margin; distance += 36f)
+                {
+                    Vector2 center = road.a + direction * distance + (index++ % 2 == 0 ? side : -side);
+                    if (!rect.Contains(center) || _map.DistrictAt(center.x, center.y) == null) continue;
+
+                    Vector2 step = direction * 2f;
+                    Vector2 from = center - 3f * step;
+                    Vector2 to = center + 3f * step;
+                    bool clear = true;
+                    for (int i = 0; i <= 6; i++)
+                    {
+                        Vector2 point = from + step * i;
+                        if (!_map.Contains(point.x, point.y) || _map.InRiver(point.x, point.y, 1f) ||
+                            RoadClearance(point) < 0.8f || ReservedClearance(point) < 0.6f)
+                        {
+                            clear = false;
+                            break;
+                        }
+                    }
+                    if (clear) content.walks.Add((from, to));
+                }
+            }
         }
 
         /// <summary>
@@ -147,7 +185,7 @@ namespace Deutschland.World
                         if (pass == 1) sideSign = -1f;
                         Vector2 p = along + right * sideSign * (s.halfWidth + (lit ? 1.2f : 0.8f));
                         if (p.x < rect.xMin || p.x >= rect.xMax || p.y < rect.yMin || p.y >= rect.yMax) continue;
-                        if (_map.InRiver(p.x, 2f) || _map.InHandmade(p.x, p.y, 1f)) continue;
+                        if (_map.InRiver(p.x, p.y, 2f) || _map.InHandmade(p.x, p.y, 1f)) continue;
                         if (!_map.Contains(p.x, p.y)) continue;
                         if (HitsLandmark(p, 0.5f, landmarks)) continue;
 
@@ -155,6 +193,7 @@ namespace Deutschland.World
                         float rotY = Mathf.Atan2(toRoad.x, toRoad.y) * Mathf.Rad2Deg;
                         if (!lit)
                         {
+                            if (RoadClearance(p) < 0.3f) continue;
                             content.details.Add(new Prop { kind = "leitpfosten", position = new Vector3(p.x, 0f, p.y), size = new Vector3(0.12f, 1f, 0.12f), rotY = rotY });
                             continue;
                         }
@@ -197,7 +236,10 @@ namespace Deutschland.World
 
                 float half = step * 0.5f;
                 if (_map.InHandmade(lot.x, lot.y, half)) continue;
-                if (_map.InRiver(lot.x, half + 10f)) continue;
+                // Bestehende städtische Parzellen bleiben dieselben, auch wenn der Fluss zurückweicht.
+                if (style.HasBuildings && _map.river != null && _map.river.maxX > _map.river.minX &&
+                    lot.x >= _map.river.minX - half - 10f && lot.x <= _map.river.maxX + half + 10f) continue;
+                if (_map.InRiver(lot.x, lot.y, half + 10f)) continue;
                 if (!_map.Contains(lot.x - half, lot.y - half) || !_map.Contains(lot.x + half, lot.y + half)) continue;
                 if (HitsLandmark(lot, half, landmarks)) continue;
                 if (NearRoad(lot, half, roads)) continue;
@@ -282,6 +324,33 @@ namespace Deutschland.World
                     styleId = style.id
                 });
             }
+        }
+
+        internal float RoadClearance(Vector2 p)
+        {
+            float clearance = 120f;
+            foreach (var road in _roads)
+            {
+                float range = clearance + road.halfWidth;
+                if (p.x < Mathf.Min(road.a.x, road.b.x) - range || p.x > Mathf.Max(road.a.x, road.b.x) + range ||
+                    p.y < Mathf.Min(road.a.y, road.b.y) - range || p.y > Mathf.Max(road.a.y, road.b.y) + range) continue;
+                clearance = Mathf.Min(clearance, DistanceToSegment(p, road.a, road.b) - road.halfWidth);
+                if (clearance <= 0f) return 0f;
+            }
+            return clearance;
+        }
+
+        internal float ReservedClearance(Vector2 p)
+        {
+            float sq = 100f * 100f;
+            foreach (var r in _landmarkFootprints)
+            {
+                float x = Mathf.Max(0f, Mathf.Max(r.xMin - p.x, p.x - r.xMax));
+                float z = Mathf.Max(0f, Mathf.Max(r.yMin - p.y, p.y - r.yMax));
+                sq = Mathf.Min(sq, x * x + z * z);
+                if (sq == 0f) break;
+            }
+            return Mathf.Sqrt(sq);
         }
 
         static bool HitsLandmark(Vector2 lot, float half, List<Rect> landmarks)

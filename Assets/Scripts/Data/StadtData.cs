@@ -183,6 +183,7 @@ namespace Deutschland.Data
         public int ruf;
         public string aktion;
         public bool nurEinmal;
+        public string questId;
         public string text;
         /// <summary>Nur für "auto_verkaufen": Anteil vom Listenpreis, den der Händler bei 100 % Zustand zahlt.</summary>
         public float faktor = 0.5f;

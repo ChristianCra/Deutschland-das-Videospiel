@@ -11,7 +11,7 @@ namespace Deutschland.Player
     /// <summary>
     /// Ein- und Aussteigen und das Fahren selbst. Sitzt auf der Spielfigur.
     /// Im Auto: WASD fahren, Leertaste Handbremse, E aussteigen (nur fast im Stand),
-    /// T tanken an der Tankstelle, R Pannenhilfe bei leerem Tank.
+    /// Shift für Boost, T tanken an der Tankstelle, R Pannenhilfe bei leerem Tank.
     /// </summary>
     public class PlayerDriver : MonoBehaviour
     {
@@ -153,6 +153,7 @@ namespace Deutschland.Player
             var gm = GameManager.Instance;
             bool blocked = gm == null || gm.InCharacterSelect || gm.Paused || (DialogueManager.Instance != null && DialogueManager.Instance.BlocksInput);
             bool forced = Time.time < _forcedStopUntil;
+            v.BoostHeld = !blocked && !forced && InputReader.VehicleBoostHeld;
 
             if (blocked || forced)
             {
@@ -257,17 +258,17 @@ namespace Deutschland.Player
             var station = GasStation.At(v.transform.position);
             var werkstattHier = Stadt.Werkstatt.At(v.transform.position);
             if (werkstattHier != null)
-                hud.SetPrompt($"[T] {werkstattHier.Data.name}: Reparatur (Zustand {v.Zustand:0} %)");
+                hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] {werkstattHier.Data.name}: Reparatur (Zustand {v.Zustand:0} %)");
             else if (ToevStation.At(v.transform.position) != null)
-                hud.SetPrompt($"[T] Hauptuntersuchung beim TÖV ({gm.Database.Ordnung.toev.kosten} €)");
+                hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] Hauptuntersuchung beim TÖV ({gm.Database.Ordnung.toev.kosten} €)");
             else if (station != null)
             {
                 float price = station.PriceFor(v.Data.kraftstoff);
                 float missing = v.Data.tankLiter - v.Fuel;
-                hud.SetPrompt($"[T] Volltanken: {missing:0.0} L × {Format.Price(price)} ≈ {Mathf.CeilToInt(missing * price)} €");
+                hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] Volltanken: {missing:0.0} L × {Format.Price(price)} ≈ {Mathf.CeilToInt(missing * price)} €");
             }
-            else if (v.OutOfFuel) hud.SetPrompt($"[R] Pannenhilfe rufen ({gm.Database.Traffic.settings.pannenhilfeKosten} €)");
-            else hud.SetPrompt(v.SpeedKmh < 8f ? "[E] Aussteigen" : null);
+            else if (v.OutOfFuel) hud.SetPrompt($"[{KeyBindings.Label(GameKey.BreakdownHelp)}] Pannenhilfe rufen ({gm.Database.Traffic.settings.pannenhilfeKosten} €)");
+            else hud.SetPrompt(v.SpeedKmh < 8f ? $"[{KeyBindings.Label(GameKey.Interact)}] Aussteigen" : null);
         }
     }
 }

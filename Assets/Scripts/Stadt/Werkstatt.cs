@@ -65,7 +65,7 @@ namespace Deutschland.Stadt
             var buero = VehicleFactory.Prop(transform, "Büro", PrimitiveType.Cube, halle - r * 8.2f + f * 2f + Vector3.up * 1.5f, new Vector3(4f, 3f, 4f), new Color(0.9f, 0.88f, 0.8f), keepCollider: true);
             buero.transform.rotation = transform.rotation;
 
-            StadtUtil.Schild(transform, "Werkstatt Schild", center - f * 6f - r * 7f, $"{data.name}\nReparatur [T] im Auto", 3.6f, new Color(1f, 0.8f, 0.35f));
+            StadtUtil.Schild(transform, "Werkstatt Schild", center - f * 6f - r * 7f, $"{data.name}\nReparatur im Auto", 3.6f, new Color(1f, 0.8f, 0.35f));
         }
 
         public bool Contains(Vector3 p) => _hof.Contains(new Vector3(p.x, _hof.center.y, p.z));

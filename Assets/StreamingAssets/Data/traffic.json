@@ -4,13 +4,13 @@
     "mapSize": 4000,
     "mapOriginX": -2000,
     "mapOriginZ": -2000,
-    "laneOffset": 2.0,
-    "stopLineDistance": 7.0,
+    "laneOffset": 2,
+    "stopLineDistance": 7,
     "autobahnRichtgeschwindigkeit": 130,
-    "aiCarCount": 14,
-    "aiSpawnRadius": 450,
-    "aiDespawnRadius": 800,
-    "aiMinSpawnDistance": 80,
+    "aiCarCount": 32,
+    "aiSpawnRadius": 340,
+    "aiDespawnRadius": 620,
+    "aiMinSpawnDistance": 70,
     "starterVehicleId": "kleinwagen",
     "starterX": -16,
     "starterZ": -1,
@@ -42,9 +42,9 @@
     },
     {
       "id": "n_hafenkreuzung",
-      "name": "Hafenkreuzung",
+      "name": "Stuttgart-21-Kreisel Nord",
       "x": 24,
-      "z": -10
+      "z": 1
     },
     {
       "id": "n_ost",
@@ -72,7 +72,7 @@
     },
     {
       "id": "n_nord",
-      "name": "Nordring Ende",
+      "name": "Nordring / Hafenbogen",
       "x": 12,
       "z": 44
     },
@@ -207,6 +207,132 @@
       "name": "Stadionvorplatz",
       "x": 1650,
       "z": 200
+    },
+    {
+      "id": "n_stadion_west",
+      "name": "Stadion Westkurve",
+      "x": 1530,
+      "z": 225
+    },
+    {
+      "id": "n_kreis_0",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 35,
+      "z": -10
+    },
+    {
+      "id": "n_kreis_1",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 33.526,
+      "z": -4.5
+    },
+    {
+      "id": "n_kreis_2",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 29.5,
+      "z": -0.474
+    },
+    {
+      "id": "n_kreis_4",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 18.5,
+      "z": -0.474
+    },
+    {
+      "id": "n_kreis_5",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 14.474,
+      "z": -4.5
+    },
+    {
+      "id": "n_kreis_6",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 13,
+      "z": -10
+    },
+    {
+      "id": "n_kreis_7",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 14.474,
+      "z": -15.5
+    },
+    {
+      "id": "n_kreis_8",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 18.5,
+      "z": -19.526
+    },
+    {
+      "id": "n_kreis_9",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 24,
+      "z": -21
+    },
+    {
+      "id": "n_kreis_10",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 29.5,
+      "z": -19.526
+    },
+    {
+      "id": "n_kreis_11",
+      "name": "Stuttgart-21-Kreisel",
+      "x": 33.526,
+      "z": -15.5
+    },
+    {
+      "id": "n_kreisel_ausfahrt_west",
+      "name": "Ausfahrt Hauptstraße West",
+      "x": 6,
+      "z": -10
+    },
+    {
+      "id": "n_kreisel_ausfahrt_ost",
+      "name": "Ausfahrt Hauptstraße Ost",
+      "x": 43,
+      "z": -10
+    },
+    {
+      "id": "n_kreisel_ausfahrt_nord",
+      "name": "Ausfahrt Hafenstraße",
+      "x": 24,
+      "z": 9
+    },
+    {
+      "id": "n_hafenbogen_s",
+      "name": "Hafenbogen Süd",
+      "x": 17.5,
+      "z": 24
+    },
+    {
+      "id": "n_hafenbogen_n",
+      "name": "Hafenbogen Nord",
+      "x": 17.5,
+      "z": 44
+    },
+    {
+      "id": "n_haus27_kurve",
+      "name": "Zufahrt Haus 27",
+      "x": 165,
+      "z": -33
+    },
+    {
+      "id": "n_haus27_west",
+      "name": "Zufahrt Haus 27",
+      "x": 150,
+      "z": -33
+    },
+    {
+      "id": "n_haus27_sued",
+      "name": "Zufahrt Haus 27",
+      "x": 150,
+      "z": -85
+    },
+    {
+      "id": "n_haus27_parkplatz",
+      "name": "Zufahrt Haus 27",
+      "x": 196,
+      "z": -85
     }
   ],
   "edges": [
@@ -225,7 +351,7 @@
       "id": "e_haupt_mitte",
       "name": "Hauptstraße",
       "from": "n_zebra",
-      "to": "n_hafenkreuzung",
+      "to": "n_kreisel_ausfahrt_west",
       "speedLimit": 50,
       "roadType": "innerorts",
       "oneWay": false,
@@ -235,7 +361,7 @@
     {
       "id": "e_haupt_ost",
       "name": "Hauptstraße",
-      "from": "n_hafenkreuzung",
+      "from": "n_kreisel_ausfahrt_ost",
       "to": "n_ost",
       "speedLimit": 50,
       "roadType": "innerorts",
@@ -246,7 +372,7 @@
     {
       "id": "e_hafen",
       "name": "Hafenstraße",
-      "from": "n_hafenkreuzung",
+      "from": "n_kreisel_ausfahrt_nord",
       "to": "n_hafen",
       "speedLimit": 30,
       "roadType": "innerorts",
@@ -347,6 +473,17 @@
       "name": "Rheinbrücke",
       "from": "n_rheinufer",
       "to": "n_bruecke_west",
+      "speedLimit": 70,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 9,
+      "district": ""
+    },
+    {
+      "id": "e_regierung_schanzendorf",
+      "name": "Schanzendorfer Rheinbrücke",
+      "from": "n_regierung",
+      "to": "n_schanzendorf",
       "speedLimit": 70,
       "roadType": "landstrasse",
       "oneWay": false,
@@ -572,15 +709,295 @@
       "oneWay": false,
       "width": 9,
       "district": ""
+    },
+    {
+      "id": "e_kreis_0",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_0",
+      "to": "n_kreis_1",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_1",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_1",
+      "to": "n_kreis_2",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_2",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_2",
+      "to": "n_hafenkreuzung",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_3",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_hafenkreuzung",
+      "to": "n_kreis_4",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_4",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_4",
+      "to": "n_kreis_5",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_5",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_5",
+      "to": "n_kreis_6",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_6",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_6",
+      "to": "n_kreis_7",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_7",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_7",
+      "to": "n_kreis_8",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_8",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_8",
+      "to": "n_kreis_9",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_9",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_9",
+      "to": "n_kreis_10",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_10",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_10",
+      "to": "n_kreis_11",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreis_11",
+      "name": "Stuttgart-21-Kreisel",
+      "from": "n_kreis_11",
+      "to": "n_kreis_0",
+      "speedLimit": 20,
+      "roadType": "kreisverkehr",
+      "oneWay": true,
+      "width": 7,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreisel_ausfahrt_west",
+      "name": "Hauptstraße West",
+      "from": "n_kreis_6",
+      "to": "n_kreisel_ausfahrt_west",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreisel_ausfahrt_ost",
+      "name": "Hauptstraße Ost",
+      "from": "n_kreis_0",
+      "to": "n_kreisel_ausfahrt_ost",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_kreisel_ausfahrt_nord",
+      "name": "Hafenstraße",
+      "from": "n_hafenkreuzung",
+      "to": "n_kreisel_ausfahrt_nord",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_hafenbogen_1",
+      "name": "Hafenbogen",
+      "from": "n_hafen",
+      "to": "n_hafenbogen_s",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_hafenbogen_2",
+      "name": "Hafenbogen",
+      "from": "n_hafenbogen_s",
+      "to": "n_hafenbogen_n",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_hafenbogen_3",
+      "name": "Hafenbogen",
+      "from": "n_hafenbogen_n",
+      "to": "n_nord",
+      "speedLimit": 30,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_regierung_finanz",
+      "name": "Ministerialallee",
+      "from": "n_regierung",
+      "to": "n_finanz",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": "regierungsviertel"
+    },
+    {
+      "id": "e_stahlwerk_stadion",
+      "name": "Industrieumfahrung",
+      "from": "n_stahlwerk",
+      "to": "n_stadion_west",
+      "speedLimit": 70,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 8,
+      "district": ""
+    },
+    {
+      "id": "e_stadion_west",
+      "name": "Industrieumfahrung",
+      "from": "n_stadion_west",
+      "to": "n_stadion",
+      "speedLimit": 50,
+      "roadType": "innerorts",
+      "oneWay": false,
+      "width": 8,
+      "district": ""
+    },
+    {
+      "id": "e_bayern_stadion",
+      "name": "Bayerische Umfahrung",
+      "from": "n_bayern",
+      "to": "n_ab_stadion",
+      "speedLimit": 70,
+      "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 8,
+      "district": ""
+    },
+    {
+      "id": "e_haus27_1",
+      "name": "Zufahrt Haus 27",
+      "from": "n_ab_mitte",
+      "to": "n_haus27_kurve",
+      "speedLimit": 20,
+      "roadType": "zufahrt",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_haus27_2",
+      "name": "Zufahrt Haus 27",
+      "from": "n_haus27_kurve",
+      "to": "n_haus27_west",
+      "speedLimit": 20,
+      "roadType": "zufahrt",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_haus27_3",
+      "name": "Zufahrt Haus 27",
+      "from": "n_haus27_west",
+      "to": "n_haus27_sued",
+      "speedLimit": 20,
+      "roadType": "zufahrt",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
+    },
+    {
+      "id": "e_haus27_4",
+      "name": "Zufahrt Haus 27",
+      "from": "n_haus27_sued",
+      "to": "n_haus27_parkplatz",
+      "speedLimit": 20,
+      "roadType": "zufahrt",
+      "oneWay": false,
+      "width": 6,
+      "district": "innenstadt"
     }
   ],
   "trafficLights": [
-    {
-      "nodeId": "n_hafenkreuzung",
-      "greenSeconds": 8,
-      "yellowSeconds": 2,
-      "followPedestrianLight": false
-    },
     {
       "nodeId": "n_zebra",
       "greenSeconds": 6,
@@ -604,6 +1021,24 @@
       "greenSeconds": 8,
       "yellowSeconds": 2,
       "followPedestrianLight": false
+    },
+    {
+      "nodeId": "n_kreisel_ausfahrt_west",
+      "greenSeconds": 5,
+      "yellowSeconds": 2,
+      "exitEdgeId": "e_kreisel_ausfahrt_west"
+    },
+    {
+      "nodeId": "n_kreisel_ausfahrt_ost",
+      "greenSeconds": 5,
+      "yellowSeconds": 2,
+      "exitEdgeId": "e_kreisel_ausfahrt_ost"
+    },
+    {
+      "nodeId": "n_kreisel_ausfahrt_nord",
+      "greenSeconds": 5,
+      "yellowSeconds": 2,
+      "exitEdgeId": "e_kreisel_ausfahrt_nord"
     }
   ],
   "speedCameras": [
@@ -653,7 +1088,7 @@
       "id": "kontrolle_hafen",
       "edgeId": "e_hafen",
       "x": 24,
-      "z": 10,
+      "z": 18,
       "activeSeconds": 60,
       "pauseSeconds": 90
     },
@@ -670,8 +1105,8 @@
     {
       "id": "baustelle_nordring",
       "edgeId": "e_nord2",
-      "mode": "closed",
-      "speedLimit": 0,
+      "mode": "narrowed",
+      "speedLimit": 20,
       "name": "Baustelle Nordring",
       "sign": "Baustelle seit 2011. Fertigstellung: geplant."
     },
@@ -704,10 +1139,10 @@
     {
       "id": "tanke_rhein",
       "name": "Tanke am Rhein",
-      "x": 46,
+      "x": 67,
       "z": 4,
       "rotY": 0,
-      "priceOffset": 0.0,
+      "priceOffset": 0,
       "slogan": "Preise ändern sich alle vier Minuten. Wie im echten Leben."
     },
     {
@@ -739,6 +1174,28 @@
     }
   ],
   "parkedVehicles": [
+    {
+      "id": "drachenschanze_kombi",
+      "vehicleId": "kombi",
+      "x": -1548.674,
+      "z": 1356.594,
+      "rotY": -12,
+      "mode": "locked"
+    },
+    {
+      "id": "drachenschanze_pickup",
+      "vehicleId": "pickup",
+      "x": -53,
+      "z": -188.5,
+      "rotY": 90,
+      "mode": "quest",
+      "questId": "raenga_abholen",
+      "startFuel": 32,
+      "rueckgabeX": -1535.55,
+      "rueckgabeZ": 1363.98,
+      "rueckgabeRotY": -12,
+      "rueckgabeLabel": "Drachenlords Ränga"
+    },
     {
       "id": "geil_mastang",
       "vehicleId": "mastang",
@@ -805,8 +1262,8 @@
     {
       "id": "taxi_stand",
       "vehicleId": "taxi",
-      "x": 12,
-      "z": -2,
+      "x": -8.5,
+      "z": -1,
       "rotY": 90,
       "mode": "locked"
     },
@@ -815,7 +1272,7 @@
       "vehicleId": "limousine",
       "x": 149.3,
       "z": 152.2,
-      "rotY": 90.0,
+      "rotY": 90,
       "mode": "for_sale",
       "preis": 0,
       "verkaufZustand": 100
@@ -825,7 +1282,7 @@
       "vehicleId": "suv",
       "x": 149.3,
       "z": 164.2,
-      "rotY": 90.0,
+      "rotY": 90,
       "mode": "for_sale",
       "preis": 0,
       "verkaufZustand": 100
@@ -835,7 +1292,7 @@
       "vehicleId": "lieferwagen",
       "x": 149.3,
       "z": 175.2,
-      "rotY": 90.0,
+      "rotY": 90,
       "mode": "for_sale",
       "preis": 0,
       "verkaufZustand": 100
@@ -843,7 +1300,7 @@
     {
       "id": "ede_kleinwagen",
       "vehicleId": "kleinwagen",
-      "x": 512.0,
+      "x": 512,
       "z": -217.3,
       "rotY": 37.9,
       "mode": "for_sale",

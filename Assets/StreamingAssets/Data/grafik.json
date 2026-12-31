@@ -17,13 +17,13 @@
     ]
   },
   "nachbearbeitung": {
-    "belichtung": 1.0,
-    "kontrast": 1.08,
-    "saettigung": 1.12,
-    "waerme": 0.06,
+    "belichtung": 0.91,
+    "kontrast": 1.04,
+    "saettigung": 1.04,
+    "waerme": 0.025,
     "vignette": 0.28,
-    "bloomSchwelle": 0.85,
-    "bloomStaerke": 0.55
+    "bloomSchwelle": 0.96,
+    "bloomStaerke": 0.40
   },
   "strassenDeko": {
     "laternenAbstand": 32,

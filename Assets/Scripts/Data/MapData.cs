@@ -69,8 +69,8 @@ namespace Deutschland.Data
             return false;
         }
 
-        public bool InRiver(float x, float margin) =>
-            river != null && river.maxX > river.minX && x >= river.minX - margin && x <= river.maxX + margin;
+        public bool InRiver(float x, float z, float margin) =>
+            river != null && river.maxX > river.minX && river.BankDistance(x, z) <= margin;
     }
 
     [Serializable]
@@ -101,6 +101,34 @@ namespace Deutschland.Data
         public float maxX;
         public string color = "#24546B";
         public float bankHeight = 1.2f;
+        public RiverBend[] bends = new RiverBend[0];
+
+        public Vector2 BoundsAt(float z)
+        {
+            for (int i = 1; i < bends.Length; i++)
+            {
+                var a = bends[i - 1];
+                var b = bends[i];
+                if (z < a.z || z > b.z) continue;
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a.z, b.z, z));
+                float offset = Mathf.Lerp(a.offset, b.offset, t);
+                float widening = Mathf.Lerp(a.widening, b.widening, t);
+                return new Vector2(minX + offset - widening, maxX + offset + widening);
+            }
+            return new Vector2(minX, maxX);
+        }
+
+        public float BankDistance(float x, float z)
+        {
+            var bounds = BoundsAt(z);
+            return Mathf.Max(bounds.x - x, x - bounds.y);
+        }
+    }
+
+    [Serializable]
+    public class RiverBend
+    {
+        public float z, offset, widening;
     }
 
     [Serializable]
@@ -167,12 +195,25 @@ namespace Deutschland.Data
         public float areaSx;
         public float areaSz;
         public LandmarkPart[] parts = new LandmarkPart[0];
+        public string prefab;
+        public string generator;
+        public float footprintX, footprintZ;
+
+        public bool HasGenerator => generator is "burg" or "skisprungschanze";
 
         /// <summary>Grundfläche in Weltkoordinaten (achsparallel, Drehung eingerechnet).</summary>
         public Rect Footprint()
         {
             float minX = float.MaxValue, minZ = float.MaxValue, maxX = float.MinValue, maxZ = float.MinValue;
             var rot = Quaternion.Euler(0f, rotY, 0f);
+            if (parts.Length == 0)
+            {
+                var right = rot * Vector3.right * (footprintX * 0.5f);
+                var forward = rot * Vector3.forward * (footprintZ * 0.5f);
+                float halfX = Mathf.Abs(right.x) + Mathf.Abs(forward.x);
+                float halfZ = Mathf.Abs(right.z) + Mathf.Abs(forward.z);
+                return Rect.MinMaxRect(x - halfX, z - halfZ, x + halfX, z + halfZ);
+            }
             foreach (var p in parts)
             {
                 var prot = Quaternion.Euler(0f, p.rotY, 0f);
@@ -187,7 +228,6 @@ namespace Deutschland.Data
                     maxZ = Mathf.Max(maxZ, z + w.z);
                 }
             }
-            if (parts.Length == 0) return new Rect(x, z, 0f, 0f);
             return Rect.MinMaxRect(minX, minZ, maxX, maxZ);
         }
     }
@@ -198,6 +238,7 @@ namespace Deutschland.Data
     {
         /// <summary>"cube", "cylinder", "sphere" oder "capsule".</summary>
         public string shape = "cube";
+        public bool helipad;
         public float x, y, z;
         public float sx = 1f, sy = 1f, sz = 1f;
         public float rotY;

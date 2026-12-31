@@ -105,7 +105,7 @@ namespace Deutschland.UI
             if (old != null) return;
             var o = t.gameObject.AddComponent<Outline>();
             o.effectColor = Ink;
-            o.effectDistance = new Vector2(2f, -2f);
+            o.effectDistance = new Vector2(1f, -1f);
         }
 
         /// <summary>Überschrift in Comic-Lettern, leicht schräg wie von Hand gesetzt.</summary>
@@ -338,7 +338,7 @@ namespace Deutschland.UI
                 case "fax":
                     // Gerät mit Papier oben und Hörer an der Seite.
                     return p => Union(Union(Sub(Box(p, V(0f, -0.3f), new Vector2(0.9f, 0.42f), 0.12f), Box(p, V(0.35f, -0.25f), new Vector2(0.3f, 0.08f), 0.04f)),
-                        Box(p, V(-0.2f, 0.4f), new Vector2(0.46f, 0.36f), 0.04f)), Capsule(p, V(0.55f, 0.32f), V(0.55f, 0.32f), 0.18f));
+                        Box(p, V(-0.2f, 0.4f), new Vector2(0.46f, 0.36f), 0.04f)), Circ(p, V(0.55f, 0.32f), 0.18f));
                 case "wlan":
                     return p => Union(Circ(p, V(0f, -0.62f), 0.15f),
                         Union(Sub(Sub(Circ(p, V(0f, -0.62f), 0.62f), Circ(p, V(0f, -0.62f), 0.42f)), Poly(p, new[] { V(0f, -0.62f), V(-1.2f, -0.1f), V(-1.2f, -1.2f), V(1.2f, -1.2f), V(1.2f, -0.1f) })),

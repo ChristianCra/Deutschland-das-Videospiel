@@ -17,6 +17,7 @@ namespace Deutschland.World
             /// <summary>Meter pro Textur-Kachel (8 Achsen breit, 8 Geschosse hoch).</summary>
             public float tileWidth;
             public float tileHeight;
+            public float windowWidth, windowBottom, windowTop;
         }
 
         const int Bays = 8;
@@ -41,6 +42,7 @@ namespace Deutschland.World
             {
                 case "altbau": return new Spec { bay = 3.2f, floor = 3.4f, winW = 0.42f, winBottom = 0.28f, winTop = 0.82f, glass = glass, lit = 0.45f, cornice = true };
                 case "buero": return new Spec { bay = 2.4f, floor = 3.6f, winW = 0.86f, winBottom = 0.14f, winTop = 0.9f, glass = new Color(0.22f, 0.3f, 0.38f), lit = 0.35f };
+                case "klinikum": return new Spec { bay = 3f, floor = 3.5f, winW = 0.76f, winBottom = 0.23f, winTop = 0.82f, glass = new Color(0.30f, 0.47f, 0.54f), lit = 0.45f, seams = true };
                 case "platte": return new Spec { bay = 3.0f, floor = 2.8f, winW = 0.5f, winBottom = 0.32f, winTop = 0.78f, glass = glass, lit = 0.55f, seams = true };
                 case "amt": return new Spec { bay = 4.0f, floor = 4.4f, winW = 0.38f, winBottom = 0.2f, winTop = 0.85f, glass = glass, lit = 0.2f, cornice = true };
                 case "lager": return new Spec { bay = 6.0f, floor = 6.0f, winW = 0.7f, winBottom = 0.82f, winTop = 0.92f, glass = glass, lit = 0.15f, stripes = true };
@@ -59,7 +61,10 @@ namespace Deutschland.World
                 albedo = NewTexture("Fassade " + type),
                 emission = NewTexture("Fassade Licht " + type),
                 tileWidth = spec.bay * Bays,
-                tileHeight = spec.floor * Bays
+                tileHeight = spec.floor * Bays,
+                windowWidth = spec.winW,
+                windowBottom = spec.winBottom,
+                windowTop = spec.winTop
             };
             Paint(spec, f.albedo, f.emission, type.GetHashCode() & 0x7fffffff);
             _cache[type] = f;

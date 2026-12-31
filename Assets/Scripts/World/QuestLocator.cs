@@ -31,7 +31,7 @@ namespace Deutschland.World
             {
                 case "talk_to":
                     foreach (var npc in Object.FindObjectsByType<NPC>(FindObjectsSortMode.None))
-                        if (npc.characterId == obj.targetId) Consider(npc.transform.position);
+                        if (npc.characterId == obj.targetId) Consider(npc.QuestPosition);
                     break;
                 case "interact":
                     // Quest-Autos: zum TÖV oder zur nächsten Tankstelle. Das Auto selbst muss man suchen.
@@ -50,6 +50,9 @@ namespace Deutschland.World
                 case "collect_item":
                     foreach (var wi in Object.FindObjectsByType<WorldInteractable>(FindObjectsSortMode.None))
                         if (wi.grantItemId == obj.targetId && wi.CanInteract) Consider(wi.transform.position);
+                    if (!found)
+                        foreach (var shop in Object.FindObjectsByType<Stadt.Laden>(FindObjectsSortMode.None))
+                            if (shop.OffersQuestItem(obj.targetId)) Consider(shop.transform.position);
                     break;
                 case "reach_area":
                     foreach (var a in Object.FindObjectsByType<AreaTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None))

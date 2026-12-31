@@ -58,11 +58,11 @@ namespace Deutschland.Alltag
             {
                 Vector2 r = Random.insideUnitCircle.normalized * Random.Range(12f, D.spawnRadius);
                 var pos = new Vector3(spieler.x + r.x, 0f, spieler.z + r.y);
-                // Nicht in Häusern, Autos oder im Rhein.
+                var map = GameManager.Instance?.Database.Map;
+                if (map != null && (!map.Contains(pos.x, pos.z) || map.InRiver(pos.x, pos.z, 1f))) continue;
+                var landscape = Deutschland.World.WorldStreamer.Instance?.Landscape;
+                if (landscape != null) pos.y = landscape.Height(pos.x, pos.z);
                 if (Physics.CheckSphere(pos + Vector3.up * 0.9f, 0.6f, ~0, QueryTriggerInteraction.Ignore)) continue;
-                var gm = GameManager.Instance;
-                var river = gm != null ? gm.Database.Map.river : null;
-                if (river != null && pos.x > river.minX && pos.x < river.maxX) continue;
                 var teil = ZufallsTeil();
                 if (teil == null) return;
                 _liegend.Add(BaueTeil(teil, pos));

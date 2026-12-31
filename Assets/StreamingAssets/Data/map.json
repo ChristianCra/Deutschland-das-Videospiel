@@ -31,7 +31,23 @@
   "minX": -1150,
   "maxX": -950,
   "color": "#24546B",
-  "bankHeight": 1.2
+  "bankHeight": 1.2,
+  "bends": [
+   { "z": -2000, "offset": 0, "widening": 0 },
+   { "z": -1670, "offset": 210, "widening": 22 },
+   { "z": -1320, "offset": 160, "widening": 15 },
+   { "z": -925, "offset": -175, "widening": 39 },
+   { "z": -560, "offset": -120, "widening": 16 },
+   { "z": -235, "offset": -38, "widening": 2 },
+   { "z": -65, "offset": 0, "widening": 0 },
+   { "z": 55, "offset": 0, "widening": 0 },
+   { "z": 410, "offset": -65, "widening": 19 },
+   { "z": 780, "offset": -30, "widening": 9 },
+   { "z": 1050, "offset": -75, "widening": 10 },
+   { "z": 1360, "offset": -34, "widening": 18 },
+   { "z": 1700, "offset": 130, "widening": 24 },
+   { "z": 2000, "offset": 0, "widening": 0 }
+  ]
  },
  "districts": [
   {
@@ -449,10 +465,22 @@
      "shape": "cube",
      "x": 0,
      "y": 0.3,
-     "z": 0,
+     "z": -233,
      "sx": 30,
      "sy": 0.6,
-     "sz": 900,
+     "sz": 434,
+     "rotY": 0,
+     "color": "#B8AE9C",
+     "collider": false
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 0.3,
+     "z": 223,
+     "sx": 30,
+     "sy": 0.6,
+     "sz": 454,
      "rotY": 0,
      "color": "#B8AE9C",
      "collider": false
@@ -1221,6 +1249,30 @@
      "rotY": 0,
      "color": "#333333",
      "collider": false
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 35.6,
+     "z": 0,
+     "sx": 14,
+     "sy": 1.6,
+     "sz": 2,
+     "rotY": 0,
+     "color": "#C98B2A",
+     "collider": true
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 33.85,
+     "z": 40,
+     "sx": 0.16,
+     "sy": 1.8,
+     "sz": 0.16,
+     "rotY": 0,
+     "color": "#4B4740",
+     "collider": false
     }
    ]
   },
@@ -1283,6 +1335,30 @@
      "sz": 4,
      "rotY": 0,
      "color": "#333333",
+     "collider": false
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 35.6,
+     "z": 0,
+     "sx": 14,
+     "sy": 1.6,
+     "sz": 2,
+     "rotY": 0,
+     "color": "#C98B2A",
+     "collider": true
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 33.85,
+     "z": 40,
+     "sx": 0.16,
+     "sy": 1.8,
+     "sz": 0.16,
+     "rotY": 0,
+     "color": "#4B4740",
      "collider": false
     }
    ]
@@ -1347,6 +1423,30 @@
      "rotY": 0,
      "color": "#333333",
      "collider": false
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 35.6,
+     "z": 0,
+     "sx": 14,
+     "sy": 1.6,
+     "sz": 2,
+     "rotY": 0,
+     "color": "#C98B2A",
+     "collider": true
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 33.85,
+     "z": 40,
+     "sx": 0.16,
+     "sy": 1.8,
+     "sz": 0.16,
+     "rotY": 0,
+     "color": "#4B4740",
+     "collider": false
     }
    ]
   },
@@ -1409,6 +1509,30 @@
      "sz": 4,
      "rotY": 0,
      "color": "#333333",
+     "collider": false
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 35.6,
+     "z": 0,
+     "sx": 14,
+     "sy": 1.6,
+     "sz": 2,
+     "rotY": 0,
+     "color": "#C98B2A",
+     "collider": true
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 33.85,
+     "z": 40,
+     "sx": 0.16,
+     "sy": 1.8,
+     "sz": 0.16,
+     "rotY": 0,
+     "color": "#4B4740",
      "collider": false
     }
    ]
@@ -1523,7 +1647,7 @@
    "z": -700,
    "rotY": 0,
    "label": "Hauptbahnhof\nAktuelle Verspätung: ja",
-   "labelHeight": 63.0,
+   "labelHeight": 41,
    "areaId": "hauptbahnhof",
    "areaSx": 180,
    "areaSz": 110,
@@ -1531,50 +1655,74 @@
     {
      "shape": "cube",
      "x": 0,
-     "y": 12,
+     "y": 10.5,
      "z": 0,
-     "sx": 160,
-     "sy": 24,
+     "sx": 48,
+     "sy": 21,
      "sz": 40,
      "rotY": 0,
-     "color": "#A39A8C",
+     "color": "#9F8E78",
      "collider": true
     },
     {
-     "shape": "cylinder",
-     "x": 0,
-     "y": 26,
+     "shape": "cube",
+     "x": -52,
+     "y": 7,
      "z": 0,
-     "sx": 150,
-     "sy": 6,
-     "sz": 36,
+     "sx": 56,
+     "sy": 14,
+     "sz": 32,
      "rotY": 0,
-     "color": "#6F7F8A",
-     "collider": false
+     "color": "#AA987F",
+     "collider": true
+    },
+    {
+     "shape": "cube",
+     "x": 52,
+     "y": 7,
+     "z": 0,
+     "sx": 56,
+     "sy": 14,
+     "sz": 32,
+     "rotY": 0,
+     "color": "#AA987F",
+     "collider": true
     },
     {
      "shape": "cube",
      "x": -70,
-     "y": 30,
+     "y": 19,
      "z": 0,
      "sx": 14,
-     "sy": 60,
+     "sy": 38,
      "sz": 14,
      "rotY": 0,
-     "color": "#8A8174",
+     "color": "#93816C",
      "collider": true
     },
     {
      "shape": "cube",
      "x": 0,
-     "y": 3,
-     "z": -45,
-     "sx": 170,
-     "sy": 0.6,
-     "sz": 40,
+     "y": 0.09,
+     "z": -38,
+     "sx": 164,
+     "sy": 0.18,
+     "sz": 35,
      "rotY": 0,
-     "color": "#777777",
-     "collider": false
+     "color": "#85817B",
+     "collider": true
+    },
+    {
+     "shape": "cube",
+     "x": 0,
+     "y": 0.07,
+     "z": 27,
+     "sx": 154,
+     "sy": 0.14,
+     "sz": 21,
+     "rotY": 0,
+     "color": "#9A9388",
+     "collider": true
     }
    ]
   },
@@ -1657,10 +1805,10 @@
     {
      "shape": "cube",
      "x": 0,
-     "y": 0.5,
+     "y": 0.11,
      "z": 0,
      "sx": 60,
-     "sy": 1,
+     "sy": 0.22,
      "sz": 8,
      "rotY": 0,
      "color": "#999999",
@@ -1880,72 +2028,14 @@
    "z": 1700,
    "rotY": 0,
    "label": "Burg Schanzendorf",
-   "labelHeight": 39.0,
+   "labelHeight": 24,
    "areaId": "burg",
    "areaSx": 80,
    "areaSz": 80,
-   "parts": [
-    {
-     "shape": "cube",
-     "x": 0,
-     "y": 10,
-     "z": 0,
-     "sx": 60,
-     "sy": 20,
-     "sz": 60,
-     "rotY": 0,
-     "color": "#8A8274",
-     "collider": true
-    },
-    {
-     "shape": "cylinder",
-     "x": -30,
-     "y": 18,
-     "z": -30,
-     "sx": 12,
-     "sy": 36,
-     "sz": 12,
-     "rotY": 0,
-     "color": "#7A7264",
-     "collider": true
-    },
-    {
-     "shape": "cylinder",
-     "x": 30,
-     "y": 18,
-     "z": -30,
-     "sx": 12,
-     "sy": 36,
-     "sz": 12,
-     "rotY": 0,
-     "color": "#7A7264",
-     "collider": true
-    },
-    {
-     "shape": "cylinder",
-     "x": -30,
-     "y": 18,
-     "z": 30,
-     "sx": 12,
-     "sy": 36,
-     "sz": 12,
-     "rotY": 0,
-     "color": "#7A7264",
-     "collider": true
-    },
-    {
-     "shape": "cylinder",
-     "x": 30,
-     "y": 18,
-     "z": 30,
-     "sx": 12,
-     "sy": 36,
-     "sz": 12,
-     "rotY": 0,
-     "color": "#7A7264",
-     "collider": true
-    }
-   ]
+   "generator": "burg",
+   "footprintX": 68,
+   "footprintZ": 68,
+   "parts": []
   },
   {
    "id": "schanze",
@@ -1955,45 +2045,45 @@
    "z": 1430,
    "rotY": 0,
    "label": "Skisprungschanze\nSchnee wird nachgeliefert",
-   "labelHeight": 30.0,
+   "labelHeight": 38,
    "areaId": "schanze",
    "areaSx": 30,
    "areaSz": 140,
+   "generator": "skisprungschanze",
+   "footprintX": 30,
+   "footprintZ": 140,
+   "parts": []
+  },
+  {
+   "id": "drachenschanze",
+   "name": "Drachenschanze",
+   "district": "schanzendorf",
+   "x": -1559,
+   "z": 1359,
+   "rotY": -102,
+   "prefab": "Wahrzeichen/Drachenschanze",
+   "footprintX": 16,
+   "footprintZ": 16,
+   "label": "Drachenschanze",
+   "labelHeight": 15
+  },
+  {
+   "id": "drachenschanze_garage",
+   "name": "Doppelgarage der Drachenschanze",
+   "district": "schanzendorf",
+   "x": -1530.145,
+   "z": 1365.133,
+   "rotY": 78,
    "parts": [
     {
      "shape": "cube",
      "x": 0,
-     "y": 25,
+     "y": 1.53,
      "z": 0,
-     "sx": 10,
-     "sy": 4,
-     "sz": 120,
-     "rotY": 0,
-     "color": "#D8D8D8",
-     "collider": true
-    },
-    {
-     "shape": "cube",
-     "x": 0,
-     "y": 12,
-     "z": 55,
-     "sx": 6,
-     "sy": 24,
-     "sz": 6,
-     "rotY": 0,
-     "color": "#666666",
-     "collider": true
-    },
-    {
-     "shape": "cube",
-     "x": 0,
-     "y": 12,
-     "z": -50,
-     "sx": 6,
-     "sy": 24,
-     "sz": 6,
-     "rotY": 0,
-     "color": "#666666",
+     "sx": 7.8,
+     "sy": 3.06,
+     "sz": 6.4,
+     "color": "#AD9669",
      "collider": true
     }
    ]
@@ -2065,7 +2155,7 @@
     {
      "shape": "sphere",
      "x": 0,
-     "y": 19,
+     "y": 17.75,
      "z": 0,
      "sx": 8,
      "sy": 8,
@@ -2078,7 +2168,7 @@
      "shape": "cube",
      "x": 0,
      "y": 4,
-     "z": -18,
+     "z": -17.9,
      "sx": 16,
      "sy": 0.4,
      "sz": 6,
@@ -2523,39 +2613,16 @@
     },
     {
      "shape": "cube",
-     "x": 0,
-     "y": 23.2,
+     "helipad": true,
+     "x": -33,
+     "y": 0.11,
      "z": 0,
-     "sx": 10,
-     "sy": 0.3,
-     "sz": 10,
+     "sx": 12,
+     "sy": 0.22,
+     "sz": 12,
      "rotY": 0,
-     "color": "#C9C9C4",
-     "collider": false
-    },
-    {
-     "shape": "cube",
-     "x": 0,
-     "y": 23.4,
-     "z": 0,
-     "sx": 1.4,
-     "sy": 0.1,
-     "sz": 6,
-     "rotY": 0,
-     "color": "#E8C040",
-     "collider": false
-    },
-    {
-     "shape": "cube",
-     "x": 0,
-     "y": 23.4,
-     "z": 0,
-     "sx": 6,
-     "sy": 0.1,
-     "sz": 1.4,
-     "rotY": 0,
-     "color": "#E8C040",
-     "collider": false
+     "color": "#5D6E75",
+     "collider": true
     },
     {
      "shape": "cube",
@@ -3743,7 +3810,7 @@
    "z": -368.8,
    "rotY": -90.0,
    "label": "Spielplatz\nEltern haften für ihre Kinder. Kinder für ihre Eltern.",
-   "labelHeight": 5.5,
+   "labelHeight": 4.9,
    "areaId": "spielplatz",
    "areaSx": 20.0,
    "areaSz": 26.0,
@@ -3759,102 +3826,6 @@
      "rotY": 0,
      "color": "#D9C9A3",
      "collider": false
-    },
-    {
-     "shape": "cube",
-     "x": -6,
-     "y": 1.2,
-     "z": 2,
-     "sx": 0.2,
-     "sy": 2.4,
-     "sz": 0.2,
-     "rotY": 0,
-     "color": "#C23B3B",
-     "collider": true
-    },
-    {
-     "shape": "cube",
-     "x": -2,
-     "y": 1.2,
-     "z": 2,
-     "sx": 0.2,
-     "sy": 2.4,
-     "sz": 0.2,
-     "rotY": 0,
-     "color": "#C23B3B",
-     "collider": true
-    },
-    {
-     "shape": "cube",
-     "x": -4,
-     "y": 2.4,
-     "z": 2,
-     "sx": 4.4,
-     "sy": 0.2,
-     "sz": 0.2,
-     "rotY": 0,
-     "color": "#C23B3B",
-     "collider": false
-    },
-    {
-     "shape": "cube",
-     "x": -4,
-     "y": 0.5,
-     "z": 2,
-     "sx": 1,
-     "sy": 0.1,
-     "sz": 0.4,
-     "rotY": 0,
-     "color": "#3A3A3A",
-     "collider": false
-    },
-    {
-     "shape": "cube",
-     "x": 6,
-     "y": 1.2,
-     "z": 3,
-     "sx": 1.2,
-     "sy": 2.4,
-     "sz": 1.2,
-     "rotY": 0,
-     "color": "#3A6EB5",
-     "collider": true
-    },
-    {
-     "shape": "cube",
-     "x": 6,
-     "y": 1.2,
-     "z": -1.5,
-     "sx": 1.2,
-     "sy": 0.2,
-     "sz": 6,
-     "rotY": 0,
-     "color": "#F2C94C",
-     "collider": false
-    },
-    {
-     "shape": "cylinder",
-     "x": -5,
-     "y": 0.2,
-     "z": -5,
-     "sx": 6,
-     "sy": 0.4,
-     "sz": 6,
-     "rotY": 0,
-     "color": "#E8D7A8",
-     "collider": false
-    },
-    {
-     "shape": "cube",
-     "x": 9,
-     "y": 0.5,
-     "z": -6,
-     "sx": 4,
-     "sy": 1,
-     "sz": 0.3,
-     "rotY": 0,
-     "color": "#8C5A3A",
-     "collider": true
     }
    ]
   },
@@ -4504,7 +4475,7 @@
     {
      "shape": "cube",
      "x": -8,
-     "y": 12,
+     "y": 10.85,
      "z": -18,
      "sx": 6,
      "sy": 3,
@@ -4707,6 +4678,30 @@
      "rotY": 0,
      "color": "#E6E4DE",
      "collider": false
+    },
+    {
+     "shape": "cube",
+     "x": -34.3,
+     "y": 0.66,
+     "z": -20.5,
+     "sx": 0.16,
+     "sy": 1.32,
+     "sz": 0.18,
+     "rotY": 0,
+     "color": "#5E4A44",
+     "collider": true
+    },
+    {
+     "shape": "cube",
+     "x": -31.7,
+     "y": 0.66,
+     "z": -20.5,
+     "sx": 0.16,
+     "sy": 1.32,
+     "sz": 0.18,
+     "rotY": 0,
+     "color": "#5E4A44",
+     "collider": true
     }
    ]
   },
@@ -4933,7 +4928,7 @@
     {
      "shape": "cube",
      "x": 0,
-     "y": 5.5,
+     "y": 5.43,
      "z": -13,
      "sx": 44,
      "sy": 0.1,

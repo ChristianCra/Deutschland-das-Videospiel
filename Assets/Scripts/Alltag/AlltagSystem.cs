@@ -141,13 +141,11 @@ namespace Deutschland.Alltag
         void Start()
         {
             BaueOrte();
-            Wetter.Init();
             gameObject.AddComponent<Handy>().Init(this);
         }
 
         void Update()
         {
-            Wetter.AktualisiereAnzeige();
             var gm = GameManager.Instance;
             if (gm == null || gm.InCharacterSelect || gm.Paused || gm.Stats == null) return;
             ZaehleTage();
@@ -329,7 +327,12 @@ namespace Deutschland.Alltag
             bool tall = type == PrimitiveType.Cylinder || type == PrimitiveType.Capsule;
             body.transform.localPosition = new Vector3(0f, ort.sy * 0.5f, 0f);
             body.transform.localScale = new Vector3(ort.sx, tall ? ort.sy * 0.5f : ort.sy, ort.sz);
-            body.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(VehicleFactory.ParseColor(ort.farbe, Color.gray));
+            var tint = VehicleFactory.ParseColor(ort.farbe, Color.gray);
+            body.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(tint);
+            if (ort.kind == "tonne")
+                StreetDetails.Bin(holder.transform, body, new Vector3(ort.sx, ort.sy, ort.sz), tint, ort.param);
+            else if (ort.id == "stammtisch_west" || ort.id == "kegelbahn_west")
+                StreetDetails.WestStreetVenue(holder.transform, body, new Vector3(ort.sx, ort.sy, ort.sz), tint, ort.id == "stammtisch_west");
 
             if (!string.IsNullOrEmpty(ort.label))
                 VehicleFactory.Label(holder, ort.label, ort.sy + 0.8f, new Color(1f, 0.9f, 0.55f));

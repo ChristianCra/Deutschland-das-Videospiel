@@ -1,0 +1,212 @@
+Drachenlord (drachenlord)
+70 Zeilen, Ordner Assets/StreamingAssets/Stimmen/drachenlord/
+
+--- idle_1.mp3 (Smalltalk)
+Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum.
+
+--- idle_2.mp3 (Smalltalk)
+Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen.
+
+--- idle_3.mp3 (Smalltalk)
+Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort!
+
+--- idle_4.mp3 (Smalltalk)
+Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe.
+
+--- idle_5.mp3 (Smalltalk)
+Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben.
+
+--- idle_6.mp3 (Smalltalk)
+Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- zaun_auf_halbmast_offer_1.mp3 (Zaun auf Halbmast: Angebot)
+Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort!
+
+--- zaun_auf_halbmast_offer_2.mp3 (Zaun auf Halbmast: Angebot)
+Hier vorne hängt ein Zaunfeld schief. Kannst du das wieder festmachen?
+
+--- zaun_auf_halbmast_offer_3.mp3 (Zaun auf Halbmast: Angebot)
+Das Werkzeug steht direkt beim kaputten Stück an der Straßenseite.
+
+--- zaun_auf_halbmast_accept_1.mp3 (Zaun auf Halbmast: angenommen)
+Danke dir. Das verbogene Gitter ist gleich neben der Einfahrt.
+
+--- zaun_auf_halbmast_decline_1.mp3 (Zaun auf Halbmast: abgelehnt)
+Alles klar. Der Zaun läuft mir eh nicht weg.
+
+--- zaun_auf_halbmast_inProgress_1.mp3 (Zaun auf Halbmast: läuft noch)
+Vorne an der Straße, gleich rechts neben dem Eingang hängt das Feld schief.
+
+--- zaun_auf_halbmast_complete_1.mp3 (Zaun auf Halbmast: Abschluss (Anruf))
+Der Zaun steht wieder. Danke für die Hilfe. Die 120 Euro sind unterwegs.
+
+--- rote_haggebuddne_offer_1.mp3 (Rote Haggebuddne: Angebot)
+Alda... überall liegen Haggebuddne rum. Sammel die ein, bevor die Haider wieder alles verwüschdn.
+
+--- rote_haggebuddne_offer_2.mp3 (Rote Haggebuddne: Angebot)
+Kannst du mir ein paar rote Haggebuddne pflücken? Am Ortseingang stehen sechs Sträucher an der Landstraße.
+
+--- rote_haggebuddne_accept_1.mp3 (Rote Haggebuddne: angenommen)
+Bring mir von jedem Strauch eine Handvoll.
+
+--- rote_haggebuddne_decline_1.mp3 (Rote Haggebuddne: abgelehnt)
+Alles klar, dann später.
+
+--- rote_haggebuddne_inProgress_1.mp3 (Rote Haggebuddne: läuft noch)
+Schau auf beiden Seiten der Landstraße. Die roten Haggebuddne hängen unter den Blättern.
+
+--- rote_haggebuddne_complete_1.mp3 (Rote Haggebuddne: Abschluss)
+Sechs Handvoll, passt. Danke fürs Pflücken! Hier sind deine 90 Euro.
+
+--- mettigel_rettung_offer_1.mp3 (Mettigel-Rettung: Angebot)
+Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum. Sammel die ein und bring sie zur Schanze, bevor noch einer auf dumme Ideen kommt.
+
+--- mettigel_rettung_offer_2.mp3 (Mettigel-Rettung: Angebot)
+Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg.
+
+--- mettigel_rettung_accept_1.mp3 (Mettigel-Rettung: angenommen)
+Danke dir. Heb sie vorsichtig auf, die sind empfindlich.
+
+--- mettigel_rettung_decline_1.mp3 (Mettigel-Rettung: abgelehnt)
+Alles klar. Dann such ich später selber.
+
+--- mettigel_rettung_inProgress_1.mp3 (Mettigel-Rettung: läuft noch)
+Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg.
+
+--- mettigel_rettung_complete_1.mp3 (Mettigel-Rettung: Abschluss)
+Alle drei sind wieder da. Ich pass auf sie auf.
+
+--- haider_meldung_offer_1.mp3 (Haider-Meldung: Angebot)
+Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen.
+
+--- haider_meldung_offer_2.mp3 (Haider-Meldung: Angebot)
+Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock.
+
+--- haider_meldung_accept_1.mp3 (Haider-Meldung: angenommen)
+Schreib nur die Schäden auf. Den Rest macht der Wachtmeister.
+
+--- haider_meldung_decline_1.mp3 (Haider-Meldung: abgelehnt)
+Passt schon. Die Schilder laufen nicht weg.
+
+--- haider_meldung_inProgress_1.mp3 (Haider-Meldung: läuft noch)
+Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock.
+
+--- haider_meldung_complete_1.mp3 (Haider-Meldung: Abschluss)
+Gut, dann kümmert sich der Wachtmeister drum.
+
+--- ofenkaese_notstand_offer_1.mp3 (Ofenkäse-Notstand: Angebot)
+Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe.
+
+--- ofenkaese_notstand_offer_2.mp3 (Ofenkäse-Notstand: Angebot)
+Im Knausermarkt steht eine Packung in der Kühltheke.
+
+--- ofenkaese_notstand_accept_1.mp3 (Ofenkäse-Notstand: angenommen)
+Danke. Ich heiz schon mal vor.
+
+--- ofenkaese_notstand_decline_1.mp3 (Ofenkäse-Notstand: abgelehnt)
+Na gut. Dann gibt's heute halt Brot.
+
+--- ofenkaese_notstand_inProgress_1.mp3 (Ofenkäse-Notstand: läuft noch)
+Im Knausermarkt steht eine Packung in der Kühltheke.
+
+--- ofenkaese_notstand_complete_1.mp3 (Ofenkäse-Notstand: Abschluss)
+Da isser ja. Der Ofen kann wieder an.
+
+--- raenga_abholen_offer_1.mp3 (Rettet den Ränga: Angebot)
+Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben.
+
+--- raenga_abholen_offer_2.mp3 (Rettet den Ränga: Angebot)
+Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze.
+
+--- raenga_abholen_accept_1.mp3 (Rettet den Ränga: angenommen)
+Fahr vorsichtig. Der hat schon genug mitgemacht.
+
+--- raenga_abholen_decline_1.mp3 (Rettet den Ränga: abgelehnt)
+Alles klar, der steht da noch länger.
+
+--- raenga_abholen_inProgress_1.mp3 (Rettet den Ränga: läuft noch)
+Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze.
+
+--- raenga_abholen_complete_1.mp3 (Rettet den Ränga: Abschluss)
+Der Ränga steht wieder da. Danke dir.
+
+--- warnung_fuer_die_schanze_offer_1.mp3 (Warnung für die Schanze: Angebot)
+Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze.
+
+--- warnung_fuer_die_schanze_offer_2.mp3 (Warnung für die Schanze: Angebot)
+Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe.
+
+--- warnung_fuer_die_schanze_accept_1.mp3 (Warnung für die Schanze: angenommen)
+Danke. Ruhig bleiben und Bescheid sagen, mehr braucht's nicht.
+
+--- warnung_fuer_die_schanze_decline_1.mp3 (Warnung für die Schanze: abgelehnt)
+Alles klar. Dann häng ich den Zettel später selber auf.
+
+--- warnung_fuer_die_schanze_inProgress_1.mp3 (Warnung für die Schanze: läuft noch)
+Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe.
+
+--- warnung_fuer_die_schanze_complete_1.mp3 (Warnung für die Schanze: Abschluss)
+Der Hinweis hängt. Jetzt lassen wir den Wachtmeister seine Arbeit machen.
+
+--- dachdegger_offer_1.mp3 (Ich hob scho mal als Dachdegger gearbeitet: Angebot)
+Ich hob scho mal als Dachdegger gearbeitet.
+
+--- dachdegger_offer_2.mp3 (Ich hob scho mal als Dachdegger gearbeitet: Angebot)
+Seit dem letzten Sturm tropft mir das Dach direkt auf den Schreibtisch. Kannst du die kaputten Schindeln ersetzen?
+
+--- dachdegger_accept_1.mp3 (Ich hob scho mal als Dachdegger gearbeitet: angenommen)
+Der Zimmermannshammer liegt am Eingang und die Ersatzschindeln neben der Leiter. Steig danach bei der Leiter aufs Dach. Die blaue Plane zeigt dir die kaputte Stelle.
+
+--- dachdegger_decline_1.mp3 (Ich hob scho mal als Dachdegger gearbeitet: abgelehnt)
+Na gut. Dann stell ich noch ’nen Eimer drunter.
+
+--- dachdegger_inProgress_1.mp3 (Ich hob scho mal als Dachdegger gearbeitet: läuft noch)
+Hol Hammer und Schindeln. Steig an der Leiter hoch und ersetze die Schindeln dort, wo die blaue Plane liegt. Die Leiter bringt dich auch wieder runter.
+
+--- dachdegger_complete_1.mp3 (Ich hob scho mal als Dachdegger gearbeitet: Abschluss)
+Die neuen Schindeln sitzen. Jetzt brauch ich den Eimer bloß noch zum Putzen. Hier, deine 160 Euro.
+
+--- warumnae_brille_offer_1.mp3 (warumnä trage ich eine brille?: Angebot)
+Warumnä trage ich eine Brille? Weil ich ohne die Chatnachrichten bloß noch als grauen Brei seh, Alda.
+
+--- warumnae_brille_offer_2.mp3 (warumnä trage ich eine brille?: Angebot)
+Meine alte ist hin. Hol mir bitte eine neue Lesebrille ausm Knausermarkt.
+
+--- warumnae_brille_accept_1.mp3 (warumnä trage ich eine brille?: angenommen)
+Frag Jacqueline an der Kasse. Die Brille kostet 19 Euro. Ich zahl dir den Einkauf zurück.
+
+--- warumnae_brille_decline_1.mp3 (warumnä trage ich eine brille?: abgelehnt)
+Dann muss ich die Schrift halt noch größer stellen.
+
+--- warumnae_brille_inProgress_1.mp3 (warumnä trage ich eine brille?: läuft noch)
+Im Knausermarkt im Bahnhofsviertel, an der Kasse. Bring die Brille danach zu mir.
+
+--- warumnae_brille_complete_1.mp3 (warumnä trage ich eine brille?: Abschluss)
+Aha, da steht „Ton aus“. Des hätt ich vor zehn Minuten lesen sollen. Danke! Hier sind 70 Euro, die Brille ist da schon mit drin.
+
+--- rendern_ist_hardde_arbeid_offer_1.mp3 (rendern ist hardde arbeid: Angebot)
+Rendern ist hardde arbeid, Alda. Mein Rechner hört sich schon beim Anschalten an wie der Ränga im zweiten Gang.
+
+--- rendern_ist_hardde_arbeid_offer_2.mp3 (rendern ist hardde arbeid: Angebot)
+Nimm die zwei Festplatten mit den Rohclips und bring sie zu Rewoutside. Der kann die zusammenschneiden.
+
+--- rendern_ist_hardde_arbeid_accept_1.mp3 (rendern ist hardde arbeid: angenommen)
+Die Platten liegen hier vorne am Eingang. Bring mir am Ende die mit den fertigen Clips zurück.
+
+--- rendern_ist_hardde_arbeid_decline_1.mp3 (rendern ist hardde arbeid: abgelehnt)
+Na gut. Dann lass ich den Rechner noch bissl vor sich hin rödeln.
+
+--- rendern_ist_hardde_arbeid_inProgress_1.mp3 (rendern ist hardde arbeid: läuft noch)
+Rewoutside sitzt in seinem Studio. Gib ihm die zwei Platten und hol bei ihm den fertigen Export ab.
+
+--- rendern_ist_hardde_arbeid_complete_1.mp3 (rendern ist hardde arbeid: Abschluss)
+Gib her. Aha, das Video fängt ja direkt an. Sonst sieht man erst zehn Sekunden lang meinen Fußboden.
+
+--- rendern_ist_hardde_arbeid_complete_2.mp3 (rendern ist hardde arbeid: Abschluss)
+Danke dir. Hier sind deine 220 Euro.

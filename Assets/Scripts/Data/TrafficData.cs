@@ -153,6 +153,7 @@ namespace Deutschland.Data
         public float greenSeconds = 8f;
         public float yellowSeconds = 2f;
         public bool followPedestrianLight;
+        public string exitEdgeId;
     }
 
     /// <summary>Blitzer. speedLimit 0 = Tempolimit der Kante (inkl. Baustelle).</summary>

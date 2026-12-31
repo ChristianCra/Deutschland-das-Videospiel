@@ -41,7 +41,12 @@ namespace Deutschland.World
             var pos = WorldStreamer.FocusPosition();
             var district = gm.Database.Map.DistrictAt(pos.x, pos.z);
             string id = district != null ? district.id : "umland";
-            if (id == _lastId) return;
+            if (id == _lastId)
+            {
+                // Ziel wurde erst aktiv, als der Spieler schon im Bezirk war.
+                if (gm.Quests?.WaitsForArea(id) == true) GameEvents.RaiseAreaEntered(id);
+                return;
+            }
             bool first = _lastId == "";
             _lastId = id;
             Current = district;

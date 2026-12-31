@@ -2,151 +2,156 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-637 Zeilen von 44 Sprechern.
+752 Zeilen von 45 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `tassenbaron/greeting_1.mp3` | Begrüßung | Siehst du diese Tasse? |
-| `tassenbaron/greeting_2.mp3` | Begrüßung | Diese Tasse macht mehr Umsatz als manche Unternehmen. |
-| `tassenbaron/idle_1.mp3` | Smalltalk | Filterkaffee ist kein Getränk. Filterkaffee ist eine Haltung. |
-| `tassenbaron/idle_2.mp3` | Smalltalk | Die Bohne regelt das. |
-| `tassenbaron/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `tassenbaron/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `tassenbaron/die_goldene_bohne_offer_1.mp3` | Die goldene Bohne: Angebot | Im Hafen steht Container 17. |
-| `tassenbaron/die_goldene_bohne_offer_2.mp3` | Die goldene Bohne: Angebot | Darin liegt die Goldene Bohne. Einzelstück. Unbezahlbar. |
-| `tassenbaron/die_goldene_bohne_offer_3.mp3` | Die goldene Bohne: Angebot | Holst du sie mir? Diskret. Ohne Quittung. |
-| `tassenbaron/die_goldene_bohne_accept_1.mp3` | Die goldene Bohne: angenommen | Sehr gut. Und kein Wort zum Zoll. |
-| `tassenbaron/die_goldene_bohne_decline_1.mp3` | Die goldene Bohne: abgelehnt | Dann eben nicht. Der Filterkaffee wartet auf dich. |
-| `tassenbaron/die_goldene_bohne_inProgress_1.mp3` | Die goldene Bohne: läuft noch | Container 17. Im Hafen. Das ist nicht kompliziert. |
-| `tassenbaron/die_goldene_bohne_complete_1.mp3` | Die goldene Bohne: Abschluss | Da ist sie ja. Sie glänzt sogar ohne Milchschaum. |
-| `tassenbaron/die_goldene_bohne_complete_2.mp3` | Die goldene Bohne: Abschluss | Hier, 500 Euro. Und ein Espresso aufs Haus. |
-| `tassenbaron/kaffeekrieg_offer_1.mp3` | Kaffeekrieg: Angebot | Drei Cafés in der Innenstadt machen mir die Preise kaputt. |
-| `tassenbaron/kaffeekrieg_offer_2.mp3` | Kaffeekrieg: Angebot | Finde sie. Ändere ihre Preisschilder. Hol mir ihre Kunden. |
+| `tassenbaron/greeting_1.mp3` ✓ | Begrüßung | Siehst du diese Tasse? |
+| `tassenbaron/greeting_2.mp3` ✓ | Begrüßung | Diese Tasse macht mehr Umsatz als manche Unternehmen. |
+| `tassenbaron/idle_1.mp3` ✓ | Smalltalk | Filterkaffee ist kein Getränk. Filterkaffee ist eine Haltung. |
+| `tassenbaron/idle_2.mp3` ✓ | Smalltalk | Die Bohne regelt das. |
+| `tassenbaron/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `tassenbaron/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `tassenbaron/die_goldene_bohne_offer_1.mp3` ✓ | Die goldene Bohne: Angebot | Im Hafen steht Container 17. |
+| `tassenbaron/die_goldene_bohne_offer_2.mp3` ✓ | Die goldene Bohne: Angebot | Darin liegt die Goldene Bohne. Einzelstück. Unbezahlbar. |
+| `tassenbaron/die_goldene_bohne_offer_3.mp3` ✓ | Die goldene Bohne: Angebot | Holst du sie mir? Diskret. Ohne Quittung. |
+| `tassenbaron/die_goldene_bohne_accept_1.mp3` ✓ | Die goldene Bohne: angenommen | Sehr gut. Und kein Wort zum Zoll. |
+| `tassenbaron/die_goldene_bohne_decline_1.mp3` ✓ | Die goldene Bohne: abgelehnt | Dann eben nicht. Der Filterkaffee wartet auf dich. |
+| `tassenbaron/die_goldene_bohne_inProgress_1.mp3` ✓ | Die goldene Bohne: läuft noch | Container 17. Im Hafen. Das ist nicht kompliziert. |
+| `tassenbaron/die_goldene_bohne_complete_1.mp3` ✓ | Die goldene Bohne: Abschluss | Da ist sie ja. Sie glänzt sogar ohne Milchschaum. |
+| `tassenbaron/die_goldene_bohne_complete_2.mp3` ✓ | Die goldene Bohne: Abschluss | Hier, 500 Euro. Und ein Espresso aufs Haus. |
+| `tassenbaron/kaffeekrieg_offer_1.mp3` ✓ | Kaffeekrieg: Angebot | Drei Cafés in der Innenstadt machen mir die Preise kaputt. |
+| `tassenbaron/kaffeekrieg_offer_2.mp3` ✓ | Kaffeekrieg: Angebot | Finde sie. Ändere ihre Preisschilder. Hol mir ihre Kunden. |
+| `tassenbaron/kaffeekrieg_accept_1.mp3` ✓ | Kaffeekrieg: angenommen | Gut. Und denk dran: Wir sabotieren nicht. Wir korrigieren den Markt. |
+| `tassenbaron/kaffeekrieg_decline_1.mp3` ✓ | Kaffeekrieg: abgelehnt | Dann trink weiter für 1,20 €. Aus Pappe. Ich verurteile dich nur innerlich. |
+| `tassenbaron/kaffeekrieg_inProgress_1.mp3` ✓ | Kaffeekrieg: läuft noch | Drei Cafés, drei Preisschilder, fünf Kunden. Das ist kein Krieg. Das ist Buchhaltung. |
+| `tassenbaron/kaffeekrieg_complete_1.mp3` ✓ | Kaffeekrieg: Abschluss | Die Kundschaft trinkt wieder aus Porzellan. Die Ordnung ist wiederhergestellt. |
+| `tassenbaron/kaffeekrieg_complete_2.mp3` ✓ | Kaffeekrieg: Abschluss | 1.500 Euro für dich. Und willkommen im Kaffee-Kartell. Offiziell sind wir ein Leseverein. |
 
 ## Mr. Geil (`mr_geil`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `mr_geil/greeting_1.mp3` | Begrüßung | Bist do geil? Ich bin Mr. Geil, oder was? |
-| `mr_geil/greeting_2.mp3` | Begrüßung | Die Regierong öberwacht ons. |
-| `mr_geil/greeting_4.mp3` | Begrüßung | Die Konzerne öberwachen ons. |
-| `mr_geil/greeting_5.mp3` | Begrüßung | Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was? |
-| `mr_geil/idle_1.mp3` | Smalltalk | Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch. |
-| `mr_geil/idle_2.mp3` | Smalltalk | Ich hab Kopfweh. Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was? |
-| `mr_geil/idle_4.mp3` | Smalltalk | Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa. |
-| `mr_geil/idle_5.mp3` | Smalltalk | Bleibt geil, Leute. Tschöss, ciao, oder was? |
-| `mr_geil/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `mr_geil/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `mr_geil/datenleck_offer_1.mp3` | Datenleck: Angebot | Broder. |
-| `mr_geil/datenleck_offer_3.mp3` | Datenleck: Angebot | Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles. |
-| `mr_geil/datenleck_offer_4.mp3` | Datenleck: Angebot | Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin, oder was? |
-| `mr_geil/datenleck_offer_5.mp3` | Datenleck: Angebot | Bin ich auch. Next Level, Broder. Aber das geht keinen was an. |
-| `mr_geil/datenleck_offer_6.mp3` | Datenleck: Angebot | Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. |
-| `mr_geil/datenleck_offer_8.mp3` | Datenleck: Angebot | Ganz geil, ganz leise, oder was? |
-| `mr_geil/datenleck_accept_1.mp3` | Datenleck: angenommen | Geil. Do bist jetzt offiziell Mr. Geil Jonior. Nor ohne Röckenschmerzen. |
-| `mr_geil/datenleck_decline_1.mp3` | Datenleck: abgelehnt | Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß, oder was? |
-| `mr_geil/datenleck_inProgress_1.mp3` | Datenleck: läuft noch | Karte, Rechenzentrom, Server, Bonker. |
-| `mr_geil/datenleck_inProgress_3.mp3` | Datenleck: läuft noch | Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch. |
-| `mr_geil/datenleck_complete_1.mp3` | Datenleck: Abschluss (Anruf) | Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab, oder was? |
-| `mr_geil/datenleck_complete_2.mp3` | Datenleck: Abschluss (Anruf) | Hier, 1.200 Euro. Ond ich schalt dir den Polizeifonk frei. Bleib geil, Broder. |
-| `mr_geil/glasfaser_endgegner_offer_1.mp3` | Glasfaser-Endgegner: Angebot | Digga, Notfall. |
-| `mr_geil/glasfaser_endgegner_offer_3.mp3` | Glasfaser-Endgegner: Angebot | Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren, oder was? |
-| `mr_geil/glasfaser_endgegner_offer_4.mp3` | Glasfaser-Endgegner: Angebot | Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt. |
-| `mr_geil/glasfaser_endgegner_offer_5.mp3` | Glasfaser-Endgegner: Angebot | Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät, oder was? |
-| `mr_geil/glasfaser_endgegner_accept_1.mp3` | Glasfaser-Endgegner: angenommen | Geil! |
-| `mr_geil/glasfaser_endgegner_accept_3.mp3` | Glasfaser-Endgegner: angenommen | Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst. |
-| `mr_geil/glasfaser_endgegner_decline_1.mp3` | Glasfaser-Endgegner: abgelehnt | Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland, oder was? |
-| `mr_geil/glasfaser_endgegner_inProgress_1.mp3` | Glasfaser-Endgegner: läuft noch | Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock. |
-| `mr_geil/glasfaser_endgegner_complete_1.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Internet ist wieder da! |
-| `mr_geil/glasfaser_endgegner_complete_3.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Mein Pols ist ronter. Ich bin wieder Mr. Geil, oder was? |
-| `mr_geil/glasfaser_endgegner_complete_4.mp3` | Glasfaser-Endgegner: Abschluss (Anruf) | Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute! |
-| `mr_geil/geklaut_aber_geil_offer_1.mp3` | Geklaut, aber geil: Angebot | Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1, oder was? |
-| `mr_geil/geklaut_aber_geil_offer_2.mp3` | Geklaut, aber geil: Angebot | Geklaut! |
-| `mr_geil/geklaut_aber_geil_offer_4.mp3` | Geklaut, aber geil: Angebot | Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da. |
-| `mr_geil/geklaut_aber_geil_offer_5.mp3` | Geklaut, aber geil: Angebot | Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides, oder was? |
-| `mr_geil/geklaut_aber_geil_offer_6.mp3` | Geklaut, aber geil: Angebot | Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog. |
-| `mr_geil/geklaut_aber_geil_accept_1.mp3` | Geklaut, aber geil: angenommen | Geil. |
-| `mr_geil/geklaut_aber_geil_accept_3.mp3` | Geklaut, aber geil: angenommen | Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie, oder was? |
-| `mr_geil/geklaut_aber_geil_accept_4.mp3` | Geklaut, aber geil: angenommen | Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag. |
-| `mr_geil/geklaut_aber_geil_decline_1.mp3` | Geklaut, aber geil: abgelehnt | Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray, oder was? |
-| `mr_geil/geklaut_aber_geil_inProgress_1.mp3` | Geklaut, aber geil: läuft noch | Blauer Wagen, weiße Streifen. |
-| `mr_geil/geklaut_aber_geil_inProgress_3.mp3` | Geklaut, aber geil: läuft noch | Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich. |
-| `mr_geil/geklaut_aber_geil_complete_1.mp3` | Geklaut, aber geil: Abschluss | Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil, oder was? |
-| `mr_geil/geklaut_aber_geil_complete_2.mp3` | Geklaut, aber geil: Abschluss | Repariert ond vollgetankt? Bist do geil? Do bist geil! |
-| `mr_geil/geklaut_aber_geil_complete_3.mp3` | Geklaut, aber geil: Abschluss | Hier, 1.500 Euro, bar. |
-| `mr_geil/geklaut_aber_geil_complete_5.mp3` | Geklaut, aber geil: Abschluss | Ond wie immer: Bleibt geil, oder was? |
-| `mr_geil/ruelpser_1.mp3` | Rülpser (nur Geräusch, kein Text) | *rülps* |
-| `mr_geil/ruelpser_2.mp3` | Rülpser (nur Geräusch, kein Text) | *rülps* |
-| `mr_geil/ruelpser_3.mp3` | Rülpser (nur Geräusch, kein Text) | *rülps* |
+| `mr_geil/greeting_1.mp3` ✓ | Begrüßung | Bist do geil? Ich bin Mr. Geil, oder was? |
+| `mr_geil/greeting_2.mp3` ✓ | Begrüßung | Die Regierong öberwacht ons. |
+| `mr_geil/greeting_4.mp3` ✓ | Begrüßung | Die Konzerne öberwachen ons. |
+| `mr_geil/greeting_5.mp3` ✓ | Begrüßung | Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was? |
+| `mr_geil/idle_1.mp3` ✓ | Smalltalk | Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch. |
+| `mr_geil/idle_2.mp3` ✓ | Smalltalk | Ich hab Kopfweh. Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was? |
+| `mr_geil/idle_4.mp3` ✓ | Smalltalk | Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa. |
+| `mr_geil/idle_5.mp3` ✓ | Smalltalk | Bleibt geil, Leute. Tschöss, ciao, oder was? |
+| `mr_geil/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `mr_geil/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `mr_geil/datenleck_offer_1.mp3` ✓ | Datenleck: Angebot | Broder. |
+| `mr_geil/datenleck_offer_3.mp3` ✓ | Datenleck: Angebot | Bist do geil? Ich hoffe, do bist geil. Ich brauch nämlich wen Geiles. |
+| `mr_geil/datenleck_offer_4.mp3` ✓ | Datenleck: Angebot | Im Rechenzentrom liegen Daten öber mich. Ich schwöre auf alles, da steht drin, dass ich Hypochonder bin, oder was? |
+| `mr_geil/datenleck_offer_5.mp3` ✓ | Datenleck: Angebot | Bin ich auch. Next Level, Broder. Aber das geht keinen was an. |
+| `mr_geil/datenleck_offer_6.mp3` ✓ | Datenleck: Angebot | Zogangskarte besorgen, rein, Dateien kopieren, zoröck in den Bonker. |
+| `mr_geil/datenleck_offer_8.mp3` ✓ | Datenleck: Angebot | Ganz geil, ganz leise, oder was? |
+| `mr_geil/datenleck_accept_1.mp3` ✓ | Datenleck: angenommen | Geil. Do bist jetzt offiziell Mr. Geil Jonior. Nor ohne Röckenschmerzen. |
+| `mr_geil/datenleck_decline_1.mp3` ✓ | Datenleck: abgelehnt | Okay, Digga. Dann google ich halt meine Symptome. Google ist der größte Feind, ich weiß, oder was? |
+| `mr_geil/datenleck_inProgress_1.mp3` ✓ | Datenleck: läuft noch | Karte, Rechenzentrom, Server, Bonker. |
+| `mr_geil/datenleck_inProgress_3.mp3` ✓ | Datenleck: läuft noch | Ich zähl mit. Ich zähl auch meinen Pols. Der ist zo hoch. |
+| `mr_geil/datenleck_complete_1.mp3` ✓ | Datenleck: Abschluss (Anruf) | Do hast es geschafft? Ich schwöre auf alles, das war das Geilste, was ich diese Woche gesehen hab, oder was? |
+| `mr_geil/datenleck_complete_2.mp3` ✓ | Datenleck: Abschluss (Anruf) | Hier, 1.200 Euro. Ond ich schalt dir den Polizeifonk frei. Bleib geil, Broder. |
+| `mr_geil/glasfaser_endgegner_offer_1.mp3` ✓ | Glasfaser-Endgegner: Angebot | Digga, Notfall. |
+| `mr_geil/glasfaser_endgegner_offer_3.mp3` ✓ | Glasfaser-Endgegner: Angebot | Einer will den einzigen Glasfaser-Verteiler der Stadt sabotieren, oder was? |
+| `mr_geil/glasfaser_endgegner_offer_4.mp3` ✓ | Glasfaser-Endgegner: Angebot | Wenn das Internet weg ist, kann ich nicht streamen. Wenn ich nicht streame, krieg ich Herzrasen. Ich hab das gegoogelt. |
+| `mr_geil/glasfaser_endgegner_offer_5.mp3` ✓ | Glasfaser-Endgegner: Angebot | Ich wette, das war der Rentner. Der streamt sowieso nor mit Faxgerät, oder was? |
+| `mr_geil/glasfaser_endgegner_accept_1.mp3` ✓ | Glasfaser-Endgegner: angenommen | Geil! |
+| `mr_geil/glasfaser_endgegner_accept_3.mp3` ✓ | Glasfaser-Endgegner: angenommen | Die geilste Commonity auf Twitch ond do. In der Reihenfolge. Nee, Spaß. Do zoerst. |
+| `mr_geil/glasfaser_endgegner_decline_1.mp3` ✓ | Glasfaser-Endgegner: abgelehnt | Tschöss, ciao! Dann gehen wir halt alle zoröck ins Neuland, oder was? |
+| `mr_geil/glasfaser_endgegner_inProgress_1.mp3` ✓ | Glasfaser-Endgegner: läuft noch | Verteilerkasten finden, Saboteur aufhalten, Internet wieder an. Ich mess solange meinen Blotdrock. |
+| `mr_geil/glasfaser_endgegner_complete_1.mp3` ✓ | Glasfaser-Endgegner: Abschluss (Anruf) | Internet ist wieder da! |
+| `mr_geil/glasfaser_endgegner_complete_3.mp3` ✓ | Glasfaser-Endgegner: Abschluss (Anruf) | Mein Pols ist ronter. Ich bin wieder Mr. Geil, oder was? |
+| `mr_geil/glasfaser_endgegner_complete_4.mp3` ✓ | Glasfaser-Endgegner: Abschluss (Anruf) | Das bleibt onter ons. Aber ich erzähl es trotzdem im Stream. Bleibt geil, Leute! |
+| `mr_geil/geklaut_aber_geil_offer_1.mp3` ✓ | Geklaut, aber geil: Angebot | Bist do geil? Ich gerade nicht. Mein Fjord Mastang ist weg. V8, Rennstreifen, Kennzeichen GEIL 1, oder was? |
+| `mr_geil/geklaut_aber_geil_offer_2.mp3` ✓ | Geklaut, aber geil: Angebot | Geklaut! |
+| `mr_geil/geklaut_aber_geil_offer_4.mp3` ✓ | Geklaut, aber geil: Angebot | Direkt vor der Haustör. Ich schwöre auf alles, gestern stand er noch da. |
+| `mr_geil/geklaut_aber_geil_offer_5.mp3` ✓ | Geklaut, aber geil: Angebot | Ich hab sofort Herzrasen gekriegt. Oder Vorhofflimmern. Hab's gegoogelt, ist bestimmt beides, oder was? |
+| `mr_geil/geklaut_aber_geil_offer_6.mp3` ✓ | Geklaut, aber geil: Angebot | Mein Handy sagt, er war zoletzt im Hafen. Kannst do ihn finden? Ich kann nicht raus, draußen ist Pollenflog. |
+| `mr_geil/geklaut_aber_geil_accept_1.mp3` ✓ | Geklaut, aber geil: angenommen | Geil. |
+| `mr_geil/geklaut_aber_geil_accept_3.mp3` ✓ | Geklaut, aber geil: angenommen | Ehrlich, das ist geil. Die Diebe haben bestimmt nicht getankt. Diebe tanken nie, oder was? |
+| `mr_geil/geklaut_aber_geil_accept_4.mp3` ✓ | Geklaut, aber geil: angenommen | Ond lass ihn beim TÖV dorchchecken. Ich schwöre auf alles, wenn da ein Doftbaum drin hängt, krieg ich Ausschlag. |
+| `mr_geil/geklaut_aber_geil_decline_1.mp3` ✓ | Geklaut, aber geil: abgelehnt | Okay. Dann soch ich ihn selbst. Mit Mondschotz ond Desinfektionsspray, oder was? |
+| `mr_geil/geklaut_aber_geil_inProgress_1.mp3` ✓ | Geklaut, aber geil: läuft noch | Blauer Wagen, weiße Streifen. |
+| `mr_geil/geklaut_aber_geil_inProgress_3.mp3` ✓ | Geklaut, aber geil: läuft noch | Erst finden, dann TÖV, dann Tanke. Ond bitte nicht reinniesen, ich bin empfindlich. |
+| `mr_geil/geklaut_aber_geil_complete_1.mp3` ✓ | Geklaut, aber geil: Abschluss | Da ist er! Ich hab Gänsehaut. Oder Fieber. Egal, beides geil, oder was? |
+| `mr_geil/geklaut_aber_geil_complete_2.mp3` ✓ | Geklaut, aber geil: Abschluss | Repariert ond vollgetankt? Bist do geil? Do bist geil! |
+| `mr_geil/geklaut_aber_geil_complete_3.mp3` ✓ | Geklaut, aber geil: Abschluss | Hier, 1.500 Euro, bar. |
+| `mr_geil/geklaut_aber_geil_complete_5.mp3` ✓ | Geklaut, aber geil: Abschluss | Ond wie immer: Bleibt geil, oder was? |
+| `mr_geil/ruelpser_1.mp3` ✓ | Rülpser (nur Geräusch, kein Text) | *rülps* |
+| `mr_geil/ruelpser_2.mp3` ✓ | Rülpser (nur Geräusch, kein Text) | *rülps* |
+| `mr_geil/ruelpser_3.mp3` ✓ | Rülpser (nur Geräusch, kein Text) | *rülps* |
 
 ## Monti (`monti`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `monti/greeting_1.mp3` | Begrüßung | Bruder. Digga. Bruder! |
-| `monti/greeting_2.mp3` | Begrüßung | Solange das Finanzamt nicht kommt, läuft alles hervorragend, Bruder. |
-| `monti/idle_1.mp3` | Smalltalk | Digga, das ist kein Glücksspiel. Das ist ein Geschäftsmodell, Bruder. |
-| `monti/idle_2.mp3` | Smalltalk | Bruder, Buxtehude hat mich zu dem gemacht, der ich bin. Und Buxtehude bereut nix, Digga. |
-| `monti/idle_3.mp3` | Smalltalk | Digga, ich hab mir wieder ein Auto gekauft. Aus Versehen, Bruder. Ich werd von allem süchtig. |
-| `monti/idle_4.mp3` | Smalltalk | Ganz ehrlich, Bruder: Zockt nicht, Digga. Außer hier. Hier ist es Kunst, Bruder. |
-| `monti/idle_5.mp3` | Smalltalk | Bruder, Agatha sagt, du sollst nicht an ihren Schreibtisch, Digga. Hat sie mir gesagt. Ganz sicher. |
-| `monti/idle_6.mp3` | Smalltalk | Digga, du hast Agatha knapp verpasst. Die war gerade noch da, Bruder. Wirklich. Frag den Stuhl. |
-| `monti/idle_7.mp3` | Smalltalk | Agatha ist Teilzeit, Bruder. Sehr Teilzeit. So Teilzeit, dass sie nie da ist, Digga. |
-| `monti/idle_8.mp3` | Smalltalk | Bruder, Agatha hat nur kein Instagram, keinen Ausweis und kein Gesicht, das ich beschreiben kann. Ganz normale Frau, Digga. |
-| `monti/idle_9.mp3` | Smalltalk | Digga, das ist kein Rauchen, Bruder. Das ist Wassermelone-Eis. Mit Nikotin, Digga. |
-| `monti/idle_10.mp3` | Smalltalk | Bruder, ich hör auf mit der Vape. Nach dem Zug. Und dem danach, Digga. |
-| `monti/idle_11.mp3` | Smalltalk | Die Vape hat mir Agatha geschenkt, Bruder. Lag einfach auf ihrem Schreibtisch, Digga. Zählt das? |
-| `monti/ambient_1.mp3` | Zuruf (Sprechblase in der Welt) | AGATHAAA! Bruder, hat einer Agatha gesehen? Digga, die war eben noch da. |
-| `monti/ambient_2.mp3` | Zuruf (Sprechblase in der Welt) | Agatha, mach mal Kaffee, Bruder! ... Agatha? Digga, die hört wieder nix. |
-| `monti/ambient_3.mp3` | Zuruf (Sprechblase in der Welt) | Digga, Agatha hat heute Homeoffice. Seit drei Jahren, Bruder. |
-| `monti/ambient_4.mp3` | Zuruf (Sprechblase in der Welt) | Bruder, Agatha macht bei mir die Buchhaltung. Deswegen findet das Finanzamt auch nix, Digga. |
-| `monti/ambient_5.mp3` | Zuruf (Sprechblase in der Welt) | Agatha! Ruf mal den Autohändler an, Bruder! Ich brauch wieder ein Auto, Digga! |
-| `monti/ambient_6.mp3` | Zuruf (Sprechblase in der Welt) | Digga, Agatha ist meine beste Mitarbeiterin, Bruder. Meine einzige. Und die unsichtbarste. |
-| `monti/ambient_7.mp3` | Zuruf (Sprechblase in der Welt) | *zieht* ... Bruder. *pustet* ... Digga, das war ein guter Zug. |
-| `monti/ambient_8.mp3` | Zuruf (Sprechblase in der Welt) | Agatha! Bring mal neue Pods, Bruder! ... Agatha? Digga, ich mach's selber. |
-| `monti/ambient_9.mp3` | Zuruf (Sprechblase in der Welt) | Bruder, ich vape nur, wenn ich wach bin, Digga. Und manchmal im Schlaf. |
-| `monti/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `monti/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `monti/der_sponsor_offer_1.mp3` | Der Sponsor: Angebot | Bruder. Digga. Hör zu, Bruder. Das Casino braucht einen Sponsor. |
-| `monti/der_sponsor_offer_2.mp3` | Der Sponsor: Angebot | Ich mach das nicht für die Kohle, Digga. Okay, Bruder, auch für die Kohle. |
-| `monti/der_sponsor_offer_3.mp3` | Der Sponsor: Angebot | Sponsor-Sascha wartet draußen. Hol den Vertrag, Bruder, bevor die Konkurrenz ihm was Besseres anbietet. |
-| `monti/der_sponsor_offer_4.mp3` | Der Sponsor: Angebot | Digga, ich komm aus Buxtehude. Buxtehude hat mich zu dem gemacht, der ich bin. Da lernt man Verhandeln im Kindergarten, Bruder. |
-| `monti/der_sponsor_offer_5.mp3` | Der Sponsor: Angebot | Normalerweise macht das Agatha, Bruder. Meine Assistentin. Die ist grad nur... kurz weg, Digga. |
-| `monti/der_sponsor_accept_1.mp3` | Der Sponsor: angenommen | Ehrenmann, Bruder! Und Digga: Glücksspiel ist nicht gut. Sag ich in jedem Stream. Danach gehen wir an den Tisch. |
-| `monti/der_sponsor_decline_1.mp3` | Der Sponsor: abgelehnt | Alles gut, Bruder. Dann frag ich den Knaller, Digga. Der unterschreibt alles für ein Brötchen. |
-| `monti/der_sponsor_inProgress_1.mp3` | Der Sponsor: läuft noch | Bruder. Sascha treffen, Vertrag holen, Konkurrenz rauskegeln. Digga, ich hab schon die nächste Karre im Konfigurator. |
-| `monti/der_sponsor_inProgress_2.mp3` | Der Sponsor: läuft noch | Agatha hätte das längst erledigt, Bruder. Die ist nur grad beim Zahnarzt, Digga. Schon seit Ostern. |
-| `monti/der_sponsor_complete_1.mp3` | Der Sponsor: Abschluss (Anruf) | BRUDER! Vertrag ist durch, Digga! Davon kauf ich mir direkt ein neues Auto. Der ist schon ziemlich geil, Bruder. |
-| `monti/der_sponsor_complete_2.mp3` | Der Sponsor: Abschluss (Anruf) | Hier, 800 Euro für dich, Bruder. Nicht alles verzocken, Digga. Ernsthaft jetzt. |
-| `monti/der_sponsor_complete_3.mp3` | Der Sponsor: Abschluss (Anruf) | Ich sag Agatha, sie soll den Vertrag abheften, Bruder. Sobald sie wieder da ist, Digga. |
-| `monti/das_turnier_offer_1.mp3` | Das Turnier: Angebot | Digga. Bruder. Wir machen ein Turnier. Großes Ding, Digga. Streamer aus ganz Deutschland. Live. |
-| `monti/das_turnier_offer_2.mp3` | Das Turnier: Angebot | Bühne aufbauen, Security klarmachen, Finale durchziehen. Was soll schon schiefgehen, Bruder. |
-| `monti/das_turnier_offer_3.mp3` | Das Turnier: Angebot | Und wenn was schiefgeht, Digga, sagen wir: Das war Content. |
-| `monti/das_turnier_offer_4.mp3` | Das Turnier: Angebot | Agatha macht die Gästeliste, Bruder. Hat sie zumindest nicht abgelehnt, Digga. |
-| `monti/das_turnier_accept_1.mp3` | Das Turnier: angenommen | Bruder, ich wusste, auf dich ist Verlass. Mehr als auf meine Kreditkarte, Digga. |
-| `monti/das_turnier_decline_1.mp3` | Das Turnier: abgelehnt | Schade, Bruder. Dann bau ich alles selber auf, Digga. Mit meinen Bodyguards. Die können nur gucken, Bruder. |
-| `monti/das_turnier_inProgress_1.mp3` | Das Turnier: läuft noch | Dreimal Aufbau, einmal Security, dann Finale, Bruder. Und Digga: Keiner drückt den Buzzer, bevor ich es sage. |
-| `monti/das_turnier_inProgress_2.mp3` | Das Turnier: läuft noch | Und Bruder, wenn du Agatha siehst: Sag ihr, die Gästeliste ist weg. Digga, ich glaub, die hat's nie gegeben. |
-| `monti/das_turnier_complete_1.mp3` | Das Turnier: Abschluss (Anruf) | Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut. |
-| `monti/das_turnier_complete_2.mp3` | Das Turnier: Abschluss (Anruf) | 2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga. |
-| `monti/das_turnier_complete_3.mp3` | Das Turnier: Abschluss (Anruf) | Agatha lässt dich übrigens grüßen, Bruder. Hat sie mir vorhin gesagt. Ganz leise, Digga. |
+| `monti/greeting_1.mp3` ✓ | Begrüßung | Bruder. Digga. Bruder! |
+| `monti/greeting_2.mp3` ✓ | Begrüßung | Solange das Finanzamt nicht kommt, läuft alles hervorragend, Bruder. |
+| `monti/idle_1.mp3` ✓ | Smalltalk | Digga, das ist kein Glücksspiel. Das ist ein Geschäftsmodell, Bruder. |
+| `monti/idle_2.mp3` ✓ | Smalltalk | Bruder, Buxtehude hat mich zu dem gemacht, der ich bin. Und Buxtehude bereut nix, Digga. |
+| `monti/idle_3.mp3` ✓ | Smalltalk | Digga, ich hab mir wieder ein Auto gekauft. Aus Versehen, Bruder. Ich werd von allem süchtig. |
+| `monti/idle_4.mp3` ✓ | Smalltalk | Ganz ehrlich, Bruder: Zockt nicht, Digga. Außer hier. Hier ist es Kunst, Bruder. |
+| `monti/idle_5.mp3` ✓ | Smalltalk | Bruder, Agatha sagt, du sollst nicht an ihren Schreibtisch, Digga. Hat sie mir gesagt. Ganz sicher. |
+| `monti/idle_6.mp3` ✓ | Smalltalk | Digga, du hast Agatha knapp verpasst. Die war gerade noch da, Bruder. Wirklich. Frag den Stuhl. |
+| `monti/idle_7.mp3` ✓ | Smalltalk | Agatha ist Teilzeit, Bruder. Sehr Teilzeit. So Teilzeit, dass sie nie da ist, Digga. |
+| `monti/idle_8.mp3` ✓ | Smalltalk | Bruder, Agatha hat nur kein Instagram, keinen Ausweis und kein Gesicht, das ich beschreiben kann. Ganz normale Frau, Digga. |
+| `monti/idle_9.mp3` ✓ | Smalltalk | Digga, das ist kein Rauchen, Bruder. Das ist Wassermelone-Eis. Mit Nikotin, Digga. |
+| `monti/idle_10.mp3` ✓ | Smalltalk | Bruder, ich hör auf mit der Vape. Nach dem Zug. Und dem danach, Digga. |
+| `monti/idle_11.mp3` ✓ | Smalltalk | Die Vape hat mir Agatha geschenkt, Bruder. Lag einfach auf ihrem Schreibtisch, Digga. Zählt das? |
+| `monti/ambient_1.mp3` ✓ | Zuruf (Sprechblase in der Welt) | AGATHAAA! Bruder, hat einer Agatha gesehen? Digga, die war eben noch da. |
+| `monti/ambient_2.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Agatha, mach mal Kaffee, Bruder! ... Agatha? Digga, die hört wieder nix. |
+| `monti/ambient_3.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Digga, Agatha hat heute Homeoffice. Seit drei Jahren, Bruder. |
+| `monti/ambient_4.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Bruder, Agatha macht bei mir die Buchhaltung. Deswegen findet das Finanzamt auch nix, Digga. |
+| `monti/ambient_5.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Agatha! Ruf mal den Autohändler an, Bruder! Ich brauch wieder ein Auto, Digga! |
+| `monti/ambient_6.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Digga, Agatha ist meine beste Mitarbeiterin, Bruder. Meine einzige. Und die unsichtbarste. |
+| `monti/ambient_7.mp3` ✓ | Zuruf (Sprechblase in der Welt) | *zieht* ... Bruder. *pustet* ... Digga, das war ein guter Zug. |
+| `monti/ambient_8.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Agatha! Bring mal neue Pods, Bruder! ... Agatha? Digga, ich mach's selber. |
+| `monti/ambient_9.mp3` ✓ | Zuruf (Sprechblase in der Welt) | Bruder, ich vape nur, wenn ich wach bin, Digga. Und manchmal im Schlaf. |
+| `monti/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `monti/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `monti/der_sponsor_offer_1.mp3` ✓ | Der Sponsor: Angebot | Bruder. Digga. Hör zu, Bruder. Das Casino braucht einen Sponsor. |
+| `monti/der_sponsor_offer_2.mp3` ✓ | Der Sponsor: Angebot | Ich mach das nicht für die Kohle, Digga. Okay, Bruder, auch für die Kohle. |
+| `monti/der_sponsor_offer_3.mp3` ✓ | Der Sponsor: Angebot | Sponsor-Sascha wartet draußen. Hol den Vertrag, Bruder, bevor die Konkurrenz ihm was Besseres anbietet. |
+| `monti/der_sponsor_offer_4.mp3` ✓ | Der Sponsor: Angebot | Digga, ich komm aus Buxtehude. Buxtehude hat mich zu dem gemacht, der ich bin. Da lernt man Verhandeln im Kindergarten, Bruder. |
+| `monti/der_sponsor_offer_5.mp3` ✓ | Der Sponsor: Angebot | Normalerweise macht das Agatha, Bruder. Meine Assistentin. Die ist grad nur... kurz weg, Digga. |
+| `monti/der_sponsor_accept_1.mp3` ✓ | Der Sponsor: angenommen | Ehrenmann, Bruder! Und Digga: Glücksspiel ist nicht gut. Sag ich in jedem Stream. Danach gehen wir an den Tisch. |
+| `monti/der_sponsor_decline_1.mp3` ✓ | Der Sponsor: abgelehnt | Alles gut, Bruder. Dann frag ich den Knaller, Digga. Der unterschreibt alles für ein Brötchen. |
+| `monti/der_sponsor_inProgress_1.mp3` ✓ | Der Sponsor: läuft noch | Bruder. Sascha treffen, Vertrag holen, Konkurrenz rauskegeln. Digga, ich hab schon die nächste Karre im Konfigurator. |
+| `monti/der_sponsor_inProgress_2.mp3` ✓ | Der Sponsor: läuft noch | Agatha hätte das längst erledigt, Bruder. Die ist nur grad beim Zahnarzt, Digga. Schon seit Ostern. |
+| `monti/der_sponsor_complete_1.mp3` ✓ | Der Sponsor: Abschluss (Anruf) | BRUDER! Vertrag ist durch, Digga! Davon kauf ich mir direkt ein neues Auto. Der ist schon ziemlich geil, Bruder. |
+| `monti/der_sponsor_complete_2.mp3` ✓ | Der Sponsor: Abschluss (Anruf) | Hier, 800 Euro für dich, Bruder. Nicht alles verzocken, Digga. Ernsthaft jetzt. |
+| `monti/der_sponsor_complete_3.mp3` ✓ | Der Sponsor: Abschluss (Anruf) | Ich sag Agatha, sie soll den Vertrag abheften, Bruder. Sobald sie wieder da ist, Digga. |
+| `monti/das_turnier_offer_1.mp3` ✓ | Das Turnier: Angebot | Digga. Bruder. Wir machen ein Turnier. Großes Ding, Digga. Streamer aus ganz Deutschland. Live. |
+| `monti/das_turnier_offer_2.mp3` ✓ | Das Turnier: Angebot | Bühne aufbauen, Security klarmachen, Finale durchziehen. Was soll schon schiefgehen, Bruder. |
+| `monti/das_turnier_offer_3.mp3` ✓ | Das Turnier: Angebot | Und wenn was schiefgeht, Digga, sagen wir: Das war Content. |
+| `monti/das_turnier_offer_4.mp3` ✓ | Das Turnier: Angebot | Agatha macht die Gästeliste, Bruder. Hat sie zumindest nicht abgelehnt, Digga. |
+| `monti/das_turnier_accept_1.mp3` ✓ | Das Turnier: angenommen | Bruder, ich wusste, auf dich ist Verlass. Mehr als auf meine Kreditkarte, Digga. |
+| `monti/das_turnier_decline_1.mp3` ✓ | Das Turnier: abgelehnt | Schade, Bruder. Dann bau ich alles selber auf, Digga. Mit meinen Bodyguards. Die können nur gucken, Bruder. |
+| `monti/das_turnier_inProgress_1.mp3` ✓ | Das Turnier: läuft noch | Dreimal Aufbau, einmal Security, dann Finale, Bruder. Und Digga: Keiner drückt den Buzzer, bevor ich es sage. |
+| `monti/das_turnier_inProgress_2.mp3` ✓ | Das Turnier: läuft noch | Und Bruder, wenn du Agatha siehst: Sag ihr, die Gästeliste ist weg. Digga, ich glaub, die hat's nie gegeben. |
+| `monti/das_turnier_complete_1.mp3` ✓ | Das Turnier: Abschluss (Anruf) | Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut. |
+| `monti/das_turnier_complete_2.mp3` ✓ | Das Turnier: Abschluss (Anruf) | 2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga. |
+| `monti/das_turnier_complete_3.mp3` ✓ | Das Turnier: Abschluss (Anruf) | Agatha lässt dich übrigens grüßen, Bruder. Hat sie mir vorhin gesagt. Ganz leise, Digga. |
 
 ## Schradinus Habicht (`schradinus`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `schradinus/greeting_1.mp3` | Begrüßung | Hallo, hallo, und herzlich willkommen! |
-| `schradinus/greeting_2.mp3` | Begrüßung | Ich habe alles im Griff. Zumindest glaube ich das. |
-| `schradinus/idle_1.mp3` | Smalltalk | Chat, ist das gerade live? |
-| `schradinus/idle_2.mp3` | Smalltalk | Jetzt anrufen! Die Leitungen sind frei! Ach so, das war bei 9Live. |
-| `schradinus/idle_3.mp3` | Smalltalk | Rentner? Ich bin nicht alt. Ich bin vintage. |
-| `schradinus/idle_4.mp3` | Smalltalk | Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes. |
-| `schradinus/idle_5.mp3` | Smalltalk | Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router. |
-| `schradinus/idle_6.mp3` | Smalltalk | Das ist kein Rollator. Das ist ein mobiles Sendestudio mit Sitzfläche. |
-| `schradinus/idle_7.mp3` | Smalltalk | Der Lautsprecher? Den hat mir das Kompetenzteam eingebaut. Ausschalten kann ihn keiner. |
+| `schradinus/greeting_1.mp3` ✓ | Begrüßung | Hallo, hallo, und herzlich willkommen! |
+| `schradinus/greeting_2.mp3` ✓ | Begrüßung | Ich habe alles im Griff. Zumindest glaube ich das. |
+| `schradinus/idle_1.mp3` ✓ | Smalltalk | Chat, ist das gerade live? |
+| `schradinus/idle_2.mp3` ✓ | Smalltalk | Jetzt anrufen! Die Leitungen sind frei! Ach so, das war bei 9Live. |
+| `schradinus/idle_3.mp3` ✓ | Smalltalk | Rentner? Ich bin nicht alt. Ich bin vintage. |
+| `schradinus/idle_4.mp3` ✓ | Smalltalk | Nächstes Jahr wieder Rentner-Tour. Mit Seniorenmobil quer durch Europa. Bodyguards auf E-Bikes. |
+| `schradinus/idle_5.mp3` ✓ | Smalltalk | Mein Kompetenzteam hat alles im Griff. Das Kompetenzteam bin ich und mein Router. |
+| `schradinus/idle_6.mp3` ✓ | Smalltalk | Das ist kein Rollator. Das ist ein mobiles Sendestudio mit Sitzfläche. |
+| `schradinus/idle_7.mp3` ✓ | Smalltalk | Der Lautsprecher? Den hat mir das Kompetenzteam eingebaut. Ausschalten kann ihn keiner. |
 | `schradinus/ambient_1.mp3` | Zuruf (Sprechblase in der Welt) | Hallo, hallo, liebe Zuschauer! Wir sind live! Vom Gehweg! |
 | `schradinus/ambient_2.mp3` | Zuruf (Sprechblase in der Welt) | Chat, wir fahren gerade sagenhafte neun Stundenkilometer. Neuer Rekord fürs Kompetenzteam! |
 | `schradinus/ambient_3.mp3` | Zuruf (Sprechblase in der Welt) | Der Akku hat noch zwölf Prozent. Das reicht bis zum Bäcker. Oder bis zur Notaufnahme. |
@@ -155,712 +160,827 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/ambient_6.mp3` | Zuruf (Sprechblase in der Welt) | Wer hat schon wieder den Lautsprecher angemacht? Ich find den Knopf nicht. |
 | `schradinus/ambient_7.mp3` | Zuruf (Sprechblase in der Welt) | Rentner-Tour, Etappe eins: einmal um den Block. Die Bodyguards auf den E-Bikes haben wir leider abgehängt. |
 | `schradinus/ambient_8.mp3` | Zuruf (Sprechblase in der Welt) | Bei 9Live hatte ich ein Studio. Heute hab ich einen Rollator. Ist auch ein Studio. Mit Bremse. |
-| `schradinus/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `schradinus/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `schradinus/technikproblem_offer_1.mp3` | Technikproblem: Angebot | Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder. |
-| `schradinus/technikproblem_offer_2.mp3` | Technikproblem: Angebot | Früher bei 9Live hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom. |
-| `schradinus/technikproblem_offer_3.mp3` | Technikproblem: Angebot | Mein Kompetenzteam ist ratlos. Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit. |
-| `schradinus/technikproblem_accept_1.mp3` | Technikproblem: angenommen | Wunderbar! Wir haben uns gerade kennen und lieben gelernt. |
-| `schradinus/technikproblem_decline_1.mp3` | Technikproblem: abgelehnt | Okay. Dann ruf ich den Jungspund an. Der sagt dann wieder Rentner zu mir. Frechheit. |
-| `schradinus/technikproblem_inProgress_1.mp3` | Technikproblem: läuft noch | Ersatzteile, einbauen, auf den Knopf. Der Knopf ist der rote. Glaub ich. Ich hab alles im Griff. |
-| `schradinus/technikproblem_complete_1.mp3` | Technikproblem: Abschluss (Anruf) | Wir sind live! Chat, hört ihr mich? Chat? Ah, da. Hallo! |
-| `schradinus/technikproblem_complete_2.mp3` | Technikproblem: Abschluss (Anruf) | 300 Euro für dich. Ab heute bist du Ehrenmitglied im Kompetenzteam. Und dabei auf meiner nächsten Rentner-Tour. |
-| `schradinus/vierundzwanzig_stunden_chaos_offer_1.mp3` | 24 Stunden Chaos: Angebot | 24 Stunden live. Am Stück. In meinem Alter. Das ist kein Stream, das ist ein Lebenswerk. |
-| `schradinus/vierundzwanzig_stunden_chaos_offer_2.mp3` | 24 Stunden Chaos: Angebot | Problem: Die Sicherung fliegt alle zwei Stunden raus, und im Chat sind Trolle, die schreiben, ich soll ins Bett. |
-| `schradinus/vierundzwanzig_stunden_chaos_offer_3.mp3` | 24 Stunden Chaos: Angebot | Router sichern, Sicherungen drücken, Trolle rausschmeißen. Das Kompetenzteam schläft schon. Der Hot Button ist heute auf dich gerichtet! |
-| `schradinus/vierundzwanzig_stunden_chaos_accept_1.mp3` | 24 Stunden Chaos: angenommen | Toll! Und wenn ich einschlafe: nicht wecken. Einfach Kamera auf die Seniorenrampe schwenken. |
-| `schradinus/vierundzwanzig_stunden_chaos_decline_1.mp3` | 24 Stunden Chaos: abgelehnt | Schade. Dann streame ich halt nur 23 Stunden. Die letzte ist sowieso Mittagsschlaf. |
-| `schradinus/vierundzwanzig_stunden_chaos_inProgress_1.mp3` | 24 Stunden Chaos: läuft noch | Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern. |
-| `schradinus/vierundzwanzig_stunden_chaos_complete_1.mp3` | 24 Stunden Chaos: Abschluss (Anruf) | 24 Stunden! Geschafft! Das hab ich nicht mal bei 9Live durchgehalten. Ich fühl mich jung wie mit 50. |
-| `schradinus/vierundzwanzig_stunden_chaos_complete_2.mp3` | 24 Stunden Chaos: Abschluss (Anruf) | Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin. |
+| `schradinus/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `schradinus/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `schradinus/technikproblem_offer_1.mp3` ✓ | Technikproblem: Angebot | Hallo, hallo, liebe Zuschauer! Und auch du! Mein Stream-PC ist kaputt. Schon wieder. |
+| `schradinus/technikproblem_offer_2.mp3` ✓ | Technikproblem: Angebot | Früher bei 9Live hab ich gesagt: Jetzt anrufen, die Leitungen sind frei! Heute ist nur der PC frei. Von Strom. |
+| `schradinus/technikproblem_offer_3.mp3` ✓ | Technikproblem: Angebot | Mein Kompetenzteam ist ratlos. Ersatzteile kaufen, einbauen, Stream starten. Ich bin für dich da wie ein väterlicher Freund. Du machst nur die Arbeit. |
+| `schradinus/technikproblem_accept_1.mp3` ✓ | Technikproblem: angenommen | Wunderbar! Wir haben uns gerade kennen und lieben gelernt. |
+| `schradinus/technikproblem_decline_1.mp3` ✓ | Technikproblem: abgelehnt | Okay. Dann ruf ich den Jungspund an. Der sagt dann wieder Rentner zu mir. Frechheit. |
+| `schradinus/technikproblem_inProgress_1.mp3` ✓ | Technikproblem: läuft noch | Ersatzteile, einbauen, auf den Knopf. Der Knopf ist der rote. Glaub ich. Ich hab alles im Griff. |
+| `schradinus/technikproblem_complete_1.mp3` ✓ | Technikproblem: Abschluss (Anruf) | Wir sind live! Chat, hört ihr mich? Chat? Ah, da. Hallo! |
+| `schradinus/technikproblem_complete_2.mp3` ✓ | Technikproblem: Abschluss (Anruf) | 300 Euro für dich. Ab heute bist du Ehrenmitglied im Kompetenzteam. Und dabei auf meiner nächsten Rentner-Tour. |
+| `schradinus/vierundzwanzig_stunden_chaos_offer_1.mp3` ✓ | 24 Stunden Chaos: Angebot | 24 Stunden live. Am Stück. In meinem Alter. Das ist kein Stream, das ist ein Lebenswerk. |
+| `schradinus/vierundzwanzig_stunden_chaos_offer_2.mp3` ✓ | 24 Stunden Chaos: Angebot | Problem: Die Sicherung fliegt alle zwei Stunden raus, und im Chat sind Trolle, die schreiben, ich soll ins Bett. |
+| `schradinus/vierundzwanzig_stunden_chaos_offer_3.mp3` ✓ | 24 Stunden Chaos: Angebot | Router sichern, Sicherungen drücken, Trolle rausschmeißen. Das Kompetenzteam schläft schon. Der Hot Button ist heute auf dich gerichtet! |
+| `schradinus/vierundzwanzig_stunden_chaos_accept_1.mp3` ✓ | 24 Stunden Chaos: angenommen | Toll! Und wenn ich einschlafe: nicht wecken. Einfach Kamera auf die Seniorenrampe schwenken. |
+| `schradinus/vierundzwanzig_stunden_chaos_decline_1.mp3` ✓ | 24 Stunden Chaos: abgelehnt | Schade. Dann streame ich halt nur 23 Stunden. Die letzte ist sowieso Mittagsschlaf. |
+| `schradinus/vierundzwanzig_stunden_chaos_inProgress_1.mp3` ✓ | 24 Stunden Chaos: läuft noch | Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern. |
+| `schradinus/vierundzwanzig_stunden_chaos_complete_1.mp3` ✓ | 24 Stunden Chaos: Abschluss (Anruf) | 24 Stunden! Geschafft! Das hab ich nicht mal bei 9Live durchgehalten. Ich fühl mich jung wie mit 50. |
+| `schradinus/vierundzwanzig_stunden_chaos_complete_2.mp3` ✓ | 24 Stunden Chaos: Abschluss (Anruf) | Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin. |
+
+## Drachenlord (`drachenlord`)
+
+| Datei | Wofür | Text |
+| --- | --- | --- |
+| `drachenlord/idle_1.mp3` ✓ | Smalltalk | Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum. |
+| `drachenlord/idle_2.mp3` ✓ | Smalltalk | Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen. |
+| `drachenlord/idle_3.mp3` ✓ | Smalltalk | Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort! |
+| `drachenlord/idle_4.mp3` ✓ | Smalltalk | Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe. |
+| `drachenlord/idle_5.mp3` ✓ | Smalltalk | Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben. |
+| `drachenlord/idle_6.mp3` ✓ | Smalltalk | Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze. |
+| `drachenlord/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `drachenlord/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `drachenlord/zaun_auf_halbmast_offer_1.mp3` ✓ | Zaun auf Halbmast: Angebot | Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort! |
+| `drachenlord/zaun_auf_halbmast_offer_2.mp3` ✓ | Zaun auf Halbmast: Angebot | Hier vorne hängt ein Zaunfeld schief. Kannst du das wieder festmachen? |
+| `drachenlord/zaun_auf_halbmast_offer_3.mp3` ✓ | Zaun auf Halbmast: Angebot | Das Werkzeug steht direkt beim kaputten Stück an der Straßenseite. |
+| `drachenlord/zaun_auf_halbmast_accept_1.mp3` ✓ | Zaun auf Halbmast: angenommen | Danke dir. Das verbogene Gitter ist gleich neben der Einfahrt. |
+| `drachenlord/zaun_auf_halbmast_decline_1.mp3` ✓ | Zaun auf Halbmast: abgelehnt | Alles klar. Der Zaun läuft mir eh nicht weg. |
+| `drachenlord/zaun_auf_halbmast_inProgress_1.mp3` ✓ | Zaun auf Halbmast: läuft noch | Vorne an der Straße, gleich rechts neben dem Eingang hängt das Feld schief. |
+| `drachenlord/zaun_auf_halbmast_complete_1.mp3` ✓ | Zaun auf Halbmast: Abschluss (Anruf) | Der Zaun steht wieder. Danke für die Hilfe. Die 120 Euro sind unterwegs. |
+| `drachenlord/rote_haggebuddne_offer_1.mp3` ✓ | Rote Haggebuddne: Angebot | Alda... überall liegen Haggebuddne rum. Sammel die ein, bevor die Haider wieder alles verwüschdn. |
+| `drachenlord/rote_haggebuddne_offer_2.mp3` ✓ | Rote Haggebuddne: Angebot | Kannst du mir ein paar rote Haggebuddne pflücken? Am Ortseingang stehen sechs Sträucher an der Landstraße. |
+| `drachenlord/rote_haggebuddne_accept_1.mp3` ✓ | Rote Haggebuddne: angenommen | Bring mir von jedem Strauch eine Handvoll. |
+| `drachenlord/rote_haggebuddne_decline_1.mp3` ✓ | Rote Haggebuddne: abgelehnt | Alles klar, dann später. |
+| `drachenlord/rote_haggebuddne_inProgress_1.mp3` ✓ | Rote Haggebuddne: läuft noch | Schau auf beiden Seiten der Landstraße. Die roten Haggebuddne hängen unter den Blättern. |
+| `drachenlord/rote_haggebuddne_complete_1.mp3` ✓ | Rote Haggebuddne: Abschluss | Sechs Handvoll, passt. Danke fürs Pflücken! Hier sind deine 90 Euro. |
+| `drachenlord/mettigel_rettung_offer_1.mp3` ✓ | Mettigel-Rettung: Angebot | Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum. Sammel die ein und bring sie zur Schanze, bevor noch einer auf dumme Ideen kommt. |
+| `drachenlord/mettigel_rettung_offer_2.mp3` ✓ | Mettigel-Rettung: Angebot | Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg. |
+| `drachenlord/mettigel_rettung_accept_1.mp3` ✓ | Mettigel-Rettung: angenommen | Danke dir. Heb sie vorsichtig auf, die sind empfindlich. |
+| `drachenlord/mettigel_rettung_decline_1.mp3` ✓ | Mettigel-Rettung: abgelehnt | Alles klar. Dann such ich später selber. |
+| `drachenlord/mettigel_rettung_inProgress_1.mp3` ✓ | Mettigel-Rettung: läuft noch | Einer ist am Ortseingang, einer beim Bahnhof und einer am Weg zur Burg. |
+| `drachenlord/mettigel_rettung_complete_1.mp3` ✓ | Mettigel-Rettung: Abschluss | Alle drei sind wieder da. Ich pass auf sie auf. |
+| `drachenlord/haider_meldung_offer_1.mp3` ✓ | Haider-Meldung: Angebot | Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen. |
+| `drachenlord/haider_meldung_offer_2.mp3` ✓ | Haider-Meldung: Angebot | Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock. |
+| `drachenlord/haider_meldung_accept_1.mp3` ✓ | Haider-Meldung: angenommen | Schreib nur die Schäden auf. Den Rest macht der Wachtmeister. |
+| `drachenlord/haider_meldung_decline_1.mp3` ✓ | Haider-Meldung: abgelehnt | Passt schon. Die Schilder laufen nicht weg. |
+| `drachenlord/haider_meldung_inProgress_1.mp3` ✓ | Haider-Meldung: läuft noch | Schau nach den beschädigten Schildern in der Innenstadt und meld die Schäden bei Zollstock. |
+| `drachenlord/haider_meldung_complete_1.mp3` ✓ | Haider-Meldung: Abschluss | Gut, dann kümmert sich der Wachtmeister drum. |
+| `drachenlord/ofenkaese_notstand_offer_1.mp3` ✓ | Ofenkäse-Notstand: Angebot | Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe. |
+| `drachenlord/ofenkaese_notstand_offer_2.mp3` ✓ | Ofenkäse-Notstand: Angebot | Im Knausermarkt steht eine Packung in der Kühltheke. |
+| `drachenlord/ofenkaese_notstand_accept_1.mp3` ✓ | Ofenkäse-Notstand: angenommen | Danke. Ich heiz schon mal vor. |
+| `drachenlord/ofenkaese_notstand_decline_1.mp3` ✓ | Ofenkäse-Notstand: abgelehnt | Na gut. Dann gibt's heute halt Brot. |
+| `drachenlord/ofenkaese_notstand_inProgress_1.mp3` ✓ | Ofenkäse-Notstand: läuft noch | Im Knausermarkt steht eine Packung in der Kühltheke. |
+| `drachenlord/ofenkaese_notstand_complete_1.mp3` ✓ | Ofenkäse-Notstand: Abschluss | Da isser ja. Der Ofen kann wieder an. |
+| `drachenlord/raenga_abholen_offer_1.mp3` ✓ | Rettet den Ränga: Angebot | Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben. |
+| `drachenlord/raenga_abholen_offer_2.mp3` ✓ | Rettet den Ränga: Angebot | Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze. |
+| `drachenlord/raenga_abholen_accept_1.mp3` ✓ | Rettet den Ränga: angenommen | Fahr vorsichtig. Der hat schon genug mitgemacht. |
+| `drachenlord/raenga_abholen_decline_1.mp3` ✓ | Rettet den Ränga: abgelehnt | Alles klar, der steht da noch länger. |
+| `drachenlord/raenga_abholen_inProgress_1.mp3` ✓ | Rettet den Ränga: läuft noch | Der blaue Pickup steht bei Schraubgott. Stell ihn danach in die markierte Parkbucht an der Schanze. |
+| `drachenlord/raenga_abholen_complete_1.mp3` ✓ | Rettet den Ränga: Abschluss | Der Ränga steht wieder da. Danke dir. |
+| `drachenlord/warnung_fuer_die_schanze_offer_1.mp3` ✓ | Warnung für die Schanze: Angebot | Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze. |
+| `drachenlord/warnung_fuer_die_schanze_offer_2.mp3` ✓ | Warnung für die Schanze: Angebot | Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe. |
+| `drachenlord/warnung_fuer_die_schanze_accept_1.mp3` ✓ | Warnung für die Schanze: angenommen | Danke. Ruhig bleiben und Bescheid sagen, mehr braucht's nicht. |
+| `drachenlord/warnung_fuer_die_schanze_decline_1.mp3` ✓ | Warnung für die Schanze: abgelehnt | Alles klar. Dann häng ich den Zettel später selber auf. |
+| `drachenlord/warnung_fuer_die_schanze_inProgress_1.mp3` ✓ | Warnung für die Schanze: läuft noch | Sag Zollstock Bescheid und häng danach die Warnung am Eingang aus. Lass die Leute in Ruhe. |
+| `drachenlord/warnung_fuer_die_schanze_complete_1.mp3` ✓ | Warnung für die Schanze: Abschluss | Der Hinweis hängt. Jetzt lassen wir den Wachtmeister seine Arbeit machen. |
+| `drachenlord/dachdegger_offer_1.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: Angebot | Ich hob scho mal als Dachdegger gearbeitet. |
+| `drachenlord/dachdegger_offer_2.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: Angebot | Seit dem letzten Sturm tropft mir das Dach direkt auf den Schreibtisch. Kannst du die kaputten Schindeln ersetzen? |
+| `drachenlord/dachdegger_accept_1.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: angenommen | Der Zimmermannshammer liegt am Eingang und die Ersatzschindeln neben der Leiter. Steig danach bei der Leiter aufs Dach. Die blaue Plane zeigt dir die kaputte Stelle. |
+| `drachenlord/dachdegger_decline_1.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: abgelehnt | Na gut. Dann stell ich noch ’nen Eimer drunter. |
+| `drachenlord/dachdegger_inProgress_1.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: läuft noch | Hol Hammer und Schindeln. Steig an der Leiter hoch und ersetze die Schindeln dort, wo die blaue Plane liegt. Die Leiter bringt dich auch wieder runter. |
+| `drachenlord/dachdegger_complete_1.mp3` ✓ | Ich hob scho mal als Dachdegger gearbeitet: Abschluss | Die neuen Schindeln sitzen. Jetzt brauch ich den Eimer bloß noch zum Putzen. Hier, deine 160 Euro. |
+| `drachenlord/warumnae_brille_offer_1.mp3` ✓ | warumnä trage ich eine brille?: Angebot | Warumnä trage ich eine Brille? Weil ich ohne die Chatnachrichten bloß noch als grauen Brei seh, Alda. |
+| `drachenlord/warumnae_brille_offer_2.mp3` ✓ | warumnä trage ich eine brille?: Angebot | Meine alte ist hin. Hol mir bitte eine neue Lesebrille ausm Knausermarkt. |
+| `drachenlord/warumnae_brille_accept_1.mp3` ✓ | warumnä trage ich eine brille?: angenommen | Frag Jacqueline an der Kasse. Die Brille kostet 19 Euro. Ich zahl dir den Einkauf zurück. |
+| `drachenlord/warumnae_brille_decline_1.mp3` ✓ | warumnä trage ich eine brille?: abgelehnt | Dann muss ich die Schrift halt noch größer stellen. |
+| `drachenlord/warumnae_brille_inProgress_1.mp3` ✓ | warumnä trage ich eine brille?: läuft noch | Im Knausermarkt im Bahnhofsviertel, an der Kasse. Bring die Brille danach zu mir. |
+| `drachenlord/warumnae_brille_complete_1.mp3` ✓ | warumnä trage ich eine brille?: Abschluss | Aha, da steht „Ton aus“. Des hätt ich vor zehn Minuten lesen sollen. Danke! Hier sind 70 Euro, die Brille ist da schon mit drin. |
+| `drachenlord/rendern_ist_hardde_arbeid_offer_1.mp3` ✓ | rendern ist hardde arbeid: Angebot | Rendern ist hardde arbeid, Alda. Mein Rechner hört sich schon beim Anschalten an wie der Ränga im zweiten Gang. |
+| `drachenlord/rendern_ist_hardde_arbeid_offer_2.mp3` ✓ | rendern ist hardde arbeid: Angebot | Nimm die zwei Festplatten mit den Rohclips und bring sie zu Rewoutside. Der kann die zusammenschneiden. |
+| `drachenlord/rendern_ist_hardde_arbeid_accept_1.mp3` ✓ | rendern ist hardde arbeid: angenommen | Die Platten liegen hier vorne am Eingang. Bring mir am Ende die mit den fertigen Clips zurück. |
+| `drachenlord/rendern_ist_hardde_arbeid_decline_1.mp3` ✓ | rendern ist hardde arbeid: abgelehnt | Na gut. Dann lass ich den Rechner noch bissl vor sich hin rödeln. |
+| `drachenlord/rendern_ist_hardde_arbeid_inProgress_1.mp3` ✓ | rendern ist hardde arbeid: läuft noch | Rewoutside sitzt in seinem Studio. Gib ihm die zwei Platten und hol bei ihm den fertigen Export ab. |
+| `drachenlord/rendern_ist_hardde_arbeid_complete_1.mp3` ✓ | rendern ist hardde arbeid: Abschluss | Gib her. Aha, das Video fängt ja direkt an. Sonst sieht man erst zehn Sekunden lang meinen Fußboden. |
+| `drachenlord/rendern_ist_hardde_arbeid_complete_2.mp3` ✓ | rendern ist hardde arbeid: Abschluss | Danke dir. Hier sind deine 220 Euro. |
 
 ## René Reboot (`rene_reboot`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `rene_reboot/greeting_1.mp3` | Begrüßung | GIG! Gastro ist geil! |
-| `rene_reboot/greeting_2.mp3` | Begrüßung | Der Kühlschrank brennt. Die Suppe lebt. Alles läuft nach Plan. |
-| `rene_reboot/idle_1.mp3` | Smalltalk | Wer Knoblauch fürchtet, hat in meiner Küche nichts verloren. |
-| `rene_reboot/idle_2.mp3` | Smalltalk | Gastro ist geil! Das ist kein Slogan. Das ist mein Leben. |
-| `rene_reboot/idle_3.mp3` | Smalltalk | Ich bin zwar laut. Aber ich kann auch lieb sein. Manchmal. Dienstags. |
-| `rene_reboot/idle_4.mp3` | Smalltalk | Früher eine Imbissbude, heute ein XXL-Imperium. Und morgen? Noch geiler. |
-| `rene_reboot/idle_5.mp3` | Smalltalk | GIG heißt auch: Glück ist geil! |
-| `rene_reboot/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `rene_reboot/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `rene_reboot/die_lebende_currywurst_offer_1.mp3` | Die lebende Currywurst: Angebot | GIG! Gastro ist geil! Hallo, hallo! Komm rein, hier ist alles XXL, sogar das Chaos! |
-| `rene_reboot/die_lebende_currywurst_offer_2.mp3` | Die lebende Currywurst: Angebot | In meiner Küche ist eine Currywurst abgehauen. Die Wurst lebt. Die ist so geil, die will nicht gegessen werden. |
-| `rene_reboot/die_lebende_currywurst_offer_3.mp3` | Die lebende Currywurst: Angebot | Durchsuch die Küche, check das Kühlhaus, bring mir die Wurst. Vollgas, Attacke! |
-| `rene_reboot/die_lebende_currywurst_accept_1.mp3` | Die lebende Currywurst: angenommen | Geil! Gastro ist geil, und du bist auch geil! |
-| `rene_reboot/die_lebende_currywurst_decline_1.mp3` | Die lebende Currywurst: abgelehnt | Ich bin zwar laut, aber ich kann auch lieb sein. Jetzt gerade nicht. Raus! |
-| `rene_reboot/die_lebende_currywurst_inProgress_1.mp3` | Die lebende Currywurst: läuft noch | Küche, Kühlhaus, Wurst! Das ist kein Hexenwerk, das ist Gastro! |
-| `rene_reboot/die_lebende_currywurst_complete_1.mp3` | Die lebende Currywurst: Abschluss (Anruf) | DA IST SIE! Die geilste Wurst Deutschlands. Mit XXL-Soße. |
-| `rene_reboot/die_lebende_currywurst_complete_2.mp3` | Die lebende Currywurst: Abschluss (Anruf) | 250 Euro für dich. Gastro ist geil! Sag es mir nach: Gastro ist geil! |
-| `rene_reboot/fuenfhundert_liter_knoblauchsosse_offer_1.mp3` | 500 Liter Knoblauchsoße: Angebot | 500 Liter Knoblauchsoße! Großbestellung! Deutschlands günstigstes Essen fährt sich nicht von alleine! |
-| `rene_reboot/fuenfhundert_liter_knoblauchsosse_offer_2.mp3` | 500 Liter Knoblauchsoße: Angebot | Hol den Lieferwagen, fahr in die Lieferzone und beliefer vier Kunden. Die Soße wartet nicht, die gärt! |
-| `rene_reboot/fuenfhundert_liter_knoblauchsosse_accept_1.mp3` | 500 Liter Knoblauchsoße: angenommen | Geil! Und Fenster runter beim Fahren. Das ist kein Tipp, das ist Überleben. |
-| `rene_reboot/fuenfhundert_liter_knoblauchsosse_decline_1.mp3` | 500 Liter Knoblauchsoße: abgelehnt | Dann fahr ich selber! Mit dem Lambo! Der riecht danach zwar wie ein Döner, aber egal, Gastro ist geil! |
-| `rene_reboot/fuenfhundert_liter_knoblauchsosse_inProgress_1.mp3` | 500 Liter Knoblauchsoße: läuft noch | Vier Kunden! Vier! Ich hab früher mit nix angefangen, und du schaffst nicht mal vier Kunden? |
-| `rene_reboot/fuenfhundert_liter_knoblauchsosse_complete_1.mp3` | 500 Liter Knoblauchsoße: Abschluss (Anruf) | Alle beliefert? Das ist so geil, ich krieg Gänsehaut. Oder das ist der Knoblauch. |
-| `rene_reboot/fuenfhundert_liter_knoblauchsosse_complete_2.mp3` | 500 Liter Knoblauchsoße: Abschluss (Anruf) | 750 Euro! Weil du geil bist! GIG! |
-| `rene_reboot/doenerkrieg_offer_1.mp3` | Dönerkrieg: Angebot | Krieg am Bahnhof! Der Döner-Sultan und der Döner-Kaiser zerfleischen sich um den Vorplatz! |
-| `rene_reboot/doenerkrieg_offer_2.mp3` | Dönerkrieg: Angebot | Das ist schlecht fürs Geschäft. Für ALLE Geschäfte. Auch für meins. Vor allem für meins. |
-| `rene_reboot/doenerkrieg_offer_3.mp3` | Dönerkrieg: Angebot | Rede mit beiden und bring ihnen meinen Friedensdöner. XXL. Mit alles. Damit regel ich jeden Streit. |
-| `rene_reboot/doenerkrieg_accept_1.mp3` | Dönerkrieg: angenommen | Geil! Du bist jetzt Diplomat. Gastro-Diplomat. Das ist geiler als Bundestag. |
-| `rene_reboot/doenerkrieg_decline_1.mp3` | Dönerkrieg: abgelehnt | Dann sollen die sich halt kloppen. Ich verkauf am Rand Pommes. |
-| `rene_reboot/doenerkrieg_inProgress_1.mp3` | Dönerkrieg: läuft noch | Sultan, Kaiser, Friedensdöner. In der Reihenfolge, sonst gibt's Soße auf die Schuhe. |
-| `rene_reboot/doenerkrieg_complete_1.mp3` | Dönerkrieg: Abschluss (Anruf) | Frieden am Bahnhof! Sultan und Kaiser teilen sich jetzt die Zwiebeln. Gastro ist geil! |
-| `rene_reboot/doenerkrieg_complete_2.mp3` | Dönerkrieg: Abschluss (Anruf) | 1.000 Euro für dich. Und ein Döner aufs Haus. Mit alles. |
-| `rene_reboot/kuecheninferno_offer_1.mp3` | Kücheninferno: Angebot | Es brennt! Diesmal wirklich! Das Chez Reboot brennt! |
-| `rene_reboot/kuecheninferno_offer_2.mp3` | Kücheninferno: Angebot | Vier Brandherde, drei offene Bestellungen, und mein Lambo steht im Halteverbot! Hilfe! |
-| `rene_reboot/kuecheninferno_offer_3.mp3` | Kücheninferno: Angebot | Lösch das Feuer und hau die Bestellungen raus. Der Gast merkt nix. Der Gast merkt nie was. |
-| `rene_reboot/kuecheninferno_accept_1.mp3` | Kücheninferno: angenommen | Attacke! Gastro ist geil, auch wenn sie brennt! |
-| `rene_reboot/kuecheninferno_decline_1.mp3` | Kücheninferno: abgelehnt | Du lässt mich hier brennen? Ich bin zwar laut, aber jetzt bin ich auch traurig. |
-| `rene_reboot/kuecheninferno_inProgress_1.mp3` | Kücheninferno: läuft noch | Vier Feuer, drei Teller! Und nicht in die Fritteuse gucken, die guckt zurück! |
-| `rene_reboot/kuecheninferno_complete_1.mp3` | Kücheninferno: Abschluss (Anruf) | Gerettet! Das Chez Reboot lebt! Ein bisschen schwarz, aber das ist jetzt Industrial-Style. |
-| `rene_reboot/kuecheninferno_complete_2.mp3` | Kücheninferno: Abschluss (Anruf) | Du kriegst Ruf in der ganzen Gastroszene. Alle reden über dich. GIG! |
-| `rene_reboot/das_alman_menue_offer_1.mp3` | Das Alman-Menü: Angebot | Jetzt kommt das Größte. Das Alman-Menü. Für den Stern. Für Deutschland. Für Gastro! |
-| `rene_reboot/das_alman_menue_offer_2.mp3` | Das Alman-Menü: Angebot | Kartoffelsalat, Currywurst, Döner, Fischbrötchen. Bring mir alles, dann präsentieren wir. |
-| `rene_reboot/das_alman_menue_offer_3.mp3` | Das Alman-Menü: Angebot | Wenn das klappt, kriegst du dein eigenes Restaurant. Und ich steh am Eingang und schrei: Gastro ist geil! |
-| `rene_reboot/das_alman_menue_accept_1.mp3` | Das Alman-Menü: angenommen | GIG! Ich hab Gänsehaut! XXL-Gänsehaut! |
-| `rene_reboot/das_alman_menue_decline_1.mp3` | Das Alman-Menü: abgelehnt | Okay. Dann bleibt der Stern halt bei den Franzosen. Die wissen nicht mal, was Currywurst ist. |
-| `rene_reboot/das_alman_menue_inProgress_1.mp3` | Das Alman-Menü: läuft noch | Vier Gerichte! Kartoffelsalat mit Mayo, nicht mit Essig, wir sind hier nicht in Schwaben! |
-| `rene_reboot/das_alman_menue_complete_1.mp3` | Das Alman-Menü: Abschluss | Kartoffelsalat. Currywurst. Döner. Fischbrötchen. Das ist... das ist Deutschland auf einem Teller. |
-| `rene_reboot/das_alman_menue_complete_2.mp3` | Das Alman-Menü: Abschluss | Du bist jetzt Sternekoch. Das Restaurant gehört dir. Gastro ist geil, und du bist geil! |
+| `rene_reboot/greeting_1.mp3` ✓ | Begrüßung | GIG! Gastro ist geil! |
+| `rene_reboot/greeting_2.mp3` ✓ | Begrüßung | Der Kühlschrank brennt. Die Suppe lebt. Alles läuft nach Plan. |
+| `rene_reboot/idle_1.mp3` ✓ | Smalltalk | Wer Knoblauch fürchtet, hat in meiner Küche nichts verloren. |
+| `rene_reboot/idle_2.mp3` ✓ | Smalltalk | Gastro ist geil! Das ist kein Slogan. Das ist mein Leben. |
+| `rene_reboot/idle_3.mp3` ✓ | Smalltalk | Ich bin zwar laut. Aber ich kann auch lieb sein. Manchmal. Dienstags. |
+| `rene_reboot/idle_4.mp3` ✓ | Smalltalk | Früher eine Imbissbude, heute ein XXL-Imperium. Und morgen? Noch geiler. |
+| `rene_reboot/idle_5.mp3` ✓ | Smalltalk | GIG heißt auch: Glück ist geil! |
+| `rene_reboot/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `rene_reboot/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `rene_reboot/die_lebende_currywurst_offer_1.mp3` ✓ | Die lebende Currywurst: Angebot | GIG! Gastro ist geil! Hallo, hallo! Komm rein, hier ist alles XXL, sogar das Chaos! |
+| `rene_reboot/die_lebende_currywurst_offer_2.mp3` ✓ | Die lebende Currywurst: Angebot | In meiner Küche ist eine Currywurst abgehauen. Die Wurst lebt. Die ist so geil, die will nicht gegessen werden. |
+| `rene_reboot/die_lebende_currywurst_offer_3.mp3` ✓ | Die lebende Currywurst: Angebot | Durchsuch die Küche, check das Kühlhaus, bring mir die Wurst. Vollgas, Attacke! |
+| `rene_reboot/die_lebende_currywurst_accept_1.mp3` ✓ | Die lebende Currywurst: angenommen | Geil! Gastro ist geil, und du bist auch geil! |
+| `rene_reboot/die_lebende_currywurst_decline_1.mp3` ✓ | Die lebende Currywurst: abgelehnt | Ich bin zwar laut, aber ich kann auch lieb sein. Jetzt gerade nicht. Raus! |
+| `rene_reboot/die_lebende_currywurst_inProgress_1.mp3` ✓ | Die lebende Currywurst: läuft noch | Küche, Kühlhaus, Wurst! Das ist kein Hexenwerk, das ist Gastro! |
+| `rene_reboot/die_lebende_currywurst_complete_1.mp3` ✓ | Die lebende Currywurst: Abschluss (Anruf) | DA IST SIE! Die geilste Wurst Deutschlands. Mit XXL-Soße. |
+| `rene_reboot/die_lebende_currywurst_complete_2.mp3` ✓ | Die lebende Currywurst: Abschluss (Anruf) | 250 Euro für dich. Gastro ist geil! Sag es mir nach: Gastro ist geil! |
+| `rene_reboot/fuenfhundert_liter_knoblauchsosse_offer_1.mp3` ✓ | 500 Liter Knoblauchsoße: Angebot | 500 Liter Knoblauchsoße! Großbestellung! Deutschlands günstigstes Essen fährt sich nicht von alleine! |
+| `rene_reboot/fuenfhundert_liter_knoblauchsosse_offer_2.mp3` ✓ | 500 Liter Knoblauchsoße: Angebot | Hol den Lieferwagen, fahr in die Lieferzone und beliefer vier Kunden. Die Soße wartet nicht, die gärt! |
+| `rene_reboot/fuenfhundert_liter_knoblauchsosse_accept_1.mp3` ✓ | 500 Liter Knoblauchsoße: angenommen | Geil! Und Fenster runter beim Fahren. Das ist kein Tipp, das ist Überleben. |
+| `rene_reboot/fuenfhundert_liter_knoblauchsosse_decline_1.mp3` ✓ | 500 Liter Knoblauchsoße: abgelehnt | Dann fahr ich selber! Mit dem Lambo! Der riecht danach zwar wie ein Döner, aber egal, Gastro ist geil! |
+| `rene_reboot/fuenfhundert_liter_knoblauchsosse_inProgress_1.mp3` ✓ | 500 Liter Knoblauchsoße: läuft noch | Vier Kunden! Vier! Ich hab früher mit nix angefangen, und du schaffst nicht mal vier Kunden? |
+| `rene_reboot/fuenfhundert_liter_knoblauchsosse_complete_1.mp3` ✓ | 500 Liter Knoblauchsoße: Abschluss (Anruf) | Alle beliefert? Das ist so geil, ich krieg Gänsehaut. Oder das ist der Knoblauch. |
+| `rene_reboot/fuenfhundert_liter_knoblauchsosse_complete_2.mp3` ✓ | 500 Liter Knoblauchsoße: Abschluss (Anruf) | 750 Euro! Weil du geil bist! GIG! |
+| `rene_reboot/doenerkrieg_offer_1.mp3` ✓ | Dönerkrieg: Angebot | Krieg am Bahnhof! Der Döner-Sultan und der Döner-Kaiser zerfleischen sich um den Vorplatz! |
+| `rene_reboot/doenerkrieg_offer_2.mp3` ✓ | Dönerkrieg: Angebot | Das ist schlecht fürs Geschäft. Für ALLE Geschäfte. Auch für meins. Vor allem für meins. |
+| `rene_reboot/doenerkrieg_offer_3.mp3` ✓ | Dönerkrieg: Angebot | Rede mit beiden und bring ihnen meinen Friedensdöner. XXL. Mit alles. Damit regel ich jeden Streit. |
+| `rene_reboot/doenerkrieg_accept_1.mp3` ✓ | Dönerkrieg: angenommen | Geil! Du bist jetzt Diplomat. Gastro-Diplomat. Das ist geiler als Bundestag. |
+| `rene_reboot/doenerkrieg_decline_1.mp3` ✓ | Dönerkrieg: abgelehnt | Dann sollen die sich halt kloppen. Ich verkauf am Rand Pommes. |
+| `rene_reboot/doenerkrieg_inProgress_1.mp3` ✓ | Dönerkrieg: läuft noch | Sultan, Kaiser, Friedensdöner. In der Reihenfolge, sonst gibt's Soße auf die Schuhe. |
+| `rene_reboot/doenerkrieg_complete_1.mp3` ✓ | Dönerkrieg: Abschluss (Anruf) | Frieden am Bahnhof! Sultan und Kaiser teilen sich jetzt die Zwiebeln. Gastro ist geil! |
+| `rene_reboot/doenerkrieg_complete_2.mp3` ✓ | Dönerkrieg: Abschluss (Anruf) | 1.000 Euro für dich. Und ein Döner aufs Haus. Mit alles. |
+| `rene_reboot/kuecheninferno_offer_1.mp3` ✓ | Kücheninferno: Angebot | Es brennt! Diesmal wirklich! Das Chez Reboot brennt! |
+| `rene_reboot/kuecheninferno_offer_2.mp3` ✓ | Kücheninferno: Angebot | Vier Brandherde, drei offene Bestellungen, und mein Lambo steht im Halteverbot! Hilfe! |
+| `rene_reboot/kuecheninferno_offer_3.mp3` ✓ | Kücheninferno: Angebot | Lösch das Feuer und hau die Bestellungen raus. Der Gast merkt nix. Der Gast merkt nie was. |
+| `rene_reboot/kuecheninferno_accept_1.mp3` ✓ | Kücheninferno: angenommen | Attacke! Gastro ist geil, auch wenn sie brennt! |
+| `rene_reboot/kuecheninferno_decline_1.mp3` ✓ | Kücheninferno: abgelehnt | Du lässt mich hier brennen? Ich bin zwar laut, aber jetzt bin ich auch traurig. |
+| `rene_reboot/kuecheninferno_inProgress_1.mp3` ✓ | Kücheninferno: läuft noch | Vier Feuer, drei Teller! Und nicht in die Fritteuse gucken, die guckt zurück! |
+| `rene_reboot/kuecheninferno_complete_1.mp3` ✓ | Kücheninferno: Abschluss (Anruf) | Gerettet! Das Chez Reboot lebt! Ein bisschen schwarz, aber das ist jetzt Industrial-Style. |
+| `rene_reboot/kuecheninferno_complete_2.mp3` ✓ | Kücheninferno: Abschluss (Anruf) | Du kriegst Ruf in der ganzen Gastroszene. Alle reden über dich. GIG! |
+| `rene_reboot/das_alman_menue_offer_1.mp3` ✓ | Das Alman-Menü: Angebot | Jetzt kommt das Größte. Das Alman-Menü. Für den Stern. Für Deutschland. Für Gastro! |
+| `rene_reboot/das_alman_menue_offer_2.mp3` ✓ | Das Alman-Menü: Angebot | Kartoffelsalat, Currywurst, Döner, Fischbrötchen. Bring mir alles, dann präsentieren wir. |
+| `rene_reboot/das_alman_menue_offer_3.mp3` ✓ | Das Alman-Menü: Angebot | Wenn das klappt, kriegst du dein eigenes Restaurant. Und ich steh am Eingang und schrei: Gastro ist geil! |
+| `rene_reboot/das_alman_menue_accept_1.mp3` ✓ | Das Alman-Menü: angenommen | GIG! Ich hab Gänsehaut! XXL-Gänsehaut! |
+| `rene_reboot/das_alman_menue_decline_1.mp3` ✓ | Das Alman-Menü: abgelehnt | Okay. Dann bleibt der Stern halt bei den Franzosen. Die wissen nicht mal, was Currywurst ist. |
+| `rene_reboot/das_alman_menue_inProgress_1.mp3` ✓ | Das Alman-Menü: läuft noch | Vier Gerichte! Kartoffelsalat mit Mayo, nicht mit Essig, wir sind hier nicht in Schwaben! |
+| `rene_reboot/das_alman_menue_complete_1.mp3` ✓ | Das Alman-Menü: Abschluss | Kartoffelsalat. Currywurst. Döner. Fischbrötchen. Das ist... das ist Deutschland auf einem Teller. |
+| `rene_reboot/das_alman_menue_complete_2.mp3` ✓ | Das Alman-Menü: Abschluss | Du bist jetzt Sternekoch. Das Restaurant gehört dir. Gastro ist geil, und du bist geil! |
 
 ## Döner-Sultan (`doener_sultan`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `doener_sultan/greeting_1.mp3` | Begrüßung | Mit alles? Natürlich mit alles. |
-| `doener_sultan/idle_1.mp3` | Smalltalk | Der Kaiser verwendet Tiefkühlbrot. Sag es weiter. |
-| `doener_sultan/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `doener_sultan/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `doener_sultan/greeting_1.mp3` ✓ | Begrüßung | Mit alles? Natürlich mit alles. |
+| `doener_sultan/idle_1.mp3` ✓ | Smalltalk | Der Kaiser verwendet Tiefkühlbrot. Sag es weiter. |
+| `doener_sultan/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `doener_sultan/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Döner-Kaiser (`doener_kaiser`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `doener_kaiser/greeting_1.mp3` | Begrüßung | Scharf? Ich frage nur einmal. |
-| `doener_kaiser/idle_1.mp3` | Smalltalk | Der Sultan schneidet zu dick. Das ist Fakt. |
-| `doener_kaiser/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `doener_kaiser/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `doener_kaiser/greeting_1.mp3` ✓ | Begrüßung | Scharf? Ich frage nur einmal. |
+| `doener_kaiser/idle_1.mp3` ✓ | Smalltalk | Der Sultan schneidet zu dick. Das ist Fakt. |
+| `doener_kaiser/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `doener_kaiser/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Herr von Eierkopf (`herr_von_eierkopf`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `herr_von_eierkopf/greeting_1.mp3` | Begrüßung | Es gibt zwei Arten von Menschen. |
-| `herr_von_eierkopf/greeting_2.mp3` | Begrüßung | Aktionäre und Arbeitnehmer. |
-| `herr_von_eierkopf/idle_1.mp3` | Smalltalk | Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet. |
-| `herr_von_eierkopf/idle_2.mp3` | Smalltalk | Die CxU ist die einzige Partei, die Leistung belohnt. Vor allem meine. |
-| `herr_von_eierkopf/idle_3.mp3` | Smalltalk | Lattenarsch ist ein guter Junge. Er sagt, er ist links. Aber er hat Rendite im Herzen. |
-| `herr_von_eierkopf/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `herr_von_eierkopf/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `herr_von_eierkopf/der_praktikant_offer_1.mp3` | Der Praktikant: Angebot | Sie suchen Arbeit? Sehr gut. Ich suche jemanden, der Arbeit sucht. |
-| `herr_von_eierkopf/der_praktikant_offer_2.mp3` | Der Praktikant: Angebot | Praktikum in der Vorstandsetage. Unbezahlt, aber mit Blick auf meinen Privatjet. |
-| `herr_von_eierkopf/der_praktikant_offer_3.mp3` | Der Praktikant: Angebot | Kaffee holen, Bericht ablegen, Sitzung vorbereiten. Mehr arbeiten, weniger Work-Life-Balance. So wurde dieses Land groß. |
-| `herr_von_eierkopf/der_praktikant_accept_1.mp3` | Der Praktikant: angenommen | Hervorragend. Ihr Gehalt ist die Erfahrung. Die ist steuerfrei. |
-| `herr_von_eierkopf/der_praktikant_decline_1.mp3` | Der Praktikant: abgelehnt | Typisch. Lieber Teilzeit und Lastenrad. So wird das nichts mit dem Standort Deutschland. |
-| `herr_von_eierkopf/der_praktikant_inProgress_1.mp3` | Der Praktikant: läuft noch | Der Kaffee ist noch nicht da. In der Zeit hätte ich schon zwei Firmen übernommen. |
-| `herr_von_eierkopf/der_praktikant_complete_1.mp3` | Der Praktikant: Abschluss (Anruf) | Kaffee, Bericht, Sitzung. Nicht schlecht für die Mittelschicht. |
-| `herr_von_eierkopf/der_praktikant_complete_2.mp3` | Der Praktikant: Abschluss (Anruf) | Hier sind 500 Euro. Ausnahmsweise. Erzählen Sie es nicht dem Betriebsrat. |
-| `herr_von_eierkopf/eier_fuer_eierkopf_offer_1.mp3` | Eier für Eierkopf: Angebot | Mein Butler hat gekündigt. Wegen der Viertagewoche. Und jetzt habe ich keine Eier im Haus. |
-| `herr_von_eierkopf/eier_fuer_eierkopf_offer_2.mp3` | Eier für Eierkopf: Angebot | Ich war noch nie in einem Supermarkt. Ich bin schließlich gehobener Mittelstand. |
-| `herr_von_eierkopf/eier_fuer_eierkopf_offer_3.mp3` | Eier für Eierkopf: Angebot | Holen Sie mir Eier. Im Laden am Bankenplatz. Größe XL. Wie mein Kopf. Wie meine Rendite. |
-| `herr_von_eierkopf/eier_fuer_eierkopf_accept_1.mp3` | Eier für Eierkopf: angenommen | Sehr gut. Und keine Bio-Eier. Die Hühner haben mehr Rechte als meine Belegschaft. |
-| `herr_von_eierkopf/eier_fuer_eierkopf_decline_1.mp3` | Eier für Eierkopf: abgelehnt | Dann frühstücke ich eben Aktien. Die sind ohnehin nahrhafter. |
-| `herr_von_eierkopf/eier_fuer_eierkopf_inProgress_1.mp3` | Eier für Eierkopf: läuft noch | Eier. Zehn Stück. Es ist nicht kompliziert. Sogar die Grünen kriegen das hin. |
-| `herr_von_eierkopf/eier_fuer_eierkopf_complete_1.mp3` | Eier für Eierkopf: Abschluss | Ah, Eier. Und die waren wirklich so günstig? Erstaunlich, was die einfachen Leute alles wissen. |
-| `herr_von_eierkopf/eier_fuer_eierkopf_complete_2.mp3` | Eier für Eierkopf: Abschluss | 300 Euro für Sie. Das Wechselgeld behalte ich. Leistung muss sich lohnen. |
-| `herr_von_eierkopf/containerkrise_offer_1.mp3` | Containerkrise: Angebot | Ein Container ist weg. Mein Container. Mit sehr wichtiger Ware. |
-| `herr_von_eierkopf/containerkrise_offer_2.mp3` | Containerkrise: Angebot | Was drin ist? Sagen wir: Dinge, die auf keinen Bierdeckel passen. |
-| `herr_von_eierkopf/containerkrise_offer_3.mp3` | Containerkrise: Angebot | Fahren Sie in den Hafen und holen Sie ihn zurück. Schnell und diskret, so wie ich Interviews gebe. |
-| `herr_von_eierkopf/containerkrise_accept_1.mp3` | Containerkrise: angenommen | Gut. Ich würde selbst fahren, aber mein Privatjet passt nicht in den Hafen. |
-| `herr_von_eierkopf/containerkrise_decline_1.mp3` | Containerkrise: abgelehnt | Dann rufe ich meinen Vermögensverwalter an. Der regelt so was. Der regelt alles. |
-| `herr_von_eierkopf/containerkrise_inProgress_1.mp3` | Containerkrise: läuft noch | Der Container ist im Hafen. Das ist das große Wasser mit den Kränen. Keine Sorge, das findet sogar die Mittelschicht. |
-| `herr_von_eierkopf/containerkrise_complete_1.mp3` | Containerkrise: Abschluss (Anruf) | Die Ware ist sicher. Fragen Sie nicht, was es war. Es waren Aktien. In Kisten. |
-| `herr_von_eierkopf/containerkrise_complete_2.mp3` | Containerkrise: Abschluss (Anruf) | 1.500 Euro für Sie. Betrachten Sie es als Trickle-down. Es tröpfelt. |
-| `herr_von_eierkopf/der_streik_offer_1.mp3` | Der Streik: Angebot | Im Stahlwerk wird gestreikt. Gestreikt! Wegen Lohn. Und Pausen. |
-| `herr_von_eierkopf/der_streik_offer_2.mp3` | Der Streik: Angebot | Früher haben die Leute 60 Stunden gearbeitet und sich bedankt. Heute wollen sie Obstkörbe. |
-| `herr_von_eierkopf/der_streik_offer_3.mp3` | Der Streik: Angebot | Reden Sie mit den Arbeitern, finden Sie eine Lösung und bringen Sie den Hochofen wieder zum Laufen. Billig, bitte. |
-| `herr_von_eierkopf/der_streik_accept_1.mp3` | Der Streik: angenommen | Sehr gut. Und versprechen Sie nichts, was Geld kostet. |
-| `herr_von_eierkopf/der_streik_decline_1.mp3` | Der Streik: abgelehnt | Dann streike ich eben auch. Ab sofort arbeite ich nur noch 18 Stunden am Tag. |
-| `herr_von_eierkopf/der_streik_inProgress_1.mp3` | Der Streik: läuft noch | Der Hochofen ist kalt. Mein Herz auch, aber das war schon vorher so. |
-| `herr_von_eierkopf/der_streik_complete_1.mp3` | Der Streik: Abschluss (Anruf) | Der Hochofen glüht wieder. Wie viel hat der Tarifvertrag gekostet? Nein, sagen Sie es nicht. Mir wird schlecht. |
-| `herr_von_eierkopf/der_streik_complete_2.mp3` | Der Streik: Abschluss (Anruf) | Sie haben sich Respekt in der Industrie verdient. Geld gibt es dafür nicht, Respekt ist ja unbezahlbar. |
-| `herr_von_eierkopf/die_uebernahme_offer_1.mp3` | Die Übernahme: Angebot | Sie haben mich beeindruckt. Das schaffen sonst nur Quartalszahlen. |
-| `herr_von_eierkopf/die_uebernahme_offer_2.mp3` | Die Übernahme: Angebot | Werden Sie Aktionär. Kaufen Sie am Börsenterminal ein Aktienpaket und überzeugen Sie dann den Vorstand. |
-| `herr_von_eierkopf/die_uebernahme_offer_3.mp3` | Die Übernahme: Angebot | Der Vorstand bin übrigens ich. Seien Sie also überzeugend. |
-| `herr_von_eierkopf/die_uebernahme_accept_1.mp3` | Die Übernahme: angenommen | Willkommen in der gehobenen Mittelschicht. Der Privatjet kommt später. |
-| `herr_von_eierkopf/die_uebernahme_decline_1.mp3` | Die Übernahme: abgelehnt | Auch gut. Dann bleiben Sie eben Arbeitnehmer. Jemand muss es ja machen. |
-| `herr_von_eierkopf/die_uebernahme_inProgress_1.mp3` | Die Übernahme: läuft noch | Das Börsenterminal steht im Finanzviertel. Die Kurse warten nicht. Ich auch nicht. |
-| `herr_von_eierkopf/die_uebernahme_complete_1.mp3` | Die Übernahme: Abschluss | Sie besitzen jetzt Firmenanteile. Ab sofort verdient Ihr Geld Geld, während Sie schlafen. |
-| `herr_von_eierkopf/die_uebernahme_complete_2.mp3` | Die Übernahme: Abschluss | So funktioniert Leistung. Leistung von anderen. |
+| `herr_von_eierkopf/greeting_1.mp3` ✓ | Begrüßung | Es gibt zwei Arten von Menschen. |
+| `herr_von_eierkopf/greeting_2.mp3` ✓ | Begrüßung | Aktionäre und Arbeitnehmer. |
+| `herr_von_eierkopf/idle_1.mp3` ✓ | Smalltalk | Ich zähle mich zur gehobenen Mittelschicht. Mit Privatjet. |
+| `herr_von_eierkopf/idle_2.mp3` ✓ | Smalltalk | Die CxU ist die einzige Partei, die Leistung belohnt. Vor allem meine. |
+| `herr_von_eierkopf/idle_3.mp3` ✓ | Smalltalk | Lattenarsch ist ein guter Junge. Er sagt, er ist links. Aber er hat Rendite im Herzen. |
+| `herr_von_eierkopf/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `herr_von_eierkopf/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `herr_von_eierkopf/der_praktikant_offer_1.mp3` ✓ | Der Praktikant: Angebot | Sie suchen Arbeit? Sehr gut. Ich suche jemanden, der Arbeit sucht. |
+| `herr_von_eierkopf/der_praktikant_offer_2.mp3` ✓ | Der Praktikant: Angebot | Praktikum in der Vorstandsetage. Unbezahlt, aber mit Blick auf meinen Privatjet. |
+| `herr_von_eierkopf/der_praktikant_offer_3.mp3` ✓ | Der Praktikant: Angebot | Kaffee holen, Bericht ablegen, Sitzung vorbereiten. Mehr arbeiten, weniger Work-Life-Balance. So wurde dieses Land groß. |
+| `herr_von_eierkopf/der_praktikant_accept_1.mp3` ✓ | Der Praktikant: angenommen | Hervorragend. Ihr Gehalt ist die Erfahrung. Die ist steuerfrei. |
+| `herr_von_eierkopf/der_praktikant_decline_1.mp3` ✓ | Der Praktikant: abgelehnt | Typisch. Lieber Teilzeit und Lastenrad. So wird das nichts mit dem Standort Deutschland. |
+| `herr_von_eierkopf/der_praktikant_inProgress_1.mp3` ✓ | Der Praktikant: läuft noch | Der Kaffee ist noch nicht da. In der Zeit hätte ich schon zwei Firmen übernommen. |
+| `herr_von_eierkopf/der_praktikant_complete_1.mp3` ✓ | Der Praktikant: Abschluss (Anruf) | Kaffee, Bericht, Sitzung. Nicht schlecht für die Mittelschicht. |
+| `herr_von_eierkopf/der_praktikant_complete_2.mp3` ✓ | Der Praktikant: Abschluss (Anruf) | Hier sind 500 Euro. Ausnahmsweise. Erzählen Sie es nicht dem Betriebsrat. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_offer_1.mp3` ✓ | Eier für Eierkopf: Angebot | Mein Butler hat gekündigt. Wegen der Viertagewoche. Und jetzt habe ich keine Eier im Haus. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_offer_2.mp3` ✓ | Eier für Eierkopf: Angebot | Ich war noch nie in einem Supermarkt. Ich bin schließlich gehobener Mittelstand. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_offer_3.mp3` ✓ | Eier für Eierkopf: Angebot | Holen Sie mir Eier. Im Laden am Bankenplatz. Größe XL. Wie mein Kopf. Wie meine Rendite. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_accept_1.mp3` ✓ | Eier für Eierkopf: angenommen | Sehr gut. Und keine Bio-Eier. Die Hühner haben mehr Rechte als meine Belegschaft. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_decline_1.mp3` ✓ | Eier für Eierkopf: abgelehnt | Dann frühstücke ich eben Aktien. Die sind ohnehin nahrhafter. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_inProgress_1.mp3` ✓ | Eier für Eierkopf: läuft noch | Eier. Zehn Stück. Es ist nicht kompliziert. Sogar die Grünen kriegen das hin. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_complete_1.mp3` ✓ | Eier für Eierkopf: Abschluss | Ah, Eier. Und die waren wirklich so günstig? Erstaunlich, was die einfachen Leute alles wissen. |
+| `herr_von_eierkopf/eier_fuer_eierkopf_complete_2.mp3` ✓ | Eier für Eierkopf: Abschluss | 300 Euro für Sie. Das Wechselgeld behalte ich. Leistung muss sich lohnen. |
+| `herr_von_eierkopf/containerkrise_offer_1.mp3` ✓ | Containerkrise: Angebot | Ein Container ist weg. Mein Container. Mit sehr wichtiger Ware. |
+| `herr_von_eierkopf/containerkrise_offer_2.mp3` ✓ | Containerkrise: Angebot | Was drin ist? Sagen wir: Dinge, die auf keinen Bierdeckel passen. |
+| `herr_von_eierkopf/containerkrise_offer_3.mp3` ✓ | Containerkrise: Angebot | Fahren Sie in den Hafen und holen Sie ihn zurück. Schnell und diskret, so wie ich Interviews gebe. |
+| `herr_von_eierkopf/containerkrise_accept_1.mp3` ✓ | Containerkrise: angenommen | Gut. Ich würde selbst fahren, aber mein Privatjet passt nicht in den Hafen. |
+| `herr_von_eierkopf/containerkrise_decline_1.mp3` ✓ | Containerkrise: abgelehnt | Dann rufe ich meinen Vermögensverwalter an. Der regelt so was. Der regelt alles. |
+| `herr_von_eierkopf/containerkrise_inProgress_1.mp3` ✓ | Containerkrise: läuft noch | Der Container ist im Hafen. Das ist das große Wasser mit den Kränen. Keine Sorge, das findet sogar die Mittelschicht. |
+| `herr_von_eierkopf/containerkrise_complete_1.mp3` ✓ | Containerkrise: Abschluss (Anruf) | Die Ware ist sicher. Fragen Sie nicht, was es war. Es waren Aktien. In Kisten. |
+| `herr_von_eierkopf/containerkrise_complete_2.mp3` ✓ | Containerkrise: Abschluss (Anruf) | 1.500 Euro für Sie. Betrachten Sie es als Trickle-down. Es tröpfelt. |
+| `herr_von_eierkopf/der_streik_offer_1.mp3` ✓ | Der Streik: Angebot | Im Stahlwerk wird gestreikt. Gestreikt! Wegen Lohn. Und Pausen. |
+| `herr_von_eierkopf/der_streik_offer_2.mp3` ✓ | Der Streik: Angebot | Früher haben die Leute 60 Stunden gearbeitet und sich bedankt. Heute wollen sie Obstkörbe. |
+| `herr_von_eierkopf/der_streik_offer_3.mp3` ✓ | Der Streik: Angebot | Reden Sie mit den Arbeitern, finden Sie eine Lösung und bringen Sie den Hochofen wieder zum Laufen. Billig, bitte. |
+| `herr_von_eierkopf/der_streik_accept_1.mp3` ✓ | Der Streik: angenommen | Sehr gut. Und versprechen Sie nichts, was Geld kostet. |
+| `herr_von_eierkopf/der_streik_decline_1.mp3` ✓ | Der Streik: abgelehnt | Dann streike ich eben auch. Ab sofort arbeite ich nur noch 18 Stunden am Tag. |
+| `herr_von_eierkopf/der_streik_inProgress_1.mp3` ✓ | Der Streik: läuft noch | Der Hochofen ist kalt. Mein Herz auch, aber das war schon vorher so. |
+| `herr_von_eierkopf/der_streik_complete_1.mp3` ✓ | Der Streik: Abschluss (Anruf) | Der Hochofen glüht wieder. Wie viel hat der Tarifvertrag gekostet? Nein, sagen Sie es nicht. Mir wird schlecht. |
+| `herr_von_eierkopf/der_streik_complete_2.mp3` ✓ | Der Streik: Abschluss (Anruf) | Sie haben sich Respekt in der Industrie verdient. Geld gibt es dafür nicht, Respekt ist ja unbezahlbar. |
+| `herr_von_eierkopf/die_uebernahme_offer_1.mp3` ✓ | Die Übernahme: Angebot | Sie haben mich beeindruckt. Das schaffen sonst nur Quartalszahlen. |
+| `herr_von_eierkopf/die_uebernahme_offer_2.mp3` ✓ | Die Übernahme: Angebot | Werden Sie Aktionär. Kaufen Sie am Börsenterminal ein Aktienpaket und überzeugen Sie dann den Vorstand. |
+| `herr_von_eierkopf/die_uebernahme_offer_3.mp3` ✓ | Die Übernahme: Angebot | Der Vorstand bin übrigens ich. Seien Sie also überzeugend. |
+| `herr_von_eierkopf/die_uebernahme_accept_1.mp3` ✓ | Die Übernahme: angenommen | Willkommen in der gehobenen Mittelschicht. Der Privatjet kommt später. |
+| `herr_von_eierkopf/die_uebernahme_decline_1.mp3` ✓ | Die Übernahme: abgelehnt | Auch gut. Dann bleiben Sie eben Arbeitnehmer. Jemand muss es ja machen. |
+| `herr_von_eierkopf/die_uebernahme_inProgress_1.mp3` ✓ | Die Übernahme: läuft noch | Das Börsenterminal steht im Finanzviertel. Die Kurse warten nicht. Ich auch nicht. |
+| `herr_von_eierkopf/die_uebernahme_complete_1.mp3` ✓ | Die Übernahme: Abschluss | Sie besitzen jetzt Firmenanteile. Ab sofort verdient Ihr Geld Geld, während Sie schlafen. |
+| `herr_von_eierkopf/die_uebernahme_complete_2.mp3` ✓ | Die Übernahme: Abschluss | So funktioniert Leistung. Leistung von anderen. |
 
 ## Oberamtsrat Müller (`oberamtsrat_mueller`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `oberamtsrat_mueller/greeting_1.mp3` | Begrüßung | Für Formular A brauchen Sie Formular B. |
-| `oberamtsrat_mueller/greeting_2.mp3` | Begrüßung | Für Formular B brauchen Sie Formular A. |
-| `oberamtsrat_mueller/idle_1.mp3` | Smalltalk | Ziehen Sie eine Nummer. Die Nummernausgabe ist heute geschlossen. |
-| `oberamtsrat_mueller/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `oberamtsrat_mueller/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `oberamtsrat_mueller/formular_a_offer_1.mp3` | Formular A: Angebot | Sie wollen einen Gewerbeschein? Dafür brauchen Sie Formular A. |
-| `oberamtsrat_mueller/formular_a_offer_2.mp3` | Formular A: Angebot | Für Formular A brauchen Sie Formular B. Für Formular B brauchen Sie Formular A. |
-| `oberamtsrat_mueller/formular_a_offer_3.mp3` | Formular A: Angebot | Ziehen Sie zuerst eine Nummer. Ohne Nummer sind Sie für uns nicht existent. |
-| `oberamtsrat_mueller/formular_a_accept_1.mp3` | Formular A: angenommen | Bitte in Druckbuchstaben. Blauer Kugelschreiber. Nicht der dunkelblaue. |
-| `oberamtsrat_mueller/formular_a_decline_1.mp3` | Formular A: abgelehnt | Dann eben nicht. Da könnte ja jeder kommen. |
-| `oberamtsrat_mueller/formular_a_inProgress_1.mp3` | Formular A: läuft noch | Ihre Nummer wurde noch nicht aufgerufen. Wir sind bei 12. Sie haben 847. |
-| `oberamtsrat_mueller/formular_a_complete_1.mp3` | Formular A: Abschluss (Anruf) | Formular A. Vollständig. Hm. Das hatten wir lange nicht. |
-| `oberamtsrat_mueller/formular_a_complete_2.mp3` | Formular A: Abschluss (Anruf) | Sie haben gerade ein bisschen deutscher geatmet. Alman-Level steigt. |
-| `oberamtsrat_mueller/formular_b_offer_1.mp3` | Formular B: Angebot | Formular B. Bekommen Sie nur mit Formular A. Das haben Sie jetzt. Überraschend. |
-| `oberamtsrat_mueller/formular_b_offer_2.mp3` | Formular B: Angebot | Es fehlt nur noch der Stempel. Der Stempel ist im Zimmer 304. Zimmer 304 ist im Erdgeschoss. |
-| `oberamtsrat_mueller/formular_b_accept_1.mp3` | Formular B: angenommen | Der Stempel ist mittwochs nur vormittags da. Heute ist Mittwoch. Es ist nachmittags. Viel Erfolg. |
-| `oberamtsrat_mueller/formular_b_decline_1.mp3` | Formular B: abgelehnt | Das haben wir schon immer so gemacht. Und das bleibt auch so. |
-| `oberamtsrat_mueller/formular_b_inProgress_1.mp3` | Formular B: läuft noch | Ohne Stempel ist ein Formular nur ein Blatt Papier mit Ambitionen. |
-| `oberamtsrat_mueller/formular_b_complete_1.mp3` | Formular B: Abschluss (Anruf) | Gestempelt. Gerade. Mittig. Respekt. |
-| `oberamtsrat_mueller/formular_b_complete_2.mp3` | Formular B: Abschluss (Anruf) | Ich trage Sie gedanklich als ordentlich ein. |
-| `oberamtsrat_mueller/formular_c_offer_1.mp3` | Formular C: Angebot | Formular C ist neu. Seit 1987. |
-| `oberamtsrat_mueller/formular_c_offer_2.mp3` | Formular C: Angebot | Bitte in dreifacher Ausfertigung. Original, Kopie und Kopie der Kopie. Der Kopierer steht im Keller und hat Gefühle. |
-| `oberamtsrat_mueller/formular_c_accept_1.mp3` | Formular C: angenommen | Drei Kopien. Nicht zwei. Nicht vier. Vier wäre Verschwendung von Steuergeldern. |
-| `oberamtsrat_mueller/formular_c_decline_1.mp3` | Formular C: abgelehnt | Ohne Formular C kein Formular D. Das gibt es noch gar nicht, aber Sie brauchen es. |
-| `oberamtsrat_mueller/formular_c_inProgress_1.mp3` | Formular C: läuft noch | Der Kopierer meldet Papierstau? Das ist Ihre Aufgabe, nicht meine. Ich bin im Innendienst. |
-| `oberamtsrat_mueller/formular_c_complete_1.mp3` | Formular C: Abschluss (Anruf) | Drei Exemplare. Sauber geheftet. Ecke links oben. Sie lernen schnell. |
-| `oberamtsrat_mueller/formular_c_complete_2.mp3` | Formular C: Abschluss (Anruf) | Wir legen das ab. Irgendwo. |
-| `oberamtsrat_mueller/das_verlorene_dokument_offer_1.mp3` | Das verlorene Dokument: Angebot | Ihr Antrag ist leider nicht mehr auffindbar. |
-| `oberamtsrat_mueller/das_verlorene_dokument_offer_2.mp3` | Das verlorene Dokument: Angebot | Er liegt vermutlich im Archiv. Das Archiv ist digitalisiert. Also: Ordner im Keller, mit Laptop-Aufkleber. |
-| `oberamtsrat_mueller/das_verlorene_dokument_offer_3.mp3` | Das verlorene Dokument: Angebot | Wenn Sie ihn finden, war er nie weg. Wenn nicht, müssen Sie neu anfangen. Bei Formular A. |
-| `oberamtsrat_mueller/das_verlorene_dokument_accept_1.mp3` | Das verlorene Dokument: angenommen | Die Archivzeiten sind Dienstag von 9 bis 9 Uhr 15. |
-| `oberamtsrat_mueller/das_verlorene_dokument_decline_1.mp3` | Das verlorene Dokument: abgelehnt | Gut. Dann beantragen Sie bitte einen Antrag auf Neubeantragung. |
-| `oberamtsrat_mueller/das_verlorene_dokument_inProgress_1.mp3` | Das verlorene Dokument: läuft noch | Im Archiv sind die Ordner nach Farbe sortiert. Ihrer ist beige. Alle sind beige. |
-| `oberamtsrat_mueller/das_verlorene_dokument_complete_1.mp3` | Das verlorene Dokument: Abschluss (Anruf) | Ach, da ist er ja. Lag unter dem Faxgerät. Das haben wir nicht verloren, das war Lagerung. |
-| `oberamtsrat_mueller/das_verlorene_dokument_complete_2.mp3` | Das verlorene Dokument: Abschluss (Anruf) | Ihre Akte ist wieder vollständig. Sie haben sich Alman-Punkte verdient. |
-| `oberamtsrat_mueller/antrag_genehmigt_offer_1.mp3` | Antrag genehmigt: Angebot | Ich muss mich setzen. Ach, ich sitze ja. |
-| `oberamtsrat_mueller/antrag_genehmigt_offer_2.mp3` | Antrag genehmigt: Angebot | Ihr Antrag ist vollständig. Formular A, B, C, gestempelt, kopiert, gefunden. |
-| `oberamtsrat_mueller/antrag_genehmigt_offer_3.mp3` | Antrag genehmigt: Angebot | Es geschehen noch Zeichen und Wunder. Kommen Sie zur Abholung. |
-| `oberamtsrat_mueller/antrag_genehmigt_accept_1.mp3` | Antrag genehmigt: angenommen | Bitte eine Unterschrift. Hier. Und hier. Und auf der Rückseite, da wo nichts steht. |
-| `oberamtsrat_mueller/antrag_genehmigt_decline_1.mp3` | Antrag genehmigt: abgelehnt | Sie wollen ihn nicht? Nach allem? Das ist... sehr unkonventionell. |
-| `oberamtsrat_mueller/antrag_genehmigt_inProgress_1.mp3` | Antrag genehmigt: läuft noch | Der Gewerbeschein liegt bei mir. Ich gebe ihn nur persönlich heraus. Sie sind persönlich hier. Kommen Sie. |
-| `oberamtsrat_mueller/antrag_genehmigt_complete_1.mp3` | Antrag genehmigt: Abschluss | Hier ist Ihr Gewerbeschein. Ich habe noch nie einen ausgegeben. Ich bin ein bisschen gerührt. |
-| `oberamtsrat_mueller/antrag_genehmigt_complete_2.mp3` | Antrag genehmigt: Abschluss | Sie sind jetzt offiziell selbstständig. Selbst und ständig. Willkommen in Deutschland. |
+| `oberamtsrat_mueller/greeting_1.mp3` ✓ | Begrüßung | Für Formular A brauchen Sie Formular B. |
+| `oberamtsrat_mueller/greeting_2.mp3` ✓ | Begrüßung | Für Formular B brauchen Sie Formular A. |
+| `oberamtsrat_mueller/idle_1.mp3` ✓ | Smalltalk | Ziehen Sie eine Nummer. Die Nummernausgabe ist heute geschlossen. |
+| `oberamtsrat_mueller/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `oberamtsrat_mueller/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `oberamtsrat_mueller/formular_a_offer_1.mp3` ✓ | Formular A: Angebot | Sie wollen einen Gewerbeschein? Dafür brauchen Sie Formular A. |
+| `oberamtsrat_mueller/formular_a_offer_2.mp3` ✓ | Formular A: Angebot | Für Formular A brauchen Sie Formular B. Für Formular B brauchen Sie Formular A. |
+| `oberamtsrat_mueller/formular_a_offer_3.mp3` ✓ | Formular A: Angebot | Ziehen Sie zuerst eine Nummer. Ohne Nummer sind Sie für uns nicht existent. |
+| `oberamtsrat_mueller/formular_a_accept_1.mp3` ✓ | Formular A: angenommen | Bitte in Druckbuchstaben. Blauer Kugelschreiber. Nicht der dunkelblaue. |
+| `oberamtsrat_mueller/formular_a_decline_1.mp3` ✓ | Formular A: abgelehnt | Dann eben nicht. Da könnte ja jeder kommen. |
+| `oberamtsrat_mueller/formular_a_inProgress_1.mp3` ✓ | Formular A: läuft noch | Ihre Nummer wurde noch nicht aufgerufen. Wir sind bei 12. Sie haben 847. |
+| `oberamtsrat_mueller/formular_a_complete_1.mp3` ✓ | Formular A: Abschluss (Anruf) | Formular A. Vollständig. Hm. Das hatten wir lange nicht. |
+| `oberamtsrat_mueller/formular_a_complete_2.mp3` ✓ | Formular A: Abschluss (Anruf) | Sie haben gerade ein bisschen deutscher geatmet. Alman level steigt. |
+| `oberamtsrat_mueller/formular_b_offer_1.mp3` ✓ | Formular B: Angebot | Formular B. Bekommen Sie nur mit Formular A. Das haben Sie jetzt. Überraschend. |
+| `oberamtsrat_mueller/formular_b_offer_2.mp3` ✓ | Formular B: Angebot | Es fehlt nur noch der Stempel. Der Stempel ist im Zimmer 304. Zimmer 304 ist im Erdgeschoss. |
+| `oberamtsrat_mueller/formular_b_accept_1.mp3` ✓ | Formular B: angenommen | Der Stempel ist mittwochs nur vormittags da. Heute ist Mittwoch. Es ist nachmittags. Viel Erfolg. |
+| `oberamtsrat_mueller/formular_b_decline_1.mp3` ✓ | Formular B: abgelehnt | Das haben wir schon immer so gemacht. Und das bleibt auch so. |
+| `oberamtsrat_mueller/formular_b_inProgress_1.mp3` ✓ | Formular B: läuft noch | Ohne Stempel ist ein Formular nur ein Blatt Papier mit Ambitionen. |
+| `oberamtsrat_mueller/formular_b_complete_1.mp3` ✓ | Formular B: Abschluss (Anruf) | Gestempelt. Gerade. Mittig. Respekt. |
+| `oberamtsrat_mueller/formular_b_complete_2.mp3` ✓ | Formular B: Abschluss (Anruf) | Ich trage Sie gedanklich als ordentlich ein. |
+| `oberamtsrat_mueller/formular_c_offer_1.mp3` ✓ | Formular C: Angebot | Formular C ist neu. Seit 1987. |
+| `oberamtsrat_mueller/formular_c_offer_2.mp3` ✓ | Formular C: Angebot | Bitte in dreifacher Ausfertigung. Original, Kopie und Kopie der Kopie. Der Kopierer steht im Keller und hat Gefühle. |
+| `oberamtsrat_mueller/formular_c_accept_1.mp3` ✓ | Formular C: angenommen | Drei Kopien. Nicht zwei. Nicht vier. Vier wäre Verschwendung von Steuergeldern. |
+| `oberamtsrat_mueller/formular_c_decline_1.mp3` ✓ | Formular C: abgelehnt | Ohne Formular C kein Formular D. Das gibt es noch gar nicht, aber Sie brauchen es. |
+| `oberamtsrat_mueller/formular_c_inProgress_1.mp3` ✓ | Formular C: läuft noch | Der Kopierer meldet Papierstau? Das ist Ihre Aufgabe, nicht meine. Ich bin im Innendienst. |
+| `oberamtsrat_mueller/formular_c_complete_1.mp3` ✓ | Formular C: Abschluss (Anruf) | Drei Exemplare. Sauber geheftet. Ecke links oben. Sie lernen schnell. |
+| `oberamtsrat_mueller/formular_c_complete_2.mp3` ✓ | Formular C: Abschluss (Anruf) | Wir legen das ab. Irgendwo. |
+| `oberamtsrat_mueller/das_verlorene_dokument_offer_1.mp3` ✓ | Das verlorene Dokument: Angebot | Ihr Antrag ist leider nicht mehr auffindbar. |
+| `oberamtsrat_mueller/das_verlorene_dokument_offer_2.mp3` ✓ | Das verlorene Dokument: Angebot | Er liegt vermutlich im Archiv. Das Archiv ist digitalisiert. Also: Ordner im Keller, mit Laptop-Aufkleber. |
+| `oberamtsrat_mueller/das_verlorene_dokument_offer_3.mp3` ✓ | Das verlorene Dokument: Angebot | Wenn Sie ihn finden, war er nie weg. Wenn nicht, müssen Sie neu anfangen. Bei Formular A. |
+| `oberamtsrat_mueller/das_verlorene_dokument_accept_1.mp3` ✓ | Das verlorene Dokument: angenommen | Die Archivzeiten sind Dienstag von 9 bis 9 Uhr 15. |
+| `oberamtsrat_mueller/das_verlorene_dokument_decline_1.mp3` ✓ | Das verlorene Dokument: abgelehnt | Gut. Dann beantragen Sie bitte einen Antrag auf Neubeantragung. |
+| `oberamtsrat_mueller/das_verlorene_dokument_inProgress_1.mp3` ✓ | Das verlorene Dokument: läuft noch | Im Archiv sind die Ordner nach Farbe sortiert. Ihrer ist beige. Alle sind beige. |
+| `oberamtsrat_mueller/das_verlorene_dokument_complete_1.mp3` ✓ | Das verlorene Dokument: Abschluss (Anruf) | Ach, da ist er ja. Lag unter dem Faxgerät. Das haben wir nicht verloren, das war Lagerung. |
+| `oberamtsrat_mueller/das_verlorene_dokument_complete_2.mp3` ✓ | Das verlorene Dokument: Abschluss (Anruf) | Ihre Akte ist wieder vollständig. Sie haben sich Alman-Punkte verdient. |
+| `oberamtsrat_mueller/antrag_genehmigt_offer_1.mp3` ✓ | Antrag genehmigt: Angebot | Ich muss mich setzen. Ach, ich sitze ja. |
+| `oberamtsrat_mueller/antrag_genehmigt_offer_2.mp3` ✓ | Antrag genehmigt: Angebot | Ihr Antrag ist vollständig. Formular A, B, C, gestempelt, kopiert, gefunden. |
+| `oberamtsrat_mueller/antrag_genehmigt_offer_3.mp3` ✓ | Antrag genehmigt: Angebot | Es geschehen noch Zeichen und Wunder. Kommen Sie zur Abholung. |
+| `oberamtsrat_mueller/antrag_genehmigt_accept_1.mp3` ✓ | Antrag genehmigt: angenommen | Bitte eine Unterschrift. Hier. Und hier. Und auf der Rückseite, da wo nichts steht. |
+| `oberamtsrat_mueller/antrag_genehmigt_decline_1.mp3` ✓ | Antrag genehmigt: abgelehnt | Sie wollen ihn nicht? Nach allem? Das ist... sehr unkonventionell. |
+| `oberamtsrat_mueller/antrag_genehmigt_inProgress_1.mp3` ✓ | Antrag genehmigt: läuft noch | Der Gewerbeschein liegt bei mir. Ich gebe ihn nur persönlich heraus. Sie sind persönlich hier. Kommen Sie. |
+| `oberamtsrat_mueller/antrag_genehmigt_complete_1.mp3` ✓ | Antrag genehmigt: Abschluss | Hier ist Ihr Gewerbeschein. Ich habe noch nie einen ausgegeben. Ich bin ein bisschen gerührt. |
+| `oberamtsrat_mueller/antrag_genehmigt_complete_2.mp3` ✓ | Antrag genehmigt: Abschluss | Sie sind jetzt offiziell selbstständig. Selbst und ständig. Willkommen in Deutschland. |
 
 ## Oberwachtmeister Zollstock (`oberwachtmeister_zollstock`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `oberwachtmeister_zollstock/greeting_1.mp3` | Begrüßung | Sie standen vier Zentimeter im Halteverbot. |
-| `oberwachtmeister_zollstock/idle_1.mp3` | Smalltalk | Ordnung ist das halbe Leben. Die andere Hälfte ist Anzeigen schreiben. |
-| `oberwachtmeister_zollstock/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `oberwachtmeister_zollstock/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `oberwachtmeister_zollstock/falschparker_offer_1.mp3` | Falschparker: Angebot | Bürger! Sie haben ein ordnungsliebendes Gesicht. |
-| `oberwachtmeister_zollstock/falschparker_offer_2.mp3` | Falschparker: Angebot | In dieser Straße parken fünf Fahrzeuge vorschriftswidrig. |
-| `oberwachtmeister_zollstock/falschparker_offer_3.mp3` | Falschparker: Angebot | Erfassen Sie sie. Mit Foto. Und Zentimeterangabe. |
-| `oberwachtmeister_zollstock/falschparker_accept_1.mp3` | Falschparker: angenommen | Hervorragend. Ich hätte es nicht besser machen können. Außer ich. |
-| `oberwachtmeister_zollstock/falschparker_decline_1.mp3` | Falschparker: abgelehnt | Das notiere ich mir. |
-| `oberwachtmeister_zollstock/falschparker_inProgress_1.mp3` | Falschparker: läuft noch | Fünf Falschparker. Nicht vier. Fünf. |
-| `oberwachtmeister_zollstock/falschparker_complete_1.mp3` | Falschparker: Abschluss | Fünf Anzeigen. Ich bin gerührt. |
-| `oberwachtmeister_zollstock/falschparker_complete_2.mp3` | Falschparker: Abschluss | Hier sind 200 Euro aus der Kaffeekasse. Ordnungsgemäß quittiert. |
-| `oberwachtmeister_zollstock/blitzerwoche_offer_1.mp3` | Blitzerwoche: Angebot | Achtung! Bundesweite Blitzerwoche. Für mich ist das wie Weihnachten, nur mit Messprotokoll. |
-| `oberwachtmeister_zollstock/blitzerwoche_offer_2.mp3` | Blitzerwoche: Angebot | Ich brauche Hilfe beim Aufstellen. Mein Damenfahrrad hat leider keinen Anhänger. |
-| `oberwachtmeister_zollstock/blitzerwoche_offer_3.mp3` | Blitzerwoche: Angebot | Gemessen wird übrigens auf den Zentimeter. Ich habe den Zollstock dabei. Ich habe ihn immer dabei. |
-| `oberwachtmeister_zollstock/blitzerwoche_accept_1.mp3` | Blitzerwoche: angenommen | Vorbildlich. Ich notiere mir das. Positiv, ausnahmsweise. |
-| `oberwachtmeister_zollstock/blitzerwoche_decline_1.mp3` | Blitzerwoche: abgelehnt | Verweigerung der Mithilfe. Das ist zwar keine Ordnungswidrigkeit, aber ich schreibe es trotzdem auf. |
-| `oberwachtmeister_zollstock/blitzerwoche_inProgress_1.mp3` | Blitzerwoche: läuft noch | Der Blitzer steht noch nicht. Jede Sekunde ohne Messung ist eine verlorene Anzeige. |
-| `oberwachtmeister_zollstock/blitzerwoche_complete_1.mp3` | Blitzerwoche: Abschluss (Anruf) | Erster Blitz nach 14 Sekunden! Ein Kombi, 3 km/h zu schnell. Die Anzeige ist raus. |
-| `oberwachtmeister_zollstock/blitzerwoche_complete_2.mp3` | Blitzerwoche: Abschluss (Anruf) | Sie haben das Herz eines Ordnungshüters. Und meinen Respekt. Auf den Zentimeter genau. |
-| `oberwachtmeister_zollstock/grosskontrolle_offer_1.mp3` | Großkontrolle: Angebot | Großkontrolle am Autobahnzubringer. Ich habe 400 Anzeigenformulare vorgedruckt. |
-| `oberwachtmeister_zollstock/grosskontrolle_offer_2.mp3` | Großkontrolle: Angebot | Wir prüfen alles: Warndreieck, Verbandskasten, Profiltiefe, Abstand zum Bordstein. |
-| `oberwachtmeister_zollstock/grosskontrolle_offer_3.mp3` | Großkontrolle: Angebot | Wer mit 1,59 Millimeter Profil fährt, lebt gefährlich. Und zahlt. |
-| `oberwachtmeister_zollstock/grosskontrolle_accept_1.mp3` | Großkontrolle: angenommen | Sehr gut. Kurbeln Sie die Fenster runter und machen Sie Ihr strengstes Gesicht. |
-| `oberwachtmeister_zollstock/grosskontrolle_decline_1.mp3` | Großkontrolle: abgelehnt | Schade. Dann kontrolliere ich eben alleine. Ich habe ja Zeit. Ich habe immer Zeit. |
-| `oberwachtmeister_zollstock/grosskontrolle_inProgress_1.mp3` | Großkontrolle: läuft noch | Da kommt schon wieder einer! Warndreieck? Nicht griffbereit? Die Anzeige ist raus! |
-| `oberwachtmeister_zollstock/grosskontrolle_complete_1.mp3` | Großkontrolle: Abschluss (Anruf) | 147 Mängel an einem Vormittag. Das ist ein neuer persönlicher Rekord. |
-| `oberwachtmeister_zollstock/grosskontrolle_complete_2.mp3` | Großkontrolle: Abschluss (Anruf) | Die Ordnung in diesem Land ist gerettet. Bis morgen früh um sechs. |
+| `oberwachtmeister_zollstock/greeting_1.mp3` ✓ | Begrüßung | Sie standen vier Zentimeter im Halteverbot. |
+| `oberwachtmeister_zollstock/idle_1.mp3` ✓ | Smalltalk | Ordnung ist das halbe Leben. Die andere Hälfte ist Anzeigen schreiben. |
+| `oberwachtmeister_zollstock/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `oberwachtmeister_zollstock/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `oberwachtmeister_zollstock/falschparker_offer_1.mp3` ✓ | Falschparker: Angebot | Bürger! Sie haben ein ordnungsliebendes Gesicht. |
+| `oberwachtmeister_zollstock/falschparker_offer_2.mp3` ✓ | Falschparker: Angebot | In dieser Straße parken fünf Fahrzeuge vorschriftswidrig. |
+| `oberwachtmeister_zollstock/falschparker_offer_3.mp3` ✓ | Falschparker: Angebot | Erfassen Sie sie. Mit Foto. Und Zentimeterangabe. |
+| `oberwachtmeister_zollstock/falschparker_accept_1.mp3` ✓ | Falschparker: angenommen | Hervorragend. Ich hätte es nicht besser machen können. Außer ich. |
+| `oberwachtmeister_zollstock/falschparker_decline_1.mp3` ✓ | Falschparker: abgelehnt | Das notiere ich mir. |
+| `oberwachtmeister_zollstock/falschparker_inProgress_1.mp3` ✓ | Falschparker: läuft noch | Fünf Falschparker. Nicht vier. Fünf. |
+| `oberwachtmeister_zollstock/falschparker_complete_1.mp3` ✓ | Falschparker: Abschluss | Fünf Anzeigen. Ich bin gerührt. |
+| `oberwachtmeister_zollstock/falschparker_complete_2.mp3` ✓ | Falschparker: Abschluss | Hier sind 200 Euro aus der Kaffeekasse. Ordnungsgemäß quittiert. |
+| `oberwachtmeister_zollstock/blitzerwoche_offer_1.mp3` ✓ | Blitzerwoche: Angebot | Achtung! Bundesweite Blitzerwoche. Für mich ist das wie Weihnachten, nur mit Messprotokoll. |
+| `oberwachtmeister_zollstock/blitzerwoche_offer_2.mp3` ✓ | Blitzerwoche: Angebot | Ich brauche Hilfe beim Aufstellen. Mein Damenfahrrad hat leider keinen Anhänger. |
+| `oberwachtmeister_zollstock/blitzerwoche_offer_3.mp3` ✓ | Blitzerwoche: Angebot | Gemessen wird übrigens auf den Zentimeter. Ich habe den Zollstock dabei. Ich habe ihn immer dabei. |
+| `oberwachtmeister_zollstock/blitzerwoche_accept_1.mp3` ✓ | Blitzerwoche: angenommen | Vorbildlich. Ich notiere mir das. Positiv, ausnahmsweise. |
+| `oberwachtmeister_zollstock/blitzerwoche_decline_1.mp3` ✓ | Blitzerwoche: abgelehnt | Verweigerung der Mithilfe. Das ist zwar keine Ordnungswidrigkeit, aber ich schreibe es trotzdem auf. |
+| `oberwachtmeister_zollstock/blitzerwoche_inProgress_1.mp3` ✓ | Blitzerwoche: läuft noch | Der Blitzer steht noch nicht. Jede Sekunde ohne Messung ist eine verlorene Anzeige. |
+| `oberwachtmeister_zollstock/blitzerwoche_complete_1.mp3` ✓ | Blitzerwoche: Abschluss (Anruf) | Erster Blitz nach 14 Sekunden! Ein Kombi, 3 km/h zu schnell. Die Anzeige ist raus. |
+| `oberwachtmeister_zollstock/blitzerwoche_complete_2.mp3` ✓ | Blitzerwoche: Abschluss (Anruf) | Sie haben das Herz eines Ordnungshüters. Und meinen Respekt. Auf den Zentimeter genau. |
+| `oberwachtmeister_zollstock/grosskontrolle_offer_1.mp3` ✓ | Großkontrolle: Angebot | Großkontrolle am Autobahnzubringer. Ich habe 400 Anzeigenformulare vorgedruckt. |
+| `oberwachtmeister_zollstock/grosskontrolle_offer_2.mp3` ✓ | Großkontrolle: Angebot | Wir prüfen alles: Warndreieck, Verbandskasten, Profiltiefe, Abstand zum Bordstein. |
+| `oberwachtmeister_zollstock/grosskontrolle_offer_3.mp3` ✓ | Großkontrolle: Angebot | Wer mit 1,59 Millimeter Profil fährt, lebt gefährlich. Und zahlt. |
+| `oberwachtmeister_zollstock/grosskontrolle_accept_1.mp3` ✓ | Großkontrolle: angenommen | Sehr gut. Kurbeln Sie die Fenster runter und machen Sie Ihr strengstes Gesicht. |
+| `oberwachtmeister_zollstock/grosskontrolle_decline_1.mp3` ✓ | Großkontrolle: abgelehnt | Schade. Dann kontrolliere ich eben alleine. Ich habe ja Zeit. Ich habe immer Zeit. |
+| `oberwachtmeister_zollstock/grosskontrolle_inProgress_1.mp3` ✓ | Großkontrolle: läuft noch | Da kommt schon wieder einer! Warndreieck? Nicht griffbereit? Die Anzeige ist raus! |
+| `oberwachtmeister_zollstock/grosskontrolle_complete_1.mp3` ✓ | Großkontrolle: Abschluss (Anruf) | 147 Mängel an einem Vormittag. Das ist ein neuer persönlicher Rekord. |
+| `oberwachtmeister_zollstock/grosskontrolle_complete_2.mp3` ✓ | Großkontrolle: Abschluss (Anruf) | Die Ordnung in diesem Land ist gerettet. Bis morgen früh um sechs. |
 
 ## Lokführer Klaus (`lokfuehrer_klaus`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `lokfuehrer_klaus/greeting_1.mp3` | Begrüßung | Der Zug ist pünktlich. |
-| `lokfuehrer_klaus/greeting_2.mp3` | Begrüßung | Das macht mir Angst. |
-| `lokfuehrer_klaus/idle_1.mp3` | Smalltalk | Verzögerungen im Betriebsablauf. Wie jeden Tag. |
-| `lokfuehrer_klaus/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `lokfuehrer_klaus/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `lokfuehrer_klaus/signalstoerung_offer_1.mp3` | Signalstörung: Angebot | Sehr geehrte Fahrgäste. Ich bin's, Klaus. Wir haben eine Signalstörung. |
-| `lokfuehrer_klaus/signalstoerung_offer_2.mp3` | Signalstörung: Angebot | Das Signal am Stellwerk spinnt. Darum fallen heute alle Züge aus. Und morgen auch, aus Tradition. |
-| `lokfuehrer_klaus/signalstoerung_offer_3.mp3` | Signalstörung: Angebot | Reparierst du das? Ich darf nicht. Ich hab nur eine Ausbildung für Durchsagen. |
-| `lokfuehrer_klaus/signalstoerung_accept_1.mp3` | Signalstörung: angenommen | Danke. Wir bitten um Ihr Verständnis. Also du um meins. |
-| `lokfuehrer_klaus/signalstoerung_decline_1.mp3` | Signalstörung: abgelehnt | Verstehe. Dann sage ich durch: Grund dafür ist eine Verzögerung im Betriebsablauf. Stimmt ja immer. |
-| `lokfuehrer_klaus/signalstoerung_inProgress_1.mp3` | Signalstörung: läuft noch | Stellwerk, Signal, fertig. Bitte nicht in der Wagenreihung verlaufen. Die ist heute umgekehrt. |
-| `lokfuehrer_klaus/signalstoerung_complete_1.mp3` | Signalstörung: Abschluss (Anruf) | Das Signal ist grün. Ich hab Gänsehaut. Oder Zug. Bei uns zieht's immer. |
-| `lokfuehrer_klaus/signalstoerung_complete_2.mp3` | Signalstörung: Abschluss (Anruf) | Hier, ein Deutschlandticket. Für alle Züge, die fahren. Also für manche. |
-| `lokfuehrer_klaus/ersatzverkehr_offer_1.mp3` | Ersatzverkehr: Angebot | Dieser Zug endet hier. Bitte alle aussteigen. Es folgt: Schienenersatzverkehr. |
-| `lokfuehrer_klaus/ersatzverkehr_offer_2.mp3` | Ersatzverkehr: Angebot | Der Busfahrer hat sich krankgemeldet. Wegen Schienenersatzverkehr. |
-| `lokfuehrer_klaus/ersatzverkehr_offer_3.mp3` | Ersatzverkehr: Angebot | Du fährst den Bus. Sammle sechs Fahrgäste ein. Sie stehen da, wo kein Schild ist. |
-| `lokfuehrer_klaus/ersatzverkehr_accept_1.mp3` | Ersatzverkehr: angenommen | Danke. Ich mache die Durchsagen. Bitte nicht in den Türen stehen bleiben. Das sind Bustüren, die sind unberechenbar. |
-| `lokfuehrer_klaus/ersatzverkehr_decline_1.mp3` | Ersatzverkehr: abgelehnt | Gut. Dann laufen die Fahrgäste. Das ist gesund. Das sagt die Bahn auch immer. |
-| `lokfuehrer_klaus/ersatzverkehr_inProgress_1.mp3` | Ersatzverkehr: läuft noch | Sechs Fahrgäste. Einer davon hat ein Fahrrad. Fahrräder sind im Ersatzverkehr verboten. Und erlaubt. Je nachdem. |
-| `lokfuehrer_klaus/ersatzverkehr_complete_1.mp3` | Ersatzverkehr: Abschluss (Anruf) | Alle sind angekommen. Mit nur 45 Minuten Verspätung. Das ist für uns pünktlich. |
-| `lokfuehrer_klaus/ersatzverkehr_complete_2.mp3` | Ersatzverkehr: Abschluss (Anruf) | Die Bahn ist stolz auf dich. Ich bin es auch. Vor allem die Bahn. |
-| `lokfuehrer_klaus/festgeklebt_offer_1.mp3` | Festgeklebt: Angebot | Sehr geehrte Fahrgäste. Wir haben eine neue Störung. Klimakleber vor dem Hauptbahnhof. |
-| `lokfuehrer_klaus/festgeklebt_offer_2.mp3` | Festgeklebt: Angebot | Sie demonstrieren für den Verbrennungsmotor. Sie blockieren nur Züge und Busse. Die Autos winken sie durch. |
-| `lokfuehrer_klaus/festgeklebt_offer_3.mp3` | Festgeklebt: Angebot | Kannst du mit denen reden? Ich hab's mit einer Durchsage versucht. Die haben geklatscht. |
-| `lokfuehrer_klaus/festgeklebt_accept_1.mp3` | Festgeklebt: angenommen | Danke. Nimm Speiseöl mit. Damit kriegt man die angeblich los. Oder sie wollen es tanken. |
-| `lokfuehrer_klaus/festgeklebt_decline_1.mp3` | Festgeklebt: abgelehnt | Verstehe. Dann sage ich durch: Grund ist eine Kundgebung für Stau. |
-| `lokfuehrer_klaus/festgeklebt_inProgress_1.mp3` | Festgeklebt: läuft noch | Drei Kleber und ihr Pressesprecher. Ich warte. Das kann ich gut. |
-| `lokfuehrer_klaus/festgeklebt_complete_1.mp3` | Festgeklebt: Abschluss | Sie sind weg? Sie fahren mit dem Auto nach Hause und stehen jetzt im Stau? Herrlich. |
-| `lokfuehrer_klaus/festgeklebt_complete_2.mp3` | Festgeklebt: Abschluss | Hier, 400 Euro. Und die Bahn bedankt sich. Mit fünf Minuten Verspätung. |
-| `lokfuehrer_klaus/der_puenktliche_ice_offer_1.mp3` | Der pünktliche ICE: Angebot | Ich hab einen Traum. Einen ICE, der pünktlich ankommt. |
-| `lokfuehrer_klaus/der_puenktliche_ice_offer_2.mp3` | Der pünktliche ICE: Angebot | Die Alten erzählen davon. 1998 soll es einmal passiert sein. Keiner hat Fotos. |
-| `lokfuehrer_klaus/der_puenktliche_ice_offer_3.mp3` | Der pünktliche ICE: Angebot | Bring ihn ins Ziel. Auf die Minute. Keine Weiche, kein Personen im Gleis, keine Kuh. |
-| `lokfuehrer_klaus/der_puenktliche_ice_accept_1.mp3` | Der pünktliche ICE: angenommen | Wenn das klappt, lass ich mich pensionieren. Dann hab ich alles gesehen. |
-| `lokfuehrer_klaus/der_puenktliche_ice_decline_1.mp3` | Der pünktliche ICE: abgelehnt | Ich versteh dich. Pünktlichkeit macht mir auch Angst. |
-| `lokfuehrer_klaus/der_puenktliche_ice_inProgress_1.mp3` | Der pünktliche ICE: läuft noch | Bitte nicht rausschauen. Wenn du ein Signal siehst, siehst du nichts. Weiterfahren. |
-| `lokfuehrer_klaus/der_puenktliche_ice_complete_1.mp3` | Der pünktliche ICE: Abschluss (Anruf) | Sehr geehrte Fahrgäste. Wir erreichen den Zielbahnhof. Pünktlich. |
-| `lokfuehrer_klaus/der_puenktliche_ice_complete_2.mp3` | Der pünktliche ICE: Abschluss (Anruf) | Ich... ich muss kurz weinen. Das war UNMÖGLICH. Und du hast es geschafft. |
+| `lokfuehrer_klaus/greeting_1.mp3` ✓ | Begrüßung | Der Zug ist pünktlich. |
+| `lokfuehrer_klaus/greeting_2.mp3` ✓ | Begrüßung | Das macht mir Angst. |
+| `lokfuehrer_klaus/idle_1.mp3` ✓ | Smalltalk | Verzögerungen im Betriebsablauf. Wie jeden Tag. |
+| `lokfuehrer_klaus/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `lokfuehrer_klaus/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `lokfuehrer_klaus/signalstoerung_offer_1.mp3` ✓ | Signalstörung: Angebot | Sehr geehrte Fahrgäste. Ich bin's, Klaus. Wir haben eine Signalstörung. |
+| `lokfuehrer_klaus/signalstoerung_offer_2.mp3` ✓ | Signalstörung: Angebot | Das Signal am Stellwerk spinnt. Darum fallen heute alle Züge aus. Und morgen auch, aus Tradition. |
+| `lokfuehrer_klaus/signalstoerung_offer_3.mp3` ✓ | Signalstörung: Angebot | Reparierst du das? Ich darf nicht. Ich hab nur eine Ausbildung für Durchsagen. |
+| `lokfuehrer_klaus/signalstoerung_accept_1.mp3` ✓ | Signalstörung: angenommen | Danke. Wir bitten um Ihr Verständnis. Also du um meins. |
+| `lokfuehrer_klaus/signalstoerung_decline_1.mp3` ✓ | Signalstörung: abgelehnt | Verstehe. Dann sage ich durch: Grund dafür ist eine Verzögerung im Betriebsablauf. Stimmt ja immer. |
+| `lokfuehrer_klaus/signalstoerung_inProgress_1.mp3` ✓ | Signalstörung: läuft noch | Stellwerk, Signal, fertig. Bitte nicht in der Wagenreihung verlaufen. Die ist heute umgekehrt. |
+| `lokfuehrer_klaus/signalstoerung_complete_1.mp3` ✓ | Signalstörung: Abschluss (Anruf) | Das Signal ist grün. Ich hab Gänsehaut. Oder Zug. Bei uns zieht's immer. |
+| `lokfuehrer_klaus/signalstoerung_complete_2.mp3` ✓ | Signalstörung: Abschluss (Anruf) | Hier, ein Deutschlandticket. Für alle Züge, die fahren. Also für manche. |
+| `lokfuehrer_klaus/ersatzverkehr_offer_1.mp3` ✓ | Ersatzverkehr: Angebot | Dieser Zug endet hier. Bitte alle aussteigen. Es folgt: Schienenersatzverkehr. |
+| `lokfuehrer_klaus/ersatzverkehr_offer_2.mp3` ✓ | Ersatzverkehr: Angebot | Der Busfahrer hat sich krankgemeldet. Wegen Schienenersatzverkehr. |
+| `lokfuehrer_klaus/ersatzverkehr_offer_3.mp3` ✓ | Ersatzverkehr: Angebot | Du fährst den Bus. Sammle sechs Fahrgäste ein. Sie stehen da, wo kein Schild ist. |
+| `lokfuehrer_klaus/ersatzverkehr_accept_1.mp3` ✓ | Ersatzverkehr: angenommen | Danke. Ich mache die Durchsagen. Bitte nicht in den Türen stehen bleiben. Das sind Bustüren, die sind unberechenbar. |
+| `lokfuehrer_klaus/ersatzverkehr_decline_1.mp3` ✓ | Ersatzverkehr: abgelehnt | Gut. Dann laufen die Fahrgäste. Das ist gesund. Das sagt die Bahn auch immer. |
+| `lokfuehrer_klaus/ersatzverkehr_inProgress_1.mp3` ✓ | Ersatzverkehr: läuft noch | Sechs Fahrgäste. Einer davon hat ein Fahrrad. Fahrräder sind im Ersatzverkehr verboten. Und erlaubt. Je nachdem. |
+| `lokfuehrer_klaus/ersatzverkehr_complete_1.mp3` ✓ | Ersatzverkehr: Abschluss (Anruf) | Alle sind angekommen. Mit nur 45 Minuten Verspätung. Das ist für uns pünktlich. |
+| `lokfuehrer_klaus/ersatzverkehr_complete_2.mp3` ✓ | Ersatzverkehr: Abschluss (Anruf) | Die Bahn ist stolz auf dich. Ich bin es auch. Vor allem die Bahn. |
+| `lokfuehrer_klaus/festgeklebt_offer_1.mp3` ✓ | Festgeklebt: Angebot | Sehr geehrte Fahrgäste. Wir haben eine neue Störung. Klimakleber vor dem Hauptbahnhof. |
+| `lokfuehrer_klaus/festgeklebt_offer_2.mp3` ✓ | Festgeklebt: Angebot | Sie demonstrieren für den Verbrennungsmotor. Sie blockieren nur Züge und Busse. Die Autos winken sie durch. |
+| `lokfuehrer_klaus/festgeklebt_offer_3.mp3` ✓ | Festgeklebt: Angebot | Kannst du mit denen reden? Ich hab's mit einer Durchsage versucht. Die haben geklatscht. |
+| `lokfuehrer_klaus/festgeklebt_accept_1.mp3` ✓ | Festgeklebt: angenommen | Danke. Nimm Speiseöl mit. Damit kriegt man die angeblich los. Oder sie wollen es tanken. |
+| `lokfuehrer_klaus/festgeklebt_decline_1.mp3` ✓ | Festgeklebt: abgelehnt | Verstehe. Dann sage ich durch: Grund ist eine Kundgebung für Stau. |
+| `lokfuehrer_klaus/festgeklebt_inProgress_1.mp3` ✓ | Festgeklebt: läuft noch | Drei Kleber und ihr Pressesprecher. Ich warte. Das kann ich gut. |
+| `lokfuehrer_klaus/festgeklebt_complete_1.mp3` ✓ | Festgeklebt: Abschluss | Sie sind weg? Sie fahren mit dem Auto nach Hause und stehen jetzt im Stau? Herrlich. |
+| `lokfuehrer_klaus/festgeklebt_complete_2.mp3` ✓ | Festgeklebt: Abschluss | Hier, 400 Euro. Und die Bahn bedankt sich. Mit fünf Minuten Verspätung. |
+| `lokfuehrer_klaus/der_puenktliche_ice_offer_1.mp3` ✓ | Der pünktliche ICE: Angebot | Ich hab einen Traum. Einen ICE, der pünktlich ankommt. |
+| `lokfuehrer_klaus/der_puenktliche_ice_offer_2.mp3` ✓ | Der pünktliche ICE: Angebot | Die Alten erzählen davon. 1998 soll es einmal passiert sein. Keiner hat Fotos. |
+| `lokfuehrer_klaus/der_puenktliche_ice_offer_3.mp3` ✓ | Der pünktliche ICE: Angebot | Bring ihn ins Ziel. Auf die Minute. Keine Weiche, kein Personen im Gleis, keine Kuh. |
+| `lokfuehrer_klaus/der_puenktliche_ice_accept_1.mp3` ✓ | Der pünktliche ICE: angenommen | Wenn das klappt, lass ich mich pensionieren. Dann hab ich alles gesehen. |
+| `lokfuehrer_klaus/der_puenktliche_ice_decline_1.mp3` ✓ | Der pünktliche ICE: abgelehnt | Ich versteh dich. Pünktlichkeit macht mir auch Angst. |
+| `lokfuehrer_klaus/der_puenktliche_ice_inProgress_1.mp3` ✓ | Der pünktliche ICE: läuft noch | Bitte nicht rausschauen. Wenn du ein Signal siehst, siehst du nichts. Weiterfahren. |
+| `lokfuehrer_klaus/der_puenktliche_ice_complete_1.mp3` ✓ | Der pünktliche ICE: Abschluss (Anruf) | Sehr geehrte Fahrgäste. Wir erreichen den Zielbahnhof. Pünktlich. |
+| `lokfuehrer_klaus/der_puenktliche_ice_complete_2.mp3` ✓ | Der pünktliche ICE: Abschluss (Anruf) | Ich... ich muss kurz weinen. Das war UNMÖGLICH. Und du hast es geschafft. |
 
 ## Ultra Uwe (`ultra_uwe`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `ultra_uwe/greeting_1.mp3` | Begrüßung | Heute ist Derby. |
-| `ultra_uwe/greeting_2.mp3` | Begrüßung | Die Produktivität liegt bei Null. |
-| `ultra_uwe/idle_1.mp3` | Smalltalk | Montagsspiele sind ein Verbrechen. |
-| `ultra_uwe/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `ultra_uwe/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `ultra_uwe/choreografie_offer_1.mp3` | Choreografie: Angebot | Heute ist Derby. Die Produktivität liegt bei Null. Und die Südkurve hat keine Choreo. |
-| `ultra_uwe/choreografie_offer_2.mp3` | Choreografie: Angebot | Fahnen, Papptafeln, Schwenker. Alles besorgen und auf der Tribüne verteilen. Jeder Platz kriegt eine Tafel. |
-| `ultra_uwe/choreografie_offer_3.mp3` | Choreografie: Angebot | Und wehe, jemand hält sie verkehrt rum. Letztes Jahr stand da „NEDIEW“. |
-| `ultra_uwe/choreografie_accept_1.mp3` | Choreografie: angenommen | Ehre! Du bist jetzt Teil der Kurve. Für immer. Auch montags. |
-| `ultra_uwe/choreografie_decline_1.mp3` | Choreografie: abgelehnt | Gegen den modernen Fußball, und offensichtlich auch gegen dich. |
-| `ultra_uwe/choreografie_inProgress_1.mp3` | Choreografie: läuft noch | Material holen, Tribüne bestücken. Zwanzigtausend Tafeln. Das ist keine Bastelstunde, das ist Kunst. |
-| `ultra_uwe/choreografie_complete_1.mp3` | Choreografie: Abschluss (Anruf) | Die Kurve leuchtet! Das ganze Stadion guckt rüber! Sogar der Schiri hat geklatscht. |
-| `ultra_uwe/choreografie_complete_2.mp3` | Choreografie: Abschluss (Anruf) | Das ist Liebe. Für den Verein. Und ein bisschen für dich. |
-| `ultra_uwe/auswaertsfahrt_offer_1.mp3` | Auswärtsfahrt: Angebot | Auswärtsfahrt! Mit dem Regionalexpress. Was soll schon schiefgehen. |
-| `ultra_uwe/auswaertsfahrt_offer_2.mp3` | Auswärtsfahrt: Angebot | Zug erwischen, im Gästeblock ankommen. Dazwischen: dreimal umsteigen, einmal Schienenersatzverkehr, zweimal Polizei. |
-| `ultra_uwe/auswaertsfahrt_offer_3.mp3` | Auswärtsfahrt: Angebot | Wir fahren überall hin. Auch nach Bayerndorf. Auch wenn's wehtut. |
-| `ultra_uwe/auswaertsfahrt_accept_1.mp3` | Auswärtsfahrt: angenommen | Schal um, Bier im Rucksack, ab! Auswärts ist man nie allein. |
-| `ultra_uwe/auswaertsfahrt_decline_1.mp3` | Auswärtsfahrt: abgelehnt | Erfolgsfan. Hab ich gleich gewusst. |
-| `ultra_uwe/auswaertsfahrt_inProgress_1.mp3` | Auswärtsfahrt: läuft noch | Regionalbahnhof, dann Gästeblock. Und keiner fragt den Schaffner nach der Verspätung. Der weint sonst. |
-| `ultra_uwe/auswaertsfahrt_complete_1.mp3` | Auswärtsfahrt: Abschluss (Anruf) | Wir sind da! Gästeblock voll, Stimme weg, Verein verloren. Perfekter Tag. |
-| `ultra_uwe/auswaertsfahrt_complete_2.mp3` | Auswärtsfahrt: Abschluss (Anruf) | Du hast dir Respekt in der Kurve verdient. Der ist mehr wert als Punkte. |
-| `ultra_uwe/derbytag_offer_1.mp3` | Derbytag: Angebot | DERBY! Heute entscheidet sich, wer die Stadt regiert. Nicht der Bürgermeister. Wir. |
-| `ultra_uwe/derbytag_offer_2.mp3` | Derbytag: Angebot | Schnapp dir das Megafon und heiz der Kurve ein. Und dann: 90 Minuten durchstehen. Plus Nachspielzeit. Plus Elfmeterschießen in meinem Kopf. |
-| `ultra_uwe/derbytag_accept_1.mp3` | Derbytag: angenommen | Das ist dein Tag. Ultra für immer! |
-| `ultra_uwe/derbytag_decline_1.mp3` | Derbytag: abgelehnt | Am Derbytag nein sagen? Das ist wie Weihnachten absagen. |
-| `ultra_uwe/derbytag_inProgress_1.mp3` | Derbytag: läuft noch | Megafon an, dann Stadion. Und Finger weg von der Bengalo. Pyrotechnik ist kein Verbrechen, aber teuer. |
-| `ultra_uwe/derbytag_complete_1.mp3` | Derbytag: Abschluss (Anruf) | Wir haben gewonnen! Oder unentschieden! Egal, wir waren lauter! |
-| `ultra_uwe/derbytag_complete_2.mp3` | Derbytag: Abschluss (Anruf) | Ab heute bist du eine Ultra-Legende. In der Kurve singen sie schon dein Lied. |
+| `ultra_uwe/greeting_1.mp3` ✓ | Begrüßung | Heute ist Derby. |
+| `ultra_uwe/greeting_2.mp3` ✓ | Begrüßung | Die Produktivität liegt bei Null. |
+| `ultra_uwe/idle_1.mp3` ✓ | Smalltalk | Montagsspiele sind ein Verbrechen. |
+| `ultra_uwe/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `ultra_uwe/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `ultra_uwe/choreografie_offer_1.mp3` ✓ | Choreografie: Angebot | Heute ist Derby. Die Produktivität liegt bei Null. Und die Südkurve hat keine Choreo. |
+| `ultra_uwe/choreografie_offer_2.mp3` ✓ | Choreografie: Angebot | Fahnen, Papptafeln, Schwenker. Alles besorgen und auf der Tribüne verteilen. Jeder Platz kriegt eine Tafel. |
+| `ultra_uwe/choreografie_offer_3.mp3` ✓ | Choreografie: Angebot | Und wehe, jemand hält sie verkehrt rum. Letztes Jahr stand da „NEDIEW“. |
+| `ultra_uwe/choreografie_accept_1.mp3` ✓ | Choreografie: angenommen | Ehre! Du bist jetzt Teil der Kurve. Für immer. Auch montags. |
+| `ultra_uwe/choreografie_decline_1.mp3` ✓ | Choreografie: abgelehnt | Gegen den modernen Fußball, und offensichtlich auch gegen dich. |
+| `ultra_uwe/choreografie_inProgress_1.mp3` ✓ | Choreografie: läuft noch | Material holen, Tribüne bestücken. Zwanzigtausend Tafeln. Das ist keine Bastelstunde, das ist Kunst. |
+| `ultra_uwe/choreografie_complete_1.mp3` ✓ | Choreografie: Abschluss (Anruf) | Die Kurve leuchtet! Das ganze Stadion guckt rüber! Sogar der Schiri hat geklatscht. |
+| `ultra_uwe/choreografie_complete_2.mp3` ✓ | Choreografie: Abschluss (Anruf) | Das ist Liebe. Für den Verein. Und ein bisschen für dich. |
+| `ultra_uwe/auswaertsfahrt_offer_1.mp3` ✓ | Auswärtsfahrt: Angebot | Auswärtsfahrt! Mit dem Regionalexpress. Was soll schon schiefgehen. |
+| `ultra_uwe/auswaertsfahrt_offer_2.mp3` ✓ | Auswärtsfahrt: Angebot | Zug erwischen, im Gästeblock ankommen. Dazwischen: dreimal umsteigen, einmal Schienenersatzverkehr, zweimal Polizei. |
+| `ultra_uwe/auswaertsfahrt_offer_3.mp3` ✓ | Auswärtsfahrt: Angebot | Wir fahren überall hin. Auch nach Bayerndorf. Auch wenn's wehtut. |
+| `ultra_uwe/auswaertsfahrt_accept_1.mp3` ✓ | Auswärtsfahrt: angenommen | Schal um, Bier im Rucksack, ab! Auswärts ist man nie allein. |
+| `ultra_uwe/auswaertsfahrt_decline_1.mp3` ✓ | Auswärtsfahrt: abgelehnt | Erfolgsfan. Hab ich gleich gewusst. |
+| `ultra_uwe/auswaertsfahrt_inProgress_1.mp3` ✓ | Auswärtsfahrt: läuft noch | Regionalbahnhof, dann Gästeblock. Und keiner fragt den Schaffner nach der Verspätung. Der weint sonst. |
+| `ultra_uwe/auswaertsfahrt_complete_1.mp3` ✓ | Auswärtsfahrt: Abschluss (Anruf) | Wir sind da! Gästeblock voll, Stimme weg, Verein verloren. Perfekter Tag. |
+| `ultra_uwe/auswaertsfahrt_complete_2.mp3` ✓ | Auswärtsfahrt: Abschluss (Anruf) | Du hast dir Respekt in der Kurve verdient. Der ist mehr wert als Punkte. |
+| `ultra_uwe/derbytag_offer_1.mp3` ✓ | Derbytag: Angebot | DERBY! Heute entscheidet sich, wer die Stadt regiert. Nicht der Bürgermeister. Wir. |
+| `ultra_uwe/derbytag_offer_2.mp3` ✓ | Derbytag: Angebot | Schnapp dir das Megafon und heiz der Kurve ein. Und dann: 90 Minuten durchstehen. Plus Nachspielzeit. Plus Elfmeterschießen in meinem Kopf. |
+| `ultra_uwe/derbytag_accept_1.mp3` ✓ | Derbytag: angenommen | Das ist dein Tag. Ultra für immer! |
+| `ultra_uwe/derbytag_decline_1.mp3` ✓ | Derbytag: abgelehnt | Am Derbytag nein sagen? Das ist wie Weihnachten absagen. |
+| `ultra_uwe/derbytag_inProgress_1.mp3` ✓ | Derbytag: läuft noch | Megafon an, dann Stadion. Und Finger weg von der Bengalo. Pyrotechnik ist kein Verbrechen, aber teuer. |
+| `ultra_uwe/derbytag_complete_1.mp3` ✓ | Derbytag: Abschluss (Anruf) | Wir haben gewonnen! Oder unentschieden! Egal, wir waren lauter! |
+| `ultra_uwe/derbytag_complete_2.mp3` ✓ | Derbytag: Abschluss (Anruf) | Ab heute bist du eine Ultra-Legende. In der Kurve singen sie schon dein Lied. |
 
 ## Choleriker-Andi (`choleriker_andi`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `choleriker_andi/greeting_1.mp3` | Begrüßung | HALT STOP! JETZT REDE ICH! |
-| `choleriker_andi/idle_1.mp3` | Smalltalk | ES BLEIBT ALLES SO, WIE ES HIER IST! |
-| `choleriker_andi/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `choleriker_andi/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `choleriker_andi/greeting_1.mp3` ✓ | Begrüßung | HALT STOP! JETZT REDE ICH! |
+| `choleriker_andi/idle_1.mp3` ✓ | Smalltalk | ES BLEIBT ALLES SO, WIE ES HIER IST! |
+| `choleriker_andi/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `choleriker_andi/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
-## Käpt'n Sangria von der Reeperbahn (`kaeptn_sangria`)
+## Käpt'n zur See (`kaeptn_sangria`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `kaeptn_sangria/greeting_1.mp3` | Begrüßung | Ich hab alle Patente. A, B, C und die 6. |
-| `kaeptn_sangria/greeting_2.mp3` | Begrüßung | Ich fahr die großen Pötte. |
-| `kaeptn_sangria/idle_1.mp3` | Smalltalk | Ahoi. Hast du mal zwei Euro? |
-| `kaeptn_sangria/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `kaeptn_sangria/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `kaeptn_sangria/greeting_1.mp3` ✓ | Begrüßung | Ich hab alle Patente. A, B, C und die 6. |
+| `kaeptn_sangria/greeting_2.mp3` ✓ | Begrüßung | Ich fahr die großen Pötte. |
+| `kaeptn_sangria/idle_1.mp3` ✓ | Smalltalk | Ahoi. Hast du mal zwei Euro? |
+| `kaeptn_sangria/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `kaeptn_sangria/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Vorarbeiter Ronny (`vorarbeiter_ronny`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `vorarbeiter_ronny/greeting_1.mp3` | Begrüßung | KRANPLÄTZE MÜSSEN VERDICHTET SEIN! |
-| `vorarbeiter_ronny/idle_1.mp3` | Smalltalk | Eröffnung? Nächstes Jahr. Wie letztes Jahr. |
-| `vorarbeiter_ronny/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `vorarbeiter_ronny/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `vorarbeiter_ronny/greeting_1.mp3` ✓ | Begrüßung | KRANPLÄTZE MÜSSEN VERDICHTET SEIN! |
+| `vorarbeiter_ronny/idle_1.mp3` ✓ | Smalltalk | Eröffnung? Nächstes Jahr. Wie letztes Jahr. |
+| `vorarbeiter_ronny/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `vorarbeiter_ronny/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Der Vergessliche Schlümpfling (`der_vergessliche_schluempfling`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `der_vergessliche_schluempfling/greeting_1.mp3` | Begrüßung | Daran kann ich mich nicht erinnern. |
-| `der_vergessliche_schluempfling/idle_1.mp3` | Smalltalk | Haben wir uns schon mal getroffen? Ich weiß es nicht mehr. |
-| `der_vergessliche_schluempfling/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `der_vergessliche_schluempfling/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `der_vergessliche_schluempfling/greeting_1.mp3` ✓ | Begrüßung | Daran kann ich mich nicht erinnern. |
+| `der_vergessliche_schluempfling/idle_1.mp3` ✓ | Smalltalk | Haben wir uns schon mal getroffen? Ich weiß es nicht mehr. |
+| `der_vergessliche_schluempfling/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `der_vergessliche_schluempfling/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## König Maggus I. von Weißwurstien (`koenig_maggus`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `koenig_maggus/greeting_1.mp3` | Begrüßung | Servus. Erst ein Foto mit meinem Leberkäs, dann reden wir. |
-| `koenig_maggus/idle_1.mp3` | Smalltalk | Ich war schon immer dafür. Oder dagegen. Kommt drauf an. |
-| `koenig_maggus/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `koenig_maggus/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `koenig_maggus/greeting_1.mp3` ✓ | Begrüßung | Servus. Erst ein Foto mit meinem Leberkäs, dann reden wir. |
+| `koenig_maggus/idle_1.mp3` ✓ | Smalltalk | Ich war schon immer dafür. Oder dagegen. Kommt drauf an. |
+| `koenig_maggus/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `koenig_maggus/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Porsche-Chris (`porsche_chris`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `porsche_chris/greeting_1.mp3` | Begrüßung | Der Markt regelt das. |
-| `porsche_chris/idle_1.mp3` | Smalltalk | Lieber nicht regieren als falsch regieren. |
-| `porsche_chris/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `porsche_chris/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `porsche_chris/greeting_1.mp3` ✓ | Begrüßung | Der Markt regelt das. |
+| `porsche_chris/idle_1.mp3` ✓ | Smalltalk | Lieber nicht regieren als falsch regieren. |
+| `porsche_chris/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `porsche_chris/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Prof. Dr. Panik-Karl (`prof_panik_karl`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `prof_panik_karl/greeting_1.mp3` | Begrüßung | Ich habe eine neue Studie gelesen. Sie macht mir Sorgen. |
-| `prof_panik_karl/idle_1.mp3` | Smalltalk | Bitte lüften. |
-| `prof_panik_karl/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `prof_panik_karl/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `prof_panik_karl/greeting_1.mp3` ✓ | Begrüßung | Ich habe eine neue Studie gelesen. Sie macht mir Sorgen. |
+| `prof_panik_karl/idle_1.mp3` ✓ | Smalltalk | Bitte lüften. |
+| `prof_panik_karl/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `prof_panik_karl/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Heizungs-Robbi (`heizungs_robbi`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `heizungs_robbi/greeting_1.mp3` | Begrüßung | Haben Sie schon über eine Wärmepumpe nachgedacht? |
-| `heizungs_robbi/idle_1.mp3` | Smalltalk | Ich bin nicht insolvent. Ich höre nur auf zu verkaufen. |
-| `heizungs_robbi/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `heizungs_robbi/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `heizungs_robbi/greeting_1.mp3` ✓ | Begrüßung | Haben Sie schon über eine Wärmepumpe nachgedacht? |
+| `heizungs_robbi/idle_1.mp3` ✓ | Smalltalk | Ich bin nicht insolvent. Ich höre nur auf zu verkaufen. |
+| `heizungs_robbi/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `heizungs_robbi/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Der 80-jährige Praktikant (`der_80jaehrige_praktikant`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `der_80jaehrige_praktikant/greeting_1.mp3` | Begrüßung | Genug Schabernack! |
-| `der_80jaehrige_praktikant/idle_1.mp3` | Smalltalk | Ich habe hier einen Brief. Auf Firmenpapier. |
-| `der_80jaehrige_praktikant/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `der_80jaehrige_praktikant/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `der_80jaehrige_praktikant/greeting_1.mp3` ✓ | Begrüßung | Genug Schabernack! |
+| `der_80jaehrige_praktikant/idle_1.mp3` ✓ | Smalltalk | Ich habe hier einen Brief. Auf Firmenpapier. |
+| `der_80jaehrige_praktikant/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `der_80jaehrige_praktikant/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Mutti Eternia (`mutti_eternia`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `mutti_eternia/greeting_1.mp3` | Begrüßung | Wir schaffen das. |
-| `mutti_eternia/idle_1.mp3` | Smalltalk | Das Internet ist für uns alle Neuland. |
-| `mutti_eternia/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `mutti_eternia/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `mutti_eternia/greeting_1.mp3` ✓ | Begrüßung | Wir schaffen das. |
+| `mutti_eternia/idle_1.mp3` ✓ | Smalltalk | Das Internet ist für uns alle Neuland. |
+| `mutti_eternia/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `mutti_eternia/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Lachender Armin (`lachender_armin`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `lachender_armin/greeting_1.mp3` | Begrüßung | Mein Vater war Bergmann. |
-| `lachender_armin/idle_1.mp3` | Smalltalk | Hab ich schon erzählt, dass mein Vater Bergmann war? |
-| `lachender_armin/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `lachender_armin/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `lachender_armin/greeting_1.mp3` ✓ | Begrüßung | Mein Vater war Bergmann. |
+| `lachender_armin/idle_1.mp3` ✓ | Smalltalk | Hab ich schon erzählt, dass mein Vater Bergmann war? |
+| `lachender_armin/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `lachender_armin/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## König XXL (`koenig_xxl`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `koenig_xxl/greeting_1.mp3` | Begrüßung | Mein Reich? Irgendwo da drüben. Glaube ich. |
-| `koenig_xxl/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `koenig_xxl/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `koenig_xxl/greeting_1.mp3` ✓ | Begrüßung | Mein Reich? Irgendwo da drüben. Glaube ich. |
+| `koenig_xxl/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `koenig_xxl/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Albrecht der Kurze (`albrecht_der_kurze`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `albrecht_der_kurze/greeting_1.mp3` | Begrüßung | Schnell, bevor ich wieder weg bin! |
-| `albrecht_der_kurze/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `albrecht_der_kurze/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `albrecht_der_kurze/greeting_1.mp3` ✓ | Begrüßung | Schnell, bevor ich wieder weg bin! |
+| `albrecht_der_kurze/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `albrecht_der_kurze/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Bruder Martin (Der erste Shitposter) (`bruder_martin`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `bruder_martin/greeting_1.mp3` | Begrüßung | Hast du einen Hammer? Ich habe 95 Memes. |
-| `bruder_martin/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `bruder_martin/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `bruder_martin/greeting_1.mp3` ✓ | Begrüßung | Hast du einen Hammer? Ich habe 95 Memes. |
+| `bruder_martin/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `bruder_martin/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Der Eiserne Schnauzbart (`eiserner_schnauzbart`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `eiserner_schnauzbart/greeting_1.mp3` | Begrüßung | Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare. |
-| `eiserner_schnauzbart/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `eiserner_schnauzbart/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `eiserner_schnauzbart/greeting_1.mp3` ✓ | Begrüßung | Die großen Fragen werden nicht durch Reden entschieden. Sondern durch Formulare. |
+| `eiserner_schnauzbart/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `eiserner_schnauzbart/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Der Knaller (`der_knaller`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `der_knaller/greeting_1.mp3` | Begrüßung | JAAAA! Da ist ja mein Lieblingsmensch! |
-| `der_knaller/greeting_2.mp3` | Begrüßung | Ich bin der Knaller. Laut, herzlich und immer auf Sendung. |
-| `der_knaller/idle_1.mp3` | Smalltalk | Der König der Unterhaltung ist im Haus! |
-| `der_knaller/idle_2.mp3` | Smalltalk | Im Chat sind 80.000 Leute. Und alle schreiben: Knaller, iss was. |
-| `der_knaller/idle_3.mp3` | Smalltalk | Das Glücksrad ist ehrlich. Ehrlicher als mein Steuerberater. |
-| `der_knaller/idle_4.mp3` | Smalltalk | Wenn ich lache, hört man das bis Bayerndorf. |
-| `der_knaller/idle_5.mp3` | Smalltalk | Pausenbrot ist kein Snack. Pausenbrot ist eine Lebenseinstellung. |
-| `der_knaller/idle_6.mp3` | Smalltalk | Ich hab heute schon dreimal gewonnen. Gegen mich selbst. Im Armdrücken. |
-| `der_knaller/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `der_knaller/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `der_knaller/knaller_show_offer_1.mp3` | Die Knaller-Show: Angebot | Heute Abend: die Knaller-Show! Live! Aus dem Casino! |
-| `der_knaller/knaller_show_offer_2.mp3` | Die Knaller-Show: Angebot | Mir fehlen nur Kandidaten, Licht und ein Glücksrad, das sich dreht. |
-| `der_knaller/knaller_show_offer_3.mp3` | Die Knaller-Show: Angebot | Also eigentlich alles. Hilfst du mir? |
-| `der_knaller/knaller_show_accept_1.mp3` | Die Knaller-Show: angenommen | JAAA! Ich wusste es! Du bist ein Knaller! |
-| `der_knaller/knaller_show_decline_1.mp3` | Die Knaller-Show: abgelehnt | Schade. Dann moderiere ich wieder für die Topfpflanze. Die klatscht nie. |
-| `der_knaller/knaller_show_inProgress_1.mp3` | Die Knaller-Show: läuft noch | Drei Kandidaten, Licht an, Rad drehen. Showbusiness ist ganz einfach. |
-| `der_knaller/knaller_show_complete_1.mp3` | Die Knaller-Show: Abschluss | Was für eine Show! Der Chat ist komplett eskaliert! |
-| `der_knaller/knaller_show_complete_2.mp3` | Die Knaller-Show: Abschluss | Hier, deine Gage. Bar auf die Hand. Wie früher. |
-| `der_knaller/knaller_stromausfall_offer_1.mp3` | Stromausfall im Casino: Angebot | Mitten im Stream: zack, dunkel. 80.000 Leute sehen nur noch mein Gesicht im Handylicht. |
-| `der_knaller/knaller_stromausfall_offer_2.mp3` | Stromausfall im Casino: Angebot | Die Sicherung ist im Keller, und im Hafen gibt es Kabeltrommeln. |
-| `der_knaller/knaller_stromausfall_offer_3.mp3` | Stromausfall im Casino: Angebot | Bitte. Ich hab ein bisschen Angst im Dunkeln. Nur ein bisschen. |
-| `der_knaller/knaller_stromausfall_accept_1.mp3` | Stromausfall im Casino: angenommen | Du bist mein Elektriker des Herzens! |
-| `der_knaller/knaller_stromausfall_decline_1.mp3` | Stromausfall im Casino: abgelehnt | Dann streame ich halt mit Kerzen. Romantisch. Und brandgefährlich. |
-| `der_knaller/knaller_stromausfall_inProgress_1.mp3` | Stromausfall im Casino: läuft noch | Keller, Sicherung, Hafen, Kabel. Und bitte nicht auf die Kabeltrommel treten. |
-| `der_knaller/knaller_stromausfall_complete_1.mp3` | Stromausfall im Casino: Abschluss | Es werde Licht! Der Chat schreibt: bester Moment des Jahres. |
-| `der_knaller/knaller_stromausfall_complete_2.mp3` | Stromausfall im Casino: Abschluss | Das hier ist für dich. Und ein Pausenbrot. Nein, das Pausenbrot behalte ich. |
-| `der_knaller/knaller_charity_offer_1.mp3` | Das Charity-Turnier: Angebot | Jetzt mal ernst. Also, so ernst wie ich kann. |
-| `der_knaller/knaller_charity_offer_2.mp3` | Das Charity-Turnier: Angebot | Heute geht jeder Cent ans Kinderheim am Rhein. In der Stadt stehen fünf Spendendosen. |
-| `der_knaller/knaller_charity_offer_3.mp3` | Das Charity-Turnier: Angebot | Bring sie her, und wir machen den Rekord! |
-| `der_knaller/knaller_charity_accept_1.mp3` | Das Charity-Turnier: angenommen | Mein Herz! Es macht Purzelbäume! |
-| `der_knaller/knaller_charity_decline_1.mp3` | Das Charity-Turnier: abgelehnt | Okay. Ich spende dann halt doppelt. Aus Trotz. |
-| `der_knaller/knaller_charity_inProgress_1.mp3` | Das Charity-Turnier: läuft noch | Fünf Dosen. Innenstadt, Altstadt, die Allee. Folg einfach dem Klimpern. |
-| `der_knaller/knaller_charity_complete_1.mp3` | Das Charity-Turnier: Abschluss | Spendenrekord! Ich muss kurz weinen. Nicht gucken. |
-| `der_knaller/knaller_charity_complete_2.mp3` | Das Charity-Turnier: Abschluss | Ab heute bist du offiziell Ehrenknaller. Das steht so in keinem Gesetz, aber in meinem Herzen. |
+| `der_knaller/greeting_1.mp3` ✓ | Begrüßung | JAAAA! Da ist ja mein Lieblingsmensch! |
+| `der_knaller/greeting_2.mp3` ✓ | Begrüßung | Ich bin der Knaller. Laut, herzlich und immer auf Sendung. |
+| `der_knaller/idle_1.mp3` ✓ | Smalltalk | Der König der Unterhaltung ist im Haus! |
+| `der_knaller/idle_2.mp3` ✓ | Smalltalk | Im Chat sind 80.000 Leute. Und alle schreiben: Knaller, iss was. |
+| `der_knaller/idle_3.mp3` ✓ | Smalltalk | Das Glücksrad ist ehrlich. Ehrlicher als mein Steuerberater. |
+| `der_knaller/idle_4.mp3` ✓ | Smalltalk | Wenn ich lache, hört man das bis Bayerndorf. |
+| `der_knaller/idle_5.mp3` ✓ | Smalltalk | Pausenbrot ist kein Snack. Pausenbrot ist eine Lebenseinstellung. |
+| `der_knaller/idle_6.mp3` ✓ | Smalltalk | Ich hab heute schon dreimal gewonnen. Gegen mich selbst. Im Armdrücken. |
+| `der_knaller/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `der_knaller/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `der_knaller/knaller_show_offer_1.mp3` ✓ | Die Knaller-Show: Angebot | Heute Abend: die Knaller-Show! Live! Aus dem Casino! |
+| `der_knaller/knaller_show_offer_2.mp3` ✓ | Die Knaller-Show: Angebot | Mir fehlen nur Kandidaten, Licht und ein Glücksrad, das sich dreht. |
+| `der_knaller/knaller_show_offer_3.mp3` ✓ | Die Knaller-Show: Angebot | Also eigentlich alles. Hilfst du mir? |
+| `der_knaller/knaller_show_accept_1.mp3` ✓ | Die Knaller-Show: angenommen | JAAA! Ich wusste es! Du bist ein Knaller! |
+| `der_knaller/knaller_show_decline_1.mp3` ✓ | Die Knaller-Show: abgelehnt | Schade. Dann moderiere ich wieder für die Topfpflanze. Die klatscht nie. |
+| `der_knaller/knaller_show_inProgress_1.mp3` ✓ | Die Knaller-Show: läuft noch | Drei Kandidaten, Licht an, Rad drehen. Showbusiness ist ganz einfach. |
+| `der_knaller/knaller_show_complete_1.mp3` ✓ | Die Knaller-Show: Abschluss | Was für eine Show! Der Chat ist komplett eskaliert! |
+| `der_knaller/knaller_show_complete_2.mp3` ✓ | Die Knaller-Show: Abschluss | Hier, deine Gage. Bar auf die Hand. Wie früher. |
+| `der_knaller/knaller_stromausfall_offer_1.mp3` ✓ | Stromausfall im Casino: Angebot | Mitten im Stream: zack, dunkel. 80.000 Leute sehen nur noch mein Gesicht im Handylicht. |
+| `der_knaller/knaller_stromausfall_offer_2.mp3` ✓ | Stromausfall im Casino: Angebot | Die Sicherung ist im Keller, und im Hafen gibt es Kabeltrommeln. |
+| `der_knaller/knaller_stromausfall_offer_3.mp3` ✓ | Stromausfall im Casino: Angebot | Bitte. Ich hab ein bisschen Angst im Dunkeln. Nur ein bisschen. |
+| `der_knaller/knaller_stromausfall_accept_1.mp3` ✓ | Stromausfall im Casino: angenommen | Du bist mein Elektriker des Herzens! |
+| `der_knaller/knaller_stromausfall_decline_1.mp3` ✓ | Stromausfall im Casino: abgelehnt | Dann streame ich halt mit Kerzen. Romantisch. Und brandgefährlich. |
+| `der_knaller/knaller_stromausfall_inProgress_1.mp3` ✓ | Stromausfall im Casino: läuft noch | Keller, Sicherung, Hafen, Kabel. Und bitte nicht auf die Kabeltrommel treten. |
+| `der_knaller/knaller_stromausfall_complete_1.mp3` ✓ | Stromausfall im Casino: Abschluss | Es werde Licht! Der Chat schreibt: bester Moment des Jahres. |
+| `der_knaller/knaller_stromausfall_complete_2.mp3` ✓ | Stromausfall im Casino: Abschluss | Das hier ist für dich. Und ein Pausenbrot. Nein, das Pausenbrot behalte ich. |
+| `der_knaller/knaller_charity_offer_1.mp3` ✓ | Das Charity-Turnier: Angebot | Jetzt mal ernst. Also, so ernst wie ich kann. |
+| `der_knaller/knaller_charity_offer_2.mp3` ✓ | Das Charity-Turnier: Angebot | Heute geht jeder Cent ans Kinderheim am Rhein. In der Stadt stehen fünf Spendendosen. |
+| `der_knaller/knaller_charity_offer_3.mp3` ✓ | Das Charity-Turnier: Angebot | Bring sie her, und wir machen den Rekord! |
+| `der_knaller/knaller_charity_accept_1.mp3` ✓ | Das Charity-Turnier: angenommen | Mein Herz! Es macht Purzelbäume! |
+| `der_knaller/knaller_charity_decline_1.mp3` ✓ | Das Charity-Turnier: abgelehnt | Okay. Ich spende dann halt doppelt. Aus Trotz. |
+| `der_knaller/knaller_charity_inProgress_1.mp3` ✓ | Das Charity-Turnier: läuft noch | Fünf Dosen. Innenstadt, Altstadt, die Allee. Folg einfach dem Klimpern. |
+| `der_knaller/knaller_charity_complete_1.mp3` ✓ | Das Charity-Turnier: Abschluss | Spendenrekord! Ich muss kurz weinen. Nicht gucken. |
+| `der_knaller/knaller_charity_complete_2.mp3` ✓ | Das Charity-Turnier: Abschluss | Ab heute bist du offiziell Ehrenknaller. Das steht so in keinem Gesetz, aber in meinem Herzen. |
 
 ## Reh_Live (`reh_live`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `reh_live/greeting_1.mp3` | Begrüßung | Hey, hallo! Pssst. Ich bin gerade in einem Horrorspiel. |
-| `reh_live/greeting_2.mp3` | Begrüßung | Wenn ich gleich schreie, ist das kein Notfall. Das ist Content. |
-| `reh_live/idle_1.mp3` | Smalltalk | Du schaffst das nicht! Hat man mir auch immer gesagt. Tja. |
-| `reh_live/idle_2.mp3` | Smalltalk | Ich weine nicht. Das ist nur die Story. Okay, ich weine. |
-| `reh_live/idle_3.mp3` | Smalltalk | Jumpscare Nummer 47 heute. Ich hab mitgezählt. Mein Puls auch. |
-| `reh_live/idle_4.mp3` | Smalltalk | Erst eine Ausbildung machen, dann streamen. Das sag ich jedem. |
-| `reh_live/idle_5.mp3` | Smalltalk | Wenn ich lache, klingt das wie ein Wasserkocher. Ich weiß. |
-| `reh_live/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `reh_live/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `reh_live/horror_nacht_offer_1.mp3` | Horror-Nacht: Angebot | Okay, Chat, das hier ist echt. Kein Spiel. Unter dem Casino gibt es einen Keller. Ohne Licht. |
-| `reh_live/horror_nacht_offer_2.mp3` | Horror-Nacht: Angebot | Ich will da live durchgehen. Aber nicht allein. Alle sagen: Du schaffst das nicht! |
-| `reh_live/horror_nacht_offer_3.mp3` | Horror-Nacht: Angebot | Gehst du vor? Ich bleib direkt hinter dir. Sehr direkt. |
-| `reh_live/horror_nacht_accept_1.mp3` | Horror-Nacht: angenommen | Danke! Wenn ich schreie, lauf einfach weiter. Ich schrei immer. |
-| `reh_live/horror_nacht_decline_1.mp3` | Horror-Nacht: abgelehnt | Okay. Dann spiel ich wieder Horrorspiele. Da kann man wenigstens auf Pause drücken. |
-| `reh_live/horror_nacht_inProgress_1.mp3` | Horror-Nacht: läuft noch | Casino-Keller. Ganz unten. Ich warte hier. Mit Taschenlampe. Für mich. |
-| `reh_live/horror_nacht_complete_1.mp3` | Horror-Nacht: Abschluss | Du warst wirklich da unten? Und? Nur Kisten? Ich hab trotzdem dreimal geschrien. |
-| `reh_live/horror_nacht_complete_2.mp3` | Horror-Nacht: Abschluss | Der Chat ist komplett eskaliert. Hier, 300 Euro. Und ich hab ein bisschen geweint. Wegen der Story. |
+| `reh_live/greeting_1.mp3` ✓ | Begrüßung | Hey, hallo! Pssst. Ich bin gerade in einem Horrorspiel. |
+| `reh_live/greeting_2.mp3` ✓ | Begrüßung | Wenn ich gleich schreie, ist das kein Notfall. Das ist Content. |
+| `reh_live/idle_1.mp3` ✓ | Smalltalk | Du schaffst das nicht! Hat man mir auch immer gesagt. Tja. |
+| `reh_live/idle_2.mp3` ✓ | Smalltalk | Ich weine nicht. Das ist nur die Story. Okay, ich weine. |
+| `reh_live/idle_3.mp3` ✓ | Smalltalk | Jumpscare Nummer 47 heute. Ich hab mitgezählt. Mein Puls auch. |
+| `reh_live/idle_4.mp3` ✓ | Smalltalk | Erst eine Ausbildung machen, dann streamen. Das sag ich jedem. |
+| `reh_live/idle_5.mp3` ✓ | Smalltalk | Wenn ich lache, klingt das wie ein Wasserkocher. Ich weiß. |
+| `reh_live/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `reh_live/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `reh_live/horror_nacht_offer_1.mp3` ✓ | Horror-Nacht: Angebot | Okay, Chat, das hier ist echt. Kein Spiel. Unter dem Casino gibt es einen Keller. Ohne Licht. |
+| `reh_live/horror_nacht_offer_2.mp3` ✓ | Horror-Nacht: Angebot | Ich will da live durchgehen. Aber nicht allein. Alle sagen: Du schaffst das nicht! |
+| `reh_live/horror_nacht_offer_3.mp3` ✓ | Horror-Nacht: Angebot | Gehst du vor? Ich bleib direkt hinter dir. Sehr direkt. |
+| `reh_live/horror_nacht_accept_1.mp3` ✓ | Horror-Nacht: angenommen | Danke! Wenn ich schreie, lauf einfach weiter. Ich schrei immer. |
+| `reh_live/horror_nacht_decline_1.mp3` ✓ | Horror-Nacht: abgelehnt | Okay. Dann spiel ich wieder Horrorspiele. Da kann man wenigstens auf Pause drücken. |
+| `reh_live/horror_nacht_inProgress_1.mp3` ✓ | Horror-Nacht: läuft noch | Casino-Keller. Ganz unten. Ich warte hier. Mit Taschenlampe. Für mich. |
+| `reh_live/horror_nacht_complete_1.mp3` ✓ | Horror-Nacht: Abschluss | Du warst wirklich da unten? Und? Nur Kisten? Ich hab trotzdem dreimal geschrien. |
+| `reh_live/horror_nacht_complete_2.mp3` ✓ | Horror-Nacht: Abschluss | Der Chat ist komplett eskaliert. Hier, 300 Euro. Und ich hab ein bisschen geweint. Wegen der Story. |
 
 ## Honigkot (`honigkot`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `honigkot/greeting_1.mp3` | Begrüßung | Hiii! Warte, warte. Ist da eine Spinne hinter dir? |
-| `honigkot/greeting_2.mp3` | Begrüßung | Nein? Okay. Gut. Hallo! |
-| `honigkot/idle_1.mp3` | Smalltalk | Ich hab manchmal Angst, dass ich eine Spinne im Ohr hab. Ganz normal, oder? |
-| `honigkot/idle_2.mp3` | Smalltalk | Der Chat erzählt mir wieder Spinnengeschichten. Ich les das nicht. Ich les das doch. |
-| `honigkot/idle_3.mp3` | Smalltalk | Wer hat Lust auf eine Runde Galgen-Malen? Ich mal eine Biene. Wird wieder eine Kartoffel. |
-| `honigkot/idle_4.mp3` | Smalltalk | Chips? Nein danke. Seit der Chat-Geschichte ess ich keine Chips mehr. |
-| `honigkot/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `honigkot/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `honigkot/spinnenalarm_offer_1.mp3` | Spinnenalarm: Angebot | Okay, nicht lachen. Ich glaube, in meinem Ohr wohnt eine Spinne. |
-| `honigkot/spinnenalarm_offer_2.mp3` | Spinnenalarm: Angebot | Der Chat sagt, das passiert ständig. Der Chat lügt. Glaub ich. Hoffentlich. |
-| `honigkot/spinnenalarm_offer_3.mp3` | Spinnenalarm: Angebot | Mr. Geil hat so eine Ohren-Kamera. Der googelt doch immer alles. Holst du sie mir? |
-| `honigkot/spinnenalarm_accept_1.mp3` | Spinnenalarm: angenommen | Danke! Und lauf schnell. Die Spinne wird nicht kleiner. |
-| `honigkot/spinnenalarm_decline_1.mp3` | Spinnenalarm: abgelehnt | Okay. Dann steck ich mir einfach Watte rein. Für immer. |
-| `honigkot/spinnenalarm_inProgress_1.mp3` | Spinnenalarm: läuft noch | Tech-Bunker, Mr. Geil, Ohren-Kamera. Und bitte keine Spinnenfotos im Chat. |
-| `honigkot/spinnenalarm_complete_1.mp3` | Spinnenalarm: Abschluss | Und? Ist da was? Nur Ohr? Wirklich nur Ohr? |
-| `honigkot/spinnenalarm_complete_2.mp3` | Spinnenalarm: Abschluss | Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben. |
+| `honigkot/greeting_1.mp3` ✓ | Begrüßung | Hiii! Warte, warte. Ist da eine Spinne hinter dir? |
+| `honigkot/greeting_2.mp3` ✓ | Begrüßung | Nein? Okay. Gut. Hallo! |
+| `honigkot/idle_1.mp3` ✓ | Smalltalk | Ich hab manchmal Angst, dass ich eine Spinne im Ohr hab. Ganz normal, oder? |
+| `honigkot/idle_2.mp3` ✓ | Smalltalk | Der Chat erzählt mir wieder Spinnengeschichten. Ich les das nicht. Ich les das doch. |
+| `honigkot/idle_3.mp3` ✓ | Smalltalk | Wer hat Lust auf eine Runde Galgen-Malen? Ich mal eine Biene. Wird wieder eine Kartoffel. |
+| `honigkot/idle_4.mp3` ✓ | Smalltalk | Chips? Nein danke. Seit der Chat-Geschichte ess ich keine Chips mehr. |
+| `honigkot/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `honigkot/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `honigkot/spinnenalarm_offer_1.mp3` ✓ | Spinnenalarm: Angebot | Okay, nicht lachen. Ich glaube, in meinem Ohr wohnt eine Spinne. |
+| `honigkot/spinnenalarm_offer_2.mp3` ✓ | Spinnenalarm: Angebot | Der Chat sagt, das passiert ständig. Der Chat lügt. Glaub ich. Hoffentlich. |
+| `honigkot/spinnenalarm_offer_3.mp3` ✓ | Spinnenalarm: Angebot | Mr. Geil hat so eine Ohren-Kamera. Der googelt doch immer alles. Holst du sie mir? |
+| `honigkot/spinnenalarm_accept_1.mp3` ✓ | Spinnenalarm: angenommen | Danke! Und lauf schnell. Die Spinne wird nicht kleiner. |
+| `honigkot/spinnenalarm_decline_1.mp3` ✓ | Spinnenalarm: abgelehnt | Okay. Dann steck ich mir einfach Watte rein. Für immer. |
+| `honigkot/spinnenalarm_inProgress_1.mp3` ✓ | Spinnenalarm: läuft noch | Tech-Bunker, Mr. Geil, Ohren-Kamera. Und bitte keine Spinnenfotos im Chat. |
+| `honigkot/spinnenalarm_complete_1.mp3` ✓ | Spinnenalarm: Abschluss | Und? Ist da was? Nur Ohr? Wirklich nur Ohr? |
+| `honigkot/spinnenalarm_complete_2.mp3` ✓ | Spinnenalarm: Abschluss | Ich hab's gewusst! Der Chat hat mich wieder getrollt. Hier, 250 Euro. Und die Chips kannst du auch haben. |
 
 ## Dreimacs (`dreimacs`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `dreimacs/greeting_1.mp3` | Begrüßung | Moin Leute, Trymacs hier! |
-| `dreimacs/greeting_2.mp3` | Begrüßung | Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck. |
-| `dreimacs/idle_1.mp3` | Smalltalk | Moin Leute, Trymacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck. |
-| `dreimacs/idle_2.mp3` | Smalltalk | Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf. |
-| `dreimacs/idle_3.mp3` | Smalltalk | Moin Leute, Trymacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben? |
-| `dreimacs/idle_4.mp3` | Smalltalk | Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin. |
-| `dreimacs/idle_5.mp3` | Smalltalk | Moin Leute, Trymacs hier! Ich steh nicht schief. Die Welt steht schief. |
-| `dreimacs/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `dreimacs/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `dreimacs/greeting_1.mp3` ✓ | Begrüßung | Moin Leute, Dreimacs hier! |
+| `dreimacs/greeting_2.mp3` ✓ | Begrüßung | Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck. |
+| `dreimacs/idle_1.mp3` ✓ | Smalltalk | Moin Leute, Dreimacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck. |
+| `dreimacs/idle_2.mp3` ✓ | Smalltalk | Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf. |
+| `dreimacs/idle_3.mp3` ✓ | Smalltalk | Moin Leute, Dreimacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben? |
+| `dreimacs/idle_4.mp3` ✓ | Smalltalk | Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin. |
+| `dreimacs/idle_5.mp3` ✓ | Smalltalk | Moin Leute, Dreimacs hier! Ich steh nicht schief. Die Welt steht schief. |
+| `dreimacs/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `dreimacs/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Rewoutside (`rewoutside`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `rewoutside/greeting_1.mp3` | Begrüßung | Yo! Rewoutside hier. Streamer, DJ, Künstler. |
-| `rewoutside/greeting_2.mp3` | Begrüßung | Willst du meinen neuen Track hören? Bitte. Irgendwer. |
-| `rewoutside/idle_1.mp3` | Smalltalk | Mein Stream hat gerade drei Zuschauer. Zwei davon sind meine Eltern. Einer ist ein Bot. |
-| `rewoutside/idle_2.mp3` | Smalltalk | Neuer Track ist raus! Er heißt Bass im Sauerkraut. Bisher null Plays. Das ist Underground. |
-| `rewoutside/idle_3.mp3` | Smalltalk | Ich hab beim Stadtfest aufgelegt. Die Leute sind gegangen. Ich nenn das Exit-Tanz. |
-| `rewoutside/idle_4.mp3` | Smalltalk | Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst. |
-| `rewoutside/idle_5.mp3` | Smalltalk | Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser. |
-| `rewoutside/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `rewoutside/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `rewoutside/greeting_1.mp3` ✓ | Begrüßung | Yo! Rewoutside hier. Streamer, DJ, Künstler. |
+| `rewoutside/greeting_2.mp3` ✓ | Begrüßung | Willst du meinen neuen Track hören? Bitte. Irgendwer. |
+| `rewoutside/idle_1.mp3` ✓ | Smalltalk | Mein Stream hat gerade drei Zuschauer. Zwei davon sind meine Eltern. Einer ist ein Bot. |
+| `rewoutside/idle_2.mp3` ✓ | Smalltalk | Neuer Track ist raus! Er heißt Bass im Sauerkraut. Bisher null Plays. Das ist Underground. |
+| `rewoutside/idle_3.mp3` ✓ | Smalltalk | Ich hab beim Stadtfest aufgelegt. Die Leute sind gegangen. Ich nenn das Exit-Tanz. |
+| `rewoutside/idle_4.mp3` ✓ | Smalltalk | Der Algorithmus hasst mich. Die Zuhörer auch. Aber der Algorithmus zuerst. |
+| `rewoutside/idle_5.mp3` ✓ | Smalltalk | Mach mal lauter! Nein, warte, dann hören es mehr Leute. Lieber leiser. |
+| `rewoutside/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `rewoutside/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `rewoutside/rendern_ist_hardde_arbeid_uebergabe_1.mp3` ✓ | rendern ist hardde arbeid: Zwischenziel | Zwei Platten? Okay. Ich zieh die Rohclips rüber und schneid das Wackeln am Anfang raus. |
+| `rewoutside/rendern_ist_hardde_arbeid_uebergabe_2.mp3` ✓ | rendern ist hardde arbeid: Zwischenziel | Geh kurz vor die Tür. Wenn du wieder reinkommst, sollte der Export fertig sein. |
+| `rewoutside/rendern_ist_hardde_arbeid_abholung_1.mp3` ✓ | rendern ist hardde arbeid: Zwischenziel | Export ist durch. Ich hab die Versprecher rausgenommen. Der Rest war offenbar Absicht. |
+| `rewoutside/rendern_ist_hardde_arbeid_abholung_2.mp3` ✓ | rendern ist hardde arbeid: Zwischenziel | Die Festplatte mit den fertigen Clips liegt auf dem Pult. Kannst du mitnehmen. |
 
 ## Lattenarsch (`lattenarsch`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `lattenarsch/greeting_1.mp3` | Begrüßung | Hi. Ich bin übrigens links. Nur damit das klar ist. |
-| `lattenarsch/greeting_2.mp3` | Begrüßung | Die Jacke? 2.400 Euro. Aber fair produziert. Glaube ich. |
-| `lattenarsch/idle_1.mp3` | Smalltalk | Ich bin total links. Mein Porsche hat einen Aufkleber dagegen. |
-| `lattenarsch/idle_2.mp3` | Smalltalk | Umverteilung finde ich super. Aber erst ab dem nächsten Steuerjahr. |
-| `lattenarsch/idle_3.mp3` | Smalltalk | Herr von Eierkopf und ich sind Freunde. Die CxU hat einfach gute Ideen. Für Leute wie mich. |
-| `lattenarsch/idle_4.mp3` | Smalltalk | Ich trag nur Vintage. Also Designer von letzter Woche. |
-| `lattenarsch/idle_5.mp3` | Smalltalk | Ich kenn das Leben der einfachen Leute. Ich hab mal einen Döner gegessen. Mit alles. |
-| `lattenarsch/idle_6.mp3` | Smalltalk | Wählt, was ihr wollt. Ich wähl CxU. Aber links. Innerlich. |
-| `lattenarsch/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `lattenarsch/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `lattenarsch/greeting_1.mp3` ✓ | Begrüßung | Hi. Ich bin übrigens links. Nur damit das klar ist. |
+| `lattenarsch/greeting_2.mp3` ✓ | Begrüßung | Die Jacke? 2.400 Euro. Aber fair produziert. Glaube ich. |
+| `lattenarsch/idle_1.mp3` ✓ | Smalltalk | Ich bin total links. Mein Porsche hat einen Aufkleber dagegen. |
+| `lattenarsch/idle_2.mp3` ✓ | Smalltalk | Umverteilung finde ich super. Aber erst ab dem nächsten Steuerjahr. |
+| `lattenarsch/idle_3.mp3` ✓ | Smalltalk | Herr von Eierkopf und ich sind Freunde. Die CxU hat einfach gute Ideen. Für Leute wie mich. |
+| `lattenarsch/idle_4.mp3` ✓ | Smalltalk | Ich trag nur Vintage. Also Designer von letzter Woche. |
+| `lattenarsch/idle_5.mp3` ✓ | Smalltalk | Ich kenn das Leben der einfachen Leute. Ich hab mal einen Döner gegessen. Mit alles. |
+| `lattenarsch/idle_6.mp3` ✓ | Smalltalk | Wählt, was ihr wollt. Ich wähl CxU. Aber links. Innerlich. |
+| `lattenarsch/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `lattenarsch/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Bernd das Brot (`bernd_brot`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `bernd_brot/greeting_1.mp3` | Begrüßung | Mist. |
-| `bernd_brot/greeting_2.mp3` | Begrüßung | Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe. |
-| `bernd_brot/idle_1.mp3` | Smalltalk | Mist! |
-| `bernd_brot/idle_2.mp3` | Smalltalk | Mist. Mist. Mist. |
-| `bernd_brot/idle_3.mp3` | Smalltalk | Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder. |
-| `bernd_brot/idle_4.mp3` | Smalltalk | Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast. |
-| `bernd_brot/idle_5.mp3` | Smalltalk | Super. Ganz toll. Noch ein Mensch, der mit mir reden will. |
-| `bernd_brot/idle_6.mp3` | Smalltalk | Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig. |
-| `bernd_brot/idle_7.mp3` | Smalltalk | Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen. |
-| `bernd_brot/idle_8.mp3` | Smalltalk | WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist. |
-| `bernd_brot/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `bernd_brot/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
-| `bernd_brot/einfach_nur_ruhe_offer_1.mp3` | Einfach nur Ruhe: Angebot | Mist. |
-| `bernd_brot/einfach_nur_ruhe_offer_2.mp3` | Einfach nur Ruhe: Angebot | Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot. |
-| `bernd_brot/einfach_nur_ruhe_offer_3.mp3` | Einfach nur Ruhe: Angebot | Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber ich hab keine Beine. Mist. |
-| `bernd_brot/einfach_nur_ruhe_accept_1.mp3` | Einfach nur Ruhe: angenommen | Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht. |
-| `bernd_brot/einfach_nur_ruhe_decline_1.mp3` | Einfach nur Ruhe: abgelehnt | Natürlich nicht. Warum sollte heute auch mal was klappen. Mist. |
-| `bernd_brot/einfach_nur_ruhe_inProgress_1.mp3` | Einfach nur Ruhe: läuft noch | Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich. |
-| `bernd_brot/einfach_nur_ruhe_complete_1.mp3` | Einfach nur Ruhe: Abschluss | Es ist still. Wirklich still. |
-| `bernd_brot/einfach_nur_ruhe_complete_2.mp3` | Einfach nur Ruhe: Abschluss | Hier, 150 Euro. Und jetzt geh bitte. Ich will den Moment allein genießen. Mist, jetzt bin ich fast glücklich. |
+| `bernd_brot/greeting_1.mp3` ✓ | Begrüßung | Mist. |
+| `bernd_brot/greeting_2.mp3` ✓ | Begrüßung | Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe. |
+| `bernd_brot/idle_1.mp3` ✓ | Smalltalk | Mist! |
+| `bernd_brot/idle_2.mp3` ✓ | Smalltalk | Mist. Mist. Mist. |
+| `bernd_brot/idle_3.mp3` ✓ | Smalltalk | Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder. |
+| `bernd_brot/idle_4.mp3` ✓ | Smalltalk | Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast. |
+| `bernd_brot/idle_5.mp3` ✓ | Smalltalk | Super. Ganz toll. Noch ein Mensch, der mit mir reden will. |
+| `bernd_brot/idle_6.mp3` ✓ | Smalltalk | Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig. |
+| `bernd_brot/idle_7.mp3` ✓ | Smalltalk | Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen. |
+| `bernd_brot/idle_8.mp3` ✓ | Smalltalk | WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist. |
+| `bernd_brot/idle_9.mp3` ✓ | Smalltalk | Chilli und Briegel sind in Argentinien. Im Urlaub. Sie haben mir einen Toaster dagelassen. Mist. |
+| `bernd_brot/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `bernd_brot/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `bernd_brot/frisch_eingezogen_bernd_1.mp3` ✓ | Frisch eingezogen: Zwischenziel | Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist. |
+| `bernd_brot/frisch_eingezogen_bernd_2.mp3` ✓ | Frisch eingezogen: Zwischenziel | Stell sie ins Wohnzimmer. Neben das Sofa. Ich wollte da sowieso nie wieder glücklich sein. |
+| `bernd_brot/der_putzplan_bernd_1.mp3` ✓ | Der Putzplan: Zwischenziel | Siebzehn Seiten. Auf jeder steht: Bernd fegt die Krümel weg. Das sind keine Krümel. Das bin ich. |
+| `bernd_brot/der_putzplan_bernd_2.mp3` ✓ | Der Putzplan: Zwischenziel | Feg du. Dann unterschreibe ich. Drei Haufen, hier unten. Ich gucke solange die Raufaser an. |
+| `bernd_brot/der_putzplan_unterschrift_1.mp3` ✓ | Der Putzplan: Zwischenziel | Es ist sauber. Man sieht jetzt den Boden. Er ist noch trauriger, als ich dachte. |
+| `bernd_brot/der_putzplan_unterschrift_2.mp3` ✓ | Der Putzplan: Zwischenziel | Hier. Unterschrieben. Mit Kugelschreiber. Jetzt komme ich da nie wieder raus. Mist. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_1.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Chilli und Briegel bleiben länger. Die Auswanderer haben einen Kegelverein. Chilli ist jetzt Kassenwart. Mist. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_2.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Dann bleibt der Toaster auch länger. Heute früh stand er vorgeheizt neben meinem Bett. Er hat gelächelt. |
+| `bernd_brot/toastfreier_dienstag_vorlesen_3.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Ich will einen Tag in der Woche, an dem mich niemand toastet. Dienstag. Dienstag ist sowieso nichts mehr zu retten. |
+| `bernd_brot/toastfreier_dienstag_zeigen_1.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Toastfreier Dienstag. Mit Herzchen. Er hat Herzchen gemalt. Mist. |
+| `bernd_brot/toastfreier_dienstag_zeigen_2.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Sag ihm, er kann bleiben. Aber leise. Und das hast du nicht von mir. |
+| `bernd_brot/einfach_nur_ruhe_offer_1.mp3` ✓ | Einfach nur Ruhe: Angebot | Mist. |
+| `bernd_brot/einfach_nur_ruhe_offer_2.mp3` ✓ | Einfach nur Ruhe: Angebot | Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot. |
+| `bernd_brot/einfach_nur_ruhe_offer_3.mp3` ✓ | Einfach nur Ruhe: Angebot | Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber dann müsste ich mit jemandem reden. Mist. |
+| `bernd_brot/einfach_nur_ruhe_accept_1.mp3` ✓ | Einfach nur Ruhe: angenommen | Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht. |
+| `bernd_brot/einfach_nur_ruhe_decline_1.mp3` ✓ | Einfach nur Ruhe: abgelehnt | Natürlich nicht. Warum sollte heute auch mal was klappen. Mist. |
+| `bernd_brot/einfach_nur_ruhe_inProgress_1.mp3` ✓ | Einfach nur Ruhe: läuft noch | Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich. |
+| `bernd_brot/einfach_nur_ruhe_complete_1.mp3` ✓ | Einfach nur Ruhe: Abschluss | Es ist still. Wirklich still. |
+| `bernd_brot/einfach_nur_ruhe_complete_2.mp3` ✓ | Einfach nur Ruhe: Abschluss | Hier, 150 Euro. Und jetzt geh bitte. Ich will den Moment allein genießen. Mist, jetzt bin ich fast glücklich. |
 
 ## Thorsten Toaster (`thorsten_toaster`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `thorsten_toaster/greeting_1.mp3` | Begrüßung | Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt! |
-| `thorsten_toaster/greeting_2.mp3` | Begrüßung | Er weiß es nur noch nicht. |
-| `thorsten_toaster/idle_1.mp3` | Smalltalk | Bernd, Frühstück? Ich bin schon vorgeheizt! |
-| `thorsten_toaster/idle_2.mp3` | Smalltalk | Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung. |
-| `thorsten_toaster/idle_3.mp3` | Smalltalk | WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof. |
-| `thorsten_toaster/idle_4.mp3` | Smalltalk | Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen. |
-| `thorsten_toaster/idle_5.mp3` | Smalltalk | Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme. |
-| `thorsten_toaster/idle_6.mp3` | Smalltalk | Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier. |
-| `thorsten_toaster/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `thorsten_toaster/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `thorsten_toaster/greeting_1.mp3` ✓ | Begrüßung | Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt! |
+| `thorsten_toaster/greeting_2.mp3` ✓ | Begrüßung | Er weiß es nur noch nicht. |
+| `thorsten_toaster/idle_1.mp3` ✓ | Smalltalk | Bernd, Frühstück? Ich bin schon vorgeheizt! |
+| `thorsten_toaster/idle_2.mp3` ✓ | Smalltalk | Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung. |
+| `thorsten_toaster/idle_3.mp3` ✓ | Smalltalk | WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof. |
+| `thorsten_toaster/idle_4.mp3` ✓ | Smalltalk | Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen. |
+| `thorsten_toaster/idle_5.mp3` ✓ | Smalltalk | Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme. |
+| `thorsten_toaster/idle_6.mp3` ✓ | Smalltalk | Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier. |
+| `thorsten_toaster/idle_7.mp3` ✓ | Smalltalk | Ich bin erst seit Kurzem hier. Bernd sagt, es fühlt sich an wie zehn Jahre. So gut verstehen wir uns! |
+| `thorsten_toaster/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `thorsten_toaster/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `thorsten_toaster/frisch_eingezogen_offer_1.mp3` ✓ | Frisch eingezogen: Angebot | Hallo, Nachbar! Ich bin ganz frisch bei Bernd eingezogen. Chilli das Schaf und Briegel der Busch machen Urlaub in Argentinien, bei deutschen Auswanderern. Da war plötzlich ein Zimmer frei! |
+| `thorsten_toaster/frisch_eingezogen_offer_2.mp3` ✓ | Frisch eingezogen: Angebot | Meine drei Umzugskartons stehen noch vor dem Haus. Bernd wollte beim Tragen helfen. Dann hat er von innen abgeschlossen. |
+| `thorsten_toaster/frisch_eingezogen_accept_1.mp3` ✓ | Frisch eingezogen: angenommen | Super! Frag Bernd, wo sie hinsollen. Er freut sich. Man sieht es nur nicht. |
+| `thorsten_toaster/frisch_eingezogen_decline_1.mp3` ✓ | Frisch eingezogen: abgelehnt | Kein Problem! Dann wohne ich noch ein bisschen aus dem Karton. Das ist wie Camping! |
+| `thorsten_toaster/frisch_eingezogen_inProgress_1.mp3` ✓ | Frisch eingezogen: läuft noch | Drei Kartons, vor dem Haus. Auf einem steht Vorsicht, heiß. Das bin ich! |
+| `thorsten_toaster/frisch_eingezogen_complete_1.mp3` ✓ | Frisch eingezogen: Abschluss | Alles drin! Jetzt ist es offiziell: Ich wohne hier! Bernd hat vor Freude die Augen zugemacht. |
+| `thorsten_toaster/frisch_eingezogen_complete_2.mp3` ✓ | Frisch eingezogen: Abschluss | Hier sind 120 Euro. Und eine Scheibe Toast. Nein, die war für Bernd. Als Überraschung. |
+| `thorsten_toaster/der_putzplan_offer_1.mp3` ✓ | Der Putzplan: Angebot | Eine gute WG braucht einen Putzplan! Ich habe einen geschrieben. Siebzehn Seiten, mit Inhaltsverzeichnis. Er liegt auf dem Esstisch. |
+| `thorsten_toaster/der_putzplan_offer_2.mp3` ✓ | Der Putzplan: Angebot | Bernd muss nur noch unterschreiben. Wenn ich ihn frage, stellt er sich tot. Das kann er richtig gut! |
+| `thorsten_toaster/der_putzplan_accept_1.mp3` ✓ | Der Putzplan: angenommen | Danke! Frag ihn freundlich. Und nicht vor dem Frühstück. Und nicht danach. |
+| `thorsten_toaster/der_putzplan_decline_1.mp3` ✓ | Der Putzplan: abgelehnt | Na gut. Dann mache ich noch Seite achtzehn. Lüften! |
+| `thorsten_toaster/der_putzplan_inProgress_1.mp3` ✓ | Der Putzplan: läuft noch | Seite eins: Wer krümelt, der fegt. Da habe ich extra keinen Namen hingeschrieben. Nur ein Bild von Bernd. |
+| `thorsten_toaster/der_putzplan_complete_1.mp3` ✓ | Der Putzplan: Abschluss | Er hat unterschrieben! Da steht: Mist, Komma, Bernd. Das rahme ich ein! |
+| `thorsten_toaster/der_putzplan_complete_2.mp3` ✓ | Der Putzplan: Abschluss | Hier sind 150 Euro aus der Haushaltskasse. Bernd weiß noch nicht, dass wir eine haben. |
+| `thorsten_toaster/toastfreier_dienstag_offer_1.mp3` ✓ | Toastfreier Dienstag: Angebot | Bernd redet nicht mehr mit mir. Also noch weniger als sonst. Dabei wollte ich ihn heute früh nur sanft wecken. Auf Stufe zwei! |
+| `thorsten_toaster/toastfreier_dienstag_offer_2.mp3` ✓ | Toastfreier Dienstag: Angebot | Im Briefkasten vor dem Haus liegt Post aus Argentinien. Lies sie ihm vor, ja? Über Chilli und Briegel freut er sich bestimmt. |
+| `thorsten_toaster/toastfreier_dienstag_accept_1.mp3` ✓ | Toastfreier Dienstag: angenommen | Du bist ein Schatz! Ich warte hier und kühle so lange ab. |
+| `thorsten_toaster/toastfreier_dienstag_decline_1.mp3` ✓ | Toastfreier Dienstag: abgelehnt | Schon gut. Dann schweigen wir eben zusammen. Das ist ja auch ein Hobby. |
+| `thorsten_toaster/toastfreier_dienstag_inProgress_1.mp3` ✓ | Toastfreier Dienstag: läuft noch | Hat er was gesagt? Mist zählt auch! |
+| `thorsten_toaster/toastfreier_dienstag_vorschlag_1.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Ein ganzer Tag ohne Toast? Puh. Da wird mir ganz kalt in den Schlitzen. |
+| `thorsten_toaster/toastfreier_dienstag_vorschlag_2.mp3` ✓ | Toastfreier Dienstag: Zwischenziel | Aber für Bernd mache ich das! Ich habe sogar schon ein Schild gemalt. Häng es bitte in der Küche an den Kühlschrank. |
+| `thorsten_toaster/toastfreier_dienstag_complete_1.mp3` ✓ | Toastfreier Dienstag: Abschluss | Ich darf bleiben? Mir wird ganz warm! Das ist das Heizelement. Aber auch die Freude! |
+| `thorsten_toaster/toastfreier_dienstag_complete_2.mp3` ✓ | Toastfreier Dienstag: Abschluss | Hier sind 250 Euro. Und am Mittwoch gibt es Toast. Sag Bernd nichts, das wird eine Überraschung! |
 
 ## Bernd Benziner (`bernd_benziner`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `bernd_benziner/greeting_1.mp3` | Begrüßung | Guten Tag. Wir kleben hier für den Verbrennungsmotor. |
-| `bernd_benziner/greeting_2.mp3` | Begrüßung | Busse und Züge blockieren wir. Autos dürfen natürlich durch. Wir sind ja keine Unmenschen. |
-| `bernd_benziner/idle_1.mp3` | Smalltalk | Wir müssen technologieoffen bleiben. Solange die Technologie ein Auspuff ist. |
-| `bernd_benziner/idle_2.mp3` | Smalltalk | Nur der Verbrenner kann den Industriestandort Deutschland retten. Das steht so in meinem Gefühl. |
-| `bernd_benziner/idle_3.mp3` | Smalltalk | Der Zug ist das eigentliche Problem. Fährt einfach an Staus vorbei. Unsolidarisch. |
-| `bernd_benziner/idle_4.mp3` | Smalltalk | Unser Kleber ist auf Erdölbasis. Aus Prinzip. |
-| `bernd_benziner/idle_5.mp3` | Smalltalk | Wir kleben nur an Schienen und Bushaltestellen. Auf der Straße wäre ja Verkehr. |
-| `bernd_benziner/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `bernd_benziner/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `bernd_benziner/greeting_1.mp3` ✓ | Begrüßung | Guten Tag. Wir kleben hier für den Verbrennungsmotor. |
+| `bernd_benziner/greeting_2.mp3` ✓ | Begrüßung | Busse und Züge blockieren wir. Autos dürfen natürlich durch. Wir sind ja keine Unmenschen. |
+| `bernd_benziner/idle_1.mp3` ✓ | Smalltalk | Wir müssen technologieoffen bleiben. Solange die Technologie ein Auspuff ist. |
+| `bernd_benziner/idle_2.mp3` ✓ | Smalltalk | Nur der Verbrenner kann den Industriestandort Deutschland retten. Das steht so in meinem Gefühl. |
+| `bernd_benziner/idle_3.mp3` ✓ | Smalltalk | Der Zug ist das eigentliche Problem. Fährt einfach an Staus vorbei. Unsolidarisch. |
+| `bernd_benziner/idle_4.mp3` ✓ | Smalltalk | Unser Kleber ist auf Erdölbasis. Aus Prinzip. |
+| `bernd_benziner/idle_5.mp3` ✓ | Smalltalk | Wir kleben nur an Schienen und Bushaltestellen. Auf der Straße wäre ja Verkehr. |
+| `bernd_benziner/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `bernd_benziner/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Klimakleber (`klimakleber`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `klimakleber/greeting_1.mp3` | Begrüßung | Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner. |
-| `klimakleber/idle_1.mp3` | Smalltalk | Technologieoffenheit! Also Diesel. |
-| `klimakleber/idle_2.mp3` | Smalltalk | Rettet den Industriestandort! Hupt, wenn ihr Benzin liebt! |
-| `klimakleber/idle_3.mp3` | Smalltalk | Ich bin mit dem SUV hergekommen. Mit dem Zug hätte ich ja selber im Stau... ach nee. |
-| `klimakleber/idle_4.mp3` | Smalltalk | Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder. |
-| `klimakleber/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `klimakleber/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `klimakleber/greeting_1.mp3` ✓ | Begrüßung | Sorry, ich kann nicht aufstehen. Ich klebe für den Verbrenner. |
+| `klimakleber/idle_1.mp3` ✓ | Smalltalk | Technologieoffenheit! Also Diesel. |
+| `klimakleber/idle_2.mp3` ✓ | Smalltalk | Rettet den Industriestandort! Hupt, wenn ihr Benzin liebt! |
+| `klimakleber/idle_3.mp3` ✓ | Smalltalk | Ich bin mit dem SUV hergekommen. Mit dem Zug hätte ich ja selber im Stau... ach nee. |
+| `klimakleber/idle_4.mp3` ✓ | Smalltalk | Mein Opa hatte einen Vergaser. Ich will das auch für meine Kinder. |
+| `klimakleber/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `klimakleber/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Wal-Demonstrant (`wal_demonstrant`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `wal_demonstrant/greeting_1.mp3` | Begrüßung | Der Wal muss weg! Und zwar mit Knall! |
-| `wal_demonstrant/idle_1.mp3` | Smalltalk | Was hat der Wal je für Deutschland getan? Eben. |
-| `wal_demonstrant/idle_2.mp3` | Smalltalk | Ich hab mein Schild selbst gemalt. Der Wal sieht aus wie eine Gurke, ist aber Absicht. |
-| `wal_demonstrant/idle_3.mp3` | Smalltalk | Wieso wegschleppen? Sprengen ist schneller. Und lustiger. |
-| `wal_demonstrant/idle_4.mp3` | Smalltalk | In Oregon haben sie das auch gemacht. Hat super geklappt. Glaub ich. |
-| `wal_demonstrant/idle_5.mp3` | Smalltalk | Wir sind keine Wal-Gegner. Wir sind Sprengstoff-Befürworter. |
-| `wal_demonstrant/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `wal_demonstrant/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `wal_demonstrant/greeting_1.mp3` ✓ | Begrüßung | Der Wal muss weg! Und zwar mit Knall! |
+| `wal_demonstrant/idle_1.mp3` ✓ | Smalltalk | Was hat der Wal je für Deutschland getan? Eben. |
+| `wal_demonstrant/idle_2.mp3` ✓ | Smalltalk | Ich hab mein Schild selbst gemalt. Der Wal sieht aus wie eine Gurke, ist aber Absicht. |
+| `wal_demonstrant/idle_3.mp3` ✓ | Smalltalk | Wieso wegschleppen? Sprengen ist schneller. Und lustiger. |
+| `wal_demonstrant/idle_4.mp3` ✓ | Smalltalk | In Oregon haben sie das auch gemacht. Hat super geklappt. Glaub ich. |
+| `wal_demonstrant/idle_5.mp3` ✓ | Smalltalk | Wir sind keine Wal-Gegner. Wir sind Sprengstoff-Befürworter. |
+| `wal_demonstrant/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `wal_demonstrant/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Laufkundschaft (`kunde`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `kunde/greeting_1.mp3` | Begrüßung | Ich will nur gucken. |
-| `kunde/greeting_2.mp3` | Begrüßung | Haben Sie das auch mit Hafermilch? |
-| `kunde/idle_1.mp3` | Smalltalk | Früher war der Kaffee billiger. Und besser. Und heißer. |
-| `kunde/idle_2.mp3` | Smalltalk | Ich komm wieder. Vielleicht. |
-| `kunde/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `kunde/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `kunde/greeting_1.mp3` ✓ | Begrüßung | Ich will nur gucken. |
+| `kunde/greeting_2.mp3` ✓ | Begrüßung | Haben Sie das auch mit Hafermilch? |
+| `kunde/idle_1.mp3` ✓ | Smalltalk | Früher war der Kaffee billiger. Und besser. Und heißer. |
+| `kunde/idle_2.mp3` ✓ | Smalltalk | Ich komm wieder. Vielleicht. |
+| `kunde/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `kunde/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Sponsor-Sascha (`sponsor`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `sponsor/greeting_1.mp3` | Begrüßung | Wir suchen Gesichter. Authentisch. Aber mit Logo. |
-| `sponsor/idle_1.mp3` | Smalltalk | Unser Drink hat 400 mg Koffein. Pro Schluck. |
-| `sponsor/idle_2.mp3` | Smalltalk | Reichweite ist die neue Währung. Euro nehmen wir trotzdem. |
-| `sponsor/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `sponsor/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `sponsor/greeting_1.mp3` ✓ | Begrüßung | Wir suchen Gesichter. Authentisch. Aber mit Logo. |
+| `sponsor/idle_1.mp3` ✓ | Smalltalk | Unser Drink hat 400 mg Koffein. Pro Schluck. |
+| `sponsor/idle_2.mp3` ✓ | Smalltalk | Reichweite ist die neue Währung. Euro nehmen wir trotzdem. |
+| `sponsor/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `sponsor/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Security-Sven (`security`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `security/greeting_1.mp3` | Begrüßung | Du kommst hier nicht rein. |
-| `security/greeting_2.mp3` | Begrüßung | ...ach, du stehst auf der Liste. Trotzdem nicht. |
-| `security/idle_1.mp3` | Smalltalk | Ich hab heute schon drei Leute abgewiesen. Einer davon war ich, im Spiegel. |
-| `security/idle_2.mp3` | Smalltalk | Agatha? Ich steh seit drei Jahren an dieser Tür. Hier ist nie eine Agatha reingekommen. Und auch keine raus. |
-| `security/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `security/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `security/greeting_1.mp3` ✓ | Begrüßung | Du kommst hier nicht rein. |
+| `security/greeting_2.mp3` ✓ | Begrüßung | ...ach, du stehst auf der Liste. Trotzdem nicht. |
+| `security/idle_1.mp3` ✓ | Smalltalk | Ich hab heute schon drei Leute abgewiesen. Einer davon war ich, im Spiegel. |
+| `security/idle_2.mp3` ✓ | Smalltalk | Agatha? Ich steh seit drei Jahren an dieser Tür. Hier ist nie eine Agatha reingekommen. Und auch keine raus. |
+| `security/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `security/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Stahlarbeiter (`arbeiter`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `arbeiter/greeting_1.mp3` | Begrüßung | Seit sechs Uhr am Hochofen. Und du so? |
-| `arbeiter/greeting_2.mp3` | Begrüßung | Ohne Tarifvertrag kein Feierabendbier. |
-| `arbeiter/idle_1.mp3` | Smalltalk | Der Chef wohnt im Tower. Wir wohnen im Schichtplan. |
-| `arbeiter/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `arbeiter/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `arbeiter/greeting_1.mp3` ✓ | Begrüßung | Seit sechs Uhr am Hochofen. Und du so? |
+| `arbeiter/greeting_2.mp3` ✓ | Begrüßung | Ohne Tarifvertrag kein Feierabendbier. |
+| `arbeiter/idle_1.mp3` ✓ | Smalltalk | Der Chef wohnt im Tower. Wir wohnen im Schichtplan. |
+| `arbeiter/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `arbeiter/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Casino-Gast (`casino_gast`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `casino_gast/greeting_1.mp3` | Begrüßung | Ich hab ein System. Das System heißt Hoffnung. |
-| `casino_gast/idle_1.mp3` | Smalltalk | Rot. Immer Rot. Außer wenn Schwarz kommt. |
-| `casino_gast/idle_2.mp3` | Smalltalk | Ich bin nur wegen dem Knaller hier. Und wegen dem Buffet. |
-| `casino_gast/idle_3.mp3` | Smalltalk | Monti hat mir mal Agatha vorgestellt. Da stand keiner. Ich hab trotzdem Hallo gesagt. |
-| `casino_gast/allgemein_gut_dass_du_da_bist.mp3` | Questziel bei der Figur | Ah, gut, dass du da bist. |
-| `casino_gast/allgemein_noch_nicht.mp3` | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
+| `casino_gast/greeting_1.mp3` ✓ | Begrüßung | Ich hab ein System. Das System heißt Hoffnung. |
+| `casino_gast/idle_1.mp3` ✓ | Smalltalk | Rot. Immer Rot. Außer wenn Schwarz kommt. |
+| `casino_gast/idle_2.mp3` ✓ | Smalltalk | Ich bin nur wegen dem Knaller hier. Und wegen dem Buffet. |
+| `casino_gast/idle_3.mp3` ✓ | Smalltalk | Monti hat mir mal Agatha vorgestellt. Da stand keiner. Ich hab trotzdem Hallo gesagt. |
+| `casino_gast/allgemein_gut_dass_du_da_bist.mp3` ✓ | Questziel bei der Figur | Ah, gut, dass du da bist. |
+| `casino_gast/allgemein_noch_nicht.mp3` ✓ | Quest noch gesperrt | Ich hätte da was für dich. Aber noch nicht. |
 
 ## Erzähler (Intro) (`erzaehler`)
 
 | Datei | Wofür | Text |
 | --- | --- | --- |
-| `erzaehler/intro_01.mp3` | Intro: Deutschland, Ende der Neunziger | Deutschland, Ende der Neunziger. Das Internet kommt an. Es piept, es rauscht, und solange Papa online ist, darf keiner telefonieren. |
-| `erzaehler/intro_02.mp3` | Intro: 56k | Mit 56 Kilobit pro Sekunde lädt ein Foto ungefähr so schnell wie ein Antrag beim Amt. |
-| `erzaehler/intro_03.mp3` | Intro: Die Foren | Die Deutschen gründen Foren. In jedem Forum gibt es einen Moderator, eine Signatur mit Lebensweisheit und mindestens einen, der die Rechtschreibung korrigiert. |
-| `erzaehler/intro_04.mp3` | Intro: 2013 | Im Jahr 2013 wird das Internet von ganz oben offiziell zu Neuland erklärt. Der Rest der Welt war da schon fünfzehn Jahre drin. Wir wollten nur sichergehen. |
-| `erzaehler/intro_05.mp3` | Intro: Mobiles Internet | Mobiles Internet gibt es auch. Theoretisch. Praktisch gibt es Funklöcher. Sie sind so deutsch wie Pfandflaschen und Gartenzwerge. |
-| `erzaehler/intro_06.mp3` | Intro: Die Memes | Dann kommen die Memes. Ein Land, das Humor eigentlich nur nach Feierabend erlaubt, lacht plötzlich über Bilder mit weißer Schrift. |
-| `erzaehler/intro_07.mp3` | Intro: Die Streamer | Aus Kinderzimmern werden Studios. Wer laut genug in eine Webcam ruft, hat bald mehr Zuschauer als das Regionalfernsehen. |
-| `erzaehler/intro_08.mp3` | Intro: Das Amt | Und trotzdem steht im Amt noch das Faxgerät. Es hat alles überlebt. Es wird uns alle überleben. |
-| `erzaehler/intro_09.mp3` | Intro: Glasfaser | Glasfaser wird versprochen. Ein Bagger kommt. Der Bagger bleibt. Die Glasfaser nicht. |
-| `erzaehler/intro_10.mp3` | Intro: Deutschland: Meme World | Willkommen in Deutschland, Meme World. Eine Stadt voller Internetlegenden. Alle frei erfunden. Ähnlichkeiten sind rein zufällig. Das sagen wir mit sehr ernstem Gesicht. |
-| `erzaehler/intro_11.mp3` | Intro: Deine Figur | Du suchst dir eine Figur aus, schließt dich einer Fraktion an und arbeitest dich hoch. Vom Niemand zur Legende. |
-| `erzaehler/intro_12.mp3` | Intro: Aufträge | Streamer, Dönerkönige und Wutbürger haben Aufträge für dich. Hör gut zu. Jeder redet auf seine eigene Art. Manche rülpsen dabei. |
-| `erzaehler/intro_13.mp3` | Intro: Ordnung muss sein | Aber Vorsicht. Hier wird geblitzt, geprüft und gestempelt. Wer rast, sammelt Punkte in Flensburg. Wer den TÖV verpasst, sammelt Ärger. |
-| `erzaehler/intro_14.mp3` | Intro: Der Alltag | Und dann ist da noch der Alltag. Mülltrennung, Ruhezeiten, Nachbarn mit Zetteln. Die wahren Endgegner. |
-| `erzaehler/intro_15.mp3` | Intro: Los geht's | Also: Schnall dich an, steck das Handy weg. Das Internet ist vielleicht Neuland. Aber du bist jetzt mittendrin. |
+| `erzaehler/intro_01.mp3` ✓ | Intro: Deutschland, Ende der Neunziger | Deutschland, Ende der Neunziger. Das Internet kommt an. Es piept, es rauscht, und solange Papa online ist, darf keiner telefonieren. |
+| `erzaehler/intro_02.mp3` ✓ | Intro: 56k | Mit 56 Kilobit pro Sekunde lädt ein Foto ungefähr so schnell wie ein Antrag beim Amt. |
+| `erzaehler/intro_03.mp3` ✓ | Intro: Die Foren | Die Deutschen gründen Foren. In jedem Forum gibt es einen Moderator, eine Signatur mit Lebensweisheit und mindestens einen, der die Rechtschreibung korrigiert. |
+| `erzaehler/intro_04.mp3` ✓ | Intro: 2013 | Im Jahr 2013 wird das Internet von ganz oben offiziell zu Neuland erklärt. Der Rest der Welt war da schon fünfzehn Jahre drin. Wir wollten nur sichergehen. |
+| `erzaehler/intro_05.mp3` ✓ | Intro: Mobiles Internet | Mobiles Internet gibt es auch. Theoretisch. Praktisch gibt es Funklöcher. Sie sind so deutsch wie Pfandflaschen und Gartenzwerge. |
+| `erzaehler/intro_06.mp3` ✓ | Intro: Die Memes | Dann kommen die Memes. Ein Land, das Humor eigentlich nur nach Feierabend erlaubt, lacht plötzlich über Bilder mit weißer Schrift. |
+| `erzaehler/intro_07.mp3` ✓ | Intro: Die Streamer | Aus Kinderzimmern werden Studios. Wer laut genug in eine Webcam ruft, hat bald mehr Zuschauer als das Regionalfernsehen. |
+| `erzaehler/intro_08.mp3` ✓ | Intro: Das Amt | Und trotzdem steht im Amt noch das Faxgerät. Es hat alles überlebt. Es wird uns alle überleben. |
+| `erzaehler/intro_09.mp3` ✓ | Intro: Glasfaser | Glasfaser wird versprochen. Ein Bagger kommt. Der Bagger bleibt. Die Glasfaser nicht. |
+| `erzaehler/intro_10.mp3` ✓ | Intro: Deutschland: Meme World | Willkommen in Deutschland, Meme World. Eine Stadt voller Internetlegenden. Alle frei erfunden. Ähnlichkeiten sind rein zufällig. Das sagen wir mit sehr ernstem Gesicht. |
+| `erzaehler/intro_11.mp3` ✓ | Intro: Deine Figur | Du suchst dir eine Figur aus, schließt dich einer Fraktion an und arbeitest dich hoch. Vom Niemand zur Legende. |
+| `erzaehler/intro_12.mp3` ✓ | Intro: Aufträge | Streamer, Dönerkönige und Wutbürger haben Aufträge für dich. Hör gut zu. Jeder redet auf seine eigene Art. Manche rülpsen dabei. |
+| `erzaehler/intro_13.mp3` ✓ | Intro: Ordnung muss sein | Aber Vorsicht. Hier wird geblitzt, geprüft und gestempelt. Wer rast, sammelt Punkte in Flensburg. Wer den TÖV verpasst, sammelt Ärger. |
+| `erzaehler/intro_14.mp3` ✓ | Intro: Der Alltag | Und dann ist da noch der Alltag. Mülltrennung, Ruhezeiten, Nachbarn mit Zetteln. Die wahren Endgegner. |
+| `erzaehler/intro_15.mp3` ✓ | Intro: Los geht's | Also: Schnall dich an, steck das Handy weg. Das Internet ist vielleicht Neuland. Aber du bist jetzt mittendrin. |
 
 ## Andere Sprecher
 

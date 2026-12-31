@@ -38,6 +38,9 @@ for c in chars:
             add(c, d.get("decline"), q["id"] + "_decline", q["title"] + ": abgelehnt")
             add(c, d.get("inProgress"), q["id"] + "_inProgress", q["title"] + ": läuft noch")
         objs = q.get("objectives") or []
+        for o in objs:
+            if o["type"] == "talk_to" and o["targetId"] == c["id"]:
+                add(c, o.get("dialogue"), f"{q['id']}_{o['id']}", q["title"] + ": Zwischenziel")
         talk = bool(objs) and objs[-1]["type"] == "talk_to"
         if talk and objs[-1]["targetId"] == c["id"]:
             add(c, d.get("complete"), q["id"] + "_complete", q["title"] + ": Abschluss")

@@ -15,6 +15,7 @@ namespace Deutschland.Core
         public static event Action<string> TalkedTo;
         public static event Action<string> BuffGranted;
         public static event Action<string> Toast;
+        public static event Action<string> SilentToast;
         public static event Action StatsChanged;
         public static event Action QuestsChanged;
         /// <summary>Eine Quest ist abgeschlossen (ID). Statisch, weil der QuestManager beim Laden neu entsteht.</summary>
@@ -28,6 +29,7 @@ namespace Deutschland.Core
         public static void RaiseTalkedTo(string characterId) => TalkedTo?.Invoke(characterId);
         public static void RaiseBuffGranted(string buffId) => BuffGranted?.Invoke(buffId);
         public static void RaiseToast(string message) => Toast?.Invoke(message);
+        public static void RaiseSilentToast(string message) => SilentToast?.Invoke(message);
         public static void RaiseStatsChanged() => StatsChanged?.Invoke();
         public static void RaiseQuestsChanged() => QuestsChanged?.Invoke();
         public static void RaiseQuestFinished(string questId) => QuestFinished?.Invoke(questId);
@@ -43,6 +45,7 @@ namespace Deutschland.Core
             TalkedTo = null;
             BuffGranted = null;
             Toast = null;
+            SilentToast = null;
             StatsChanged = null;
             QuestsChanged = null;
             QuestFinished = null;

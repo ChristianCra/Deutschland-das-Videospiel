@@ -55,6 +55,10 @@ namespace Deutschland.Quests
             if (saved != null)
                 foreach (var s in saved)
                     if (_states.ContainsKey(s.questId)) _states[s.questId] = s;
+            // Folgequests, die es beim Abschluss der Vorgängerquest im Spielstand noch nicht gab.
+            foreach (var q in db.Quests.quests)
+                if (q.trigger != null && q.trigger.type == "quest_completed" && GetState(q.trigger.target)?.status == QuestStatus.Completed)
+                    _states[q.id].triggered = true;
         }
 
         public void Bind()
@@ -79,6 +83,9 @@ namespace Deutschland.Quests
 
         public IEnumerable<QuestData> ActiveQuests =>
             _db.Quests.quests.Where(q => GetState(q.id)?.status == QuestStatus.Active);
+
+        public IEnumerable<QuestData> CompletedQuests =>
+            _db.Quests.quests.Where(q => GetState(q.id)?.status == QuestStatus.Completed);
 
         public QuestObjective CurrentObjective(QuestData quest)
         {
@@ -141,12 +148,28 @@ namespace Deutschland.Quests
             return true;
         }
 
-        // Ein "collect_item"-Ziel ist sofort erfüllt, wenn man den Gegenstand schon hat.
+        // Bereits gesammelte Gegenstände auf das neue Sammelziel anrechnen.
         void CheckObjectiveAlreadyDone(QuestData quest)
         {
             var obj = CurrentObjective(quest);
-            if (obj != null && obj.type == "collect_item" && _inventory.Has(obj.targetId))
-                Advance(quest, obj.count);
+            if (obj == null || obj.type != "collect_item") return;
+            int missingProgress = _inventory.Count(obj.targetId) - GetState(quest.id).progress;
+            if (missingProgress > 0) Advance(quest, missingProgress);
+        }
+
+        internal void ReconcileCollectionProgress()
+        {
+            foreach (var quest in ActiveQuests.ToList()) CheckObjectiveAlreadyDone(quest);
+        }
+
+        internal bool WaitsForArea(string areaId)
+        {
+            foreach (var q in _db.Quests.quests)
+            {
+                var obj = CurrentObjective(q);
+                if (obj != null && obj.type == "reach_area" && obj.targetId == areaId) return true;
+            }
+            return false;
         }
 
         void OnAreaEntered(string areaId)
@@ -176,10 +199,13 @@ namespace Deutschland.Quests
             foreach (var q in ActiveQuests)
             {
                 var obj = CurrentObjective(q);
-                if (obj != null && obj.type == "talk_to" && obj.targetId == characterId) return q;
+                if (obj != null && obj.type == "talk_to" && obj.targetId == characterId && HasObjectiveItem(obj)) return q;
             }
             return null;
         }
+
+        internal bool HasObjectiveItem(QuestObjective objective) =>
+            string.IsNullOrEmpty(objective.consumeItemId) || _inventory.Count(objective.consumeItemId) >= Math.Max(1, objective.consumeItemCount);
 
         void Progress(string type, string targetId)
         {
@@ -187,7 +213,8 @@ namespace Deutschland.Quests
             foreach (var q in ActiveQuests.ToList())
             {
                 var obj = CurrentObjective(q);
-                if (obj != null && obj.type == type && obj.targetId == targetId)
+                if (obj != null && obj.type == type && obj.targetId == targetId
+                    && (string.IsNullOrEmpty(obj.consumeItemId) || _inventory.Remove(obj.consumeItemId, Math.Max(1, obj.consumeItemCount))))
                     Advance(q, 1);
             }
         }
@@ -222,13 +249,15 @@ namespace Deutschland.Quests
         {
             var s = GetState(quest.id);
             s.status = QuestStatus.Completed;
+            int almanGain = Math.Max(1, quest.reward?.almanLevel ?? 0);
+            _stats.AddAlman(almanGain);
             GrantReward(quest);
 
             foreach (var other in _db.Quests.quests)
                 if (other.trigger != null && other.trigger.type == "quest_completed" && other.trigger.target == quest.id)
                     GetState(other.id).triggered = true;
 
-            GameEvents.RaiseToast($"Quest abgeschlossen: {quest.title}. Da kann man nicht meckern.");
+            GameEvents.RaiseToast($"Quest abgeschlossen: {quest.title}. Alman level +{almanGain}.");
             QuestCompleted?.Invoke(quest);
             GameEvents.RaiseQuestFinished(quest.id);
             GameEvents.RaiseQuestsChanged();
@@ -242,7 +271,6 @@ namespace Deutschland.Quests
             int money = r.money > 0 ? Mathf.RoundToInt(r.money * FactionSystem.QuestMoneyMultiplier(_db, _stats, quest.faction)) : r.money;
             if (money != 0) _stats.AddMoney(money);
             if (money > r.money) GameEvents.RaiseToast($"Fraktionsbonus: +{money - r.money} €");
-            if (r.almanLevel != 0) _stats.AddAlman(r.almanLevel);
             int ruf = r.ruf + Mathf.RoundToInt(FactionSystem.Perk(_db, _stats, "ruf_bonus"));
             if (ruf != 0) _stats.AddRuf(ruf);
             foreach (var rep in r.factionRep) FactionSystem.GiveRep(_db, _stats, rep.faction, rep.amount);

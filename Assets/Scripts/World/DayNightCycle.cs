@@ -103,7 +103,7 @@ namespace Deutschland.World
             if (_sun != null)
             {
                 _sun.color = Hex(k.sonne, Color.white);
-                _sun.intensity = k.sonnenStaerke;
+                _sun.intensity = k.sonnenStaerke * Mathf.Lerp(0.74f, 1f, Night);
                 _sun.shadowStrength = Mathf.Lerp(0.85f, 0.35f, Night);
                 _sun.transform.rotation = SunRotation(Hour, Night);
             }

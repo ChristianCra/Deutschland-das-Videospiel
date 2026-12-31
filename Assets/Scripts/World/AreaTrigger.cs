@@ -25,5 +25,12 @@ namespace Deutschland.World
             if (!string.IsNullOrEmpty(displayName)) GameEvents.RaiseToast(displayName);
             GameEvents.RaiseAreaEntered(areaId);
         }
+
+        // Ziel wurde erst aktiv, als der Spieler schon in der Zone stand.
+        void OnTriggerStay(Collider other)
+        {
+            if (other.CompareTag("Player") && GameManager.Instance?.Quests?.WaitsForArea(areaId) == true)
+                GameEvents.RaiseAreaEntered(areaId);
+        }
     }
 }

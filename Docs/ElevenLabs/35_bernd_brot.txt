@@ -1,0 +1,98 @@
+Bernd das Brot (bernd_brot)
+32 Zeilen, Ordner Assets/StreamingAssets/Stimmen/bernd_brot/
+
+--- greeting_1.mp3 (Begrüßung)
+Mist.
+
+--- greeting_2.mp3 (Begrüßung)
+Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe.
+
+--- idle_1.mp3 (Smalltalk)
+Mist!
+
+--- idle_2.mp3 (Smalltalk)
+Mist. Mist. Mist.
+
+--- idle_3.mp3 (Smalltalk)
+Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder.
+
+--- idle_4.mp3 (Smalltalk)
+Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast.
+
+--- idle_5.mp3 (Smalltalk)
+Super. Ganz toll. Noch ein Mensch, der mit mir reden will.
+
+--- idle_6.mp3 (Smalltalk)
+Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig.
+
+--- idle_7.mp3 (Smalltalk)
+Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen.
+
+--- idle_8.mp3 (Smalltalk)
+WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist.
+
+--- idle_9.mp3 (Smalltalk)
+Chilli und Briegel sind in Argentinien. Im Urlaub. Sie haben mir einen Toaster dagelassen. Mist.
+
+--- allgemein_gut_dass_du_da_bist.mp3 (Questziel bei der Figur)
+Ah, gut, dass du da bist.
+
+--- allgemein_noch_nicht.mp3 (Quest noch gesperrt)
+Ich hätte da was für dich. Aber noch nicht.
+
+--- frisch_eingezogen_bernd_1.mp3 (Frisch eingezogen: Zwischenziel)
+Drei Kartons. In einem ist ein Waffeleisen. Er bringt seine Familie mit. Mist.
+
+--- frisch_eingezogen_bernd_2.mp3 (Frisch eingezogen: Zwischenziel)
+Stell sie ins Wohnzimmer. Neben das Sofa. Ich wollte da sowieso nie wieder glücklich sein.
+
+--- der_putzplan_bernd_1.mp3 (Der Putzplan: Zwischenziel)
+Siebzehn Seiten. Auf jeder steht: Bernd fegt die Krümel weg. Das sind keine Krümel. Das bin ich.
+
+--- der_putzplan_bernd_2.mp3 (Der Putzplan: Zwischenziel)
+Feg du. Dann unterschreibe ich. Drei Haufen, hier unten. Ich gucke solange die Raufaser an.
+
+--- der_putzplan_unterschrift_1.mp3 (Der Putzplan: Zwischenziel)
+Es ist sauber. Man sieht jetzt den Boden. Er ist noch trauriger, als ich dachte.
+
+--- der_putzplan_unterschrift_2.mp3 (Der Putzplan: Zwischenziel)
+Hier. Unterschrieben. Mit Kugelschreiber. Jetzt komme ich da nie wieder raus. Mist.
+
+--- toastfreier_dienstag_vorlesen_1.mp3 (Toastfreier Dienstag: Zwischenziel)
+Chilli und Briegel bleiben länger. Die Auswanderer haben einen Kegelverein. Chilli ist jetzt Kassenwart. Mist.
+
+--- toastfreier_dienstag_vorlesen_2.mp3 (Toastfreier Dienstag: Zwischenziel)
+Dann bleibt der Toaster auch länger. Heute früh stand er vorgeheizt neben meinem Bett. Er hat gelächelt.
+
+--- toastfreier_dienstag_vorlesen_3.mp3 (Toastfreier Dienstag: Zwischenziel)
+Ich will einen Tag in der Woche, an dem mich niemand toastet. Dienstag. Dienstag ist sowieso nichts mehr zu retten.
+
+--- toastfreier_dienstag_zeigen_1.mp3 (Toastfreier Dienstag: Zwischenziel)
+Toastfreier Dienstag. Mit Herzchen. Er hat Herzchen gemalt. Mist.
+
+--- toastfreier_dienstag_zeigen_2.mp3 (Toastfreier Dienstag: Zwischenziel)
+Sag ihm, er kann bleiben. Aber leise. Und das hast du nicht von mir.
+
+--- einfach_nur_ruhe_offer_1.mp3 (Einfach nur Ruhe: Angebot)
+Mist.
+
+--- einfach_nur_ruhe_offer_2.mp3 (Einfach nur Ruhe: Angebot)
+Nebenan legt dieser DJ auf. Seit drei Tagen. Niemand hört zu. Außer mir. Weil ich nicht weg kann. Ich bin ein Brot.
+
+--- einfach_nur_ruhe_offer_3.mp3 (Einfach nur Ruhe: Angebot)
+Geh rüber und sag ihm, er soll aufhören. Ich würde ja selber gehen, aber dann müsste ich mit jemandem reden. Mist.
+
+--- einfach_nur_ruhe_accept_1.mp3 (Einfach nur Ruhe: angenommen)
+Danke. Glaub ich. Freu dich nicht zu früh. Ich tu es auch nicht.
+
+--- einfach_nur_ruhe_decline_1.mp3 (Einfach nur Ruhe: abgelehnt)
+Natürlich nicht. Warum sollte heute auch mal was klappen. Mist.
+
+--- einfach_nur_ruhe_inProgress_1.mp3 (Einfach nur Ruhe: läuft noch)
+Hörst du das? Das ist Bass im Sauerkraut. Zum vierhundertsten Mal. Ich krümel innerlich.
+
+--- einfach_nur_ruhe_complete_1.mp3 (Einfach nur Ruhe: Abschluss)
+Es ist still. Wirklich still.
+
+--- einfach_nur_ruhe_complete_2.mp3 (Einfach nur Ruhe: Abschluss)
+Hier, 150 Euro. Und jetzt geh bitte. Ich will den Moment allein genießen. Mist, jetzt bin ich fast glücklich.

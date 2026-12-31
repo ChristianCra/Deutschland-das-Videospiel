@@ -46,6 +46,8 @@ namespace Deutschland.Stadt
             Data = data;
             transform.SetPositionAndRotation(new Vector3(data.x, 0f, data.z), Quaternion.Euler(0f, data.rotY, 0f));
             Vector3 p = transform.position, r = transform.right, f = transform.forward;
+            if (data.id is "h_schanzendorf" or "h_bayerndorf")
+                StreetDetails.BusPlatform(transform);
 
             // Mast mit dem grün-gelben H, daneben das Wartehäuschen mit Bank. Der Automat ist das, womit man redet.
             VehicleFactory.Prop(transform, "Haltestellenmast", PrimitiveType.Cylinder, p + Vector3.up * 1.4f, new Vector3(0.12f, 1.4f, 0.12f), new Color(0.6f, 0.6f, 0.62f));

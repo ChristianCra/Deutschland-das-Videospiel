@@ -190,7 +190,7 @@ namespace Deutschland.Wohnen
                 if (m.alman > 0)
                 {
                     _stats.AddAlman(m.alman);
-                    meldung += $" Alman-Level +{m.alman}.";
+                    meldung += $" Alman level +{m.alman}.";
                 }
             }
             Changed?.Invoke();

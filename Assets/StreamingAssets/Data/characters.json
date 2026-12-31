@@ -18,7 +18,7 @@
       "faction": "internet_legenden",
       "category": "questgeber",
       "role": "Hacker und Einsatzplaner",
-      "location": "tech_bunker",
+      "location": "innenstadt",
       "greeting": ["Bist do geil? Ich bin Mr. Geil, oder was?", "Die Regierong öberwacht ons.", "*rülps*", "Die Konzerne öberwachen ons.", "Sogar mein Köhlschrank öberwacht mich. Ich schwöre auf alles, oder was?"],
       "idleLines": ["Hast do dein Passwort auch auf einen Post-it geschrieben? Sehr deutsch.", "Ich hab Kopfweh. Ich hab's gegoogelt. Google sagt, es ist vorbei mit mir, oder was?", "*rülps*", "Der Rentner hat mich wieder herausgefordert. Der ist nicht mein Kaliber. Der ist mein Opa.", "Bleibt geil, Leute. Tschöss, ciao, oder was?"],
       "abilities": [],
@@ -51,6 +51,18 @@
       "ambientLines": ["Hallo, hallo, liebe Zuschauer! Wir sind live! Vom Gehweg!", "Chat, wir fahren gerade sagenhafte neun Stundenkilometer. Neuer Rekord fürs Kompetenzteam!", "Der Akku hat noch zwölf Prozent. Das reicht bis zum Bäcker. Oder bis zur Notaufnahme.", "Jetzt anrufen, die Leitungen sind frei! Ach nee, das war bei 9Live. Heute schreibt ihr einfach in den Chat.", "Achtung, Bordstein! Kompetenzteam, festhalten!", "Wer hat schon wieder den Lautsprecher angemacht? Ich find den Knopf nicht.", "Rentner-Tour, Etappe eins: einmal um den Block. Die Bodyguards auf den E-Bikes haben wir leider abgehängt.", "Bei 9Live hatte ich ein Studio. Heute hab ich einen Rollator. Ist auch ein Studio. Mit Bremse."],
       "abilities": [],
       "questIds": ["technikproblem", "vierundzwanzig_stunden_chaos"]
+    },
+    {
+      "id": "drachenlord",
+      "name": "Drachenlord",
+      "faction": "internet_legenden",
+      "category": "nebenfigur",
+      "role": "Streamer",
+      "location": "schanzendorf",
+      "greeting": [],
+      "idleLines": ["Alda... irgndwer hat wieder überall Mettigel in der Stadt ausgesetzt. Die laufen total verwirrt rum.", "Die Haider treiben sich wieder in der Stadt rum. Geh zum Wachtmeister und meld jeden einzelnen.", "Irgendwelche Haider haben schon wieder den Zaun kaputt gemacht. Reparier das sofort!", "Mir iss der Ofenkäse ausgegangen. Des iss praktisch... aa nationale Katastrophe.", "Mein Ränga iss wieder in der Werkstatt. Hol den ab, bevor die Mechaniker noch mehr dran rumschrauben.", "Jetzt wird's ernst, Alda. Die Haider planen einen Großangriff auf die Schanze."],
+      "abilities": [],
+      "questIds": ["zaun_auf_halbmast", "rote_haggebuddne", "mettigel_rettung", "haider_meldung", "ofenkaese_notstand", "raenga_abholen", "warnung_fuer_die_schanze", "dachdegger", "warumnae_brille", "rendern_ist_hardde_arbeid"]
     },
     {
       "id": "rene_reboot",
@@ -162,7 +174,7 @@
     },
     {
       "id": "kaeptn_sangria",
-      "name": "Käpt'n Sangria von der Reeperbahn",
+      "name": "Käpt'n zur See",
       "faction": "",
       "category": "meme_npc",
       "role": "Händler für Heiltränke (Tetrapak-Wein) am Hafen",
@@ -371,8 +383,8 @@
       "category": "meme_npc",
       "role": "Streamer, sieht aus wie ein Dreieck",
       "location": "wohnviertel",
-      "greeting": ["Moin Leute, Trymacs hier!", "Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck."],
-      "idleLines": ["Moin Leute, Trymacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck.", "Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf.", "Moin Leute, Trymacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben?", "Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin.", "Moin Leute, Trymacs hier! Ich steh nicht schief. Die Welt steht schief."],
+      "greeting": ["Moin Leute, Dreimacs hier!", "Und bevor du was sagst: Ich seh nicht aus wie ein Dreieck."],
+      "idleLines": ["Moin Leute, Dreimacs hier! Heute: Warum alle sagen, ich seh aus wie ein Dreieck.", "Das Modell ist schuld. Die haben mich aus drei Ecken gebaut. Ich hab mindestens fünf.", "Moin Leute, Dreimacs hier! Wer hat schon wieder Pythagoras in den Chat geschrieben?", "Ich war beim Schneider. Der hat gefragt, ob ich ein Warnschild bin.", "Moin Leute, Dreimacs hier! Ich steh nicht schief. Die Welt steht schief."],
       "abilities": [],
       "questIds": []
     },
@@ -406,9 +418,10 @@
       "faction": "streamer",
       "category": "questgeber",
       "role": "Schlecht gelauntes Kastenbrot",
-      "location": "wohnviertel",
+      "location": "innenstadt",
       "greeting": ["Mist.", "Ach, du schon wieder. Ich bin ein Brot. Ich will nur meine Ruhe."],
-      "idleLines": ["Mist!", "Mist. Mist. Mist.", "Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder.", "Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast.", "Super. Ganz toll. Noch ein Mensch, der mit mir reden will.", "Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig.", "Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen.", "WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist."],
+      "idleLines": ["Mist!", "Mist. Mist. Mist.", "Heute ist der schlimmste Tag meines Lebens. Gestern auch. Morgen bestimmt wieder.", "Ich bin Kastenbrot. Vollkorn. Niemand will Vollkorn. Alle wollen Toast.", "Super. Ganz toll. Noch ein Mensch, der mit mir reden will.", "Ich hab mir das Leben als Brot ruhiger vorgestellt. Einfach liegen. Altbacken werden. Fertig.", "Ich wohne mit einem Toaster zusammen. Thorsten. Er will mich jeden Morgen toasten. Jeden. Morgen.", "WG-Leben ist super. Hat Thorsten gesagt. Ich hab nichts gesagt. Mist.",
+        "Chilli und Briegel sind in Argentinien. Im Urlaub. Sie haben mir einen Toaster dagelassen. Mist."],
       "abilities": ["Schlechte Laune: senkt die Stimmung aller NPCs in der Nähe"],
       "questIds": ["einfach_nur_ruhe"]
     },
@@ -416,13 +429,18 @@
       "id": "thorsten_toaster",
       "name": "Thorsten Toaster",
       "faction": "streamer",
-      "category": "meme_npc",
-      "role": "Gut gelaunter Toaster, Bernds Mitbewohner",
-      "location": "wohnviertel",
+      "category": "questgeber",
+      "role": "Gut gelaunter Toaster, Bernds neuer Mitbewohner",
+      "location": "innenstadt",
       "greeting": ["Hallo! Thorsten Toaster, angenehm! Ich wohne hier mit Bernd. Bester Mitbewohner der Welt!", "Er weiß es nur noch nicht."],
-      "idleLines": ["Bernd, Frühstück? Ich bin schon vorgeheizt!", "Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung.", "WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof.", "Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen.", "Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme.", "Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier."],
+      "idleLines": ["Bernd, Frühstück? Ich bin schon vorgeheizt!", "Ich will Bernd nicht toasten. Nur ein bisschen. Leicht goldbraun. Für die Stimmung.", "WG-Regel Nummer eins: Kein Brot verlässt das Haus ungetoastet. Bernd findet die Regel doof.", "Bernd hat wieder Mist gesagt. Das heißt bei ihm: Guten Morgen.", "Der Putzplan hängt am Kühlschrank. Bernd hat noch nie geputzt. Er sagt, er hat keine Arme.", "Ich bin ein Toaster mit Gefühlen. Zwei Schlitze, ein Herz. Und das Herz ist auf Stufe vier.",
+        "Ich bin erst seit Kurzem hier. Bernd sagt, es fühlt sich an wie zehn Jahre. So gut verstehen wir uns!"],
       "abilities": ["Vorheizen: macht Bernd nervös"],
-      "questIds": []
+      "questIds": [
+        "frisch_eingezogen",
+        "der_putzplan",
+        "toastfreier_dienstag"
+      ]
     },
     {
       "id": "bernd_benziner",

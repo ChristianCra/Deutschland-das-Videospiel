@@ -1662,7 +1662,7 @@
         "id": "oberalman",
         "steamId": "ACH_ALMAN_100",
         "name": "Oberalman",
-        "beschreibung": "Alman-Level 100 erreicht.",
+        "beschreibung": "Alman level 100 erreicht.",
         "ziel": 100,
         "stat": "almanLevel"
       },

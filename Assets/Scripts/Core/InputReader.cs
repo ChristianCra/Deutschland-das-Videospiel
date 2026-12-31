@@ -10,7 +10,7 @@ namespace Deutschland.Core
     /// <summary>
     /// Kleine Eingabe-Schicht. Nutzt das neue Input System, wenn es aktiv ist,
     /// sonst den alten Input Manager. So läuft das Projekt mit beiden Einstellungen.
-    /// Tastatur: WASD/Pfeile, Shift, E, Leertaste, 1-8, Enter, Esc, F5, F9, P.
+    /// Tastatur: WASD/Pfeile, Shift, E, Leertaste, 1-8, Enter, Esc, F5, F9, P, Q.
     /// Im Auto: WASD fahren, Leertaste Handbremse, E aussteigen, T tanken, R Pannenhilfe.
     /// </summary>
     public static class InputReader
@@ -20,6 +20,7 @@ namespace Deutschland.Core
         {
             get
             {
+                if (KeyBindings.SuppressInput) return true;
                 var es = EventSystem.current;
                 var go = es != null ? es.currentSelectedGameObject : null;
                 var field = go != null ? go.GetComponent<InputField>() : null;
@@ -31,71 +32,78 @@ namespace Deutschland.Core
         {
             get
             {
+                if (KeyBindings.SuppressInput) return Vector2.zero;
 #if ENABLE_INPUT_SYSTEM
-                Vector2 v = Vector2.zero;
-                var k = Keyboard.current;
-                if (k != null)
-                {
-                    if (k.aKey.isPressed || k.leftArrowKey.isPressed) v.x -= 1;
-                    if (k.dKey.isPressed || k.rightArrowKey.isPressed) v.x += 1;
-                    if (k.sKey.isPressed || k.downArrowKey.isPressed) v.y -= 1;
-                    if (k.wKey.isPressed || k.upArrowKey.isPressed) v.y += 1;
-                }
-                var g = Gamepad.current;
-                if (g != null) v += g.leftStick.ReadValue();
+                var keyboard = Keyboard.current;
+                Vector2 v = Gamepad.current?.leftStick.ReadValue() ?? Vector2.zero;
+                if (KeyBindings.Held(GameKey.Left) || keyboard?.leftArrowKey.isPressed == true) v.x -= 1;
+                if (KeyBindings.Held(GameKey.Right) || keyboard?.rightArrowKey.isPressed == true) v.x += 1;
+                if (KeyBindings.Held(GameKey.Backward) || keyboard?.downArrowKey.isPressed == true) v.y -= 1;
+                if (KeyBindings.Held(GameKey.Forward) || keyboard?.upArrowKey.isPressed == true) v.y += 1;
+#else
+                Vector2 v = new Vector2(Input.GetAxisRaw("GamepadHorizontal"), Input.GetAxisRaw("GamepadVertical"));
+                if (KeyBindings.Held(GameKey.Left) || Input.GetKey(KeyCode.LeftArrow)) v.x -= 1;
+                if (KeyBindings.Held(GameKey.Right) || Input.GetKey(KeyCode.RightArrow)) v.x += 1;
+                if (KeyBindings.Held(GameKey.Backward) || Input.GetKey(KeyCode.DownArrow)) v.y -= 1;
+                if (KeyBindings.Held(GameKey.Forward) || Input.GetKey(KeyCode.UpArrow)) v.y += 1;
+#endif
                 return Vector2.ClampMagnitude(v, 1f);
-#else
-                return Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
-#endif
             }
         }
 
-        public static bool SprintHeld
+        public static Vector2 OrbitDelta
         {
             get
             {
 #if ENABLE_INPUT_SYSTEM
-                var k = Keyboard.current;
-                var g = Gamepad.current;
-                return (k != null && k.leftShiftKey.isPressed) || (g != null && g.leftStickButton.isPressed);
+                return Mouse.current != null ? Mouse.current.delta.ReadValue() : Vector2.zero;
 #else
-                return Input.GetKey(KeyCode.LeftShift);
+                return new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 12f;
 #endif
             }
         }
 
-        /// <summary>E oder Gamepad-A: interagieren.</summary>
-        public static bool InteractPressed
-        {
-            get
-            {
-                if (Typing) return false;
+        public static bool SprintHeld =>
+            !KeyBindings.SuppressInput && (KeyBindings.Held(GameKey.Sprint)
 #if ENABLE_INPUT_SYSTEM
-                var k = Keyboard.current;
-                var g = Gamepad.current;
-                return (k != null && k.eKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame);
-#else
-                return Input.GetKeyDown(KeyCode.E);
+                || Gamepad.current?.leftStickButton.isPressed == true
 #endif
-            }
-        }
+            );
 
-        /// <summary>E, Leertaste, Enter oder Gamepad-A: Dialog weiter.</summary>
-        public static bool AdvancePressed
-        {
-            get
-            {
-                if (Typing) return false;
+        public static bool VehicleBoostHeld =>
+            !Typing && (KeyBindings.Held(GameKey.Sprint)
 #if ENABLE_INPUT_SYSTEM
-                var k = Keyboard.current;
-                var g = Gamepad.current;
-                return (k != null && (k.eKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame))
-                       || (g != null && g.buttonSouth.wasPressedThisFrame);
+                || Keyboard.current?.rightShiftKey.isPressed == true
 #else
-                return Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return);
+                || Input.GetKey(KeyCode.RightShift)
 #endif
-            }
-        }
+            );
+
+        public static bool QuestPhotoPressed => !Typing && KeyBindings.Pressed(GameKey.Photo);
+
+        public static bool JumpPressed =>
+            !Typing && (KeyBindings.Pressed(GameKey.Jump)
+#if ENABLE_INPUT_SYSTEM
+                || Gamepad.current?.buttonWest.wasPressedThisFrame == true
+#endif
+            );
+
+        public static bool InteractPressed =>
+            !Typing && (KeyBindings.Pressed(GameKey.Interact)
+#if ENABLE_INPUT_SYSTEM
+                || Gamepad.current?.buttonSouth.wasPressedThisFrame == true
+#endif
+            );
+
+        public static bool AdvancePressed =>
+            !Typing && (KeyBindings.Pressed(GameKey.Interact) || KeyBindings.Pressed(GameKey.Jump)
+#if ENABLE_INPUT_SYSTEM
+                || Keyboard.current?.enterKey.wasPressedThisFrame == true
+                || Gamepad.current?.buttonSouth.wasPressedThisFrame == true
+#else
+                || Input.GetKeyDown(KeyCode.Return)
+#endif
+            );
 
         public static bool ConfirmPressed
         {
@@ -177,84 +185,47 @@ namespace Deutschland.Core
 #endif
         }
 
-        public static bool SavePressed => KeyDown(
-#if ENABLE_INPUT_SYSTEM
-            Key.F5
-#else
-            KeyCode.F5
-#endif
-        );
+        public static bool SavePressed => !Typing && KeyBindings.Pressed(GameKey.Save);
 
-        public static bool LoadPressed => KeyDown(
-#if ENABLE_INPUT_SYSTEM
-            Key.F9
-#else
-            KeyCode.F9
-#endif
-        );
+        public static bool LoadPressed => !Typing && KeyBindings.Pressed(GameKey.Load);
 
         /// <summary>P: offene Bußgelder bezahlen.</summary>
-        public static bool PayFinesPressed => KeyDown(
-#if ENABLE_INPUT_SYSTEM
-            Key.P
-#else
-            KeyCode.P
-#endif
-        );
+        public static bool PayFinesPressed => !Typing && KeyBindings.Pressed(GameKey.PayFines);
 
         /// <summary>T: an der Tankstelle volltanken.</summary>
-        public static bool RefuelPressed => KeyDown(
-#if ENABLE_INPUT_SYSTEM
-            Key.T
-#else
-            KeyCode.T
-#endif
-        );
+        public static bool RefuelPressed => !Typing && KeyBindings.Pressed(GameKey.Refuel);
 
         /// <summary>R: Pannenhilfe rufen, wenn der Tank leer ist.</summary>
-        public static bool BreakdownHelpPressed => KeyDown(
-#if ENABLE_INPUT_SYSTEM
-            Key.R
-#else
-            KeyCode.R
-#endif
-        );
+        public static bool BreakdownHelpPressed => !Typing && KeyBindings.Pressed(GameKey.BreakdownHelp);
 
         /// <summary>H: hupen (im Auto).</summary>
-        public static bool HornPressed => KeyDown(
+        public static bool HornPressed => !Typing && KeyBindings.Pressed(GameKey.Horn);
+
+        /// <summary>Q: Questübersicht öffnen oder schließen.</summary>
+        public static bool ToggleQuestsPressed => !Typing && KeyBindings.Pressed(GameKey.Quests);
+
+        public static float ScrollWheel =>
 #if ENABLE_INPUT_SYSTEM
-            Key.H
+            Mouse.current?.scroll.ReadValue().y ?? 0f;
 #else
-            KeyCode.H
+            Input.mouseScrollDelta.y;
 #endif
-        );
+
+        public static bool MapPointerHeld =>
+#if ENABLE_INPUT_SYSTEM
+            Keyboard.current?.leftAltKey.isPressed == true;
+#else
+            Input.GetKey(KeyCode.LeftAlt);
+#endif
 
         /// <summary>M: Stadtkarte öffnen und schließen.</summary>
-        public static bool MapPressed => KeyDown(
-#if ENABLE_INPUT_SYSTEM
-            Key.M
-#else
-            KeyCode.M
-#endif
-        );
+        public static bool MapPressed => !Typing && KeyBindings.Pressed(GameKey.Map);
 
         /// <summary>F: Fraktionsübersicht.</summary>
-        public static bool FactionsPressed => KeyDown(
-#if ENABLE_INPUT_SYSTEM
-            Key.F
-#else
-            KeyCode.F
-#endif
-        );
+        public static bool FactionsPressed => !Typing && KeyBindings.Pressed(GameKey.Factions);
 
         /// <summary>B: Besitzübersicht (Immobilien, Unternehmen).</summary>
-        public static bool BesitzPressed => KeyDown(
-#if ENABLE_INPUT_SYSTEM
-            Key.B
-#else
-            KeyCode.B
-#endif
-        );
+        public static bool BesitzPressed => !Typing && KeyBindings.Pressed(GameKey.Property);
 
         /// <summary>V: einen Zug von der Vape nehmen (wenn man eine hat).</summary>
         /// <summary>F8: Fehler melden.</summary>
@@ -266,13 +237,14 @@ namespace Deutschland.Core
 #endif
         );
 
-        public static bool VapePressed => KeyDown(
+        public static bool VapePressed => !Typing && KeyBindings.Pressed(GameKey.Vape);
+
+        public static bool EscapePressed =>
 #if ENABLE_INPUT_SYSTEM
-            Key.V
+            KeyDown(Key.Escape);
 #else
-            KeyCode.V
+            KeyDown(KeyCode.Escape);
 #endif
-        );
 
         /// <summary>Esc oder Gamepad-Start: Pausenmenü.</summary>
         public static bool PausePressed
@@ -306,20 +278,12 @@ namespace Deutschland.Core
             }
         }
 
-        /// <summary>Leertaste oder Gamepad-B: Handbremse.</summary>
-        public static bool HandbrakeHeld
-        {
-            get
-            {
+        public static bool HandbrakeHeld =>
+            !KeyBindings.SuppressInput && (KeyBindings.Held(GameKey.Jump)
 #if ENABLE_INPUT_SYSTEM
-                var k = Keyboard.current;
-                var g = Gamepad.current;
-                return (k != null && k.spaceKey.isPressed) || (g != null && g.buttonEast.isPressed);
-#else
-                return Input.GetKey(KeyCode.Space);
+                || Gamepad.current?.buttonEast.isPressed == true
 #endif
-            }
-        }
+            );
 
 #if ENABLE_INPUT_SYSTEM
         static bool KeyDown(Key key)

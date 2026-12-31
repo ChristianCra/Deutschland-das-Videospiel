@@ -234,7 +234,7 @@ namespace Deutschland.Alltag
             var sb = new StringBuilder("<b>Sparkasse Musterstadt Mobil</b>\n\n");
             sb.Append($"Kontostand: <b>{st.kontostand:N0} €</b>\n");
             if (st.bussgelder > 0) sb.Append($"Offene Bußgelder: <color=#C0504D>{st.bussgelder} €</color> (P zahlt)\n");
-            sb.Append($"Flensburg: {st.flensburgPunkte} Punkte\nAlman-Level: {st.almanLevel}\nRuf: {st.ruf}\n");
+            sb.Append($"Flensburg: {st.flensburgPunkte} Punkte\nAlman level: {st.almanLevel}\nRuf: {st.ruf}\n");
             if (gm.Wirtschaft != null)
                 sb.Append($"\nGeschätzter Monatsgewinn (Besitz): {gm.Wirtschaft.GeschaetzterMonatsgewinn():N0} €\n");
             if (st.titles.Count > 0) sb.Append($"\nTitel: {string.Join(", ", st.titles)}\n");

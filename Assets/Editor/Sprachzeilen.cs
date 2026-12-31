@@ -80,6 +80,9 @@ namespace Deutschland.EditorTools
                         Add(list, c, q.dialogue.decline, q.id + "_decline", $"{q.title}: abgelehnt");
                         Add(list, c, q.dialogue.inProgress, q.id + "_inProgress", $"{q.title}: läuft noch");
                     }
+                    foreach (var o in q.objectives)
+                        if (o.type == "talk_to" && o.targetId == c.id)
+                            Add(list, c, o.dialogue, $"{q.id}_{o.id}", $"{q.title}: Zwischenziel");
                     // Der Abschluss kommt von der Figur, mit der man am Ende spricht,
                     // sonst ruft der Questgeber an.
                     var last = q.objectives.Length > 0 ? q.objectives[q.objectives.Length - 1] : null;

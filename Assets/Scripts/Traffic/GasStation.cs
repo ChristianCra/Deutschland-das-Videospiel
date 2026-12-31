@@ -37,17 +37,18 @@ namespace Deutschland.Traffic
             Color pump = new Color(0.25f, 0.3f, 0.35f);
             Vector3 r = transform.right, f = transform.forward;
 
-            VehicleFactory.Prop(transform, "Boden Tankstelle", PrimitiveType.Cube, center + Vector3.up * 0.02f, new Vector3(16f, 0.04f, 12f), new Color(0.5f, 0.5f, 0.5f));
+            var ground = VehicleFactory.Prop(transform, "Boden Tankstelle", PrimitiveType.Cube, center + Vector3.up * 0.02f, new Vector3(16f, 0.04f, 12f), new Color(0.5f, 0.5f, 0.5f));
             var dach = VehicleFactory.Prop(transform, "Dach", PrimitiveType.Cube, center + Vector3.up * 4.6f, new Vector3(14f, 0.4f, 8f), roof);
             dach.transform.rotation = transform.rotation;
+            ground.transform.rotation = transform.rotation;
             foreach (float x in new[] { -5f, 5f })
             {
                 VehicleFactory.Prop(transform, "Säule", PrimitiveType.Cube, center + r * x + Vector3.up * 2.2f, new Vector3(0.5f, 4.4f, 0.5f), pillar, keepCollider: true);
                 var zapf = VehicleFactory.Prop(transform, "Zapfsäule", PrimitiveType.Cube, center + r * x * 0.4f + Vector3.up * 0.8f, new Vector3(0.6f, 1.6f, 1f), pump, keepCollider: true);
                 zapf.transform.rotation = transform.rotation;
+                World.StreetDetails.Pump(transform, x * 0.4f, roof, x < 0f ? "01" : "02");
             }
-            var shop = VehicleFactory.Prop(transform, "Shop", PrimitiveType.Cube, center + f * 8.5f + Vector3.up * 1.6f, new Vector3(10f, 3.2f, 4f), new Color(0.92f, 0.9f, 0.85f), keepCollider: true);
-            shop.transform.rotation = transform.rotation;
+            World.StreetDetails.Station(transform, ground, roof);
 
             var board = new GameObject("Preistafel");
             board.transform.SetParent(transform, false);

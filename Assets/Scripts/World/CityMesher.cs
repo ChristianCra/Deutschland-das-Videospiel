@@ -16,6 +16,7 @@ namespace Deutschland.World
         public const string BuildingMeshPrefix = "Häuser";
         public const string DetailMeshPrefix = "Details";
 
+        static readonly Color StoneTrim = new Color(0.61f, 0.60f, 0.55f);
         static readonly Color Trunk = new Color(0.4f, 0.28f, 0.18f);
         static readonly Color[] Leaves = { new Color(0.27f, 0.5f, 0.22f), new Color(0.33f, 0.55f, 0.24f), new Color(0.22f, 0.42f, 0.2f), new Color(0.42f, 0.56f, 0.24f) };
         static readonly Color Needles = new Color(0.16f, 0.33f, 0.2f);
@@ -30,9 +31,9 @@ namespace Deutschland.World
 
         // ---------- Häuser und Felder ----------
 
-        /// <summary>Häuser (mit Kollision, anfangs aus) und Felder einer Kachel. Mesh-Namen beginnen mit <see cref="BuildingMeshPrefix"/>.</summary>
+        /// <summary>Häuser einer Kachel (mit Kollision, anfangs aus). Mesh-Namen beginnen mit <see cref="BuildingMeshPrefix"/>.</summary>
         public static void Buildings(TileGenerator.TileContent content, MapDatabase map, System.Func<string, int, Color> styleColor,
-            Transform parent, List<Collider> colliders)
+            Transform parent, List<Collider> colliders, bool detailed = false)
         {
             var groups = new Dictionary<Material, MeshBuilder>();
             MeshBuilder For(Material m)
@@ -55,19 +56,14 @@ namespace Deutschland.World
                 bool gable = style != null && style.dach == "sattel" && b.size.y <= style.dachMaxHoehe;
                 Building(For(WorldMaterials.Facade(fassade, wallColor)), For(WorldMaterials.Get(roofColor)), b, FacadeTextures.Get(fassade), gable, rng);
 
+                if (detailed) FacadeGeometry(For(WorldMaterials.Get(StoneTrim)), b, FacadeTextures.Get(fassade));
+
                 // Collider gibt es nur in voll geladenen Kacheln.
                 var col = colliderRoot.gameObject.AddComponent<BoxCollider>();
                 col.center = b.center + Vector3.up * (b.size.y * 0.5f);
                 col.size = b.size;
                 col.enabled = false;
                 colliders.Add(col);
-            }
-            foreach (var f in content.fields)
-            {
-                var mb = For(WorldMaterials.Get(styleColor(f.styleId, f.colorIndex)));
-                float hx = f.size.x * 0.5f, hz = f.size.z * 0.5f, y = 0.01f;
-                var p = f.position;
-                mb.Quad(p + new Vector3(-hx, y, -hz), p + new Vector3(hx, y, -hz), p + new Vector3(hx, y, hz), p + new Vector3(-hx, y, hz));
             }
             Emit(groups, parent, BuildingMeshPrefix);
         }
@@ -87,7 +83,7 @@ namespace Deutschland.World
 
             float tw = Mathf.Max(1f, f.tileWidth), th = Mathf.Max(1f, f.tileHeight);
             // Versatz, damit nicht alle Häuser dasselbe Fenstermuster zeigen.
-            float u = (float)rng.NextDouble();
+            float u = FacadeOffset(b, f);
             float vTop = h / th;
             var corners = new[] { new Vector2(-hx, -hz), new Vector2(hx, -hz), new Vector2(hx, hz), new Vector2(-hx, hz) };
             for (int i = 0; i < 4; i++)
@@ -103,6 +99,12 @@ namespace Deutschland.World
             if (!gable)
             {
                 roof.Quad(P(-hx, h, -hz), P(hx, h, -hz), P(hx, h, hz), P(-hx, h, hz));
+                if (h > 8f)
+                {
+                    var vent = P(-hx * 0.54f, h, hz * 0.35f);
+                    LowPoly.Box(roof, vent, new Vector3(1.15f, 0.4f, 0.9f), alongX ? 0f : 90f);
+                    LowPoly.Box(roof, vent + Vector3.up * 0.4f, new Vector3(1.32f, 0.09f, 1.05f), alongX ? 0f : 90f);
+                }
                 // Brüstung rundherum und bei höheren Häusern ein Aufbau (Treppenhaus, Technik).
                 const float rim = 0.5f, t = 0.3f;
                 LowPoly.Box(roof, P(0f, h, -hz + t * 0.5f), new Vector3(hx * 2f, rim, t), alongX ? 0f : 90f);
@@ -135,10 +137,69 @@ namespace Deutschland.World
                 LowPoly.Box(roof, P(hx * 0.4f, h + rh * 0.35f, -hz * 0.3f), new Vector3(0.7f, rh * 0.7f + 0.8f, 0.7f), alongX ? 0f : 90f);
         }
 
+        static float FacadeOffset(TileGenerator.Building b, FacadeTextures.Facade facade)
+        {
+            float bays = Mathf.Min(b.size.x, b.size.z) / (facade.tileWidth / 8f);
+            float offset = (float)new System.Random(Seed(b.center)).NextDouble();
+            return bays >= 2.5f ? offset : 0f;
+        }
+
+        static void FacadeGeometry(MeshBuilder stone, TileGenerator.Building b, FacadeTextures.Facade facade)
+        {
+            float halfX = b.size.x * 0.5f, halfZ = b.size.z * 0.5f;
+            float height = b.size.y;
+            float bay = facade.tileWidth / 8f, floor = facade.tileHeight / 8f;
+            bool wide = halfX >= halfZ;
+            float hx = wide ? halfX : halfZ, hz = wide ? halfZ : halfX;
+            float yaw = wide ? 0f : 90f;
+            var rotation = Quaternion.Euler(0f, yaw, 0f);
+            var corners = new[] { new Vector2(-hx, -hz), new Vector2(hx, -hz), new Vector2(hx, hz), new Vector2(-hx, hz) };
+            float texU = FacadeOffset(b, facade);
+            for (int i = 0; i < corners.Length; i++)
+            {
+                var a = corners[i];
+                var end = corners[(i + 1) % corners.Length];
+                float length = Vector2.Distance(a, end);
+                bool longSide = i % 2 == 0;
+                var start = b.center + rotation * new Vector3(a.x, 0f, a.y);
+                var dir = rotation * new Vector3(end.x - a.x, 0f, end.y - a.y).normalized;
+                var outward = Vector3.Cross(Vector3.up, dir);
+                Vector3 At(float along, float y, float outwards) => start + dir * along + Vector3.up * y + outward * outwards;
+                float angle = yaw + (longSide ? 0f : 90f);
+                LowPoly.Box(stone, At(length * 0.5f, 0.08f, 0.025f), new Vector3(length + 0.1f, 0.32f, 0.16f), angle);
+                LowPoly.Box(stone, At(length * 0.5f, height - 0.20f, 0.035f), new Vector3(length + 0.16f, 0.15f, 0.32f), angle);
+                if (facade.windowWidth < 0.65f)
+                {
+                    LowPoly.Box(stone, At(0.13f, 0.37f, 0.025f), new Vector3(0.27f, height - 0.67f, 0.22f), angle);
+                    LowPoly.Box(stone, At(length - 0.13f, 0.37f, 0.025f), new Vector3(0.27f, height - 0.67f, 0.22f), angle);
+                    if (height > floor * 2.5f)
+                        LowPoly.Box(stone, At(length * 0.5f, floor * 0.95f, 0.045f), new Vector3(length, 0.16f, 0.28f), angle);
+                }
+
+                float firstCenter = Mathf.Repeat((0.5f - texU * 8f) * bay, bay);
+                float sillWidth = facade.windowWidth * bay + 0.14f;
+                for (float x = firstCenter; x < length - sillWidth * 0.5f; x += bay)
+                {
+                    if (x < sillWidth * 0.5f) continue;
+                    float windowHeight = (facade.windowTop - facade.windowBottom) * floor;
+                    for (float y = facade.windowBottom * floor; y + windowHeight + 0.08f < height; y += floor)
+                    {
+                        LowPoly.Box(stone, At(x, y - 0.085f, 0.085f), new Vector3(sillWidth, 0.10f, 0.32f), angle);
+                        if (facade.windowWidth >= 0.6f || y > floor * 3f) continue;
+                        LowPoly.Box(stone, At(x, y + windowHeight, 0.045f), new Vector3(sillWidth, 0.09f, 0.19f), angle);
+                        float frame = sillWidth * 0.5f - 0.05f;
+                        LowPoly.Box(stone, At(x - frame, y, 0.035f), new Vector3(0.085f, windowHeight, 0.14f), angle);
+                        LowPoly.Box(stone, At(x + frame, y, 0.035f), new Vector3(0.085f, windowHeight, 0.14f), angle);
+                    }
+                }
+                texU += length / facade.tileWidth;
+            }
+        }
+
         // ---------- Details ----------
 
         /// <summary>Bäume, Laternen, Bänke, Mülleimer, Leitpfosten und Container einer voll geladenen Kachel.</summary>
-        public static GameObject Details(List<TileGenerator.Prop> props, System.Func<string, int, Color> styleColor, Transform parent, List<Mesh> meshes)
+        public static GameObject Details(TileGenerator.TileContent content, MapDatabase map, System.Func<string, int, Color> styleColor, Transform parent, List<Mesh> meshes)
         {
             var root = new GameObject("Details");
             root.transform.SetParent(parent, false);
@@ -156,7 +217,11 @@ namespace Deutschland.World
                 col.size = swap ? new Vector3(size.z, size.y, size.x) : size;
             }
 
-            foreach (var p in props)
+            var stone = For(WorldMaterials.Get(StoneTrim));
+            foreach (var b in content.buildings)
+                FacadeGeometry(stone, b, FacadeTextures.Get(map.Style(b.styleId)?.fassade));
+
+            foreach (var p in content.details)
             {
                 var rot = Quaternion.Euler(0f, p.rotY, 0f);
                 Vector3 L(float x, float y, float z) => p.position + rot * new Vector3(x, y, z);
@@ -172,20 +237,28 @@ namespace Deutschland.World
                         if (nadel)
                         {
                             float r = p.size.x * 0.5f;
-                            LowPoly.Cylinder(For(WorldMaterials.Get(Trunk)), p.position, 0.18f, h * 0.25f, 5);
+                            LowPoly.Cylinder(For(WorldMaterials.Get(Trunk)), p.position, 0.18f, h * 0.35f, 14);
                             var needles = For(WorldMaterials.Get(Needles));
-                            LowPoly.Cone(needles, p.position + Vector3.up * (h * 0.15f), r, h * 0.45f);
-                            LowPoly.Cone(needles, p.position + Vector3.up * (h * 0.4f), r * 0.75f, h * 0.38f);
-                            LowPoly.Cone(needles, p.position + Vector3.up * (h * 0.62f), r * 0.5f, h * 0.38f);
+                            LowPoly.Cone(needles, p.position + Vector3.up * (h * 0.15f), r, h * 0.48f, 16);
+                            var top = For(WorldMaterials.Get(Color.Lerp(Needles, Leaves[0], 0.28f)));
+                            LowPoly.Cone(top, L(r * 0.04f, h * 0.36f, 0f), r * 0.82f, h * 0.37f, 14);
+                            LowPoly.Cone(needles, L(-r * 0.03f, h * 0.51f, 0f), r * 0.62f, h * 0.35f, 12);
+                            LowPoly.Cone(top, L(r * 0.05f, h * 0.67f, 0.03f), r * 0.42f, h * 0.33f, 11);
                         }
                         else
                         {
-                            LowPoly.Cylinder(For(WorldMaterials.Get(Trunk)), p.position, 0.22f, h * 0.5f, 5);
+                            LowPoly.Cylinder(For(WorldMaterials.Get(Trunk)), p.position, 0.22f, h * 0.54f, 14);
                             var leaves = For(WorldMaterials.Get(Leaves[rng.Next(Leaves.Length)]));
                             LowPoly.Blob(leaves, p.position + Vector3.up * (h * 0.64f), new Vector3(p.size.x * 0.55f, h * 0.36f, p.size.z * 0.55f), rng);
-                            // Zweiter, kleinerer Ballen versetzt: wirkt weniger wie ein Lutscher.
-                            if (rng.NextDouble() < 0.6)
-                                LowPoly.Blob(leaves, L(p.size.x * 0.3f, h * 0.5f, 0f), new Vector3(p.size.x * 0.35f, h * 0.24f, p.size.z * 0.35f), rng);
+                            float phase = (float)rng.NextDouble() * Mathf.PI * 2f;
+                            for (int branch = 0; branch < 5; branch++)
+                            {
+                                float angle = phase + branch * Mathf.PI * 0.4f;
+                                float reach = (float)rng.NextDouble() * 0.13f + 0.25f;
+                                var leafTint = For(WorldMaterials.Get(Leaves[(p.colorIndex + branch) % Leaves.Length]));
+                                LowPoly.Blob(leafTint, L(Mathf.Cos(angle) * p.size.x * reach, h * (0.53f + (float)rng.NextDouble() * 0.23f),
+                                    Mathf.Sin(angle) * p.size.z * reach), new Vector3(p.size.x * 0.30f, h * 0.20f, p.size.z * 0.29f), rng, 0.19f);
+                            }
                         }
                         break;
                     }
@@ -195,7 +268,8 @@ namespace Deutschland.World
                         if (AssetPacks.TrySpawn("laterne", root.transform, p.position, p.rotY, p.size)) break;
                         float h = p.size.y;
                         var pole = For(WorldMaterials.Get(Pole));
-                        LowPoly.Cylinder(pole, p.position, 0.09f, h, 6);
+                        LowPoly.Cylinder(pole, p.position, 0.085f, h, 16);
+                        LowPoly.Cylinder(pole, p.position, 0.14f, 0.27f, 16);
                         LowPoly.Box(pole, L(0f, h - 0.15f, 0.55f), new Vector3(0.08f, 0.08f, 1.1f), p.rotY);
                         LowPoly.Box(For(WorldMaterials.Glow(LampGlass, LampLight)), L(0f, h - 0.32f, 1.05f), new Vector3(0.32f, 0.16f, 0.5f), p.rotY);
                         break;
@@ -206,8 +280,11 @@ namespace Deutschland.World
                         if (AssetPacks.TrySpawn("bank", root.transform, p.position, p.rotY, p.size)) break;
                         var wood = For(WorldMaterials.Get(Wood));
                         var metal = For(WorldMaterials.Get(Pole));
-                        LowPoly.Box(wood, L(0f, 0.42f, 0f), new Vector3(1.6f, 0.07f, 0.45f), p.rotY);
-                        LowPoly.Box(wood, L(0f, 0.55f, -0.22f), new Vector3(1.6f, 0.4f, 0.06f), p.rotY);
+                        for (int slat = 0; slat < 4; slat++)
+                        {
+                            LowPoly.Box(wood, L(0f, 0.42f, -0.16f + slat * 0.11f), new Vector3(1.6f, 0.048f, 0.091f), p.rotY);
+                            LowPoly.Box(wood, L(0f, 0.56f + slat * 0.094f, -0.22f), new Vector3(1.6f, 0.068f, 0.047f), p.rotY);
+                        }
                         LowPoly.Box(metal, L(-0.7f, 0f, 0f), new Vector3(0.06f, 0.42f, 0.4f), p.rotY);
                         LowPoly.Box(metal, L(0.7f, 0f, 0f), new Vector3(0.06f, 0.42f, 0.4f), p.rotY);
                         break;
@@ -215,7 +292,18 @@ namespace Deutschland.World
                     case "muelleimer":
                         Collide(p.position, p.size, 0f);
                         if (AssetPacks.TrySpawn("muelleimer", root.transform, p.position, p.rotY, p.size)) break;
-                        LowPoly.Cylinder(For(WorldMaterials.Get(Bin)), p.position, 0.27f, 0.9f, 7);
+                        LowPoly.Cylinder(For(WorldMaterials.Get(Bin)), p.position, 0.25f, 0.82f, 18);
+                        LowPoly.Cylinder(For(WorldMaterials.Get(Pole)), L(0f, 0.78f, 0f), 0.28f, 0.055f, 18);
+                        var rim = For(WorldMaterials.Get(Pole));
+                        LowPoly.Cylinder(rim, L(0f, 0.04f, 0f), 0.27f, 0.075f, 18);
+                        LowPoly.Cylinder(rim, L(0f, 0.84f, 0f), 0.16f, 0.025f, 18);
+                        for (int slot = 0; slot < 12; slot++)
+                        {
+                            float angle = slot * 30f;
+                            float radians = angle * Mathf.Deg2Rad;
+                            LowPoly.Box(rim, L(Mathf.Sin(radians) * 0.25f, 0.17f, Mathf.Cos(radians) * 0.25f),
+                                new Vector3(0.024f, 0.55f, 0.027f), p.rotY + angle);
+                        }
                         break;
                     case "leitpfosten":
                     {
@@ -229,7 +317,14 @@ namespace Deutschland.World
                     case "container":
                         Collide(p.position, p.size, p.rotY);
                         if (AssetPacks.TrySpawn("container", root.transform, p.position, p.rotY, p.size)) break;
-                        LowPoly.Box(For(WorldMaterials.Get(styleColor(p.styleId, p.colorIndex))), p.position, p.size, p.rotY);
+                        var steel = styleColor(p.styleId, p.colorIndex);
+                        LowPoly.Box(For(WorldMaterials.Get(steel)), p.position, p.size, p.rotY);
+                        var ribs = For(WorldMaterials.Get(Color.Lerp(steel, Pole, 0.35f)));
+                        float step = Mathf.Max(0.2f, p.size.x / 16f);
+                        for (float x = -p.size.x * 0.45f; x < p.size.x * 0.46f; x += step)
+                            foreach (float side in new[] { -1f, 1f })
+                                LowPoly.Box(ribs, L(x, 0.12f, side * p.size.z * 0.5f),
+                                    new Vector3(0.055f, p.size.y - 0.24f, 0.065f), p.rotY);
                         break;
                 }
             }

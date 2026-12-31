@@ -19,5 +19,20 @@ namespace Deutschland.Stats
         }
 
         public bool Remove(string itemId) => items.Remove(itemId);
+
+        public int Count(string itemId)
+        {
+            int count = 0;
+            foreach (var item in items)
+                if (item == itemId) count++;
+            return count;
+        }
+
+        public bool Remove(string itemId, int count)
+        {
+            if (count < 1 || Count(itemId) < count) return false;
+            for (int i = 0; i < count; i++) items.Remove(itemId);
+            return true;
+        }
     }
 }

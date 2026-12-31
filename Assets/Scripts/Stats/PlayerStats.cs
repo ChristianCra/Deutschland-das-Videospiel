@@ -137,7 +137,7 @@ namespace Deutschland.Stats
             switch (key)
             {
                 case "kontostand": return "Kontostand";
-                case "almanLevel": return "Alman-Level";
+                case "almanLevel": return "Alman level";
                 case "flensburgPunkte": return "Flensburg-Punkte";
                 case "ruf": return "Ruf";
                 case "bussgelder": return "Offene Bußgelder";

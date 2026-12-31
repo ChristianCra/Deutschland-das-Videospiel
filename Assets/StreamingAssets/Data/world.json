@@ -366,6 +366,42 @@
       "fuehrerscheinklasse": "C"
     },
     {
+      "id": "pickup",
+      "name": "Blauer Pickup",
+      "versicherung": 110,
+      "wartung": 95,
+      "maxSpeedKmh": 166,
+      "beschleunigung": 6,
+      "tankLiter": 72,
+      "verbrauchL100km": 10,
+      "kraftstoff": "diesel",
+      "laenge": 5.13,
+      "breite": 1.98,
+      "hoehe": 1.87,
+      "masse": 1940,
+      "farbe": "#275CAA",
+      "beschreibung": "Ein blauer Pickup mit offener Ladefläche.",
+      "fuehrerscheinklasse": "B"
+    },
+    {
+      "id": "kombi",
+      "name": "Roter Kombi",
+      "versicherung": 85,
+      "wartung": 60,
+      "maxSpeedKmh": 174,
+      "beschleunigung": 6,
+      "tankLiter": 58,
+      "verbrauchL100km": 7,
+      "kraftstoff": "diesel",
+      "laenge": 4.8,
+      "breite": 1.85,
+      "hoehe": 1.53,
+      "masse": 1510,
+      "farbe": "#AE2D2B",
+      "beschreibung": "Ein roter Kombi mit langem Laderaum.",
+      "fuehrerscheinklasse": "B"
+    },
+    {
       "id": "polizei",
       "name": "Polizei",
       "versicherung": 0,
@@ -452,6 +488,61 @@
       "id": "goldene_bohne",
       "name": "Goldene Bohne",
       "description": "Eine Kaffeebohne aus purem Gold. Riecht trotzdem nach Filterkaffee."
+    },
+    {
+      "id": "haggebuddne",
+      "name": "Eine Handvoll rote Haggebuddne",
+      "description": "Frisch von einem Strauch am Ortseingang von Schanzendorf gepflückt."
+    },
+    {
+      "id": "mettigel",
+      "name": "Geretteter Mettigel",
+      "description": "Ein ausgesetzter Mettigel aus Schanzendorf."
+    },
+    {
+      "id": "ofenkaese",
+      "name": "Ofenkäse",
+      "description": "Eine Packung Ofenkäse aus dem Knausermarkt."
+    },
+    {
+      "id": "zimmermannshammer",
+      "name": "Zimmermannshammer",
+      "description": "Der Hammer für die Dachreparatur an der Drachenschanze."
+    },
+    {
+      "id": "dachschindeln",
+      "name": "Dachschindeln",
+      "description": "Ein Stapel passender Ersatzschindeln für das Dach der Drachenschanze."
+    },
+    {
+      "id": "lesebrille_lord",
+      "name": "Lesebrille für den Lord",
+      "description": "Eine neue Lesebrille aus dem Knausermarkt."
+    },
+    {
+      "id": "umzugskarton",
+      "name": "Umzugskarton",
+      "description": "Einer von Thorstens drei Kartons. Es klappert nach Haushaltsgeräten."
+    },
+    {
+      "id": "wg_putzplan",
+      "name": "Putzplan der WG",
+      "description": "Siebzehn Seiten mit Inhaltsverzeichnis. Von Thorsten."
+    },
+    {
+      "id": "postkarte_argentinien",
+      "name": "Postkarte aus Argentinien",
+      "description": "Chilli das Schaf und Briegel der Busch grüßen aus dem Urlaub."
+    },
+    {
+      "id": "festplatte_rohclips",
+      "name": "Festplatte mit Rohclips",
+      "description": "Eine von zwei externen Festplatten mit ungeschnittenen Aufnahmen des Lords."
+    },
+    {
+      "id": "festplatte_geschnittene_clips",
+      "name": "Festplatte mit geschnittenen Clips",
+      "description": "Rewoutside hat die Clips geschnitten und den fertigen Export auf diese Festplatte kopiert."
     },
     {
       "id": "deutschlandticket",

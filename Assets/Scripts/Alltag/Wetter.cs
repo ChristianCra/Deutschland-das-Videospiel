@@ -1,9 +1,7 @@
 using Deutschland.Core;
-using Deutschland.UI;
 using Deutschland.Vehicles;
 using Deutschland.World;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Deutschland.Alltag
 {
@@ -11,7 +9,6 @@ namespace Deutschland.Alltag
     /// Wetter und Jahreszeiten: Sonne, Wolken, Regen, Gewitter, Nebel, Schnee und Glatteis.
     /// Das Wetter wechselt zufällig, gewichtet nach Jahreszeit. Regen und Schnee sind Partikel um die Kamera,
     /// Wolken und Nebel dämpfen das Licht aus dem Tag-Nacht-Wechsel. Glatteis macht Autos rutschig.
-    /// Oben rechts unter der Quest-Karte steht Datum, Wetter und Temperatur.
     /// </summary>
     public class Wetter
     {
@@ -25,10 +22,6 @@ namespace Deutschland.Alltag
         float _sonneGesetzt = -1f, _sonneBasis = 1f;
         float _nebelGesetzt = -1f, _nebelBasis = 300f;
 
-        Canvas _canvas;
-        Text _anzeige;
-        float _nextAnzeige;
-
         public Wetter(AlltagSystem sys) => _sys = sys;
 
         public WetterArt Aktuell => _sys.Daten.Wetter(_sys.State.wetter) ?? new WetterArt { id = "sonnig", name = "Sonnig" };
@@ -39,11 +32,6 @@ namespace Deutschland.Alltag
         public string Kurzbericht => $"{Aktuell.name}, {Mathf.RoundToInt(_sys.State.temperatur)} °C" + (Glatteis ? ", Glatteis!" : "");
 
         public bool FesteFallenAus => Aktuell.festeFallenAus;
-
-        public void Init()
-        {
-            BaueAnzeige();
-        }
 
         public void Aufraeumen()
         {
@@ -94,19 +82,12 @@ namespace Deutschland.Alltag
             float basis = j != null ? Random.Range(j.tempMin, j.tempMax) : 15f;
             s.temperatur = basis + w.tempOffset;
 
-            bool warGlatt = s.glatteis;
             // Glatteis: Frost nach Niederschlag, oder Eisregen.
             var vorher = _sys.Daten.Wetter(alt);
             bool nass = (vorher != null && vorher.niederschlag != "") || w.niederschlag != "";
             s.glatteis = s.temperatur <= _sys.Daten.wetter.glatteisAbGrad && nass;
-            if (s.glatteis && !warGlatt)
-                GameEvents.RaiseToast(AlltagSystem.Zufall(_sys.Daten.wetter.glatteisMeldungen, "Glatteis! Bremswege werden länger."));
 
-            if (alt != s.wetter)
-            {
-                GameEvents.RaiseToast($"Wetter: {w.name}, {Mathf.RoundToInt(s.temperatur)} °C. {AlltagSystem.Zufall(w.meldungen)}");
-                _sys.Zaehle("wetter_" + s.wetter);
-            }
+            if (alt != s.wetter) _sys.Zaehle("wetter_" + s.wetter);
             Anwenden(sofort: false);
         }
 
@@ -131,7 +112,6 @@ namespace Deutschland.Alltag
             var w = Aktuell;
             SetzePartikel(ref _regen, w.niederschlag == "regen", w.staerke, false);
             SetzePartikel(ref _schnee, w.niederschlag == "schnee", w.staerke, true);
-            _nextAnzeige = 0f;
         }
 
         void SetzePartikel(ref ParticleSystem ps, bool an, float staerke, bool schnee)
@@ -219,30 +199,6 @@ namespace Deutschland.Alltag
                 RenderSettings.fogEndDistance = _nebelGesetzt;
                 RenderSettings.fogStartDistance = Mathf.Min(RenderSettings.fogStartDistance, _nebelGesetzt * 0.4f);
             }
-        }
-
-        // ---------- Anzeige ----------
-
-        void BaueAnzeige()
-        {
-            _canvas = UIFactory.CreateCanvas("Wetter und Datum", 41);
-            _canvas.transform.SetParent(_sys.transform, false);
-            var panel = UIFactory.Panel(_canvas.transform, "Wetter", new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -322), new Vector2(480, 46), UiStyle.Card);
-            _anzeige = UIFactory.Label(panel, "Text", 20, TextAnchor.MiddleCenter, UiStyle.Text, 6f);
-        }
-
-        /// <summary>Läuft auch im Menü, damit die Anzeige dort verschwindet.</summary>
-        public void AktualisiereAnzeige()
-        {
-            if (_canvas == null) return;
-            var gm = GameManager.Instance;
-            bool zeigen = gm != null && !gm.InCharacterSelect && !gm.Paused;
-            if (_canvas.gameObject.activeSelf != zeigen) _canvas.gameObject.SetActive(zeigen);
-            if (!zeigen || Time.unscaledTime < _nextAnzeige) return;
-            _nextAnzeige = Time.unscaledTime + 1f;
-            var j = _sys.Jahreszeit;
-            string glatt = Glatteis ? "  <color=#D9534F><b>Glatteis</b></color>" : "";
-            _anzeige.text = $"{_sys.Wochentag.Substring(0, 2)}, {_sys.Datum}  ·  {Aktuell.symbol} {Aktuell.name} {Mathf.RoundToInt(_sys.State.temperatur)} °C{glatt}" + (j != null ? $"  ·  {j.name}" : "");
         }
     }
 }

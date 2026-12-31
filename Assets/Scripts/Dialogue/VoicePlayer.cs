@@ -64,6 +64,11 @@ namespace Deutschland.Dialogue
             _source.Play();
         }
 
+        void Update()
+        {
+            if (_source.isPlaying) _source.volume = GameSettings.Voice01;
+        }
+
         IEnumerator Load(string key, string path)
         {
             string uri = path.Contains("://") ? path : "file://" + path;

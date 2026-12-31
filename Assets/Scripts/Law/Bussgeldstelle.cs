@@ -56,7 +56,7 @@ namespace Deutschland.Law
                 {
                     Record.vorbildlichTimer = 0f;
                     _stats.AddAlman(1);
-                    Toast(O.texte.vorbildlich, "Vorbildlich gefahren. Alman-Level +1.");
+                    Toast(O.texte.vorbildlich, "Vorbildlich gefahren. Alman level +1.");
                 }
             }
         }
@@ -113,7 +113,7 @@ namespace Deutschland.Law
             if (_stats.bussgelder == 0 && Record.mahnungen == 0 && O.mahnung.puenktlichBonus > 0)
             {
                 _stats.AddAlman(O.mahnung.puenktlichBonus);
-                Toast(O.texte.puenktlich, "Pünktlich bezahlt. Alman-Level +1.");
+                Toast(O.texte.puenktlich, "Pünktlich bezahlt. Alman level +1.");
             }
         }
 

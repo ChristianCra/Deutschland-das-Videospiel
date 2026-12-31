@@ -43,7 +43,7 @@ namespace Deutschland.Law
             var schild = new GameObject("TÖV Schild");
             schild.transform.SetParent(transform, false);
             schild.transform.position = center - transform.forward * 5f;
-            VehicleFactory.Label(schild, $"{data.name}\nHauptuntersuchung {data.kosten} €\n[T] im Auto", 3.5f, new Color(0.5f, 0.75f, 1f));
+            VehicleFactory.Label(schild, $"{data.name}\nHauptuntersuchung {data.kosten} €\nHinweis im Auto", 3.5f, new Color(0.5f, 0.75f, 1f));
         }
 
         public bool Contains(Vector3 p) => _area.Contains(new Vector3(p.x, _area.center.y, p.z));

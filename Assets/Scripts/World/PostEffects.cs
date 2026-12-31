@@ -56,7 +56,7 @@ namespace Deutschland.World
             float night = WorldMaterials.Night;
 
             _mat.SetFloat(Threshold, Mathf.Lerp(cfg.bloomSchwelle, cfg.bloomSchwelle * 0.7f, night));
-            _mat.SetFloat(BloomIntensity, cfg.bloomStaerke * Mathf.Lerp(0.6f, 1.4f, night));
+            _mat.SetFloat(BloomIntensity, cfg.bloomStaerke * Mathf.Lerp(0.2f, 1.15f, night));
             _mat.SetFloat(Exposure, cfg.belichtung);
             _mat.SetFloat(Contrast, cfg.kontrast);
             _mat.SetFloat(Saturation, cfg.saettigung);

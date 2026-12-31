@@ -522,6 +522,26 @@
     {
       "ab": 100,
       "titel": "Oberalman"
+    },
+    {
+      "ab": 125,
+      "titel": "Hausordnungswart"
+    },
+    {
+      "ab": 150,
+      "titel": "Antragsprofi"
+    },
+    {
+      "ab": 180,
+      "titel": "Meister der Kehrwoche"
+    },
+    {
+      "ab": 215,
+      "titel": "Bundesalman"
+    },
+    {
+      "ab": 250,
+      "titel": "Alman-Ehrenpräsident"
     }
   ],
   "texte": {

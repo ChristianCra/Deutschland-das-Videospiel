@@ -44,7 +44,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 - **HUD** mit Kontostand, Alman-Level, Flensburg-Punkten, Bußgeldern, Ruf und Fraktionsruf, dazu Quest-Tracker und Meldungen.
 - **NPCs und Dialoge**: Begrüßung, Smalltalk, Quest-Angebot mit Annehmen/Ablehnen, Hinweis bei fehlenden Voraussetzungen.
 - **Datengetriebenes Quest-System**: Trigger, Voraussetzungen, Ziele der Reihe nach, Belohnungen und Folgequests kommen komplett aus `quests.json`.
-- **Speichern/Laden** als JSON in `Application.persistentDataPath/spielstand.json`.
+- **Speichern/Laden** als JSON in `Application.persistentDataPath/spielstand.json`. Einmalig nutzbare Quest-Objekte behalten ihren Benutzungsstand.
 - **Rote-Ampel-Gesetz**: Wer bei Rot über den Zebrastreifen geht, zahlt 5 € und verliert Alman-Level.
 - **Zwei spielbare Quests** in der Prototyp-Szene:
   - *Die goldene Bohne* (Tassenbaron im Kaffeehaus): zum Hafen, Container 17 öffnen, Bohne zurückbringen. Belohnung 500 €, Kaffee-Ruf, Espresso-Buff.
@@ -278,13 +278,12 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ## Inhaltliche Leitplanken
 
 - Reale Politiker nur als Satire mit fiktiven Namen.
-- Keine realen Privatpersonen als Zielscheibe. Deshalb sind „Lord von Altschauerberg“ samt Schanzendorf-Quests und der „Köthener Clan“ nicht übernommen. Schanzendorf ist ein normales Dorf mit Burg und Skisprungschanze.
+- Keine realen Privatpersonen als Zielscheibe. Der Drachenlord in Schanzendorf ist abgesprochen: Der Spieler hilft ihm nur, echter Name und echter Ort kommen nicht vor. Der „Köthener Clan“ ist nicht übernommen.
 - „Mr. Burns“ heißt **Herr von Eierkopf** (Eierkopf Tower), damit keine fremde Marke im Spiel steckt.
 - Das Kapitel 1933–45 ist nicht Teil des Prototyps.
 
 ## Bekannte Grenzen
 
-- Benutzte Welt-Objekte (geöffneter Container, erfasste Falschparker) werden nicht im Spielstand gespeichert. Nach dem Laden sind sie wieder benutzbar, zählen aber nur, wenn die passende Quest aktiv ist.
 - `GameDatabase` liest Dateien mit `File.ReadAllText`. Für Android/WebGL muss das auf `UnityWebRequest` umgestellt werden.
 - Figuren sind noch Kapseln, Wahrzeichen und kaufbare Gebäude noch einfache Quader.
 - Musik und Soundeffekte fehlen noch, die Lautstärkeregler für Musik und Effekte sind schon da.
@@ -294,7 +293,6 @@ Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 - Probezeit für Fahranfänger und Bewährungsauflagen gibt es noch nicht.
 - Das Fahren ohne Führerschein fällt nur bei Blitzer, Kontrolle oder Unfall auf.
 - Die Stadt ist flach, Häuser sind Quader. Straßen sind gerade Abschnitte zwischen Knoten, Kreuzungen ohne eigene Fläche.
-- Quest-Objekte merken sich nicht im Spielstand, dass sie benutzt wurden. Nach dem Laden sind sie wieder da (zählen aber nur bei aktiver Quest).
 - Figuren stehen fest an ihrem Platz und haben keinen Tagesablauf.
 - Unternehmen laufen von selbst. Personal, Öffnungszeiten und Preise kann man noch nicht einstellen.
 

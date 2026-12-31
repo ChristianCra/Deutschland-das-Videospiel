@@ -23,8 +23,8 @@ namespace Deutschland.Vehicles.Modell
             "#EDEDE6", "#3B3F47", "#8FC7E8", "#C93C7B", "#9C6B3F", "#A7B0B8"
         };
 
-        /// <summary>Typen mit fester Farbe: Polizei, Taxi, Mr. Geils Mastang, Lieferdienst, Traktor.</summary>
-        static readonly HashSet<string> FesteFarbe = new HashSet<string> { "polizei", "taxi", "mastang", "lieferwagen", "traktor" };
+        /// <summary>Fahrzeugtypen mit festem Lack aus world.json.</summary>
+        static readonly HashSet<string> FesteFarbe = new HashSet<string> { "polizei", "taxi", "mastang", "lieferwagen", "traktor", "kombi", "pickup" };
 
         static readonly string[] Kreise =
         {
