@@ -101,6 +101,7 @@ namespace Deutschland.World
                 Part(r, "Laternenmast", side * 10f, 1.9f, -44f, .14f, 3.8f, .14f, Ink, PrimitiveType.Cylinder, true);
                 Leuchte(r, side * 10f, 3.95f, -44f, .6f, new Color(1f, .93f, .72f));
             }
+            Baustelle(r);
         }
 
         static void Flagge(Transform r, float x, float y, float z, float w, float h)

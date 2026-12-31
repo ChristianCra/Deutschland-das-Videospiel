@@ -74,11 +74,11 @@ namespace Deutschland.World
             return false;
         }
 
-        /// <summary>Treppe und Vorplatz aus StreetDetails.Bundestag, dort wächst nichts.</summary>
+        /// <summary>Treppe, Vorplatz und Baustelle aus StreetDetails.Bundestag, dort wächst nichts.</summary>
         bool AufBundestagsplatz(float x, float z)
         {
             foreach (var l in _map.landmarks)
-                if (l.id == "bundestag") return Mathf.Abs(x - l.x) < 22.5f && z > l.z - 58f && z < l.z - 30f;
+                if (l.id == "bundestag") return x > l.x - 22.5f && x < l.x + 38f && z > l.z - 61f && z < l.z - 30f;
             return false;
         }
 
