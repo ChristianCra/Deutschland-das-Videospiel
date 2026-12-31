@@ -209,6 +209,12 @@
       "z": 200
     },
     {
+      "id": "n_stadion_west",
+      "name": "Stadion Westkurve",
+      "x": 1530,
+      "z": 225
+    },
+    {
       "id": "n_kreis_0",
       "name": "Stuttgart-21-Kreisel",
       "x": 35,
@@ -893,9 +899,20 @@
       "id": "e_stahlwerk_stadion",
       "name": "Industrieumfahrung",
       "from": "n_stahlwerk",
-      "to": "n_stadion",
+      "to": "n_stadion_west",
       "speedLimit": 70,
       "roadType": "landstrasse",
+      "oneWay": false,
+      "width": 8,
+      "district": ""
+    },
+    {
+      "id": "e_stadion_west",
+      "name": "Industrieumfahrung",
+      "from": "n_stadion_west",
+      "to": "n_stadion",
+      "speedLimit": 50,
+      "roadType": "innerorts",
       "oneWay": false,
       "width": 8,
       "district": ""
@@ -1177,8 +1194,8 @@
     {
       "id": "taxi_stand",
       "vehicleId": "taxi",
-      "x": 12,
-      "z": -2,
+      "x": -8.5,
+      "z": -1,
       "rotY": 90,
       "mode": "locked"
     },

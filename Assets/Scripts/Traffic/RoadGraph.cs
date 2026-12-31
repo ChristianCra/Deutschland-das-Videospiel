@@ -32,6 +32,8 @@ namespace Deutschland.Traffic
             public Edge reverse;
             public float length;
             public Vector3 direction;
+            /// <summary>Halteabstand zum Knoten. Bei spitzen Einmündungen größer, sonst stehen sich Wartende im Weg.</summary>
+            internal float stopBefore = 7f;
 
             /// <summary>Gesperrt, z. B. durch Baustelle (dauerhaft) oder Unfall (vorübergehend).</summary>
             public bool closedByConstruction;
@@ -43,6 +45,8 @@ namespace Deutschland.Traffic
 
             public string Id => data.id;
             public bool Closed => closedByConstruction;
+            internal bool IsRing => data.roadType == "kreisverkehr";
+            internal bool EntersRing => !IsRing && to.outgoing.Exists(e => e.IsRing);
             internal bool IsDrive => data.roadType == VillageRoads.Drive;
             internal bool IsVillage => IsDrive || data.roadType == VillageRoads.Lane;
             internal bool AtVillage => IsVillage || (Id == VillageRoads.Main && to.outgoing.Exists(e => e.IsVillage));
@@ -68,7 +72,7 @@ namespace Deutschland.Traffic
             {
                 Vector3 right = Vector3.Cross(Vector3.up, direction);
                 float offset = IsDrive ? 0f : IsVillage ? 1.5f : laneOffset;
-                return Vector3.Lerp(from.position, to.position, t) + right * offset;
+                return Vector3.LerpUnclamped(from.position, to.position, t) + right * offset;
             }
 
             /// <summary>Wie weit (0..1) ein Punkt entlang der Kante liegt.</summary>
@@ -88,6 +92,7 @@ namespace Deutschland.Traffic
 
         public readonly Dictionary<string, Node> nodes = new Dictionary<string, Node>();
         public readonly List<Edge> edges = new List<Edge>();
+        internal readonly List<Edge> Ring = new List<Edge>();
         readonly Dictionary<string, List<Edge>> _edgesById = new Dictionary<string, List<Edge>>();
 
         public TrafficSettings Settings { get; private set; }
@@ -109,6 +114,11 @@ namespace Deutschland.Traffic
                     backward.reverse = forward;
                 }
             }
+            foreach (var e in g.edges)
+                foreach (var other in e.to.outgoing)
+                    if (other != e.reverse)
+                        e.stopBefore = Mathf.Max(e.stopBefore, Mathf.Min(30f,
+                            4.5f / Mathf.Tan(Mathf.Max(5f, Vector3.Angle(-e.direction, other.direction)) * .5f * Mathf.Deg2Rad)));
             return g;
         }
 
@@ -125,6 +135,7 @@ namespace Deutschland.Traffic
             };
             a.outgoing.Add(edge);
             edges.Add(edge);
+            if (edge.IsRing) Ring.Add(edge);
             if (!_edgesById.TryGetValue(data.id, out var list)) _edgesById[data.id] = list = new List<Edge>();
             list.Add(edge);
             return edge;

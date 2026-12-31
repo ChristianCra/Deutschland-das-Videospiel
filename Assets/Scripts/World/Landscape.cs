@@ -269,9 +269,6 @@ namespace Deutschland.World
             var colors = new Color[positions.Length];
             var triangles = new int[nx * nz * 6];
             bool raised = false;
-            var bridgeExit = new Rect(-1300f, -32f, 160f, 152f);
-            var chunk = new Rect(Point(startX, startZ), new Vector2(nx, nz) * _step);
-            bool atBridge = bridgeExit.Overlaps(chunk);
             for (int z = 0; z <= nz; z++)
             for (int x = 0; x <= nx; x++)
             {
@@ -302,19 +299,15 @@ namespace Deutschland.World
             mesh.normals = normals;
             mesh.colors = colors;
             mesh.triangles = triangles;
-            var ground = AddMesh(parent, mesh, material, raised && !atBridge);
+            var ground = AddMesh(parent, mesh, material, false);
             ground.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
-            if (!raised || !atBridge) return;
+            if (!raised) return;
 
-            // At the west bridge turn (x = -1250, z = -10), the continuous ground
-            // slab supports the car. Keep terrain tile edges below its contact surface.
+            // Flat ground is carried by the continuous slab at y = 0. Terrain edges must stay
+            // below it, otherwise cars get stuck on the 1 mm step between two tiles.
             for (int i = 0; i < positions.Length; i++)
-            {
-                var point = new Vector2(positions[i].x, positions[i].z);
-                if (bridgeExit.Contains(point) && _lots.RoadClearance(point) <= 1.5f * _step)
-                    positions[i].y = Mathf.Min(positions[i].y, -0.1f);
-            }
-            var collision = new Mesh { name = mesh.name + " Westufer", vertices = positions, triangles = triangles };
+                if (positions[i].y <= SurfaceOffset) positions[i].y = Mathf.Min(positions[i].y, -0.1f);
+            var collision = new Mesh { name = mesh.name + " Kollision", vertices = positions, triangles = triangles };
             ground.AddComponent<MeshCollider>().sharedMesh = collision;
             _assets.Add(collision);
         }
@@ -355,8 +348,9 @@ namespace Deutschland.World
             var direction = delta.normalized;
             var side = Vector3.Cross(Vector3.up, direction);
             var rotation = Quaternion.LookRotation(direction);
+            // Ohne Collider: Der Boden trägt auch hier, und an der Kante des Decks blieben Autos hängen.
             var deck = VehicleFactory.Prop(root, "Fahrbahn", PrimitiveType.Cube, (start + end) * .5f - Vector3.up * .19f,
-                new Vector3(width, .43f, delta.magnitude + 2f), Color.gray, keepCollider: true);
+                new Vector3(width, .43f, delta.magnitude + 2f), Color.gray);
             deck.transform.rotation = rotation;
             deck.GetComponent<Renderer>().sharedMaterial = asphalt;
 
