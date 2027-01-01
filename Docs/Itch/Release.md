@@ -66,9 +66,9 @@ butler legt auf der Seite einen eigenen Download an (Kanal `windows`). Eine vorh
 
 Bei den Tags die Vorschläge von itch.io nehmen, wenn es ein passendes gibt. Keine echten Namen von Streamern, Politikern oder Firmen.
 
-Cover: `cover_1260x1000.png` (doppelte Größe von 630 × 500). Screenshots: `screenshot_1` bis `screenshot_5`. Hintergrund: `hintergrund_1438x810.jpg`. Gruppenbild mit allen 52 Figuren (16:9, aus den Spielmodellen gerendert): `alle_figuren_2560x1440.jpg`.
+Cover: `cover_1260x1000.png` (doppelte Größe von 630 × 500). Screenshots: `screenshot_1` bis `screenshot_5`. Hintergrund: `hintergrund_1438x810.jpg`. Das Gruppenbild `alle_figuren_2560x1440.jpg` kommt nicht auf die Seite.
 
-Das Cover zeigt nur das Titelfeld, damit der Titel auch klein lesbar ist. Auf dem ganzen Motiv steht seit dem 1. Januar 2027 „24/7 live“ statt des 9Live-Logos, auch im Hauptmenü und in den Steam-Grafiken.
+Das Cover ist die ganze Collage mit Glatze und „24/7 live“, auf itch.io-Format eingepasst statt beschnitten (Entscheidung Christian, 1. Januar 2027).
 
 ## KI-Angabe
 
