@@ -12,8 +12,8 @@ Stand der itch.io-Regeln: 1. Januar 2027. Seitentext: [Seitentext.md](Seitentext
 
 ## Ablauf
 
-1. **Seite anlegen** (Christian): auf itch.io anmelden, [neues Projekt](https://itch.io/game/new), Werte aus der Tabelle unten, als **Draft** speichern.
-2. **Adresse eintragen**: `benutzer/spiel` in Kleinbuchstaben in `Itch/seite.txt`, so wie in `benutzer.itch.io/spiel`.
+1. **Seite ausfüllen** (Christian): [ultron-2401.itch.io/deutschland-meme-world](https://ultron-2401.itch.io/deutschland-meme-world) ist angelegt. Werte aus der Tabelle unten eintragen, als **Draft** lassen.
+2. **Adresse**: steht in `Itch/seite.txt`. Nur ändern, wenn sich die Seite ändert.
 3. **Version** in `Assets/Editor/SteamBuild.cs` prüfen und vor jedem weiteren Upload hochzählen.
 4. **Bauen**: Unity schließen, dann `Tools\itch_build.bat`. Ergebnis: `Builds\Itch\DeutschlandMemeWorld-Windows.zip`.
 5. **Testen**, siehe unten.
@@ -66,7 +66,7 @@ butler legt auf der Seite einen eigenen Download an (Kanal `windows`). Eine vorh
 
 Bei den Tags die Vorschläge von itch.io nehmen, wenn es ein passendes gibt. Keine echten Namen von Streamern, Politikern oder Firmen.
 
-Cover: `cover_1260x1000.png` (doppelte Größe von 630 × 500). Screenshots: `screenshot_1` bis `screenshot_5`. Hintergrund: `hintergrund_1438x810.jpg`.
+Cover: `cover_1260x1000.png` (doppelte Größe von 630 × 500). Screenshots: `screenshot_1` bis `screenshot_5`. Hintergrund: `hintergrund_1438x810.jpg`. Gruppenbild mit allen 52 Figuren (16:9, aus den Spielmodellen gerendert): `alle_figuren_2560x1440.jpg`.
 
 Das Cover zeigt nur das Titelfeld, damit der Titel auch klein lesbar ist. Auf dem ganzen Motiv steht seit dem 1. Januar 2027 „24/7 live“ statt des 9Live-Logos, auch im Hauptmenü und in den Steam-Grafiken.
 
