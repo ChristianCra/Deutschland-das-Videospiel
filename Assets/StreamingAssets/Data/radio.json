@@ -27,13 +27,6 @@
       { "figur": "monti", "nr": 6, "text": "Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten." }
     ] },
     { "zeilen": [
-      { "figur": "schradinus", "nr": 29, "text": "Und jetzt Musik! Der meistgewünschte Song bei Dose Live! Das Kompetenzteam besitzt genau eine CD." },
-      { "figur": "Musik", "datei": "radio_lokal/lied", "lied": true, "text": "Cantina Band" },
-      { "figur": "monti", "nr": 29, "text": "Bruder, was für ein Brett, Digga. Und was spielen wir als Nächstes?" },
-      { "figur": "schradinus", "nr": 30, "text": "Denselben Song nochmal!" },
-      { "figur": "monti", "nr": 30, "text": "Digga, bester Sender, Bruder." }
-    ] },
-    { "zeilen": [
       { "figur": "schradinus", "nr": 19, "text": "Dann Frankreich! Hundertachtzig Kilometer in vier Tagen! Das Kompetenzteam nennt das Hochgeschwindigkeit." },
       { "figur": "monti", "nr": 19, "text": "Bruder, mich hat eine Schnecke überholt, Digga. In Frankreich! Die hatte Angst vor der Mittagspause, Bruder." },
       { "figur": "schradinus", "nr": 20, "text": "Dreimacs durfte immer vorne fahren. Die Form ist gut gegen den Wind." },
@@ -68,9 +61,11 @@
       { "figur": "schradinus", "datei": "radio_lokal/anruf_7", "text": "Okay, du darfst nicht spielen. Du bist zu jung. Wirklich. Es tut mir leid." },
       { "figur": "schradinus", "datei": "radio_lokal/anruf_8", "text": "Okay, Thomas. Mach's gut." },
       { "figur": "Thomas", "datei": "radio_lokal/anruf_9", "text": "Leck mein Arsch!" },
-      { "figur": "monti", "nr": 27, "text": "Digga, der ist elf, Bruder! Der hat mehr Kompetenz als das ganze Kompetenzteam." },
-      { "figur": "schradinus", "nr": 28, "text": "Das war leider auch nicht die richtige Antwort. Gesucht war: Känguru." },
-      { "figur": "monti", "nr": 28, "text": "Bruder, vor zehn Sekunden war der noch neunundzwanzig, Digga. Das nenn ich mal Jugendschutz." }
+      { "figur": "schradinus", "nr": 28, "text": "Wie bitte?! Das ist ja unverschämt! Elf Jahre alt und so ein Mundwerk! Musik! Sofort Musik!" },
+      { "figur": "Musik", "datei": "radio_lokal/lied", "lied": true, "text": "Cantina Band" },
+      { "figur": "monti", "nr": 29, "text": "Bruder, was für ein Brett, Digga. Und was spielen wir als Nächstes?" },
+      { "figur": "schradinus", "nr": 30, "text": "Denselben Song nochmal!" },
+      { "figur": "monti", "nr": 30, "text": "Digga, bester Sender, Bruder." }
     ] },
     { "zeilen": [
       { "figur": "schradinus", "nr": 21, "text": "Zeit für eine Challenge! Seniorenmobil fahren, mit einer offenen Kompetenzbrause auf dem Schoß. Wer kleckert, der schiebt!" },

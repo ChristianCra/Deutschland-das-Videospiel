@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-1064 Zeilen von 45 Sprechern.
+1061 Zeilen von 45 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -148,8 +148,6 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `monti/radio_18.mp3` ✓ | Autoradio | Digga, wir waren zu langsam für ein Schiff, Bruder. Für ein SCHIFF! |
 | `monti/radio_5.mp3` ✓ | Autoradio | Bruder, was ist da drin, Digga? |
 | `monti/radio_6.mp3` ✓ | Autoradio | Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten. |
-| `monti/radio_29.mp3` ✓ | Autoradio | Bruder, was für ein Brett, Digga. Und was spielen wir als Nächstes? |
-| `monti/radio_30.mp3` ✓ | Autoradio | Digga, bester Sender, Bruder. |
 | `monti/radio_19.mp3` ✓ | Autoradio | Bruder, mich hat eine Schnecke überholt, Digga. In Frankreich! Die hatte Angst vor der Mittagspause, Bruder. |
 | `monti/radio_20.mp3` ✓ | Autoradio | Digga, der ist ein Dreieck, Bruder. Die Autos haben ihm alle Vorfahrt gewährt. |
 | `monti/radio_25.mp3` ✓ | Autoradio | Digga, Mr. Geil hat sein Seniorenmobil gehackt, Bruder. Das fuhr danach acht statt sechs. Kilometer pro Stunde, Digga! |
@@ -158,8 +156,8 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `monti/radio_8.mp3` ✓ | Autoradio | Bruder, das ist Abzocke, Digga. Respekt. |
 | `monti/radio_9.mp3` ✓ | Autoradio | Bruder, Agatha hat GTA 6 schon durch, Digga. Hundert Prozent. In einer Nacht. |
 | `monti/radio_10.mp3` ✓ | Autoradio | Digga, die ist gerade raus, Bruder. Pfand wegbringen. Seit November. |
-| `monti/radio_27.mp3` ✓ | Autoradio | Digga, der ist elf, Bruder! Der hat mehr Kompetenz als das ganze Kompetenzteam. |
-| `monti/radio_28.mp3` ✓ | Autoradio | Bruder, vor zehn Sekunden war der noch neunundzwanzig, Digga. Das nenn ich mal Jugendschutz. |
+| `monti/radio_29.mp3` ✓ | Autoradio | Bruder, was für ein Brett, Digga. Und was spielen wir als Nächstes? |
+| `monti/radio_30.mp3` ✓ | Autoradio | Digga, bester Sender, Bruder. |
 | `monti/radio_21.mp3` ✓ | Autoradio | Bruder, ich hab bis zur Grenze geschoben, Digga. |
 | `monti/radio_22.mp3` ✓ | Autoradio | Digga, Agatha ist auch mitgefahren, Bruder. Ganz hinten. So weit hinten, dass sie keiner gesehen hat. |
 | `monti/radio_11.mp3` ✓ | Autoradio | Bruder, ich hab's probiert, Digga. Jetzt steht mein Rollator im Brunnen. Und es war nicht mal meiner. |
@@ -218,8 +216,6 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/radio_18.mp3` ✓ | Autoradio | In Polen sollte am Ende ein Schiff auf uns warten. Wir kamen nur leider zu spät zum Hafen. |
 | `schradinus/radio_5.mp3` ✓ | Autoradio | Und jetzt Werbung! Kompetenzbrause! Das Erfrischungsgetränk vom Kompetenzteam, für das Kompetenzteam! |
 | `schradinus/radio_6.mp3` ✓ | Autoradio | Wasser, Bläschen und eine geheime Zutat. So geheim, dass wir sie selber noch suchen. |
-| `schradinus/radio_29.mp3` ✓ | Autoradio | Und jetzt Musik! Der meistgewünschte Song bei Dose Live! Das Kompetenzteam besitzt genau eine CD. |
-| `schradinus/radio_30.mp3` ✓ | Autoradio | Denselben Song nochmal! |
 | `schradinus/radio_19.mp3` ✓ | Autoradio | Dann Frankreich! Hundertachtzig Kilometer in vier Tagen! Das Kompetenzteam nennt das Hochgeschwindigkeit. |
 | `schradinus/radio_20.mp3` ✓ | Autoradio | Dreimacs durfte immer vorne fahren. Die Form ist gut gegen den Wind. |
 | `schradinus/radio_25.mp3` ✓ | Autoradio | Und Mr. Geil war auch dabei! Nach zwei Kilometern hatte er Rücken. Nach drei Kilometern hat er seine Symptome gegoogelt. |
@@ -229,7 +225,8 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/radio_9.mp3` ✓ | Autoradio | Hundert Prozent? Dann hol sie doch mal ans Mikrofon! |
 | `schradinus/radio_10.mp3` ✓ | Autoradio | Hier steht nur ein leerer Stuhl. Mit einer Kompetenzbrause drauf. Ungeöffnet. |
 | `schradinus/radio_27.mp3` ✓ | Autoradio | Und jetzt das große Dose-Live-Gewinnspiel! Gesucht wird ein Tier mit K! Wir haben einen Anrufer in der Leitung! |
-| `schradinus/radio_28.mp3` ✓ | Autoradio | Das war leider auch nicht die richtige Antwort. Gesucht war: Känguru. |
+| `schradinus/radio_28.mp3` ✓ | Autoradio | Wie bitte?! Das ist ja unverschämt! Elf Jahre alt und so ein Mundwerk! Musik! Sofort Musik! |
+| `schradinus/radio_30.mp3` ✓ | Autoradio | Denselben Song nochmal! |
 | `schradinus/radio_21.mp3` ✓ | Autoradio | Zeit für eine Challenge! Seniorenmobil fahren, mit einer offenen Kompetenzbrause auf dem Schoß. Wer kleckert, der schiebt! |
 | `schradinus/radio_22.mp3` ✓ | Autoradio | Die Bodyguards sind auf E-Bikes nebenhergefahren. Nach zehn Minuten sind sie abgestiegen. Zu Fuß ging es schneller. |
 | `schradinus/radio_11.mp3` ✓ | Autoradio | Hörerfrage: Kann man GTA 6 auf dem E-Rollator spielen? Antwort vom Kompetenzteam: Ja. Aber nicht beim Abbiegen. |

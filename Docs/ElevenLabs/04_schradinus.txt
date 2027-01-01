@@ -1,5 +1,5 @@
 Schradinus Habicht (schradinus)
-65 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
+64 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
 
 --- greeting_1.mp3 (Begrüßung)
 Hallo, hallo, und herzlich willkommen!
@@ -130,12 +130,6 @@ Und jetzt Werbung! Kompetenzbrause! Das Erfrischungsgetränk vom Kompetenzteam, 
 --- radio_6.mp3 (Autoradio)
 Wasser, Bläschen und eine geheime Zutat. So geheim, dass wir sie selber noch suchen.
 
---- radio_29.mp3 (Autoradio)
-Und jetzt Musik! Der meistgewünschte Song bei Dose Live! Das Kompetenzteam besitzt genau eine CD.
-
---- radio_30.mp3 (Autoradio)
-Denselben Song nochmal!
-
 --- radio_19.mp3 (Autoradio)
 Dann Frankreich! Hundertachtzig Kilometer in vier Tagen! Das Kompetenzteam nennt das Hochgeschwindigkeit.
 
@@ -164,7 +158,10 @@ Hier steht nur ein leerer Stuhl. Mit einer Kompetenzbrause drauf. Ungeöffnet.
 Und jetzt das große Dose-Live-Gewinnspiel! Gesucht wird ein Tier mit K! Wir haben einen Anrufer in der Leitung!
 
 --- radio_28.mp3 (Autoradio)
-Das war leider auch nicht die richtige Antwort. Gesucht war: Känguru.
+Wie bitte?! Das ist ja unverschämt! Elf Jahre alt und so ein Mundwerk! Musik! Sofort Musik!
+
+--- radio_30.mp3 (Autoradio)
+Denselben Song nochmal!
 
 --- radio_21.mp3 (Autoradio)
 Zeit für eine Challenge! Seniorenmobil fahren, mit einer offenen Kompetenzbrause auf dem Schoß. Wer kleckert, der schiebt!
