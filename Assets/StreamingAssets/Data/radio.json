@@ -33,6 +33,12 @@
       { "figur": "monti", "nr": 20, "text": "Digga, der ist ein Dreieck, Bruder. Die Autos haben ihm alle Vorfahrt gewährt." }
     ] },
     { "zeilen": [
+      { "figur": "schradinus", "nr": 25, "text": "Und Mr. Geil war auch dabei! Nach zwei Kilometern hatte er Rücken. Nach drei Kilometern hat er seine Symptome gegoogelt." },
+      { "figur": "monti", "nr": 25, "text": "Digga, Mr. Geil hat sein Seniorenmobil gehackt, Bruder. Das fuhr danach acht statt sechs. Kilometer pro Stunde, Digga!" },
+      { "figur": "schradinus", "nr": 26, "text": "Und dann hat ihn ein echter Rentner überholt. Mit dem Rollator!" },
+      { "figur": "monti", "nr": 26, "text": "Bruder, und Mr. Geil sagt: Der ist nicht mein Kaliber, oder was? Digga, der Rentner hat noch gewunken." }
+    ] },
+    { "zeilen": [
       { "figur": "schradinus", "nr": 7, "text": "Jetzt anrufen, wie früher bei 9Live! Gesucht wird ein Erfrischungsgetränk mit K! Die Leitungen sind frei!" },
       { "figur": "monti", "nr": 7, "text": "Kompetenzbrause, Bruder! Digga, das steht auf der Dose!" },
       { "figur": "schradinus", "nr": 8, "text": "Leider falsch! Gesucht war: kalter Kaffee." },

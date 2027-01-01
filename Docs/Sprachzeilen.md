@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-1052 Zeilen von 45 Sprechern.
+1056 Zeilen von 45 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -150,6 +150,8 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `monti/radio_6.mp3` ✓ | Autoradio | Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten. |
 | `monti/radio_19.mp3` ✓ | Autoradio | Bruder, mich hat eine Schnecke überholt, Digga. In Frankreich! Die hatte Angst vor der Mittagspause, Bruder. |
 | `monti/radio_20.mp3` ✓ | Autoradio | Digga, der ist ein Dreieck, Bruder. Die Autos haben ihm alle Vorfahrt gewährt. |
+| `monti/radio_25.mp3` ✓ | Autoradio | Digga, Mr. Geil hat sein Seniorenmobil gehackt, Bruder. Das fuhr danach acht statt sechs. Kilometer pro Stunde, Digga! |
+| `monti/radio_26.mp3` ✓ | Autoradio | Bruder, und Mr. Geil sagt: Der ist nicht mein Kaliber, oder was? Digga, der Rentner hat noch gewunken. |
 | `monti/radio_7.mp3` ✓ | Autoradio | Kompetenzbrause, Bruder! Digga, das steht auf der Dose! |
 | `monti/radio_8.mp3` ✓ | Autoradio | Bruder, das ist Abzocke, Digga. Respekt. |
 | `monti/radio_9.mp3` ✓ | Autoradio | Bruder, Agatha hat GTA 6 schon durch, Digga. Hundert Prozent. In einer Nacht. |
@@ -214,6 +216,8 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/radio_6.mp3` ✓ | Autoradio | Wasser, Bläschen und eine geheime Zutat. So geheim, dass wir sie selber noch suchen. |
 | `schradinus/radio_19.mp3` ✓ | Autoradio | Dann Frankreich! Hundertachtzig Kilometer in vier Tagen! Das Kompetenzteam nennt das Hochgeschwindigkeit. |
 | `schradinus/radio_20.mp3` ✓ | Autoradio | Dreimacs durfte immer vorne fahren. Die Form ist gut gegen den Wind. |
+| `schradinus/radio_25.mp3` ✓ | Autoradio | Und Mr. Geil war auch dabei! Nach zwei Kilometern hatte er Rücken. Nach drei Kilometern hat er seine Symptome gegoogelt. |
+| `schradinus/radio_26.mp3` ✓ | Autoradio | Und dann hat ihn ein echter Rentner überholt. Mit dem Rollator! |
 | `schradinus/radio_7.mp3` ✓ | Autoradio | Jetzt anrufen, wie früher bei 9Live! Gesucht wird ein Erfrischungsgetränk mit K! Die Leitungen sind frei! |
 | `schradinus/radio_8.mp3` ✓ | Autoradio | Leider falsch! Gesucht war: kalter Kaffee. |
 | `schradinus/radio_9.mp3` ✓ | Autoradio | Hundert Prozent? Dann hol sie doch mal ans Mikrofon! |

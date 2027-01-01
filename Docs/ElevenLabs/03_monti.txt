@@ -1,5 +1,5 @@
 Monti (monti)
-71 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
+73 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
 
 --- greeting_1.mp3 (Begrüßung)
 Bruder. Digga. Bruder!
@@ -171,6 +171,12 @@ Bruder, mich hat eine Schnecke überholt, Digga. In Frankreich! Die hatte Angst 
 
 --- radio_20.mp3 (Autoradio)
 Digga, der ist ein Dreieck, Bruder. Die Autos haben ihm alle Vorfahrt gewährt.
+
+--- radio_25.mp3 (Autoradio)
+Digga, Mr. Geil hat sein Seniorenmobil gehackt, Bruder. Das fuhr danach acht statt sechs. Kilometer pro Stunde, Digga!
+
+--- radio_26.mp3 (Autoradio)
+Bruder, und Mr. Geil sagt: Der ist nicht mein Kaliber, oder was? Digga, der Rentner hat noch gewunken.
 
 --- radio_7.mp3 (Autoradio)
 Kompetenzbrause, Bruder! Digga, das steht auf der Dose!
