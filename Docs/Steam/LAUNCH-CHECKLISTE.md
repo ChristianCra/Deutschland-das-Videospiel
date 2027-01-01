@@ -39,7 +39,7 @@ Zeitbedarf grob: 1 Abend für Konto und Formulare, dann **mindestens 30 Tage War
 - [ ] **Figurenmodelle** einbauen (Christian macht sie selbst, keine Asset-Store-Figuren)
 - [ ] **Stimmen** aufnehmen: Liste in `Docs/Sprachzeilen.md`. Vorher die 🔴-Punkte aus [Rechtliches.md](Rechtliches.md) entscheiden (Bernd das Brot umbenennen, „Trymacs hier“ ersetzen), damit nichts doppelt aufgenommen werden muss
 - [ ] **Krater-Sound** selbst aufnehmen (`Assets/StreamingAssets/Sounds/krater.mp3`)
-- [ ] **Musik**: nur eigene oder lizenzierte Stücke, Lizenz in `credits.txt`
+- [ ] **Musik**: nur eigene oder lizenzierte Stücke, Lizenztexte im Build in `LIZENZEN.txt`
 - [ ] **ElevenLabs-Tarif prüfen**: Sounds/Cover kommerziell nur mit bezahltem Abo
 - [ ] **App-Icon** (1024 × 1024) in Player Settings
 - [ ] **GitHub-Repo auf privat** stellen, bevor das Spiel Geld kostet

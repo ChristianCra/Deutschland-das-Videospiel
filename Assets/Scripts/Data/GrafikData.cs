@@ -15,7 +15,7 @@ namespace Deutschland.Data
         public StrassenDekoData strassenDeko = new StrassenDekoData();
         /// <summary>Ersatzmodelle aus Asset-Paketen, die prozedurale Formen ersetzen (siehe Docs/Grafik.md).</summary>
         public ModellData[] modelle = new ModellData[0];
-        /// <summary>Verwendete Asset-Pakete, erscheinen in den Credits, wenn aktiv.</summary>
+        /// <summary>Verwendete Asset-Pakete mit Lizenz, nur zum Nachschlagen.</summary>
         public AssetPaketData[] pakete = new AssetPaketData[0];
     }
 

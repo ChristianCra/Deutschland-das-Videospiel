@@ -60,13 +60,13 @@ TÖV, Fjord Mastang, A 0815, Casino Goldene Kugel, CxU usw. sind eigene Parodie-
 
 - 🟢 **Soundeffekte** stammen aus ElevenLabs (Text-to-Sound). Kommerziell nur nutzbar, wenn sie mit einem **bezahlten** ElevenLabs-Abo erzeugt wurden (im kostenlosen Tarif keine kommerzielle Nutzung). Christian: prüfen, mit welchem Tarif die Sounds erzeugt wurden. Falls kostenlos: im Bezahl-Tarif neu erzeugen.
 - 🟢 **Krater-Sound**: nur Christians eigene Aufnahme, nie der Original-9Live-Clip (so steht es schon in `Docs/Sounds.md`).
-- 🔴 **Musik**: Keine Charts, keine GEMA-Musik, keine „No Copyright“-YouTube-Tracks ohne Lizenzurkunde. Nur selbst gemacht, CC0, oder gekauft mit Lizenz für Spiele. Lizenz in `credits.txt` eintragen.
+- 🔴 **Musik**: Keine Charts, keine GEMA-Musik, keine „No Copyright“-YouTube-Tracks ohne Lizenzurkunde. Nur selbst gemacht, CC0, oder gekauft mit Lizenz für Spiele. Lizenz in `Lizenzen` in `SteamBuild.cs` eintragen.
 - 🟢 **Stimmen**: Christian nimmt selbst auf bzw. erzeugt sie. Wenn andere Leute sprechen: kurze schriftliche Einverständniserklärung (Name, „darf im Spiel und Trailer genutzt werden, auch kommerziell“).
 
 ## 3. Schriften und Grafik
 
-- 🟢 Patrick Hand und Bangers: SIL Open Font License, kommerziell erlaubt, steht in den Credits.
-- 🟢 Grafik im Code gebaut. Wenn CC0-Pakete dazukommen: in `credits.txt` aufführen (nicht Pflicht bei CC0, aber sauber).
+- 🟢 Patrick Hand und Bangers: SIL Open Font License, kommerziell erlaubt, Lizenztext liegt als `LIZENZEN.txt` neben dem Spiel.
+- 🟢 Grafik im Code gebaut. Wenn CC0-Pakete dazukommen: Quelle im Repo notieren (nicht Pflicht bei CC0, aber sauber).
 - 🟡 Cover/Capsules aus ElevenLabs: KI-Bild. Kommerziell nutzbar mit bezahltem Tarif. Muss im Steam-Fragebogen als KI-Inhalt angegeben werden (siehe unten).
 
 ## 4. KI-Inhalte bei Steam angeben (Pflicht)

@@ -277,7 +277,7 @@ Optional. Fehlt die Datei, gelten die Standardwerte aus `GrafikData.cs`.
 | `nachbearbeitung` | `belichtung`, `kontrast`, `saettigung`, `waerme` (-1 bis 1), `vignette`, `bloomSchwelle`, `bloomStaerke` |
 | `strassenDeko` | `laternenAbstand` in Metern, `laternenAn` (Straßentypen), `moebelChance` für Bank oder Mülleimer an einer Laterne. Landstraße und Autobahn bekommen Leitpfosten |
 | `modelle` | Ersatzmodelle: `id`, `resource` (Pfad unter `Assets/Resources` ohne Endung), `skala`, `drehungY`, `einpassen`. IDs: `baum_laub`, `baum_nadel`, `laterne`, `bank`, `muelleimer`, `leitpfosten`, `container`, `fahrzeug_{id}` |
-| `pakete` | Asset-Pakete mit `name`, `autor`, `lizenz`, `url`, `aktiv`. Aktive stehen in den Credits |
+| `pakete` | Asset-Pakete mit `name`, `autor`, `lizenz`, `url`, `aktiv`. Nur zum Nachschlagen |
 
 ## alltag.json (Alltag)
 
