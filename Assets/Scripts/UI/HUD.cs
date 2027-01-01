@@ -516,6 +516,7 @@ namespace Deutschland.UI
         {
             if (_gameplayVisible && GameManager.Instance?.Paused == false)
             {
+                GameSettings.CountHintTime(Time.deltaTime);
                 if (InputReader.ToggleQuestsPressed)
                 {
                     bool open = !_questJournal.gameObject.activeSelf;

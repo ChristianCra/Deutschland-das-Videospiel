@@ -31,8 +31,11 @@ namespace Deutschland.Traffic
             Vector3 pos = _roadPoint + right * (edge.data.width * 0.5f + 1.2f);
             transform.position = pos;
 
-            VehicleFactory.Prop(transform, "Blitzer Säule", PrimitiveType.Cube, pos + Vector3.up * 0.9f, new Vector3(0.5f, 1.8f, 0.5f), new Color(0.75f, 0.75f, 0.72f));
-            VehicleFactory.Prop(transform, "Blitzer Linse", PrimitiveType.Cube, pos + Vector3.up * 1.5f - right * 0.26f, new Vector3(0.05f, 0.3f, 0.3f), new Color(0.05f, 0.05f, 0.05f));
+            // Das Modell schaut dem Verkehr entgegen, die Fahrbahn liegt auf seiner linken Seite (-X).
+            var modell = new GameObject("Modell").transform;
+            modell.SetParent(transform, false);
+            modell.localRotation = Quaternion.LookRotation(edge.direction);
+            World.StreetDetails.Blitzer(modell, data.id);
             VehicleFactory.Label(gameObject, "BLITZER", 2.4f, new Color(1f, 0.4f, 0.3f));
 
             var flashGo = new GameObject("Blitz");

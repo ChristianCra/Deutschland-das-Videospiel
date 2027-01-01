@@ -32,6 +32,21 @@ namespace Deutschland.World
         /// <summary>Pflaster, Kai und andere flache Beläge aus der Szene. Sie haben keinen Collider.</summary>
         readonly List<Rect> _paved = new List<Rect>();
 
+        /// <summary>Höfe, die erst mit Werkstatt und TÖV entstehen und außerhalb von "Welt" liegen.</summary>
+        static readonly HashSet<Rect> Hoefe = new HashSet<Rect>();
+
+        internal static void OhneGras(Renderer hof)
+        {
+            var b = hof.bounds;
+            Hoefe.Add(Rect.MinMaxRect(b.min.x, b.min.z, b.max.x, b.max.z));
+        }
+
+        static bool AufHof(Vector2 p)
+        {
+            foreach (var hof in Hoefe) if (hof.Contains(p)) return true;
+            return false;
+        }
+
         Landscape _land;
         System.Func<float, float, bool> _blocked;
         Material _soil, _grass;
@@ -136,7 +151,7 @@ namespace Deutschland.World
             {
                 var p = origin + new Vector2(x, z) * (Size / Samples);
                 float amount = _land.GrassAmount(p, open);
-                if (amount > 0f && (_blocked(p.x, p.y) || _land.InTownCenter(p) && Paved(p))) amount = 0f;
+                if (amount > 0f && (_blocked(p.x, p.y) || AufHof(p) || _land.InTownCenter(p) && Paved(p))) amount = 0f;
                 _amount[z * (Samples + 1) + x] = amount;
                 most = Mathf.Max(most, amount);
             }

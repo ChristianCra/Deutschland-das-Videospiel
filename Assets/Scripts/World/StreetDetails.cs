@@ -18,7 +18,10 @@ namespace Deutschland.World
         static readonly Dictionary<Surface, Texture2D> Textures = new();
         static readonly Dictionary<(Surface, Color, Vector2), Material> Materials = new();
 
-        static void Texture(GameObject obj, Surface surface, Color tint, float u = 1f, float v = 1f)
+        static void Texture(GameObject obj, Surface surface, Color tint, float u = 1f, float v = 1f) =>
+            obj.GetComponent<Renderer>().sharedMaterial = Muster(surface, tint, u, v);
+
+        static Material Muster(Surface surface, Color tint, float u = 1f, float v = 1f)
         {
             var scale = new Vector2(u, v);
             var key = (surface, tint, scale);
@@ -64,7 +67,7 @@ namespace Deutschland.World
                 };
                 Materials[key] = material;
             }
-            obj.GetComponent<Renderer>().sharedMaterial = material;
+            return material;
         }
 
         static GameObject Part(Transform root, string name, float x, float y, float z,

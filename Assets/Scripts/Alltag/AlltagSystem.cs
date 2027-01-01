@@ -333,9 +333,11 @@ namespace Deutschland.Alltag
                 StreetDetails.Bin(holder.transform, body, new Vector3(ort.sx, ort.sy, ort.sz), tint, ort.param);
             else if (ort.id == "stammtisch_west" || ort.id == "kegelbahn_west")
                 StreetDetails.WestStreetVenue(holder.transform, body, new Vector3(ort.sx, ort.sy, ort.sz), tint, ort.id == "stammtisch_west");
+            else if (ort.kind == "bude" || ort.kind == "schiessbude" || ort.kind == "tierheim")
+                StreetDetails.Bude(holder.transform, body, ort.kind, ort.label, tint);
 
             if (!string.IsNullOrEmpty(ort.label))
-                VehicleFactory.Label(holder, ort.label, ort.sy + 0.8f, new Color(1f, 0.9f, 0.55f));
+                VehicleFactory.Label(holder, ort.label, ort.sy + (ort.sy > 1.5f && (ort.kind is "bude" or "schiessbude" or "tierheim") ? 1.4f : 0.8f), new Color(1f, 0.9f, 0.55f));
             if (ort.kind == "deko") return null;
 
             var obj = holder.AddComponent<AlltagObjekt>();

@@ -53,6 +53,22 @@ namespace Deutschland.Core
         /// <summary>Erzähler-Intro vor der Figurenwahl bei "Neues Spiel" zeigen.</summary>
         public static bool Intro { get => Get("intro.an", 1) == 1; set => Set("intro.an", value ? 1 : 0); }
         public static bool ShowControlHints { get => Get("steuerung.hinweise", 1) == 1; set => Set("steuerung.hinweise", value ? 1 : 0); }
+        const string HintTimeKey = "steuerung.hinweiszeit";
+        const float HintSeconds = 300f;
+
+        /// <summary>
+        /// Zählt die Spielzeit bis zum Ende der Tastenhinweise, auch über Neustarts hinweg. Nach fünf Minuten
+        /// geht die Option genau einmal aus. Wer sie danach wieder einschaltet, behält sie.
+        /// </summary>
+        public static void CountHintTime(float seconds)
+        {
+            float played = PlayerPrefs.GetFloat(HintTimeKey, 0f);
+            if (played >= HintSeconds) return;
+            played += seconds;
+            PlayerPrefs.SetFloat(HintTimeKey, played);
+            if (played >= HintSeconds) ShowControlHints = false;
+        }
+
         /// <summary>Grundabstand der Kamera in Prozent (Nah 80, Normal 100, Weit 130).</summary>
         public static int CameraDistance { get => Get("steuerung.kamera", 100); set => Set("steuerung.kamera", Mathf.Clamp(value, 50, 200)); }
         public static float CameraDistance01 => CameraDistance / 100f;
@@ -143,7 +159,7 @@ namespace Deutschland.Core
         {
             foreach (var key in new[] { "audio.master", "audio.musik", "audio.effekte", "audio.stimmen", "audio.studio",
                          "audio.fahrzeuge", "audio.schritte", "audio.menue", "grafik.qualitaet", "grafik.vollbild", "grafik.aufloesung",
-                         "grafik.vsync", "grafik.fps", "grafik.sichtweite", "grafik.schatten", "grafik.post", "steuerung.hinweise", "steuerung.kamera", "tutorial.an", "verkehrsfunk.an" })
+                         "grafik.vsync", "grafik.fps", "grafik.sichtweite", "grafik.schatten", "grafik.post", "steuerung.hinweise", HintTimeKey, "steuerung.kamera", "tutorial.an", "verkehrsfunk.an" })
                 PlayerPrefs.DeleteKey(key);
             KeyBindings.Reset();
             if (QualitySettings.GetQualityLevel() != DefaultQualityLevel)
