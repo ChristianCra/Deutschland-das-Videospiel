@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-1004 Zeilen von 45 Sprechern.
+1036 Zeilen von 45 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -140,6 +140,22 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `monti/das_turnier_complete_1.mp3` ✓ | Das Turnier: Abschluss (Anruf) | Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt hat zugeschaut. |
 | `monti/das_turnier_complete_2.mp3` ✓ | Das Turnier: Abschluss (Anruf) | 2.500 Euro, Bruder, und ab jetzt bist du VIP. Willkommen in der Familie, Digga. |
 | `monti/das_turnier_complete_3.mp3` ✓ | Das Turnier: Abschluss (Anruf) | Agatha lässt dich übrigens grüßen, Bruder. Hat sie mir vorhin gesagt. Ganz leise, Digga. |
+| `monti/radio_1.mp3` ✓ | Autoradio | Bruder, hier ist Monti! Digga, heute geht's um GTA 6, Bruder. Es ist wirklich da! |
+| `monti/radio_2.mp3` ✓ | Autoradio | Digga, als der letzte Teil rauskam, hatte ich noch Geld, Bruder. |
+| `monti/radio_3.mp3` ✓ | Autoradio | Bruder, ich hab in GTA 6 in einer Stunde drei Autos geklaut, Digga. Und aus Gewohnheit alle drei finanziert. |
+| `monti/radio_4.mp3` ✓ | Autoradio | Digga, das sind keine Gegner, Bruder. Das ist Berufsverkehr. |
+| `monti/radio_5.mp3` ✓ | Autoradio | Bruder, was ist da drin, Digga? |
+| `monti/radio_6.mp3` ✓ | Autoradio | Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten. |
+| `monti/radio_7.mp3` ✓ | Autoradio | Kompetenzbrause, Bruder! Digga, das steht auf der Dose! |
+| `monti/radio_8.mp3` ✓ | Autoradio | Bruder, das ist Abzocke, Digga. Respekt. |
+| `monti/radio_9.mp3` ✓ | Autoradio | Bruder, Agatha hat GTA 6 schon durch, Digga. Hundert Prozent. In einer Nacht. |
+| `monti/radio_10.mp3` ✓ | Autoradio | Digga, die ist gerade raus, Bruder. Pfand wegbringen. Seit November. |
+| `monti/radio_11.mp3` ✓ | Autoradio | Bruder, ich hab's probiert, Digga. Jetzt steht mein Rollator im Brunnen. Und es war nicht mal meiner. |
+| `monti/radio_12.mp3` ✓ | Autoradio | Digga, und Agatha auf den Rücksitz, Bruder. Die sitzt schon. Glaub ich. |
+| `monti/radio_13.mp3` ✓ | Autoradio | Bruder, mir ist eine Dose im Auto geplatzt, Digga. Jetzt klebt der Sitz, und ich komm nicht mehr raus. |
+| `monti/radio_14.mp3` ✓ | Autoradio | Digga, das schreiben wir auf die Dose, Bruder! |
+| `monti/radio_15.mp3` ✓ | Autoradio | Bruder, wenn du in GTA Mist baust, kommt die Polizei mit dem Hubschrauber, Digga. |
+| `monti/radio_16.mp3` ✓ | Autoradio | Digga, dann lieber Hubschrauber, Bruder. |
 
 ## Schradinus Habicht (`schradinus`)
 
@@ -180,6 +196,22 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/vierundzwanzig_stunden_chaos_inProgress_1.mp3` ✓ | 24 Stunden Chaos: läuft noch | Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die ist modern. |
 | `schradinus/vierundzwanzig_stunden_chaos_complete_1.mp3` ✓ | 24 Stunden Chaos: Abschluss (Anruf) | 24 Stunden! Geschafft! Das hab ich nicht mal bei 9Live durchgehalten. Ich fühl mich jung wie mit 50. |
 | `schradinus/vierundzwanzig_stunden_chaos_complete_2.mp3` ✓ | 24 Stunden Chaos: Abschluss (Anruf) | Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin. |
+| `schradinus/radio_1.mp3` ✓ | Autoradio | Hallo, hallo, und herzlich willkommen bei Dose Live! Aus dem einzigen Studio mit Sitzfläche und Handbremse. |
+| `schradinus/radio_2.mp3` ✓ | Autoradio | Dreizehn Jahre gewartet! Als der letzte Teil rauskam, hatte mein Rollator noch keinen Motor. |
+| `schradinus/radio_3.mp3` ✓ | Autoradio | Ich fahre auch in GTA 6 streng nach Vorschrift. Blinker, Schulterblick, Tempo neun. Hinter mir hupen sie seit der ersten Mission. |
+| `schradinus/radio_4.mp3` ✓ | Autoradio | Chat, gibt es in dem Spiel eigentlich Rollatoren? Das Kompetenzteam sucht seit Wochen. |
+| `schradinus/radio_5.mp3` ✓ | Autoradio | Und jetzt Werbung! Kompetenzbrause! Das Erfrischungsgetränk vom Kompetenzteam, für das Kompetenzteam! |
+| `schradinus/radio_6.mp3` ✓ | Autoradio | Wasser, Bläschen und eine geheime Zutat. So geheim, dass wir sie selber noch suchen. |
+| `schradinus/radio_7.mp3` ✓ | Autoradio | Jetzt anrufen, wie früher bei 9Live! Gesucht wird ein Erfrischungsgetränk mit K! Die Leitungen sind frei! |
+| `schradinus/radio_8.mp3` ✓ | Autoradio | Leider falsch! Gesucht war: kalter Kaffee. |
+| `schradinus/radio_9.mp3` ✓ | Autoradio | Hundert Prozent? Dann hol sie doch mal ans Mikrofon! |
+| `schradinus/radio_10.mp3` ✓ | Autoradio | Hier steht nur ein leerer Stuhl. Mit einer Kompetenzbrause drauf. Ungeöffnet. |
+| `schradinus/radio_11.mp3` ✓ | Autoradio | Hörerfrage: Kann man GTA 6 auf dem E-Rollator spielen? Antwort vom Kompetenzteam: Ja. Aber nicht beim Abbiegen. |
+| `schradinus/radio_12.mp3` ✓ | Autoradio | Liebe Autofahrer: Hände ans Lenkrad, Brause in den Becherhalter! |
+| `schradinus/radio_13.mp3` ✓ | Autoradio | Eine wichtige Durchsage: Kompetenzbrause bitte nicht schütteln. Das Kompetenzteam wischt noch. |
+| `schradinus/radio_14.mp3` ✓ | Autoradio | Das ist kein Mangel. Das ist ein Sicherheitsgurt mit Geschmack. |
+| `schradinus/radio_15.mp3` ✓ | Autoradio | Bei uns kommt Oberwachtmeister Zollstock mit dem Damenfahrrad. Und der misst nach. |
+| `schradinus/radio_16.mp3` ✓ | Autoradio | Das war Dose Live! Nach der Musik geht es weiter. Falls der Akku hält. |
 
 ## Drachenlord (`drachenlord`)
 

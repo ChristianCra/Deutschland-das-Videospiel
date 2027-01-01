@@ -1,0 +1,54 @@
+{
+  "sender": "Dose Live",
+  "musikSekunden": 40,
+  "sendungen": [
+    { "zeilen": [
+      { "figur": "schradinus", "nr": 1, "text": "Hallo, hallo, und herzlich willkommen bei Dose Live! Aus dem einzigen Studio mit Sitzfläche und Handbremse." },
+      { "figur": "monti", "nr": 1, "text": "Bruder, hier ist Monti! Digga, heute geht's um GTA 6, Bruder. Es ist wirklich da!" },
+      { "figur": "schradinus", "nr": 2, "text": "Dreizehn Jahre gewartet! Als der letzte Teil rauskam, hatte mein Rollator noch keinen Motor." },
+      { "figur": "monti", "nr": 2, "text": "Digga, als der letzte Teil rauskam, hatte ich noch Geld, Bruder." }
+    ] },
+    { "zeilen": [
+      { "figur": "monti", "nr": 3, "text": "Bruder, ich hab in GTA 6 in einer Stunde drei Autos geklaut, Digga. Und aus Gewohnheit alle drei finanziert." },
+      { "figur": "schradinus", "nr": 3, "text": "Ich fahre auch in GTA 6 streng nach Vorschrift. Blinker, Schulterblick, Tempo neun. Hinter mir hupen sie seit der ersten Mission." },
+      { "figur": "monti", "nr": 4, "text": "Digga, das sind keine Gegner, Bruder. Das ist Berufsverkehr." },
+      { "figur": "schradinus", "nr": 4, "text": "Chat, gibt es in dem Spiel eigentlich Rollatoren? Das Kompetenzteam sucht seit Wochen." }
+    ] },
+    { "zeilen": [
+      { "figur": "schradinus", "nr": 5, "text": "Und jetzt Werbung! Kompetenzbrause! Das Erfrischungsgetränk vom Kompetenzteam, für das Kompetenzteam!" },
+      { "figur": "monti", "nr": 5, "text": "Bruder, was ist da drin, Digga?" },
+      { "figur": "schradinus", "nr": 6, "text": "Wasser, Bläschen und eine geheime Zutat. So geheim, dass wir sie selber noch suchen." },
+      { "figur": "monti", "nr": 6, "text": "Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten." }
+    ] },
+    { "zeilen": [
+      { "figur": "schradinus", "nr": 7, "text": "Jetzt anrufen, wie früher bei 9Live! Gesucht wird ein Erfrischungsgetränk mit K! Die Leitungen sind frei!" },
+      { "figur": "monti", "nr": 7, "text": "Kompetenzbrause, Bruder! Digga, das steht auf der Dose!" },
+      { "figur": "schradinus", "nr": 8, "text": "Leider falsch! Gesucht war: kalter Kaffee." },
+      { "figur": "monti", "nr": 8, "text": "Bruder, das ist Abzocke, Digga. Respekt." }
+    ] },
+    { "zeilen": [
+      { "figur": "monti", "nr": 9, "text": "Bruder, Agatha hat GTA 6 schon durch, Digga. Hundert Prozent. In einer Nacht." },
+      { "figur": "schradinus", "nr": 9, "text": "Hundert Prozent? Dann hol sie doch mal ans Mikrofon!" },
+      { "figur": "monti", "nr": 10, "text": "Digga, die ist gerade raus, Bruder. Pfand wegbringen. Seit November." },
+      { "figur": "schradinus", "nr": 10, "text": "Hier steht nur ein leerer Stuhl. Mit einer Kompetenzbrause drauf. Ungeöffnet." }
+    ] },
+    { "zeilen": [
+      { "figur": "schradinus", "nr": 11, "text": "Hörerfrage: Kann man GTA 6 auf dem E-Rollator spielen? Antwort vom Kompetenzteam: Ja. Aber nicht beim Abbiegen." },
+      { "figur": "monti", "nr": 11, "text": "Bruder, ich hab's probiert, Digga. Jetzt steht mein Rollator im Brunnen. Und es war nicht mal meiner." },
+      { "figur": "schradinus", "nr": 12, "text": "Liebe Autofahrer: Hände ans Lenkrad, Brause in den Becherhalter!" },
+      { "figur": "monti", "nr": 12, "text": "Digga, und Agatha auf den Rücksitz, Bruder. Die sitzt schon. Glaub ich." }
+    ] },
+    { "zeilen": [
+      { "figur": "schradinus", "nr": 13, "text": "Eine wichtige Durchsage: Kompetenzbrause bitte nicht schütteln. Das Kompetenzteam wischt noch." },
+      { "figur": "monti", "nr": 13, "text": "Bruder, mir ist eine Dose im Auto geplatzt, Digga. Jetzt klebt der Sitz, und ich komm nicht mehr raus." },
+      { "figur": "schradinus", "nr": 14, "text": "Das ist kein Mangel. Das ist ein Sicherheitsgurt mit Geschmack." },
+      { "figur": "monti", "nr": 14, "text": "Digga, das schreiben wir auf die Dose, Bruder!" }
+    ] },
+    { "zeilen": [
+      { "figur": "monti", "nr": 15, "text": "Bruder, wenn du in GTA Mist baust, kommt die Polizei mit dem Hubschrauber, Digga." },
+      { "figur": "schradinus", "nr": 15, "text": "Bei uns kommt Oberwachtmeister Zollstock mit dem Damenfahrrad. Und der misst nach." },
+      { "figur": "monti", "nr": 16, "text": "Digga, dann lieber Hubschrauber, Bruder." },
+      { "figur": "schradinus", "nr": 16, "text": "Das war Dose Live! Nach der Musik geht es weiter. Falls der Akku hält." }
+    ] }
+  ]
+}

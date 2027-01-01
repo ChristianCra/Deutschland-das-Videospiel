@@ -1,5 +1,5 @@
 Monti (monti)
-47 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
+63 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
 
 --- greeting_1.mp3 (Begrüßung)
 Bruder. Digga. Bruder!
@@ -141,3 +141,51 @@ Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt 
 
 --- das_turnier_complete_3.mp3 (Das Turnier: Abschluss (Anruf))
 Agatha lässt dich übrigens grüßen, Bruder. Hat sie mir vorhin gesagt. Ganz leise, Digga.
+
+--- radio_1.mp3 (Autoradio)
+Bruder, hier ist Monti! Digga, heute geht's um GTA 6, Bruder. Es ist wirklich da!
+
+--- radio_2.mp3 (Autoradio)
+Digga, als der letzte Teil rauskam, hatte ich noch Geld, Bruder.
+
+--- radio_3.mp3 (Autoradio)
+Bruder, ich hab in GTA 6 in einer Stunde drei Autos geklaut, Digga. Und aus Gewohnheit alle drei finanziert.
+
+--- radio_4.mp3 (Autoradio)
+Digga, das sind keine Gegner, Bruder. Das ist Berufsverkehr.
+
+--- radio_5.mp3 (Autoradio)
+Bruder, was ist da drin, Digga?
+
+--- radio_6.mp3 (Autoradio)
+Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten.
+
+--- radio_7.mp3 (Autoradio)
+Kompetenzbrause, Bruder! Digga, das steht auf der Dose!
+
+--- radio_8.mp3 (Autoradio)
+Bruder, das ist Abzocke, Digga. Respekt.
+
+--- radio_9.mp3 (Autoradio)
+Bruder, Agatha hat GTA 6 schon durch, Digga. Hundert Prozent. In einer Nacht.
+
+--- radio_10.mp3 (Autoradio)
+Digga, die ist gerade raus, Bruder. Pfand wegbringen. Seit November.
+
+--- radio_11.mp3 (Autoradio)
+Bruder, ich hab's probiert, Digga. Jetzt steht mein Rollator im Brunnen. Und es war nicht mal meiner.
+
+--- radio_12.mp3 (Autoradio)
+Digga, und Agatha auf den Rücksitz, Bruder. Die sitzt schon. Glaub ich.
+
+--- radio_13.mp3 (Autoradio)
+Bruder, mir ist eine Dose im Auto geplatzt, Digga. Jetzt klebt der Sitz, und ich komm nicht mehr raus.
+
+--- radio_14.mp3 (Autoradio)
+Digga, das schreiben wir auf die Dose, Bruder!
+
+--- radio_15.mp3 (Autoradio)
+Bruder, wenn du in GTA Mist baust, kommt die Polizei mit dem Hubschrauber, Digga.
+
+--- radio_16.mp3 (Autoradio)
+Digga, dann lieber Hubschrauber, Bruder.

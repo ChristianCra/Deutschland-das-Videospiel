@@ -24,6 +24,9 @@ namespace Deutschland.Core
         public static int MenuVolume { get => Get("audio.menue", 100); set => SetVolume("audio.menue", value); }
         public static bool TrafficReports { get => Get("verkehrsfunk.an", 1) == 1; set => Set("verkehrsfunk.an", value ? 1 : 0); }
 
+        /// <summary>Autoradio, Taste im Auto.</summary>
+        public static bool Radio { get => Get("radio.an", 1) == 1; set => Set("radio.an", value ? 1 : 0); }
+
         /// <summary>Lautstärke für Musikquellen, schon mit Master verrechnet ist sie über AudioListener.</summary>
         public static float Music01 => MusicVolume / 100f;
         public static float Effects01 => EffectsVolume / 100f;
@@ -159,7 +162,7 @@ namespace Deutschland.Core
         {
             foreach (var key in new[] { "audio.master", "audio.musik", "audio.effekte", "audio.stimmen", "audio.studio",
                          "audio.fahrzeuge", "audio.schritte", "audio.menue", "grafik.qualitaet", "grafik.vollbild", "grafik.aufloesung",
-                         "grafik.vsync", "grafik.fps", "grafik.sichtweite", "grafik.schatten", "grafik.post", "steuerung.hinweise", HintTimeKey, "steuerung.kamera", "tutorial.an", "verkehrsfunk.an" })
+                         "grafik.vsync", "grafik.fps", "grafik.sichtweite", "grafik.schatten", "grafik.post", "steuerung.hinweise", HintTimeKey, "steuerung.kamera", "tutorial.an", "verkehrsfunk.an", "radio.an" })
                 PlayerPrefs.DeleteKey(key);
             KeyBindings.Reset();
             if (QualitySettings.GetQualityLevel() != DefaultQualityLevel)

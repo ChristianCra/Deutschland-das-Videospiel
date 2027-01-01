@@ -29,6 +29,9 @@ namespace Deutschland.Data
         /// <summary>Wer wann wo ist (optional, tagesablauf.json).</summary>
         public TagesablaufDatabase Tagesablauf { get; private set; } = new TagesablaufDatabase();
 
+        /// <summary>Sendungen im Autoradio (optional, radio.json).</summary>
+        public RadioDatabase Radio { get; private set; } = new RadioDatabase();
+
         readonly Dictionary<string, CharacterData> _characters = new Dictionary<string, CharacterData>();
         readonly Dictionary<string, QuestData> _quests = new Dictionary<string, QuestData>();
         readonly Dictionary<string, ItemData> _items = new Dictionary<string, ItemData>();
@@ -55,6 +58,7 @@ namespace Deutschland.Data
             db.Stadt = Load<StadtDatabase>("stadt.json") ?? new StadtDatabase();
             db.Tagesablauf = Load<TagesablaufDatabase>("tagesablauf.json", optional: true) ?? new TagesablaufDatabase();
             db.Wohnen = Load<WohnenDatabase>("wohnen.json", optional: true) ?? new WohnenDatabase();
+            db.Radio = Load<RadioDatabase>("radio.json", optional: true) ?? new RadioDatabase();
             db.BuildIndex();
             return db;
         }

@@ -50,6 +50,10 @@ for c in chars:
         fahndung = load("ordnung.json")["fahndung"]
         add(c, fahndung["zurufe"], "fahndung_zuruf", "Verfolgung: ruft vom Fahrrad")
         add(c, fahndung["gefasstZollstock"], "fahndung_gefasst", "Verfolgung: gefasst")
+    for sendung in load("radio.json")["sendungen"]:
+        for z in sendung["zeilen"]:
+            if z["figur"] == c["id"]:
+                rows.append((c, f"radio_{z['nr']}", "Autoradio", z["text"]))
     if c["id"] in mit_ruelpser:
         for r in range(1, 4):
             rows.append((c, f"ruelpser_{r}", "Rülpser (nur Geräusch, kein Text)", RUELPS))

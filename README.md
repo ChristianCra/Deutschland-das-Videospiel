@@ -30,6 +30,7 @@ Optional: **Deutschland → Daten prüfen** kontrolliert, ob alle IDs in den JSO
 | W / S | Gas / Bremse, im Stand rückwärts |
 | A / D | Lenken |
 | Leertaste | Handbremse |
+| N | Autoradio an/aus |
 | T | An der Tankstelle volltanken, beim TÖV Hauptuntersuchung |
 | R | Pannenhilfe bei leerem Tank (80 €) |
 | M | Stadtkarte |
@@ -189,6 +190,7 @@ An vier Bahnhöfen (Hauptbahnhof, Altstadt, Regionalbahnhof, Dorfbahnhof) steht 
 ## Sound
 
 - **Soundeffekte** (mit ElevenLabs erzeugt) für Knöpfe, Meldungen, Geld, Bußgeld, Blitzer, Quest-Abschluss, Alman-Level, Motor (Tonhöhe nach Tempo), Hupe (H), Türen, Tanken, TÖV, Schritte, Vape, Sirene, Anrufe, Unfälle, Glücksrad und Karte. Liste: `Docs/Sounds.md`, Dateien unter `Assets/StreamingAssets/Sounds/`.
+- **Autoradio** (N im Auto): „Dose Live“ mit Schradinus und Monti. Zwischen den Beiträgen läuft die Musik, beim Reden wird sie leiser. Texte und Musikpause in `radio.json`, Aufnahmen unter `Stimmen/<figur>/radio_<nr>.mp3`.
 - **Musik**: Dateien in `Assets/StreamingAssets/Musik/` laufen nacheinander in Schleife.
 - Lautstärken für Musik, Effekte und Stimmen in den Optionen.
 
@@ -267,6 +269,7 @@ Assets/
     content.json      Figuren, Quest-Zonen und Quest-Objekte in der Welt
     wirtschaft.json   Immobilien, Unternehmen, Ausbauten, Ereignisse, Steuern, Dividenden, Zinsen
     wohnen.json       Bewohnbare Immobilien, Grundrisse, Möbel, Gemütlichkeit, Schlafen
+    radio.json        Sendungen im Autoradio
     tagesablauf.json  Tagesabläufe der Figuren: Uhrzeit, Ort, zu Hause
 Docs/Datenformat.md   Felder und erlaubte Werte der JSON-Dateien
 ```

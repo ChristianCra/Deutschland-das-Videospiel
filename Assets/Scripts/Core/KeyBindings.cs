@@ -12,7 +12,7 @@ namespace Deutschland.Core
     internal enum GameKey
     {
         Forward, Left, Backward, Right, Sprint, Jump, Interact, Refuel, BreakdownHelp,
-        Horn, Quests, Map, Factions, Property, PayFines, Vape, Photo, Save, Load
+        Horn, Quests, Map, Factions, Property, PayFines, Vape, Photo, Save, Load, Radio
     }
 
     internal static class KeyBindings
@@ -22,7 +22,7 @@ namespace Deutschland.Core
             BindingKey.W, BindingKey.A, BindingKey.S, BindingKey.D, BindingKey.LeftShift,
             BindingKey.Space, BindingKey.E, BindingKey.T, BindingKey.R, BindingKey.H,
             BindingKey.Q, BindingKey.M, BindingKey.F, BindingKey.B, BindingKey.P,
-            BindingKey.V, BindingKey.C, BindingKey.F5, BindingKey.F9
+            BindingKey.V, BindingKey.C, BindingKey.F5, BindingKey.F9, BindingKey.N
         };
 
 #if !ENABLE_INPUT_SYSTEM

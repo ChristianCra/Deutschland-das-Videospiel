@@ -1,5 +1,5 @@
 Schradinus Habicht (schradinus)
-35 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
+51 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
 
 --- greeting_1.mp3 (Begrüßung)
 Hallo, hallo, und herzlich willkommen!
@@ -105,3 +105,51 @@ Router, dreimal Sicherung, fünf Trolle. Und kein Wort über meine Brille. Die i
 
 --- vierundzwanzig_stunden_chaos_complete_2.mp3 (24 Stunden Chaos: Abschluss (Anruf))
 Die Community feiert dich. Ich auch. Kurz. Dann leg ich mich hin.
+
+--- radio_1.mp3 (Autoradio)
+Hallo, hallo, und herzlich willkommen bei Dose Live! Aus dem einzigen Studio mit Sitzfläche und Handbremse.
+
+--- radio_2.mp3 (Autoradio)
+Dreizehn Jahre gewartet! Als der letzte Teil rauskam, hatte mein Rollator noch keinen Motor.
+
+--- radio_3.mp3 (Autoradio)
+Ich fahre auch in GTA 6 streng nach Vorschrift. Blinker, Schulterblick, Tempo neun. Hinter mir hupen sie seit der ersten Mission.
+
+--- radio_4.mp3 (Autoradio)
+Chat, gibt es in dem Spiel eigentlich Rollatoren? Das Kompetenzteam sucht seit Wochen.
+
+--- radio_5.mp3 (Autoradio)
+Und jetzt Werbung! Kompetenzbrause! Das Erfrischungsgetränk vom Kompetenzteam, für das Kompetenzteam!
+
+--- radio_6.mp3 (Autoradio)
+Wasser, Bläschen und eine geheime Zutat. So geheim, dass wir sie selber noch suchen.
+
+--- radio_7.mp3 (Autoradio)
+Jetzt anrufen, wie früher bei 9Live! Gesucht wird ein Erfrischungsgetränk mit K! Die Leitungen sind frei!
+
+--- radio_8.mp3 (Autoradio)
+Leider falsch! Gesucht war: kalter Kaffee.
+
+--- radio_9.mp3 (Autoradio)
+Hundert Prozent? Dann hol sie doch mal ans Mikrofon!
+
+--- radio_10.mp3 (Autoradio)
+Hier steht nur ein leerer Stuhl. Mit einer Kompetenzbrause drauf. Ungeöffnet.
+
+--- radio_11.mp3 (Autoradio)
+Hörerfrage: Kann man GTA 6 auf dem E-Rollator spielen? Antwort vom Kompetenzteam: Ja. Aber nicht beim Abbiegen.
+
+--- radio_12.mp3 (Autoradio)
+Liebe Autofahrer: Hände ans Lenkrad, Brause in den Becherhalter!
+
+--- radio_13.mp3 (Autoradio)
+Eine wichtige Durchsage: Kompetenzbrause bitte nicht schütteln. Das Kompetenzteam wischt noch.
+
+--- radio_14.mp3 (Autoradio)
+Das ist kein Mangel. Das ist ein Sicherheitsgurt mit Geschmack.
+
+--- radio_15.mp3 (Autoradio)
+Bei uns kommt Oberwachtmeister Zollstock mit dem Damenfahrrad. Und der misst nach.
+
+--- radio_16.mp3 (Autoradio)
+Das war Dose Live! Nach der Musik geht es weiter. Falls der Akku hält.

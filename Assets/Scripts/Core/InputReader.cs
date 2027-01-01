@@ -11,7 +11,7 @@ namespace Deutschland.Core
     /// Kleine Eingabe-Schicht. Nutzt das neue Input System, wenn es aktiv ist,
     /// sonst den alten Input Manager. So läuft das Projekt mit beiden Einstellungen.
     /// Tastatur: WASD/Pfeile, Shift, E, Leertaste, 1-8, Enter, Esc, F5, F9, P, Q.
-    /// Im Auto: WASD fahren, Leertaste Handbremse, E aussteigen, T tanken, R Pannenhilfe.
+    /// Im Auto: WASD fahren, Leertaste Handbremse, E aussteigen, T tanken, R Pannenhilfe, N Radio.
     /// </summary>
     public static class InputReader
     {
@@ -200,6 +200,9 @@ namespace Deutschland.Core
 
         /// <summary>H: hupen (im Auto).</summary>
         public static bool HornPressed => !Typing && KeyBindings.Pressed(GameKey.Horn);
+
+        /// <summary>N: Autoradio an und aus (im Auto).</summary>
+        public static bool RadioPressed => !Typing && KeyBindings.Pressed(GameKey.Radio);
 
         /// <summary>Q: Questübersicht öffnen oder schließen.</summary>
         public static bool ToggleQuestsPressed => !Typing && KeyBindings.Pressed(GameKey.Quests);
