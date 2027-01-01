@@ -216,6 +216,12 @@ namespace Deutschland.Data
                 foreach (var p in s.pfand.positionen)
                     if (!Map.Contains(p.x, p.z)) errors.Add($"Pfandflasche bei ({p.x}, {p.z}) liegt außerhalb der Karte.");
             }
+            var zwerge = new HashSet<string>();
+            foreach (var z in s.zwerge.orte)
+            {
+                if (!zwerge.Add(z.id)) errors.Add($"Gartenzwerg: ID '{z.id}' ist doppelt.");
+                if (!Map.Contains(z.x, z.z)) errors.Add($"Gartenzwerg '{z.id}' steht außerhalb der Karte.");
+            }
         }
 
         void ValidateWirtschaft(List<string> errors)

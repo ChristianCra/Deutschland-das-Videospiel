@@ -47,3 +47,6 @@ Neue Erfolge: in `alltag.json` eintragen (mit `steamId`), hier in die Liste und 
 | `ACH_BLITZER` | Lächeln bitte | Zum ersten Mal einen Verkehrsverstoß kassiert. | Zähler `verstoesse` ≥ 1 |  |
 | `ACH_ALMAN_100` | Oberalman | Alman-Level 100 erreicht. | `almanLevel` ≥ 100 |  |
 | `ACH_MILLION` | Steuerprüfung kommt | 1.000.000 € auf dem Konto. | `kontostand` ≥ 1000000 |  |
+| `ACH_ZWERG` | Zwergenfreund | Den ersten Gartenzwerg befreit. | Zähler `gartenzwerge` ≥ 1 |  |
+| `ACH_ZWERGE_25` | Zwergenbeauftragter | 25 Gartenzwerge befreit. | Zähler `gartenzwerge` ≥ 25 |  |
+| `ACH_ZWERGE_50` | Zwergenkönig | Alle 50 Gartenzwerge befreit. | Zähler `gartenzwerge` ≥ 50 |  |

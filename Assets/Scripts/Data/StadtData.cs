@@ -18,6 +18,7 @@ namespace Deutschland.Data
         public HaltestelleData[] haltestellen = new HaltestelleData[0];
         public LadenData[] laeden = new LadenData[0];
         public PfandEinstellungen pfand = new PfandEinstellungen();
+        public ZwergeEinstellungen zwerge = new ZwergeEinstellungen();
 
         public HaltestelleData Haltestelle(string id)
         {
@@ -200,6 +201,34 @@ namespace Deutschland.Data
         public float respawnSekunden = 300f;
         public MapPoint[] positionen = new MapPoint[0];
         public string[] ablehnSprueche = new string[0];
+    }
+
+    /// <summary>Versteckte Gartenzwerge zum Sammeln. Jeder zählt pro Spielstand einmal.</summary>
+    [Serializable]
+    public class ZwergeEinstellungen
+    {
+        /// <summary>Euro pro gefundenem Zwerg.</summary>
+        public int belohnung = 50;
+        public string[] sprueche = new string[0];
+        public ZwergMeilenstein[] meilensteine = new ZwergMeilenstein[0];
+        public ZwergOrt[] orte = new ZwergOrt[0];
+    }
+
+    [Serializable]
+    public class ZwergMeilenstein
+    {
+        public int anzahl;
+        public int geld;
+        public string titel;
+        public string text;
+    }
+
+    /// <summary>Versteck. Die id steht im Spielstand, also nicht umbenennen. rotY: Blickrichtung, 180 = Norden.</summary>
+    [Serializable]
+    public class ZwergOrt
+    {
+        public string id;
+        public float x, y, z, rotY;
     }
 
     /// <summary>Event-IDs, die die Stadt an das Quest-System meldet (Ziel-Typ "interact").</summary>

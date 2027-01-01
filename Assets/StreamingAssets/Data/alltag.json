@@ -1673,6 +1673,30 @@
         "beschreibung": "1.000.000 € auf dem Konto.",
         "ziel": 1000000,
         "stat": "kontostand"
+      },
+      {
+        "id": "zwerg_erster",
+        "steamId": "ACH_ZWERG",
+        "name": "Zwergenfreund",
+        "beschreibung": "Den ersten Gartenzwerg befreit.",
+        "ziel": 1,
+        "zaehler": "gartenzwerge"
+      },
+      {
+        "id": "zwerg_halb",
+        "steamId": "ACH_ZWERGE_25",
+        "name": "Zwergenbeauftragter",
+        "beschreibung": "25 Gartenzwerge befreit.",
+        "ziel": 25,
+        "zaehler": "gartenzwerge"
+      },
+      {
+        "id": "zwerg_alle",
+        "steamId": "ACH_ZWERGE_50",
+        "name": "Zwergenkönig",
+        "beschreibung": "Alle 50 Gartenzwerge befreit.",
+        "ziel": 50,
+        "zaehler": "gartenzwerge"
       }
     ]
   }

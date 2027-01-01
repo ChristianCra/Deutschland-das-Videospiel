@@ -240,6 +240,7 @@ Was man in der Stadt erledigen kann. Die Gebäude (Bäckerei, Supermarkt, Autoha
 | `bus` | Preise (`einzelfahrt`, `deutschlandticketPreis`, `ticketItemId`), Wartezeit `warteMin`/`warteMax` (Sekunden), `verspaetungChance`/`verspaetungSekunden`, `ausfallChance`/`ausfallSekunden`, `kontrolleChance`, `schwarzfahrStrafe` (kommt zu den offenen Bußgeldern), `abbruchRadius` (wer weiter wegläuft, verpasst den Bus), Sprecher `automat`, `fahrer`, `kontrolleur` und Sprüche |
 | `laeden` | Theke: `id`, `name`, `verkaeufer`, `label`, Position, Form wie bei Quest-Objekten, `begruessung` und `angebote` |
 | `pfand` | Pfandflaschen am Straßenrand (`positionen`), `itemId`, `centProFlasche`, `ablehnChance`, `respawnSekunden`, `ablehnSprueche`. Abgabe im Laden mit der Aktion `pfand_abgeben` |
+| `zwerge` | 50 versteckte Gartenzwerge (`orte` mit `id`, `x`, `y`, `z`, `rotY`), `belohnung` pro Zwerg, `sprueche`, `meilensteine` (`anzahl`, `geld`, `titel`, `text`). Gefundene stehen im Spielstand als Zähler `zwerg_<id>`, deshalb IDs nicht umbenennen. Das Handy zeigt den Stand pro Viertel |
 
 Ein Angebot hat `name`, `preis`, optional `itemId` (Gegenstand), `buffId` (Tempo-Buff), `alman`, `ruf`, `nurEinmal` (nur solange man `itemId` nicht hat), `text` (Antwort des Verkäufers) und `aktion`: `pfand_abgeben`, `bussgelder_zahlen` oder `auto_verkaufen` (Händler kauft ein eigenes Auto: Listenpreis × `faktor` × Zustandsabschlag, geliehene und das gerade gefahrene Auto nicht).
 
