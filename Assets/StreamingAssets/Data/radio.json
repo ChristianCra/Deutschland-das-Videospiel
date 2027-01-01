@@ -27,6 +27,13 @@
       { "figur": "monti", "nr": 6, "text": "Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten." }
     ] },
     { "zeilen": [
+      { "figur": "schradinus", "nr": 29, "text": "Und jetzt Musik! Der meistgewünschte Song bei Dose Live! Das Kompetenzteam besitzt genau eine CD." },
+      { "figur": "Musik", "datei": "radio_lokal/lied", "lied": true, "text": "Cantina Band" },
+      { "figur": "monti", "nr": 29, "text": "Bruder, was für ein Brett, Digga. Und was spielen wir als Nächstes?" },
+      { "figur": "schradinus", "nr": 30, "text": "Denselben Song nochmal!" },
+      { "figur": "monti", "nr": 30, "text": "Digga, bester Sender, Bruder." }
+    ] },
+    { "zeilen": [
       { "figur": "schradinus", "nr": 19, "text": "Dann Frankreich! Hundertachtzig Kilometer in vier Tagen! Das Kompetenzteam nennt das Hochgeschwindigkeit." },
       { "figur": "monti", "nr": 19, "text": "Bruder, mich hat eine Schnecke überholt, Digga. In Frankreich! Die hatte Angst vor der Mittagspause, Bruder." },
       { "figur": "schradinus", "nr": 20, "text": "Dreimacs durfte immer vorne fahren. Die Form ist gut gegen den Wind." },
@@ -49,6 +56,21 @@
       { "figur": "schradinus", "nr": 9, "text": "Hundert Prozent? Dann hol sie doch mal ans Mikrofon!" },
       { "figur": "monti", "nr": 10, "text": "Digga, die ist gerade raus, Bruder. Pfand wegbringen. Seit November." },
       { "figur": "schradinus", "nr": 10, "text": "Hier steht nur ein leerer Stuhl. Mit einer Kompetenzbrause drauf. Ungeöffnet." }
+    ] },
+    { "zeilen": [
+      { "figur": "schradinus", "nr": 27, "text": "Und jetzt das große Dose-Live-Gewinnspiel! Gesucht wird ein Tier mit K! Wir haben einen Anrufer in der Leitung!" },
+      { "figur": "schradinus", "datei": "radio_lokal/anruf_1", "text": "Hallo?" },
+      { "figur": "Thomas", "datei": "radio_lokal/anruf_2", "text": "Hallo, hier ist der Thomas." },
+      { "figur": "schradinus", "datei": "radio_lokal/anruf_3", "text": "Thomas, wie alt bist du, Thomas?" },
+      { "figur": "Thomas", "datei": "radio_lokal/anruf_4", "text": "Ich? Neunundzwanzig." },
+      { "figur": "schradinus", "datei": "radio_lokal/anruf_5", "text": "Das glaube ich dir nicht. Wann bist du denn geboren, Thomas?" },
+      { "figur": "Thomas", "datei": "radio_lokal/anruf_6", "text": "Okay, ich bin elf." },
+      { "figur": "schradinus", "datei": "radio_lokal/anruf_7", "text": "Okay, du darfst nicht spielen. Du bist zu jung. Wirklich. Es tut mir leid." },
+      { "figur": "schradinus", "datei": "radio_lokal/anruf_8", "text": "Okay, Thomas. Mach's gut." },
+      { "figur": "Thomas", "datei": "radio_lokal/anruf_9", "text": "Leck mein Arsch!" },
+      { "figur": "monti", "nr": 27, "text": "Digga, der ist elf, Bruder! Der hat mehr Kompetenz als das ganze Kompetenzteam." },
+      { "figur": "schradinus", "nr": 28, "text": "Das war leider auch nicht die richtige Antwort. Gesucht war: Känguru." },
+      { "figur": "monti", "nr": 28, "text": "Bruder, vor zehn Sekunden war der noch neunundzwanzig, Digga. Das nenn ich mal Jugendschutz." }
     ] },
     { "zeilen": [
       { "figur": "schradinus", "nr": 21, "text": "Zeit für eine Challenge! Seniorenmobil fahren, mit einer offenen Kompetenzbrause auf dem Schoß. Wer kleckert, der schiebt!" },

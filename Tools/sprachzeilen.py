@@ -52,7 +52,7 @@ for c in chars:
         add(c, fahndung["gefasstZollstock"], "fahndung_gefasst", "Verfolgung: gefasst")
     for sendung in load("radio.json")["sendungen"]:
         for z in sendung["zeilen"]:
-            if z["figur"] == c["id"]:
+            if z["figur"] == c["id"] and "datei" not in z:
                 rows.append((c, f"radio_{z['nr']}", "Autoradio", z["text"]))
     if c["id"] in mit_ruelpser:
         for r in range(1, 4):

@@ -1,5 +1,5 @@
 Monti (monti)
-73 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
+77 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
 
 --- greeting_1.mp3 (Begrüßung)
 Bruder. Digga. Bruder!
@@ -166,6 +166,12 @@ Bruder, was ist da drin, Digga?
 --- radio_6.mp3 (Autoradio)
 Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten.
 
+--- radio_29.mp3 (Autoradio)
+Bruder, was für ein Brett, Digga. Und was spielen wir als Nächstes?
+
+--- radio_30.mp3 (Autoradio)
+Digga, bester Sender, Bruder.
+
 --- radio_19.mp3 (Autoradio)
 Bruder, mich hat eine Schnecke überholt, Digga. In Frankreich! Die hatte Angst vor der Mittagspause, Bruder.
 
@@ -189,6 +195,12 @@ Bruder, Agatha hat GTA 6 schon durch, Digga. Hundert Prozent. In einer Nacht.
 
 --- radio_10.mp3 (Autoradio)
 Digga, die ist gerade raus, Bruder. Pfand wegbringen. Seit November.
+
+--- radio_27.mp3 (Autoradio)
+Digga, der ist elf, Bruder! Der hat mehr Kompetenz als das ganze Kompetenzteam.
+
+--- radio_28.mp3 (Autoradio)
+Bruder, vor zehn Sekunden war der noch neunundzwanzig, Digga. Das nenn ich mal Jugendschutz.
 
 --- radio_21.mp3 (Autoradio)
 Bruder, ich hab bis zur Grenze geschoben, Digga.

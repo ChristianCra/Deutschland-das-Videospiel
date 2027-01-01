@@ -245,7 +245,7 @@ namespace Deutschland.Audio
         void UpdateMusic()
         {
             if (_musicClips.Count == 0) return;
-            _music.volume = GameSettings.Music01 * 0.6f * (1f - _rewoutMix) * (_radio.Spricht ? 0.3f : 1f);
+            _music.volume = GameSettings.Music01 * 0.6f * (1f - _rewoutMix) * (_radio.Lied ? 0f : _radio.Spricht ? 0.3f : 1f);
             if (GameSettings.Music01 == 0f)
             {
                 if (_music.isPlaying)

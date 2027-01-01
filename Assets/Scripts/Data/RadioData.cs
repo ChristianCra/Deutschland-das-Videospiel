@@ -24,6 +24,10 @@ namespace Deutschland.Data
         public string figur;
         /// <summary>Aufnahme: Stimmen/&lt;figur&gt;/radio_&lt;nr&gt;.mp3.</summary>
         public int nr;
+        /// <summary>Stattdessen Stimmen/&lt;datei&gt;.mp3. Fehlt diese Aufnahme, entfällt die ganze Sendung.</summary>
+        public string datei;
+        /// <summary>Ein Lied: Lautstärke der Musik, Titel nur kurz eingeblendet.</summary>
+        public bool lied;
         public string text;
     }
 }

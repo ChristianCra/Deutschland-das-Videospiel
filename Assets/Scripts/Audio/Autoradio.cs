@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using Deutschland.Core;
 using Deutschland.Data;
 using Deutschland.Dialogue;
@@ -16,6 +17,7 @@ namespace Deutschland.Audio
     public class Autoradio : MonoBehaviour
     {
         const float ErsterBeitrag = 4f;
+        const float TitelSekunden = 6f;
 
         AudioSource _quelle;
         int _naechste;
@@ -23,6 +25,9 @@ namespace Deutschland.Audio
 
         /// <summary>Gerade wird geredet, die Musik soll leiser sein.</summary>
         public bool Spricht { get; private set; }
+
+        /// <summary>Im Radio läuft ein Lied, die normale Musik soll schweigen.</summary>
+        public bool Lied { get; private set; }
 
         static bool Faehrt => PlayerDriver.Instance != null && PlayerDriver.Instance.IsDriving;
         static bool An => Faehrt && GameSettings.Radio;
@@ -42,7 +47,7 @@ namespace Deutschland.Audio
 
         void Update()
         {
-            _quelle.volume = GameSettings.Voice01;
+            _quelle.volume = Lied ? GameSettings.Music01 : GameSettings.Voice01;
             var dialog = DialogueManager.Instance;
             bool ruht = Time.timeScale == 0f || (dialog != null && dialog.IsOpen);
             if (ruht != _ruht)
@@ -70,6 +75,7 @@ namespace Deutschland.Audio
                 if (!An || pause > 0f || radio == null || radio.sendungen.Length == 0) continue;
 
                 var sendung = radio.sendungen[_naechste++ % radio.sendungen.Length];
+                if (!Vollstaendig(sendung)) continue;
                 Spricht = true;
                 foreach (var zeile in sendung.zeilen)
                 {
@@ -81,10 +87,18 @@ namespace Deutschland.Audio
             }
         }
 
+        static bool Vollstaendig(RadioSendung sendung)
+        {
+            foreach (var zeile in sendung.zeilen)
+                if (!string.IsNullOrEmpty(zeile.datei) &&
+                    !File.Exists(Path.Combine(Application.streamingAssetsPath, VoicePlayer.Folder, zeile.datei + ".mp3"))) return false;
+            return true;
+        }
+
         IEnumerator Sprich(RadioZeile zeile)
         {
             AudioClip clip = null;
-            yield return Stimmen.Laden($"{zeile.figur}/radio_{zeile.nr}", c => clip = c);
+            yield return Stimmen.Laden(string.IsNullOrEmpty(zeile.datei) ? $"{zeile.figur}/radio_{zeile.nr}" : zeile.datei, c => clip = c);
             // Fehlt die Aufnahme, bleibt der Text so lange stehen, wie man zum Lesen braucht.
             float rest = clip != null ? clip.length + 0.2f : 1.5f + zeile.text.Length * 0.06f;
             while (_ruht && An) yield return null;
@@ -93,14 +107,17 @@ namespace Deutschland.Audio
                 _quelle.clip = clip;
                 _quelle.Play();
             }
+            Lied = zeile.lied;
+            float titelBis = zeile.lied ? rest - TitelSekunden : 0f;
             string name = GameManager.Instance.Database.GetCharacter(zeile.figur)?.name ?? zeile.figur;
             while (An && rest > 0f)
             {
                 if (!_ruht) rest -= Time.unscaledDeltaTime;
-                HUD.Instance?.SetRadio(_ruht ? null : $"<b>{name}:</b> {zeile.text}");
+                HUD.Instance?.SetRadio(_ruht || rest < titelBis ? null : $"<b>{name}:</b> {zeile.text}");
                 yield return null;
             }
             _quelle.Stop();
+            Lied = false;
             HUD.Instance?.SetRadio(null);
         }
     }

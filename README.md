@@ -190,7 +190,7 @@ An vier Bahnhöfen (Hauptbahnhof, Altstadt, Regionalbahnhof, Dorfbahnhof) steht 
 ## Sound
 
 - **Soundeffekte** (mit ElevenLabs erzeugt) für Knöpfe, Meldungen, Geld, Bußgeld, Blitzer, Quest-Abschluss, Alman-Level, Motor (Tonhöhe nach Tempo), Hupe (H), Türen, Tanken, TÖV, Schritte, Vape, Sirene, Anrufe, Unfälle, Glücksrad und Karte. Liste: `Docs/Sounds.md`, Dateien unter `Assets/StreamingAssets/Sounds/`.
-- **Autoradio** (N im Auto): „Dose Live“ mit Schradinus und Monti. Zwischen den Beiträgen läuft die Musik, beim Reden wird sie leiser. Texte und Musikpause in `radio.json`, Aufnahmen unter `Stimmen/<figur>/radio_<nr>.mp3`.
+- **Autoradio** (N im Auto): „Dose Live“ mit Schradinus und Monti. Zwischen den Beiträgen läuft die Musik, beim Reden wird sie leiser. Texte und Musikpause in `radio.json`, Aufnahmen unter `Stimmen/<figur>/radio_<nr>.mp3`. Anruf und Lied liegen nur lokal in `Stimmen/radio_lokal/` (nicht im Repo); fehlen sie, fallen die beiden Sendungen aus.
 - **Musik**: Dateien in `Assets/StreamingAssets/Musik/` laufen nacheinander in Schleife.
 - Lautstärken für Musik, Effekte und Stimmen in den Optionen.
 
