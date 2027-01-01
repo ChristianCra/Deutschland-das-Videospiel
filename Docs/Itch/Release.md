@@ -68,7 +68,7 @@ Bei den Tags die Vorschläge von itch.io nehmen, wenn es ein passendes gibt. Kei
 
 Cover: `cover_1260x1000.png` (doppelte Größe von 630 × 500). Screenshots: `screenshot_1` bis `screenshot_5`. Hintergrund: `hintergrund_1438x810.jpg`.
 
-Das Cover zeigt nur das Titelfeld. Auf dem vollständigen Motiv ist das echte 9Live-Logo zu sehen, deshalb nicht auf die Seite stellen. Im Spiel steckt das Motiv im Hauptmenü und im Ladebildschirm.
+Das Cover zeigt nur das Titelfeld, damit der Titel auch klein lesbar ist. Auf dem ganzen Motiv steht seit dem 1. Januar 2027 „24/7 live“ statt des 9Live-Logos, auch im Hauptmenü und in den Steam-Grafiken.
 
 ## KI-Angabe
 
