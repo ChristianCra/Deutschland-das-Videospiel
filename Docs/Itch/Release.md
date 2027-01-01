@@ -78,5 +78,5 @@ Das Cover zeigt nur das Titelfeld. Auf dem vollständigen Motiv ist das echte 9L
 ## Vor dem Veröffentlichen klären
 
 - [ ] **Radio-Aufnahmen**: In `Assets/StreamingAssets/Data/credits.txt` den Platzhalter `[Rechteinhaber eintragen]` ersetzen. Er ist sonst im Spiel zu lesen.
-- [ ] **Musik**: Woher kommen `stadtbummel`, `letzte_strassenbahn`, `rheinlicht` und `bass_im_sauerkraut`? Herkunft und Lizenz fehlen in `credits.txt`. Mit ElevenLabs oder anderer KI erzeugt: in Credits und Seitentext ergänzen.
+- [x] **Musik**: Die vier Stücke hat Christian selbst gemacht (1. Januar 2027), steht in den Credits.
 - [ ] **Sichtbarkeit in der Suche**: Die Seite ist sofort per Link erreichbar. In Suche und Übersicht kann sie bei neuen Konten erst nach einer Prüfung auftauchen ([Getting indexed](https://itch.io/docs/creators/getting-indexed)).
