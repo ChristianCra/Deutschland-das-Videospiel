@@ -28,8 +28,6 @@ namespace Deutschland.EditorTools
         /// </summary>
         static readonly bool ItchMitRadioLokal = true;
 
-        const string CreditsLuecke = "[Rechteinhaber eintragen]";
-
         [MenuItem("Deutschland/itch.io/Windows-Build", priority = 45)]
         public static void BuildItchMenu() => Bauen(entwicklung: false, batch: false, itch: true);
 
@@ -71,9 +69,6 @@ namespace Deutschland.EditorTools
             foreach (Match m in Regex.Matches(radioJson, "\"datei\"\\s*:\\s*\"([^\"]+)\""))
                 if (!File.Exists(Path.Combine(assets, "Stimmen", m.Groups[1].Value + ".mp3")))
                     Debug.LogWarning($"[itch.io] WARNUNG: Stimmen/{m.Groups[1].Value}.mp3 fehlt, das Radio überspringt die Sendung.");
-
-            if (File.ReadAllText(Path.Combine(assets, "Data", "credits.txt")).Contains(CreditsLuecke))
-                Debug.LogWarning("[itch.io] WARNUNG: In credits.txt fehlt noch der Rechteinhaber des Hörer-Anrufs.");
         }
     }
 }

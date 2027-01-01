@@ -92,6 +92,7 @@ namespace Deutschland.EditorTools
             if (ok)
             {
                 Aufraeumen(ausgabe);
+                Lizenzen(ausgabe);
                 if (itch) mangel = ItchFertigstellen();
                 ok = mangel == null;
             }
@@ -119,6 +120,11 @@ namespace Deutschland.EditorTools
             // Steam prüft Besitz selbst. Ein Unity-Splash mit Logo ist bei Unity 6 Personal optional.
             PlayerSettings.SplashScreen.showUnityLogo = false;
         }
+
+        /// <summary>Lizenztexte, die mit dem Spiel ausgeliefert werden müssen. Im Spiel selbst gibt es keine Credits.</summary>
+        static void Lizenzen(string ausgabe) => File.WriteAllText(Path.Combine(ausgabe, "LIZENZEN.txt"),
+            "SCHRIFTEN\n\n" + File.ReadAllText("Assets/Resources/Grafik/Schriften-OFL.txt").Trim() +
+            "\n\n\nSTEAMWORKS.NET\n\n" + File.ReadAllText($"Packages/{SteamPaket}/LICENSE.md").Trim() + "\n");
 
         /// <summary>Ordner, die Unity neben den Build legt, aber nicht ins Depot gehören.</summary>
         static void Aufraeumen(string ausgabe)

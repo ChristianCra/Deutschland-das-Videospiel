@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace Deutschland.UI
 {
     /// <summary>
-    /// Hauptmenü, Pausenmenü (Esc), Optionen, Speicherplätze, Tastenbelegung und Credits.
+    /// Hauptmenü, Pausenmenü (Esc), Optionen, Speicherplätze, Tastenbelegung und Koop.
     /// Jeder Bildschirm wird beim Öffnen neu gebaut, damit Speicherplätze und Werte immer stimmen.
     /// Esc / Gamepad-B geht eine Ebene zurück.
     /// </summary>
@@ -17,7 +17,7 @@ namespace Deutschland.UI
     {
         public static MenuSystem Instance { get; private set; }
 
-        enum Screen { None, Main, Pause, Options, Controls, Slots, Credits, BugReport, Koop }
+        enum Screen { None, Main, Pause, Options, Controls, Slots, BugReport, Koop }
 
         Canvas _canvas;
         RectTransform _root;
@@ -26,7 +26,6 @@ namespace Deutschland.UI
         bool _slotsForSave;
         bool _wardrobeOpen;
         int _openedFrame = -1;
-        RectTransform _creditsScroll;
         RectTransform _side;
 
         /// <summary>True, solange ein Menübildschirm offen ist.</summary>
@@ -93,14 +92,6 @@ namespace Deutschland.UI
             }
 
             KoopAuffrischen();
-            if (_screen == Screen.Credits && _creditsScroll != null)
-            {
-                _creditsScroll.anchoredPosition += new Vector2(0f, 45f * Time.unscaledDeltaTime);
-                // Durchgelaufen: von unten neu beginnen.
-                var window = (RectTransform)_creditsScroll.parent;
-                if (_creditsScroll.anchoredPosition.y > _creditsScroll.rect.height + window.rect.height)
-                    _creditsScroll.anchoredPosition = Vector2.zero;
-            }
 
             if (Time.frameCount == _openedFrame) return;
             // Esc beendet zuerst nur das Tippen im Textfeld, erst der nächste Druck geht zurück.
@@ -124,7 +115,6 @@ namespace Deutschland.UI
                 case Screen.Options: BuildOptions(); break;
                 case Screen.Controls: BuildControls(); break;
                 case Screen.Slots: BuildSlots(); break;
-                case Screen.Credits: BuildCredits(); break;
                 case Screen.BugReport: BuildBugReport(); break;
                 case Screen.Koop: BuildKoop(); break;
             }
@@ -153,7 +143,6 @@ namespace Deutschland.UI
         void Clear()
         {
             CancelBinding();
-            _creditsScroll = null;
             _side = null;
             // Erst abhängen, dann zerstören: Destroy wirkt erst am Ende des Frames.
             for (int i = _root.childCount - 1; i >= 0; i--)
@@ -252,7 +241,6 @@ namespace Deutschland.UI
             laden.interactable = latest >= 0;
             MenuKit.AddButton(col, "Koop", () => Open(Screen.Koop));
             MenuKit.AddButton(col, "Optionen", () => Open(Screen.Options));
-            MenuKit.AddButton(col, "Credits", () => Open(Screen.Credits));
             MenuKit.ConfirmButton(col, "Beenden", "Wirklich beenden? Nochmal drücken", Quit);
 
             var footer = UIFactory.Panel(_side, "Fuß", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(0f, 40f), new Color(0f, 0f, 0f, 0f));
@@ -489,69 +477,6 @@ namespace Deutschland.UI
             for (int i = 0; i < res.Length; i++)
                 if (res[i].width == UnityEngine.Screen.width && res[i].height == UnityEngine.Screen.height) return i;
             return Mathf.Max(0, res.Length - 1);
-        }
-
-        // ---------- Credits ----------
-
-        void BuildCredits()
-        {
-            var shade = UIFactory.Panel(_root, "Hintergrund", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, UiStyle.Backdrop, false);
-            UiStyle.Dots(shade, new Color(1f, 1f, 1f, 0.06f));
-            var mask = UIFactory.Panel(shade, "Fenster", new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(1100f, -180f), new Color(0f, 0f, 0f, 0f));
-            mask.gameObject.AddComponent<RectMask2D>();
-
-            var scroll = new GameObject("Laufband", typeof(RectTransform), typeof(ContentSizeFitter));
-            scroll.transform.SetParent(mask, false);
-            _creditsScroll = (RectTransform)scroll.transform;
-            _creditsScroll.anchorMin = new Vector2(0f, 0f);
-            _creditsScroll.anchorMax = new Vector2(1f, 0f);
-            _creditsScroll.pivot = new Vector2(0.5f, 1f);
-            _creditsScroll.anchoredPosition = Vector2.zero;
-            scroll.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            var text = scroll.AddComponent<Text>();
-            text.font = UIFactory.DefaultFont;
-            text.fontSize = 28;
-            text.alignment = TextAnchor.UpperCenter;
-            text.color = UiStyle.TextOnDark;
-            text.lineSpacing = 0.9f;
-            text.supportRichText = true;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
-            text.text = CreditsText();
-            UiStyle.Lettering(text);
-
-            var bottom = UIFactory.Panel(shade, "Unten", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(360f, 70f), new Color(0f, 0f, 0f, 0f));
-            var col = MenuKit.Column(bottom, "Knopf");
-            MenuKit.Stretch(col, 0f, 0f, 0f, 0f);
-            MenuKit.Select(MenuKit.AddButton(col, "Zurück", Back));
-        }
-
-        /// <summary>
-        /// Credits aus StreamingAssets/Data/credits.txt (frei editierbar, z. B. für Asset-Pakete).
-        /// Zeilen mit # am Anfang werden als Überschrift gezeigt.
-        /// </summary>
-        static string CreditsText()
-        {
-            string path = Path.Combine(GameDatabase.DataFolder, "credits.txt");
-            string raw = File.Exists(path) ? File.ReadAllText(path) : "# Deutschland - Meme World\nIdee und Spieldesign: Christian";
-            // Aktive Asset-Pakete aus grafik.json automatisch dazu.
-            var gm = GameManager.Instance;
-            if (gm != null && gm.Database != null && gm.Database.Grafik.pakete != null)
-            {
-                var pakete = new System.Text.StringBuilder();
-                foreach (var p in gm.Database.Grafik.pakete)
-                    if (p != null && p.aktiv) pakete.Append($"{p.name}\n<size=22>{p.autor} · {p.lizenz}</size>\n");
-                if (pakete.Length > 0) raw += "\n## Asset-Pakete\n" + pakete;
-            }
-            var sb = new System.Text.StringBuilder();
-            string gold = UIFactory.Hex(UiStyle.Sun);
-            foreach (var line in raw.Replace("\r", "").Split('\n'))
-            {
-                if (line.StartsWith("# ")) sb.Append($"\n<size=44><b>{line.Substring(2)}</b></size>\n");
-                else if (line.StartsWith("## ")) sb.Append($"\n<color=#{gold}><size=32>{line.Substring(3)}</size></color>\n");
-                else sb.Append(line).Append('\n');
-            }
-            return sb.ToString();
         }
     }
 }

@@ -133,12 +133,11 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 
 ## Menüs (vor Phase 7)
 
-- **Hauptmenü** beim Start, über der Stadt: Fortsetzen (letzter Spielstand), Neues Spiel, Spiel laden, Optionen, Credits, Beenden.
+- **Hauptmenü** beim Start, über der Stadt: Fortsetzen (letzter Spielstand), Neues Spiel, Spiel laden, Koop, Optionen, Beenden.
 - **Charakterauswahl** mit Maus und Tastatur, Porträtfläche in der Figurenfarbe, Zurück ins Hauptmenü.
 - **Pausenmenü** auf Esc: die Zeit steht. Weiterspielen, Speichern, Laden, Optionen, Hauptmenü, Beenden (die letzten beiden fragen nach).
 - **Speicherplätze**: Schnellspeicher (F5/F9, wie bisher `spielstand.json`), drei freie Plätze und ein automatischer Spielstand alle 5 Minuten Spielzeit (`GameManager.autosaveSeconds`). Die Liste zeigt Figur, Kontostand, Spielzeit und Datum.
 - **Optionen** (in den PlayerPrefs, unabhängig vom Spielstand): Lautstärken, Qualitätsstufe, Vollbild, Auflösung, VSync, Bildratenbegrenzung, Sichtweite, Schatten, Nachbearbeitung, Kameraabstand, Tastenhinweise im HUD (gehen nach fünf Minuten Spielzeit einmal von selbst aus), Tastenbelegung zum Nachlesen.
-- **Credits** laufen durch und kommen aus `StreamingAssets/Data/credits.txt` (`#` und `##` sind Überschriften).
 - Alte Szenen bekommen Menü und EventSystem beim Start automatisch. Neu bauen schadet trotzdem nicht.
 
 ## Grafik (vor Phase 7)
@@ -151,7 +150,7 @@ Einheitlicher, stilisierter Low-Poly-Look, komplett im Code gebaut. Nach dem Upd
 - **Rhein** glänzt und fließt nach Norden.
 - **Tag und Nacht**: Ein Spieltag dauert 24 Minuten. Sonne, Mond, Himmel, Umgebungslicht und Nebel aus `grafik.json`. Nachts leuchten Fenster, Laternen, Scheinwerfer und Rücklichter. Uhrzeit im HUD.
 - **Nachbearbeitung**: Bloom, Farbkorrektur, Vignette (eingebaute Render-Pipeline), in den Optionen abschaltbar.
-- **Asset-Pakete (CC0)**: Modelle nach `Assets/Resources/Modelle/` legen und in `grafik.json → modelle` eintragen, dann ersetzen sie Bäume, Laternen, Bänke, Mülleimer, Leitpfosten, Container oder Fahrzeuge. Menü **Deutschland → Modelle aus Asset-Paketen prüfen** zeigt, was gefunden wird. Aktive Pakete erscheinen in den Credits.
+- **Asset-Pakete (CC0)**: Modelle nach `Assets/Resources/Modelle/` legen und in `grafik.json → modelle` eintragen, dann ersetzen sie Bäume, Laternen, Bänke, Mülleimer, Leitpfosten, Container oder Fahrzeuge. Menü **Deutschland → Modelle aus Asset-Paketen prüfen** zeigt, was gefunden wird.
 
 ## Mr. Geils Fjord Mastang und die Vape
 

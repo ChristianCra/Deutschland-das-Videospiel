@@ -25,7 +25,7 @@ namespace Deutschland.UI
         public static readonly Color TextMuted = new Color(0.4f, 0.36f, 0.45f);
         /// <summary>Hervorhebung im Text (auf Papier lesbar, darum kräftiges Orange statt Gelb).</summary>
         public static readonly Color Accent = new Color(0.85f, 0.36f, 0.02f);
-        /// <summary>Dunkler Hintergrund für Vollbild-Seiten (Figurenwahl, Credits), mit Rasterpunkten.</summary>
+        /// <summary>Dunkler Hintergrund für Vollbild-Seiten (Figurenwahl), mit Rasterpunkten.</summary>
         public static readonly Color Backdrop = new Color(0.14f, 0.2f, 0.34f, 0.92f);
         /// <summary>Heller Text auf dem dunklen Hintergrund.</summary>
         public static readonly Color TextOnDark = new Color(1f, 0.98f, 0.93f);

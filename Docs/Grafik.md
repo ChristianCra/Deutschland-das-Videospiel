@@ -63,7 +63,7 @@ So geht's:
    ]
    ```
 
-3. Beim Paket unter `pakete` `"aktiv": true` setzen, dann steht es in den Credits.
+3. Beim Paket unter `pakete` `"aktiv": true` setzen. Verlangt die Lizenz eine Namensnennung, den Text in `Lizenzen` in `SteamBuild.cs` ergänzen.
 4. **Deutschland → Modelle aus Asset-Paketen prüfen** zeigt in der Konsole, welche Einträge gefunden werden.
 
 Das Modell wird gleichmäßig in die Spielgröße eingepasst (Unterkante auf den Boden, Mitte auf den Punkt). Schaut es falsch herum, hilft `drehungY`. Mit `"einpassen": false` bleibt die Originalgröße mal `skala`. Collider und Rigidbodies aus dem Modell werden entfernt, die Spielobjekte haben eigene.

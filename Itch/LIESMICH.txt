@@ -38,7 +38,8 @@ F8 drücken, kurz beschreiben, speichern. Den Bericht kannst du in die
 Kommentare auf der itch.io-Seite kopieren.
 
 HINWEIS
-Dieses Spiel ist Satire. Alkohol, eine E-Zigarette und ein Glücksrad mit
+Dieses Spiel ist Satire. Alle Figuren, Firmen, Parteien und Behörden sind
+frei erfunden, Ähnlichkeiten mit echten Personen wären zufällig. Alkohol, eine E-Zigarette und ein Glücksrad mit
 Spielgeld kommen vor. Es gibt keine Käufe mit echtem Geld.
 Stimmen, Soundeffekte und Cover entstanden mit KI-Werkzeugen (ElevenLabs),
 Code und Texte mit Unterstützung eines KI-Assistenten (Claude).
