@@ -31,6 +31,7 @@ if not exist "%CD%\Builds\Itch\Windows\DeutschlandMemeWorld.exe" (
   echo Build-Datei fehlt. Siehe Builds\itch_build.log
   exit /b 1
 )
+findstr /b /c:"[itch.io] WARNUNG" "%CD%\Builds\itch_build.log"
 if exist "%CD%\Builds\Itch\DeutschlandMemeWorld-Windows.zip" del "%CD%\Builds\Itch\DeutschlandMemeWorld-Windows.zip"
 "%SystemRoot%\System32\tar.exe" -a -c -f "%CD%\Builds\Itch\DeutschlandMemeWorld-Windows.zip" -C "%CD%\Builds\Itch\Windows" .
 if errorlevel 1 (

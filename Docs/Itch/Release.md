@@ -5,11 +5,10 @@ Stand der itch.io-Regeln: 1. Januar 2027. Seitentext: [Seitentext.md](Seitentext
 ## Was der itch.io-Build anders macht
 
 - Steam startet nicht, `steam_api64.dll` fliegt raus.
-- `Stimmen/radio_lokal` (TV-Mitschnitt und Cantina Band) wird aus dem Build gelöscht. Das Autoradio überspringt diese Sendung. Das Upload-Skript bricht ab, falls der Ordner doch drin ist.
+- Das Autoradio ist komplett dabei, auch der Hörer-Anruf und „Cantina Band“ aus `Stimmen/radio_lokal`. Christian hat die Rechte laut eigener Angabe geklärt (1. Januar 2027). Der Ordner liegt nur auf Christians PC und kommt nicht ins öffentliche Repo. Fehlt dort etwas, warnt der Build.
+- Anruf und Lied weglassen: in `SteamBuild.Itch.cs` `ItchMitRadioLokal` auf `false` setzen und neu bauen. Dann auch die Zeile in `credits.txt` löschen.
 - F8 führt nicht zu GitHub. „Auf itch.io melden“ kopiert den Bericht und öffnet die Spielseite. Ohne Adresse in `Itch/seite.txt` bleibt nur „Bericht speichern“.
 - Spielstände liegen unter `AppData\LocalLow\Deutschland Meme World\`. Der Name ist ab dem ersten Release fest (`ItchFirma` in `SteamBuild.Itch.cs`). Spielstände aus dem Editor oder dem bisherigen Build tauchen dort nicht auf.
-
-Der Steam-Build enthält `radio_lokal` weiterhin, wenn der Ordner auf dem PC liegt.
 
 ## Ablauf
 
@@ -29,9 +28,9 @@ Die zip in einen frischen Ordner entpacken, am besten auf einem zweiten PC ohne 
 - [ ] Start, Intro, Charakterauswahl, neues Spiel
 - [ ] Laufen, Auto fahren, eine Quest abschließen
 - [ ] Speichern, beenden, neu starten, laden
-- [ ] Autoradio: Nach dem Gewinnspiel-Beitrag kommt nichts von Anruf oder Lied
+- [ ] Autoradio: Hörer-Anruf und „Cantina Band“ laufen
 - [ ] F8: „Auf itch.io melden“ öffnet die richtige Seite, der Bericht liegt in der Zwischenablage
-- [ ] Im Ordner `StreamingAssets\Stimmen` gibt es kein `radio_lokal`
+- [ ] Der Build hat keine Zeile mit `[itch.io] WARNUNG` ausgegeben
 - [ ] Koop, sobald er drin ist: zwei PCs, beide mit der itch.io-Version. Steam-Funktionen stehen hier nicht zur Verfügung
 
 ### Updates mit butler
@@ -78,5 +77,6 @@ Das Cover zeigt nur das Titelfeld. Auf dem vollständigen Motiv ist das echte 9L
 
 ## Vor dem Veröffentlichen klären
 
+- [ ] **Radio-Aufnahmen**: In `Assets/StreamingAssets/Data/credits.txt` den Platzhalter `[Rechteinhaber eintragen]` ersetzen. Er ist sonst im Spiel zu lesen.
 - [ ] **Musik**: Woher kommen `stadtbummel`, `letzte_strassenbahn`, `rheinlicht` und `bass_im_sauerkraut`? Herkunft und Lizenz fehlen in `credits.txt`. Mit ElevenLabs oder anderer KI erzeugt: in Credits und Seitentext ergänzen.
 - [ ] **Sichtbarkeit in der Suche**: Die Seite ist sofort per Link erreichbar. In Suche und Übersicht kann sie bei neuen Konten erst nach einer Prüfung auftauchen ([Getting indexed](https://itch.io/docs/creators/getting-indexed)).

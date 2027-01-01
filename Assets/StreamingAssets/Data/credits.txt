@@ -11,6 +11,7 @@ mit Unterstützung von Claude Code
 Stimmen, Soundeffekte und Cover entstanden mit ElevenLabs
 Bellen von Brandon Morris (Augmentality), CC0
 Miauen von IgnasD, CC0
+Anruf und „Cantina Band“ im Autoradio: [Rechteinhaber eintragen]
 
 ## Engine
 Unity 6

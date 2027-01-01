@@ -24,10 +24,6 @@ if not exist "%QUELLE%\DeutschlandMemeWorld.exe" (
   echo Kein Build gefunden. Erst Tools\itch_build.bat ausfuehren.
   exit /b 1
 )
-if exist "%QUELLE%\DeutschlandMemeWorld_Data\StreamingAssets\Stimmen\radio_lokal" (
-  echo Abbruch: Der Build enthaelt radio_lokal mit fremden Aufnahmen. Neu bauen mit Tools\itch_build.bat.
-  exit /b 1
-)
 
 set "TEST="
 if /i "%1"=="test" set "TEST=--dry-run"
