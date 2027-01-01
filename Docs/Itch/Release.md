@@ -18,7 +18,7 @@ Stand der itch.io-Regeln: 1. Januar 2027. Seitentext: [Seitentext.md](Seitentext
 4. **Bauen**: Unity schließen, dann `Tools\itch_build.bat`. Ergebnis: `Builds\Itch\DeutschlandMemeWorld-Windows.zip`.
 5. **Testen**, siehe unten.
 6. **Hochladen**: die zip auf der Seite hochladen und „Windows“ ankreuzen, oder mit butler (siehe unten). Neue Konten haben eine [Größengrenze pro Datei](https://itch.io/docs/creators/getting-started). Lehnt die Seite die zip ab, butler nehmen.
-7. **Neue Screenshots** aus diesem Build, wenn Rennen, Tuning oder Koop gezeigt werden sollen.
+7. **Neue Screenshots** aus diesem Build, damit auch Rennen, Tuning und Koop zu sehen sind.
 8. **Veröffentlichen** (Christian): Visibility auf **Public**. Erst dann, wenn Datei, Cover und Text drin sind, denn neue Seiten landen sofort unter „Most Recent“.
 
 ### Test vor dem Veröffentlichen
@@ -31,7 +31,7 @@ Die zip in einen frischen Ordner entpacken, am besten auf einem zweiten PC ohne 
 - [ ] Autoradio: Hörer-Anruf und „Cantina Band“ laufen
 - [ ] F8: „Auf itch.io melden“ öffnet die richtige Seite, der Bericht liegt in der Zwischenablage
 - [ ] Der Build hat keine Zeile mit `[itch.io] WARNUNG` ausgegeben
-- [ ] Koop, sobald er drin ist: zwei PCs, beide mit der itch.io-Version. Steam-Funktionen stehen hier nicht zur Verfügung
+- [ ] Koop: zwei PCs an verschiedenen Internetanschlüssen, beide mit der itch.io-Version, Beitritt per Code. Der Koop-Server muss laufen (siehe README)
 
 ### Updates mit butler
 
@@ -56,10 +56,11 @@ butler legt auf der Seite einen eigenen Download an (Kanal `windows`). Eine vorh
 | Pricing | No payments (kostenlos, auch keine Spenden) |
 | Uploads | die zip, Häkchen bei Windows |
 | Genre | Role Playing |
-| Tags | open-world, satire, parody, comedy, driving, life-simulation, 3d, singleplayer, german, funny |
+| Tags | open-world, satire, parody, comedy, driving, life-simulation, 3d, co-op, german, funny |
 | AI generation disclosure | **Yes**: Graphics, Sound, Text & Dialog, Code |
 | Languages | nur German |
 | Inputs | Keyboard, Mouse |
+| Multiplayer | Server-based networked multiplayer, 1 bis 4 Spieler |
 | Adult content | Nein |
 | Community | Comments |
 | Visibility | erst Draft, dann Public |
