@@ -1,5 +1,5 @@
 Schradinus Habicht (schradinus)
-51 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
+59 Zeilen, Ordner Assets/StreamingAssets/Stimmen/schradinus/
 
 --- greeting_1.mp3 (Begrüßung)
 Hallo, hallo, und herzlich willkommen!
@@ -118,11 +118,23 @@ Ich fahre auch in GTA 6 streng nach Vorschrift. Blinker, Schulterblick, Tempo ne
 --- radio_4.mp3 (Autoradio)
 Chat, gibt es in dem Spiel eigentlich Rollatoren? Das Kompetenzteam sucht seit Wochen.
 
+--- radio_17.mp3 (Autoradio)
+Und jetzt zu meinem Lebenswerk: die Rentner-Tour! Mehrere Tage, elektrische Seniorenmobile, alles live. Und kein einziger echter Rentner dabei.
+
+--- radio_18.mp3 (Autoradio)
+In Polen sollte am Ende ein Schiff auf uns warten. Wir kamen nur leider zu spät zum Hafen.
+
 --- radio_5.mp3 (Autoradio)
 Und jetzt Werbung! Kompetenzbrause! Das Erfrischungsgetränk vom Kompetenzteam, für das Kompetenzteam!
 
 --- radio_6.mp3 (Autoradio)
 Wasser, Bläschen und eine geheime Zutat. So geheim, dass wir sie selber noch suchen.
+
+--- radio_19.mp3 (Autoradio)
+Dann Frankreich! Hundertachtzig Kilometer in vier Tagen! Das Kompetenzteam nennt das Hochgeschwindigkeit.
+
+--- radio_20.mp3 (Autoradio)
+Dreimacs durfte immer vorne fahren. Die Form ist gut gegen den Wind.
 
 --- radio_7.mp3 (Autoradio)
 Jetzt anrufen, wie früher bei 9Live! Gesucht wird ein Erfrischungsgetränk mit K! Die Leitungen sind frei!
@@ -136,11 +148,23 @@ Hundert Prozent? Dann hol sie doch mal ans Mikrofon!
 --- radio_10.mp3 (Autoradio)
 Hier steht nur ein leerer Stuhl. Mit einer Kompetenzbrause drauf. Ungeöffnet.
 
+--- radio_21.mp3 (Autoradio)
+Zeit für eine Challenge! Seniorenmobil fahren, mit einer offenen Kompetenzbrause auf dem Schoß. Wer kleckert, der schiebt!
+
+--- radio_22.mp3 (Autoradio)
+Die Bodyguards sind auf E-Bikes nebenhergefahren. Nach zehn Minuten sind sie abgestiegen. Zu Fuß ging es schneller.
+
 --- radio_11.mp3 (Autoradio)
 Hörerfrage: Kann man GTA 6 auf dem E-Rollator spielen? Antwort vom Kompetenzteam: Ja. Aber nicht beim Abbiegen.
 
 --- radio_12.mp3 (Autoradio)
 Liebe Autofahrer: Hände ans Lenkrad, Brause in den Becherhalter!
+
+--- radio_23.mp3 (Autoradio)
+Die nächste Rentner-Tour ist schon in Planung! Vielleicht geht es an die Donau. Das Kompetenzteam sucht noch die Ladekabel.
+
+--- radio_24.mp3 (Autoradio)
+Chat, das war der erste kluge Satz heute.
 
 --- radio_13.mp3 (Autoradio)
 Eine wichtige Durchsage: Kompetenzbrause bitte nicht schütteln. Das Kompetenzteam wischt noch.

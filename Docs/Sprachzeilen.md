@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-1036 Zeilen von 45 Sprechern.
+1052 Zeilen von 45 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -144,14 +144,22 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `monti/radio_2.mp3` ✓ | Autoradio | Digga, als der letzte Teil rauskam, hatte ich noch Geld, Bruder. |
 | `monti/radio_3.mp3` ✓ | Autoradio | Bruder, ich hab in GTA 6 in einer Stunde drei Autos geklaut, Digga. Und aus Gewohnheit alle drei finanziert. |
 | `monti/radio_4.mp3` ✓ | Autoradio | Digga, das sind keine Gegner, Bruder. Das ist Berufsverkehr. |
+| `monti/radio_17.mp3` ✓ | Autoradio | Bruder, ich war dabei, Digga. Zu Hause stehen die schnellen Autos, und ich fahr mit dem Seniorenmobil durch Polen, Bruder. |
+| `monti/radio_18.mp3` ✓ | Autoradio | Digga, wir waren zu langsam für ein Schiff, Bruder. Für ein SCHIFF! |
 | `monti/radio_5.mp3` ✓ | Autoradio | Bruder, was ist da drin, Digga? |
 | `monti/radio_6.mp3` ✓ | Autoradio | Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten. |
+| `monti/radio_19.mp3` ✓ | Autoradio | Bruder, mich hat eine Schnecke überholt, Digga. In Frankreich! Die hatte Angst vor der Mittagspause, Bruder. |
+| `monti/radio_20.mp3` ✓ | Autoradio | Digga, der ist ein Dreieck, Bruder. Die Autos haben ihm alle Vorfahrt gewährt. |
 | `monti/radio_7.mp3` ✓ | Autoradio | Kompetenzbrause, Bruder! Digga, das steht auf der Dose! |
 | `monti/radio_8.mp3` ✓ | Autoradio | Bruder, das ist Abzocke, Digga. Respekt. |
 | `monti/radio_9.mp3` ✓ | Autoradio | Bruder, Agatha hat GTA 6 schon durch, Digga. Hundert Prozent. In einer Nacht. |
 | `monti/radio_10.mp3` ✓ | Autoradio | Digga, die ist gerade raus, Bruder. Pfand wegbringen. Seit November. |
+| `monti/radio_21.mp3` ✓ | Autoradio | Bruder, ich hab bis zur Grenze geschoben, Digga. |
+| `monti/radio_22.mp3` ✓ | Autoradio | Digga, Agatha ist auch mitgefahren, Bruder. Ganz hinten. So weit hinten, dass sie keiner gesehen hat. |
 | `monti/radio_11.mp3` ✓ | Autoradio | Bruder, ich hab's probiert, Digga. Jetzt steht mein Rollator im Brunnen. Und es war nicht mal meiner. |
 | `monti/radio_12.mp3` ✓ | Autoradio | Digga, und Agatha auf den Rücksitz, Bruder. Die sitzt schon. Glaub ich. |
+| `monti/radio_23.mp3` ✓ | Autoradio | Bruder, diesmal schlafen wir gleich auf dem Schiff, Digga. Dann kann es nicht ohne uns losfahren. |
+| `monti/radio_24.mp3` ✓ | Autoradio | Digga, der war von Agatha, Bruder. |
 | `monti/radio_13.mp3` ✓ | Autoradio | Bruder, mir ist eine Dose im Auto geplatzt, Digga. Jetzt klebt der Sitz, und ich komm nicht mehr raus. |
 | `monti/radio_14.mp3` ✓ | Autoradio | Digga, das schreiben wir auf die Dose, Bruder! |
 | `monti/radio_15.mp3` ✓ | Autoradio | Bruder, wenn du in GTA Mist baust, kommt die Polizei mit dem Hubschrauber, Digga. |
@@ -200,14 +208,22 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `schradinus/radio_2.mp3` ✓ | Autoradio | Dreizehn Jahre gewartet! Als der letzte Teil rauskam, hatte mein Rollator noch keinen Motor. |
 | `schradinus/radio_3.mp3` ✓ | Autoradio | Ich fahre auch in GTA 6 streng nach Vorschrift. Blinker, Schulterblick, Tempo neun. Hinter mir hupen sie seit der ersten Mission. |
 | `schradinus/radio_4.mp3` ✓ | Autoradio | Chat, gibt es in dem Spiel eigentlich Rollatoren? Das Kompetenzteam sucht seit Wochen. |
+| `schradinus/radio_17.mp3` ✓ | Autoradio | Und jetzt zu meinem Lebenswerk: die Rentner-Tour! Mehrere Tage, elektrische Seniorenmobile, alles live. Und kein einziger echter Rentner dabei. |
+| `schradinus/radio_18.mp3` ✓ | Autoradio | In Polen sollte am Ende ein Schiff auf uns warten. Wir kamen nur leider zu spät zum Hafen. |
 | `schradinus/radio_5.mp3` ✓ | Autoradio | Und jetzt Werbung! Kompetenzbrause! Das Erfrischungsgetränk vom Kompetenzteam, für das Kompetenzteam! |
 | `schradinus/radio_6.mp3` ✓ | Autoradio | Wasser, Bläschen und eine geheime Zutat. So geheim, dass wir sie selber noch suchen. |
+| `schradinus/radio_19.mp3` ✓ | Autoradio | Dann Frankreich! Hundertachtzig Kilometer in vier Tagen! Das Kompetenzteam nennt das Hochgeschwindigkeit. |
+| `schradinus/radio_20.mp3` ✓ | Autoradio | Dreimacs durfte immer vorne fahren. Die Form ist gut gegen den Wind. |
 | `schradinus/radio_7.mp3` ✓ | Autoradio | Jetzt anrufen, wie früher bei 9Live! Gesucht wird ein Erfrischungsgetränk mit K! Die Leitungen sind frei! |
 | `schradinus/radio_8.mp3` ✓ | Autoradio | Leider falsch! Gesucht war: kalter Kaffee. |
 | `schradinus/radio_9.mp3` ✓ | Autoradio | Hundert Prozent? Dann hol sie doch mal ans Mikrofon! |
 | `schradinus/radio_10.mp3` ✓ | Autoradio | Hier steht nur ein leerer Stuhl. Mit einer Kompetenzbrause drauf. Ungeöffnet. |
+| `schradinus/radio_21.mp3` ✓ | Autoradio | Zeit für eine Challenge! Seniorenmobil fahren, mit einer offenen Kompetenzbrause auf dem Schoß. Wer kleckert, der schiebt! |
+| `schradinus/radio_22.mp3` ✓ | Autoradio | Die Bodyguards sind auf E-Bikes nebenhergefahren. Nach zehn Minuten sind sie abgestiegen. Zu Fuß ging es schneller. |
 | `schradinus/radio_11.mp3` ✓ | Autoradio | Hörerfrage: Kann man GTA 6 auf dem E-Rollator spielen? Antwort vom Kompetenzteam: Ja. Aber nicht beim Abbiegen. |
 | `schradinus/radio_12.mp3` ✓ | Autoradio | Liebe Autofahrer: Hände ans Lenkrad, Brause in den Becherhalter! |
+| `schradinus/radio_23.mp3` ✓ | Autoradio | Die nächste Rentner-Tour ist schon in Planung! Vielleicht geht es an die Donau. Das Kompetenzteam sucht noch die Ladekabel. |
+| `schradinus/radio_24.mp3` ✓ | Autoradio | Chat, das war der erste kluge Satz heute. |
 | `schradinus/radio_13.mp3` ✓ | Autoradio | Eine wichtige Durchsage: Kompetenzbrause bitte nicht schütteln. Das Kompetenzteam wischt noch. |
 | `schradinus/radio_14.mp3` ✓ | Autoradio | Das ist kein Mangel. Das ist ein Sicherheitsgurt mit Geschmack. |
 | `schradinus/radio_15.mp3` ✓ | Autoradio | Bei uns kommt Oberwachtmeister Zollstock mit dem Damenfahrrad. Und der misst nach. |
