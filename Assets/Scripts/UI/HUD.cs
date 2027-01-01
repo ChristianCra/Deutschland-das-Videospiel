@@ -89,6 +89,9 @@ namespace Deutschland.UI
 
         bool _gameplayVisible;
         bool _driving;
+        RectTransform _fahndung;
+        readonly Image[] _kellen = new Image[Law.Fahndung.MaxStufe];
+        Text _fahndungText;
         readonly Queue<string> _toasts = new Queue<string>();
         float _toastUntil;
         float _nextRefresh;
@@ -158,6 +161,20 @@ namespace Deutschland.UI
             _identity.verticalOverflow = VerticalWrapMode.Truncate;
             ((RectTransform)_identity.transform).offsetMin = new Vector2(14, 0);
             ((RectTransform)_identity.transform).offsetMax = new Vector2(-14, 0);
+
+            // Darunter: Fahndung, eine Kelle pro Stufe.
+            _fahndung = UIFactory.Panel(root, "Fahndung", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -132), new Vector2(430, 92), UiStyle.CardStrong);
+            _fahndung.GetComponent<Image>().raycastTarget = false;
+            for (int i = 0; i < _kellen.Length; i++)
+            {
+                _kellen[i] = UIFactory.Icon(_fahndung, "kelle", UiStyle.Coral, 44f);
+                var krt = (RectTransform)_kellen[i].transform;
+                krt.anchorMin = krt.anchorMax = krt.pivot = new Vector2(0, 1);
+                krt.anchoredPosition = new Vector2(14 + i * 46, -8);
+            }
+            _fahndungText = UIFactory.Label(_fahndung, "FahndungText", 21, TextAnchor.LowerLeft, UiStyle.Text, 0f);
+            MenuKit.Stretch((RectTransform)_fahndungText.transform, 16, 50, 12, 8);
+            _fahndung.gameObject.SetActive(false);
 
             // Oben Mitte: Alman level, darunter Fahrzeug- oder Buff-Balken.
             _bars = Box(root, "Balken", new Vector2(0.5f, 1), new Vector2(-220, -24), new Vector2(440, 110));
@@ -556,6 +573,17 @@ namespace Deutschland.UI
                 _toastPanel.gameObject.SetActive(true);
                 _toastUntil = Time.unscaledTime + (_toasts.Count > 0 ? 1.8f : 3f);
             }
+        }
+
+        /// <summary>Fahndungsanzeige: volle Kellen = Stufe. Außer Sicht werden sie blass. Stufe 0 blendet aus.</summary>
+        public void SetFahndung(int stufe, bool gesehen, string text)
+        {
+            bool an = _gameplayVisible && stufe > 0;
+            if (_fahndung.gameObject.activeSelf != an) _fahndung.gameObject.SetActive(an);
+            if (!an) return;
+            for (int i = 0; i < _kellen.Length; i++)
+                _kellen[i].color = i >= stufe ? UiStyle.BarBack : gesehen ? UiStyle.Coral : UiStyle.Sun;
+            _fahndungText.text = text;
         }
 
         void UpdateBuffBar()

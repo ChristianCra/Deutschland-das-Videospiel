@@ -171,6 +171,25 @@ namespace Deutschland.Characters
             }
         }
 
+        /// <summary>Auf dem Fahrrad: Hüfte auf dem Sattel, Beine treten, Hände am Lenker.</summary>
+        public void Radeln(float dt, float speed)
+        {
+            _phase = Mathf.Repeat(_phase + dt * speed * 1.1f, Mathf.PI * 2f);
+            for (int i = 0; i < _thighs.Length; i++)
+            {
+                float tritt = Mathf.Sin(_phase + i * Mathf.PI);
+                _thighs[i].Rotate(-60f - 20f * tritt);
+                _shins[i].Rotate(76f + 18f * tritt);
+                _feet[i].Rotate(-12f);
+                _arms[i].Rotate(-60f, _restArm[i]);
+                _elbows[i].Set(_elbows[i].Pose(-14f));
+            }
+            _hipsBone.localPosition = _hipsRest;
+            _hips.Rotate(0f, Mathf.Sin(_phase) * 2f);
+            _spine.Rotate(12f);
+            _head.Rotate(-8f);
+        }
+
         static float Bump(float x) => Mathf.Pow(Mathf.Max(0f, Mathf.Cos(x)), 4f);
     }
 }

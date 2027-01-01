@@ -90,6 +90,11 @@ namespace Deutschland.EditorTools
                     if ((talk && last.targetId == c.id) || (!talk && q.giverId == c.id))
                         Add(list, c, q.dialogue.complete, q.id + "_complete", $"{q.title}: Abschluss{(talk ? "" : " (Anruf)")}");
                 }
+                if (c.id == Deutschland.Law.Fahndung.Zollstock)
+                {
+                    Add(list, c, db.Ordnung.fahndung.zurufe, "fahndung_zuruf", "Verfolgung: ruft vom Fahrrad");
+                    Add(list, c, db.Ordnung.fahndung.gefasstZollstock, "fahndung_gefasst", "Verfolgung: gefasst");
+                }
                 if (MitRuelpser.Contains(c.id))
                     for (int r = 1; r <= Deutschland.Npcs.NPC.RuelpserAnzahl; r++)
                         list.Add(Make(c, $"ruelpser_{r}", "Rülpser (nur Geräusch, kein Text)", "*rülps*"));

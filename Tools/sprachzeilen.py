@@ -46,6 +46,10 @@ for c in chars:
             add(c, d.get("complete"), q["id"] + "_complete", q["title"] + ": Abschluss")
         elif not talk and q["giverId"] == c["id"]:
             add(c, d.get("complete"), q["id"] + "_complete", q["title"] + ": Abschluss (Anruf)")
+    if c["id"] == "oberwachtmeister_zollstock":
+        fahndung = load("ordnung.json")["fahndung"]
+        add(c, fahndung["zurufe"], "fahndung_zuruf", "Verfolgung: ruft vom Fahrrad")
+        add(c, fahndung["gefasstZollstock"], "fahndung_gefasst", "Verfolgung: gefasst")
     if c["id"] in mit_ruelpser:
         for r in range(1, 4):
             rows.append((c, f"ruelpser_{r}", "Rülpser (nur Geräusch, kein Text)", RUELPS))

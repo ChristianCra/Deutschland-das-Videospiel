@@ -20,6 +20,7 @@ namespace Deutschland.Data
         public QuizFrage[] mpu = new QuizFrage[0];
         public AlmanRang[] almanRaenge = new AlmanRang[0];
         public ToevRegeln toev = new ToevRegeln();
+        public FahndungsRegeln fahndung = new FahndungsRegeln();
         public OrdnungTexte texte = new OrdnungTexte();
 
         public KatalogEintrag Eintrag(string id)
@@ -231,6 +232,57 @@ namespace Deutschland.Data
     {
         public int abMonate;
         public string violationId;
+    }
+
+    /// <summary>Polizeiverfolgung: was sie auslöst, wer kommt und wie man sie wieder loswird.</summary>
+    [Serializable]
+    public class FahndungsRegeln
+    {
+        public FahndungsAusloeser[] ausloeser = new FahndungsAusloeser[0];
+        /// <summary>Nach so vielen Sekunden ohne Fahndung ist eine ganze Stufe Verdacht vergessen.</summary>
+        public float vergessenSekunden = 120f;
+        /// <summary>So lange muss ein Verfolger neben einem stehen, bis man gefasst ist.</summary>
+        public float festhaltenSekunden = 1.5f;
+        public FahndungsStufe[] stufen = new FahndungsStufe[0];
+        /// <summary>Zollstock vom Fahrrad aus, Sprachdatei fahndung_zuruf_1 usw.</summary>
+        public string[] zurufe = new string[0];
+        /// <summary>Zollstock beim Aufschreiben, Sprachdatei fahndung_gefasst_1 usw.</summary>
+        public string[] gefasstZollstock = new string[0];
+        public string[] gefasstStreife = new string[0];
+        public string[] abgehaengt = new string[0];
+        public string fahrschule;
+        public string rempler;
+
+        /// <summary>Wie viele Stufen ein Verstoß bringt (0.5 = erst beim zweiten Mal).</summary>
+        public float Stufen(string violationId, int euro)
+        {
+            foreach (var a in ausloeser)
+                if (a.id == violationId && euro >= a.abEuro) return a.stufen;
+            return 0f;
+        }
+    }
+
+    [Serializable]
+    public class FahndungsAusloeser
+    {
+        public string id;
+        public int abEuro;
+        public float stufen = 1f;
+    }
+
+    [Serializable]
+    public class FahndungsStufe
+    {
+        public string name;
+        /// <summary>Eintrag im Bußgeldkatalog, wenn man auf dieser Stufe gefasst wird.</summary>
+        public string violationId;
+        /// <summary>Anzahl Streifenwagen.</summary>
+        public int streifen;
+        /// <summary>So lange muss man außer Sicht bleiben.</summary>
+        public float suchSekunden = 15f;
+        /// <summary>Höchsttempo der Streifenwagen.</summary>
+        public float maxKmh = 100f;
+        public string start;
     }
 
     [Serializable]

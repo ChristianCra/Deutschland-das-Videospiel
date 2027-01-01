@@ -304,6 +304,10 @@ namespace Deutschland.UI
                     return p => Poly(p, new[] { V(-0.72f, 0.78f), V(0f, 0.92f), V(0.72f, 0.78f), V(0.7f, 0f), V(0.4f, -0.55f), V(0f, -0.9f), V(-0.4f, -0.55f), V(-0.7f, 0f) }) - 0.02f;
                 case "stern":
                     return p => Poly(p, Star(0.92f, 0.42f)) - 0.03f;
+                case "kelle":
+                    // Anhaltekelle: runde Scheibe mit Ring und Griff.
+                    return p => Union(Sub(Circ(p, V(0f, 0.3f), 0.6f), Sub(Circ(p, V(0f, 0.3f), 0.44f), Circ(p, V(0f, 0.3f), 0.3f))),
+                        Box(p, V(0f, -0.6f), new Vector2(0.11f, 0.32f), 0.05f));
                 case "ticket":
                     return p => Sub(Box(p, Vector2.zero, new Vector2(0.88f, 0.55f), 0.12f), Union(Circ(p, V(-0.88f, 0f), 0.2f), Circ(p, V(0.88f, 0f), 0.2f)));
                 case "warnung":

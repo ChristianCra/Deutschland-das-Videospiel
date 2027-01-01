@@ -2,7 +2,7 @@
 
 Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/sprachzeilen.py`). MP3s nach `Assets/StreamingAssets/Stimmen/<Datei>` legen. Fehlt eine Datei, bleibt die Zeile stumm. Die Spielfigur spricht nicht. ✓ = Datei liegt schon da.
 
-997 Zeilen von 45 Sprechern.
+1004 Zeilen von 45 Sprechern.
 
 
 ## Tassenbaron (`tassenbaron`)
@@ -483,6 +483,13 @@ Erzeugt mit **Deutschland → Sprachzeilen-Liste erzeugen** (oder `python Tools/
 | `oberwachtmeister_zollstock/grosskontrolle_complete_2.mp3` ✓ | Großkontrolle: Abschluss (Anruf) | Die Ordnung in diesem Land ist gerettet. Bis morgen früh um sechs. |
 | `oberwachtmeister_zollstock/es_bleibt_alles_so_zollstock_1.mp3` ✓ | Es bleibt alles so: Zwischenziel | Die Pfähle? Das war ich. Ich wollte nur wissen, ob alles noch so ist, wie es ist. |
 | `oberwachtmeister_zollstock/es_bleibt_alles_so_zollstock_2.mp3` ✓ | Es bleibt alles so: Zwischenziel | Es ist alles noch so. Auf den Zentimeter. Das können Sie dem Herrn schriftlich geben. Drei Durchschläge. |
+| `oberwachtmeister_zollstock/fahndung_zuruf_1.mp3` | Verfolgung: ruft vom Fahrrad | Halt! Stehen bleiben! Bitte! |
+| `oberwachtmeister_zollstock/fahndung_zuruf_2.mp3` | Verfolgung: ruft vom Fahrrad | Klingeling! Das ist eine dienstliche Klingel! |
+| `oberwachtmeister_zollstock/fahndung_zuruf_3.mp3` | Verfolgung: ruft vom Fahrrad | Ich habe Ihre Schuhgröße notiert! |
+| `oberwachtmeister_zollstock/fahndung_zuruf_4.mp3` | Verfolgung: ruft vom Fahrrad | Langsamer! Hier ist Schrittgeschwindigkeit! |
+| `oberwachtmeister_zollstock/fahndung_zuruf_5.mp3` | Verfolgung: ruft vom Fahrrad | Das gibt einen Eintrag! Mit Durchschlag! |
+| `oberwachtmeister_zollstock/fahndung_gefasst_1.mp3` | Verfolgung: gefasst | So. Absteigen muss ich jetzt auch noch. Das schreibe ich mit auf. |
+| `oberwachtmeister_zollstock/fahndung_gefasst_2.mp3` | Verfolgung: gefasst | Bitte hier unterschreiben, hier, und hier. In Druckbuchstaben. Mit schwarzem Kugelschreiber. |
 
 ## Lokführer Klaus (`lokfuehrer_klaus`)
 
