@@ -27,6 +27,17 @@ namespace Deutschland.Vehicles
         public float toevBis;
         /// <summary>Geliehen (Quest-Auto): keine Versicherung, keine Wartung, verschwindet nach der Quest.</summary>
         public bool leihgabe;
+        /// <summary>Lackfarbe aus der Werkstatt (#RRGGBB). Leer = wie ab Werk.</summary>
+        public string lack;
+        /// <summary>Eingebaute Teile aus stadt.json → tuning. Mehrfach dieselbe ID = höhere Stufe.</summary>
+        public List<string> tuning = new List<string>();
+
+        public int Stufe(string teil)
+        {
+            int n = 0;
+            foreach (var t in tuning) if (t == teil) n++;
+            return n;
+        }
     }
 
     /// <summary>

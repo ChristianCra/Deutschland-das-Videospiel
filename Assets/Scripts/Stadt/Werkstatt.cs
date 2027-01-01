@@ -11,7 +11,7 @@ namespace Deutschland.Stadt
     /// Freie Autowerkstatt (stadt.json). Mit dem eigenen Auto auf den Hof fahren, anhalten, [T] drücken.
     /// Anders als der TÖV repariert sie bis 100 % und fragt die deutsche Gretchenfrage: mit oder ohne Rechnung?
     /// </summary>
-    public class Werkstatt : MonoBehaviour
+    public partial class Werkstatt : MonoBehaviour
     {
         public static readonly List<Werkstatt> All = new List<Werkstatt>();
 
@@ -66,7 +66,7 @@ namespace Deutschland.Stadt
             buero.transform.rotation = transform.rotation;
 
             World.StreetDetails.Werkstatt(transform, data.id, data.name);
-            StadtUtil.Schild(transform, "Werkstatt Schild", center - f * 6f - r * 7f, $"{data.name}\nReparatur im Auto", 3.6f, new Color(1f, 0.8f, 0.35f));
+            StadtUtil.Schild(transform, "Werkstatt Schild", center - f * 6f - r * 7f, $"{data.name}\nReparatur und Tuning", 3.6f, new Color(1f, 0.8f, 0.35f));
         }
 
         public bool Contains(Vector3 p) => _hof.Contains(new Vector3(p.x, _hof.center.y, p.z));
@@ -109,6 +109,7 @@ namespace Deutschland.Stadt
                         gm.Stats.AddAlman(1);
                         Fertig(car, "Inspektion gemacht. Öl gewechselt, Luft geprüft, Stempel ins Scheckheft. Das Scheckheft ist jetzt schöner als das Auto.");
                     }),
+                    new DialogueChoice("Tuning und Lack", () => Tunen(car)),
                     new DialogueChoice("Nee, danke", null)
                 });
                 return;
@@ -129,6 +130,7 @@ namespace Deutschland.Stadt
                 choices.Add(new DialogueChoice($"Nur das Nötigste bis {Data.notduerftigZiel:0} % ({noetig:N0} €)", () =>
                     Auftrag(car, noetig, Data.notduerftigZiel, 0, "Nur das Nötigste. Hält bis zur nächsten Kurve. Vielleicht bis zur übernächsten.")));
             }
+            choices.Add(new DialogueChoice("Tuning und Lack", () => Tunen(car)));
             choices.Add(new DialogueChoice("Doch nicht, nur gucken", () =>
                 StadtUtil.Sagen(meister, "Kostenvoranschlag war gratis. Ausnahmsweise. Das nächste Mal kostet schon das Gucken.")));
 

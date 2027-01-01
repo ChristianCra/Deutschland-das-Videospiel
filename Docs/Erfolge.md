@@ -53,3 +53,5 @@ Neue Erfolge: in `alltag.json` eintragen (mit `steamId`), hier in die Liste und 
 | `ACH_RENNEN` | Startnummer 1 | Die erste Medaille bei einem Rennen geholt. | Zähler `rennen_medaillen` ≥ 1 |  |
 | `ACH_TRAKTOR` | Herr der Furchen | Den Großen Preis von Bayerndorf gewonnen. | Zähler `rennen_traktor_gold` ≥ 1 |  |
 | `ACH_RENNEN_GOLD` | Vollgas-Alman | Gold in allen sechs Rennen. | Zähler `rennen_gold` ≥ 6 |  |
+| `ACH_TUNING` | Nicht eingetragen | Das erste Tuningteil eingebaut. | Zähler `tuning_teile` ≥ 1 |  |
+| `ACH_TUNING_VOLL` | Tiefer, breiter, lauter | Ein Auto komplett ausgebaut. | Zähler `tuning_voll` ≥ 1 |  |

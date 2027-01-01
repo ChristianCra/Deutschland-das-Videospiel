@@ -1721,6 +1721,22 @@
         "beschreibung": "Gold in allen sechs Rennen.",
         "ziel": 6,
         "zaehler": "rennen_gold"
+      },
+      {
+        "id": "tuning_erstes",
+        "steamId": "ACH_TUNING",
+        "name": "Nicht eingetragen",
+        "beschreibung": "Das erste Tuningteil eingebaut.",
+        "ziel": 1,
+        "zaehler": "tuning_teile"
+      },
+      {
+        "id": "tuning_voll",
+        "steamId": "ACH_TUNING_VOLL",
+        "name": "Tiefer, breiter, lauter",
+        "beschreibung": "Ein Auto komplett ausgebaut.",
+        "ziel": 1,
+        "zaehler": "tuning_voll"
       }
     ]
   }

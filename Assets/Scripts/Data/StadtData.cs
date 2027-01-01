@@ -20,6 +20,7 @@ namespace Deutschland.Data
         public PfandEinstellungen pfand = new PfandEinstellungen();
         public ZwergeEinstellungen zwerge = new ZwergeEinstellungen();
         public RennStrecke[] rennen = new RennStrecke[0];
+        public TuningEinstellungen tuning = new TuningEinstellungen();
 
         public HaltestelleData Haltestelle(string id)
         {
@@ -269,6 +270,33 @@ namespace Deutschland.Data
     public class RennPunkt
     {
         public float x, z;
+    }
+
+    /// <summary>Lack und Umbauten in allen Werkstätten.</summary>
+    [Serializable]
+    public class TuningEinstellungen
+    {
+        public int lackPreis = 600;
+        public TuningFarbe[] farben = new TuningFarbe[0];
+        public TuningTeil[] teile = new TuningTeil[0];
+    }
+
+    [Serializable]
+    public class TuningFarbe
+    {
+        public string name, hex;
+    }
+
+    /// <summary>
+    /// Umbau mit einer Stufe pro Preis. Wirkung je id: motor, bremsen und reifen in Vehicle, spoiler und neon in Anbauteile.
+    /// Die id steht im Spielstand, also nicht umbenennen.
+    /// </summary>
+    [Serializable]
+    public class TuningTeil
+    {
+        public string id, name, wirkung;
+        public int[] preise = new int[0];
+        public string[] sprueche = new string[0];
     }
 
     /// <summary>Event-IDs, die die Stadt an das Quest-System meldet (Ziel-Typ "interact").</summary>

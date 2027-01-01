@@ -265,7 +265,7 @@ namespace Deutschland.Player
             var station = GasStation.At(v.transform.position);
             var werkstattHier = Stadt.Werkstatt.At(v.transform.position);
             if (werkstattHier != null)
-                hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] {werkstattHier.Data.name}: Reparatur (Zustand {v.Zustand:0} %)");
+                hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] {werkstattHier.Data.name}: Reparatur und Tuning (Zustand {v.Zustand:0} %)");
             else if (ToevStation.At(v.transform.position) != null)
                 hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] Hauptuntersuchung beim TÖV ({gm.Database.Ordnung.toev.kosten} €)");
             else if (Stadt.Rennstart.At(v.transform.position) is { } rennen)

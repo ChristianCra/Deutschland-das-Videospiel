@@ -51,6 +51,23 @@ namespace Deutschland.Vehicles
             col.center = new Vector3(0f, 0.05f + (data.hoehe - 0.05f) / 2f, 0f);
             col.sharedMaterial = NoFriction;
 
+            Aussehen(root, data, record, mode, parkedId);
+
+            var vehicle = root.AddComponent<Vehicle>();
+            vehicle.Setup(data, record ?? new OwnedVehicle { vehicleId = data.id, fuel = data.tankLiter * 0.6f }, mode, parkedId);
+            return vehicle;
+        }
+
+        /// <summary>Nach dem Lackieren oder Umbauen: Modell neu aufstellen.</summary>
+        public static void NeuesAussehen(Vehicle v)
+        {
+            Object.DestroyImmediate(v.transform.Find("Modell")?.gameObject);
+            Object.DestroyImmediate(v.GetComponent<Modell.AutoLeben>());
+            Aussehen(v.gameObject, v.Data, v.Record, v.Mode, v.ParkedId);
+        }
+
+        static void Aussehen(GameObject root, VehicleData data, OwnedVehicle record, VehicleMode mode, string parkedId)
+        {
             Color paint = ParseColor(data.farbe, Color.gray);
             // Grafik: Modell aus einem Asset-Paket (grafik.json → modelle, id "fahrzeug_{id}"), sonst das eingebaute Comic-Modell.
             if (World.AssetPacks.TrySpawn("fahrzeug_" + data.id, root.transform, Vector3.zero, 0f, new Vector3(data.breite, data.hoehe, data.laenge)))
@@ -60,12 +77,14 @@ namespace Deutschland.Vehicles
             else
             {
                 string seed = record?.instanceId ?? parkedId;
-                if (string.IsNullOrEmpty(seed) && mode != VehicleMode.Ai) seed = data.id + position.ToString("F0");
+                if (string.IsNullOrEmpty(seed) && mode != VehicleMode.Ai) seed = data.id + root.transform.position.ToString("F0");
                 try
                 {
-                    var modell = Modell.Fahrzeugmodelle.Modell(data, Modell.Fahrzeugmodelle.Lack(data, seed, paint));
+                    var lack = ParseColor(record?.lack, Modell.Fahrzeugmodelle.Lack(data, seed, paint));
+                    var modell = Modell.Fahrzeugmodelle.Modell(data, lack);
                     var leben = Modell.Fahrzeugmodelle.Aufstellen(modell, root.transform,
                         Modell.Fahrzeugmodelle.Kennzeichen(data, seed), Modell.Fahrzeugmodelle.AufkleberText(data, seed));
+                    if (record != null) Modell.Anbauteile.Montieren(root.transform.Find("Modell"), data, record, modell, lack);
                     // Jeder vierte Streifenwagen im Verkehr ist gerade im Einsatz.
                     leben.Einsatz = data.id == "polizei" && mode == VehicleMode.Ai && Random.value < 0.25f;
                 }
@@ -81,10 +100,6 @@ namespace Deutschland.Vehicles
                     AddLights(root.transform, data);
                 }
             }
-
-            var vehicle = root.AddComponent<Vehicle>();
-            vehicle.Setup(data, record ?? new OwnedVehicle { vehicleId = data.id, fuel = data.tankLiter * 0.6f }, mode, parkedId);
-            return vehicle;
         }
 
         static void BuildBody(Transform root, VehicleData d, Color paint)
