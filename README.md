@@ -63,6 +63,7 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **Blitzer**: Tempo-30-Zone, „hinter dem Busch“ und Blitzeranhänger in der Autobahn-Baustelle. Bußgeld nach Stufen.
 - **Staus** entstehen von selbst (Traktor, Unfall, Baustelle) und werden im Verkehrsfunk gemeldet.
 - **Polizeikontrolle** in der Hafenstraße: Versicherung und Zustand werden geprüft. Wer durchrast, zahlt.
+- **Polizeiverfolgung** mit vier Stufen: Zweimal bei Rot gehen, Unfall oder Raserei rufen Oberwachtmeister Zollstock auf dem Damenfahrrad, wer es übertreibt, bekommt bis zu drei Streifenwagen. Wer lange genug außer Sicht bleibt, ist sie los. Wer gefasst wird, bekommt Papierkram und ein Bußgeld. Werte in `ordnung.json`.
 - **Baustellen**: Nordring gesperrt („seit 2011“), A 0815 auf 60 km/h verengt.
 - **Unfälle**: zufällig im KI-Verkehr oder durch den Spieler. Schuld hat, wer schneller war: Selbstbeteiligung 150 €, ohne Versicherung 1.500 €.
 - **Tankstellen**: „Tanke am Rhein“ und „Autohof Zur Ewigen Baustelle“ mit schwankenden Spritpreisen.

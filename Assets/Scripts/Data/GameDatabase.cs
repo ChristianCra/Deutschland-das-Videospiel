@@ -464,6 +464,8 @@ namespace Deutschland.Data
                 if (o.Eintrag(u.violationId) == null) errors.Add($"TÖV: Verstoß '{u.violationId}' fehlt im Bußgeldkatalog.");
             foreach (var id in new[] { "rot_gegangen", "rotlicht", "kontrolle_durchbrochen", "ohne_versicherung", "maengel", "unfall", "ohne_fahrerlaubnis", "fahrverbot_missachtet" })
                 if (o.Eintrag(id) == null) errors.Add($"Bußgeldkatalog: Eintrag '{id}' fehlt, der Code braucht ihn.");
+            foreach (var s in o.fahndung.stufen)
+                if (o.Eintrag(s.violationId) == null) errors.Add($"Fahndung '{s.name}': Verstoß '{s.violationId}' fehlt im Bußgeldkatalog.");
             foreach (var q in o.theorie)
                 if (q.richtig < 0 || q.richtig >= q.antworten.Length) errors.Add($"Theoriefrage '{q.frage}': richtige Antwort {q.richtig} gibt es nicht.");
             foreach (var q in o.mpu)

@@ -82,6 +82,13 @@ namespace Deutschland.Traffic
                 tm.Amt?.Ahnden("kontrolle_durchbrochen", "Polizeikontrolle durchbrochen! Der Beamte notiert das Kennzeichen.");
                 return;
             }
+            // Wer gesucht wird, wird hier nicht kontrolliert, sondern gefasst.
+            if (Law.Fahndung.Instance != null && Law.Fahndung.Instance.Stufe > 0)
+            {
+                if (PlayerDriver.Instance != null) PlayerDriver.Instance.ForceStop(3f);
+                Law.Fahndung.Instance.Gefasst(false);
+                return;
+            }
             StartCoroutine(RunCheck(car, tm));
         }
 

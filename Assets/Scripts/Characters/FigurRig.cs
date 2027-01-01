@@ -39,6 +39,9 @@ namespace Deutschland.Characters
         static readonly int PVape = Animator.StringToHash("Vape");
         bool _hasTempo, _hasSprint, _hasRedet, _hasVape;
 
+        /// <summary>Sitzt auf dem Fahrrad und tritt in die Pedale.</summary>
+        public bool Radelt { get; set; }
+
         /// <summary>Was gerade sichtbar ist: das Modell aus Resources/Figuren oder der Platzhalter-Körper.</summary>
         public Transform Visual => _visual;
         /// <summary>Animator des Modells, null bei der Kapsel.</summary>
@@ -262,7 +265,8 @@ namespace Deutschland.Characters
                 return;
             }
             _vapeZug = Mathf.Min(1f, _vapeZug + dt / DauerVape.ZugDauer);
-            if (_pose != null) _pose.Animate(dt, _speedSmoothed, sprint, talking, _pc != null && _pc.InAir, DauerVape.AmMund(_vapeZug));
+            if (_pose != null && Radelt) _pose.Radeln(dt, _speedSmoothed);
+            else if (_pose != null) _pose.Animate(dt, _speedSmoothed, sprint, talking, _pc != null && _pc.InAir, DauerVape.AmMund(_vapeZug));
             else Wobble(dt, talking);
         }
 

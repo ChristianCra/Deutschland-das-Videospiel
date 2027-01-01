@@ -105,6 +105,8 @@ namespace Deutschland.Traffic
             NewChild<Law.Fahrschule>(ordnung.fahrschule.name).Init(ordnung.fahrschule);
             NewChild<Law.ToevStation>(ordnung.toev.name).Init(ordnung.toev);
 
+            NewChild<Law.Fahndung>("Fahndung").Init(ordnung.fahndung);
+
             SpawnAiTraffic();
 
             gm.GameStarted += OnGameStarted;
@@ -318,12 +320,12 @@ namespace Deutschland.Traffic
         /// Zufällige offene Kante mit Platz: 14 m Abstand zu allen Autos, nicht direkt vor der Nase des Spielers,
         /// aber im Umkreis aiSpawnRadius (sonst verteilt sich der Verkehr über 4 × 4 km und keiner sieht ihn).
         /// </summary>
-        bool FindFreeSpot(float length, out RoadGraph.Edge edge, out float t, float minDistance = 20f)
+        internal bool FindFreeSpot(float length, out RoadGraph.Edge edge, out float t, float minDistance = 20f, float maxDistance = 0f)
         {
             edge = null;
             t = 0f;
             var player = WorldStreamer.FocusPosition();
-            float radius = Mathf.Max(minDistance + 50f, Data.settings.aiSpawnRadius);
+            float radius = maxDistance > 0f ? maxDistance : Mathf.Max(minDistance + 50f, Data.settings.aiSpawnRadius);
             var near = Graph.edges.FindAll(e => !e.Closed && e.length >= 20f && !e.IsDrive && !e.IsPrivate &&
                 e.Fits(length) && e.DistanceTo(player) < radius);
             if (near.Count == 0) return false;
@@ -456,6 +458,13 @@ namespace Deutschland.Traffic
             Audio.Sfx.Play("crash", Mathf.Clamp01(0.4f + impactKmh / 60f), 0.4f);
             var other = collision.collider.GetComponentInParent<Vehicle>();
             if (other == null) return;
+
+            // Streifenwagen auf Verfolgung rempeln: Blechschaden ja, aber nicht jedes Mal ein neuer Unfallbericht.
+            if (other.GetComponent<Law.Streifenwagen>() != null)
+            {
+                Law.Fahndung.Instance?.Rempler();
+                return;
+            }
 
             var gm = GameManager.Instance;
 

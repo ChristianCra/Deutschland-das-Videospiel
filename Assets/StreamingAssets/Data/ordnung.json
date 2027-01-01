@@ -115,6 +115,38 @@
       "almanMalus": 10
     },
     {
+      "id": "flucht_1",
+      "name": "Anweisung von Oberwachtmeister Zollstock missachtet",
+      "euro": 25,
+      "punkte": 0,
+      "fahrverbotMonate": 0,
+      "almanMalus": 1
+    },
+    {
+      "id": "flucht_2",
+      "name": "Flucht vor einer Streife",
+      "euro": 150,
+      "punkte": 1,
+      "fahrverbotMonate": 0,
+      "almanMalus": 3
+    },
+    {
+      "id": "flucht_3",
+      "name": "Flucht vor zwei Streifen",
+      "euro": 300,
+      "punkte": 1,
+      "fahrverbotMonate": 0,
+      "almanMalus": 5
+    },
+    {
+      "id": "flucht_4",
+      "name": "Großfahndung ausgelöst",
+      "euro": 600,
+      "punkte": 2,
+      "fahrverbotMonate": 1,
+      "almanMalus": 10
+    },
+    {
       "id": "toev_2",
       "name": "TÖV-Plakette mehr als 2 Monate überzogen",
       "euro": 15,
@@ -139,6 +171,50 @@
       "almanMalus": 3
     }
   ],
+  "fahndung": {
+    "ausloeser": [
+      { "id": "rot_gegangen", "abEuro": 0, "stufen": 0.5 },
+      { "id": "rotlicht", "abEuro": 0, "stufen": 1 },
+      { "id": "unfall", "abEuro": 0, "stufen": 1 },
+      { "id": "tempo_innerorts", "abEuro": 80, "stufen": 1 },
+      { "id": "tempo_ausserorts", "abEuro": 80, "stufen": 1 },
+      { "id": "kontrolle_durchbrochen", "abEuro": 0, "stufen": 2 }
+    ],
+    "vergessenSekunden": 120,
+    "festhaltenSekunden": 1.5,
+    "stufen": [
+      { "name": "Zollstock ermittelt", "violationId": "flucht_1", "streifen": 0, "suchSekunden": 12, "maxKmh": 0,
+        "start": "Oberwachtmeister Zollstock hat das gesehen und steigt aufs Damenfahrrad. Anhalten oder abhängen." },
+      { "name": "Streife unterwegs", "violationId": "flucht_2", "streifen": 1, "suchSekunden": 16, "maxKmh": 100,
+        "start": "Zollstock hat Verstärkung gerufen. Ein Streifenwagen ist unterwegs." },
+      { "name": "Zwei Streifen unterwegs", "violationId": "flucht_3", "streifen": 2, "suchSekunden": 20, "maxKmh": 115,
+        "start": "Zweite Streife angefordert. Das Formular dafür hatte vier Seiten." },
+      { "name": "Großfahndung", "violationId": "flucht_4", "streifen": 3, "suchSekunden": 26, "maxKmh": 130,
+        "start": "Großfahndung! Die Wache ist jetzt leer. Bitte heute nichts klauen." }
+    ],
+    "zurufe": [
+      "Halt! Stehen bleiben! Bitte!",
+      "Klingeling! Das ist eine dienstliche Klingel!",
+      "Ich habe Ihre Schuhgröße notiert!",
+      "Langsamer! Hier ist Schrittgeschwindigkeit!",
+      "Das gibt einen Eintrag! Mit Durchschlag!"
+    ],
+    "gefasstZollstock": [
+      "So. Absteigen muss ich jetzt auch noch. Das schreibe ich mit auf.",
+      "Bitte hier unterschreiben, hier, und hier. In Druckbuchstaben. Mit schwarzem Kugelschreiber."
+    ],
+    "gefasstStreife": [
+      "Guten Tag. Sie wissen, warum wir hier sind? Wir müssen erst nachsehen.",
+      "Formular 17b in dreifacher Ausfertigung. Der Kugelschreiber bleibt bitte hier."
+    ],
+    "abgehaengt": [
+      "Abgehängt. Zollstock notiert: Täter flüchtig, Kette abgesprungen.",
+      "Abgehängt. Die Akte wird trotzdem angelegt. Sie kommt in den Ordner Diverses.",
+      "Abgehängt. Die Fahndung endet pünktlich zum Feierabend."
+    ],
+    "fahrschule": "Ein Fahrschulwagen. Die Polizei hat Mitleid und bricht die Fahndung ab.",
+    "rempler": "Das war ein Streifenwagen. Der Lack kommt mit auf den Zettel."
+  },
   "tempoInnerorts": [
     {
       "ueber": 1,

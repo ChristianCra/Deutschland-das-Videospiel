@@ -124,7 +124,8 @@ Flensburg, Bußgeld, Alman-Level, Führerschein und TÖV. Zeiten sind Spielsekun
 | `punkte.entzugAb` | Ab so vielen Punkten ist der Führerschein weg (8) |
 | `punkte.tilgung` | Tilgungsfrist in Sekunden je nach Punkten des Verstoßes |
 | `punkte.seminar` | Fahreignungsseminar: `kosten`, `abzug`, nur bis `maxPunkte`, danach `sperreSekunden` Pause |
-| `katalog` | Verstöße mit `euro`, `punkte`, `fahrverbotMonate`, `almanMalus`. Der Code nutzt die IDs `rot_gegangen`, `rotlicht`, `kontrolle_durchbrochen`, `ohne_versicherung`, `maengel`, `unfall`, `ohne_fahrerlaubnis`, `fahrverbot_missachtet` und die TÖV-IDs aus `toev.ueberzogen` |
+| `katalog` | Verstöße mit `euro`, `punkte`, `fahrverbotMonate`, `almanMalus`. Der Code nutzt die IDs `rot_gegangen`, `rotlicht`, `kontrolle_durchbrochen`, `ohne_versicherung`, `maengel`, `unfall`, `ohne_fahrerlaubnis`, `fahrverbot_missachtet`, die TÖV-IDs aus `toev.ueberzogen` und die `violationId` aus `fahndung.stufen` |
+| `fahndung` | Polizeiverfolgung, siehe unten |
 | `tempoInnerorts`, `tempoAusserorts` | Tempostufen ab `ueber` km/h zu schnell (nach Toleranz). Außerorts gilt für Landstraße und Autobahn |
 | `mahnung` | Nach `fristSekunden` offener Bußgelder kommt eine Mahnung (+`gebuehr`, Alman-Malus). Nach `pfaendungAbMahnungen` pfändet der Gerichtsvollzieher. Wer vorher alles zahlt, bekommt `puenktlichBonus` Alman-Level |
 | `fuehrerschein` | `startKlassen`, `klassen` (Kosten, Prüfungsroute aus Straßenknoten, Zeitlimit), Theorie- und MPU-Regeln, Sperrfrist nach Entzug, Bonus und Malus |
@@ -135,6 +136,21 @@ Flensburg, Bußgeld, Alman-Level, Führerschein und TÖV. Zeiten sind Spielsekun
 | `texte` | Meldungen. In `mahnung` stehen `{0}` (offen) und `{1}` (Gebühr), in `pfaendung` `{0}`, in `toevUeberzogen` `{0}` (Monate) |
 
 Jeder Verstoß löst `GameEvents.TrafficViolation(id, euro)` aus. Spätere Systeme wie Fraktionen und Quests können daran anknüpfen.
+
+### Polizeiverfolgung
+
+`fahndung` in `ordnung.json` regelt, wann die Polizei einen verfolgt. Die Anzeige im HUD zeigt eine Kelle pro Stufe.
+
+| Feld | Inhalt |
+| --- | --- |
+| `ausloeser` | Welcher Verstoß (`id` aus dem Katalog) wie viele `stufen` bringt. `0.5` heißt erst beim zweiten Mal. Mit `abEuro` zählt er nur ab diesem Bußgeld |
+| `vergessenSekunden` | So lange dauert es ohne Verfolgung, bis eine ganze Stufe Verdacht vergessen ist |
+| `festhaltenSekunden` | So lange muss ein Verfolger neben einem stehen, bis man gefasst ist |
+| `stufen` | Höchstens 4. `name` (Anzeige), `violationId` (Bußgeld, wenn man gefasst wird), `streifen` (Anzahl Streifenwagen), `suchSekunden` (so lange außer Sicht bleiben), `maxKmh` der Streifenwagen, `start` (Meldung) |
+| `zurufe`, `gefasstZollstock` | Sätze von Zollstock, Sprachdateien `oberwachtmeister_zollstock/fahndung_zuruf_1` und `fahndung_gefasst_1` usw. |
+| `gefasstStreife`, `abgehaengt`, `fahrschule`, `rempler` | Weitere Texte |
+
+Auf Stufe 1 kommt Zollstock auf dem Damenfahrrad, ab Stufe 2 die Streifenwagen. Während eines Gesprächs, eines Minispiels oder einer Reise ruht die Verfolgung. Gespeichert wird sie nicht.
 
 ## map.json (Phase 4)
 
