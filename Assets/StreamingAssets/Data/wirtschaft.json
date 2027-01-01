@@ -629,6 +629,28 @@
       "text": "Der Knaller hat live aus der Lounge gestreamt"
     }
   ],
+  "maxPersonal": 3,
+  "personal": [
+    {"id": "uschi", "name": "Uschi", "text": "Seit 1987 an der Kasse. Kennt jeden. Mag keinen. Alle kommen wieder.", "lohn": 0.09, "umsatz": 0.08, "service": 0.5, "krank": 0.03},
+    {"id": "praktikant", "name": "Praktikant Finn", "text": "Will Erfahrung sammeln. Hat heute gelernt, wo der Lichtschalter ist.", "lohn": 0.02, "umsatz": 0.05, "service": 0, "krank": 0.1},
+    {"id": "juergen", "name": "Jürgen", "text": "Hat ein Attest für montags. Und für freitags. Dazwischen ein Arbeitstier.", "lohn": 0.05, "umsatz": 0.14, "service": 0.1, "krank": 0.35},
+    {"id": "sabrina", "name": "Social-Media-Sabrina", "text": "Filmt alles. Die Leute kommen wegen der Videos und bleiben wegen der Schlange.", "lohn": 0.1, "umsatz": 0.2, "service": 0.05, "krank": 0.08},
+    {"id": "heinz", "name": "Rentner Heinz", "text": "Arbeitet nur, damit er zu Hause raus ist. Erzählt jedem Kunden alles.", "lohn": 0.03, "umsatz": 0.03, "service": 0.3, "krank": 0.06},
+    {"id": "olga", "name": "Chefin Olga", "text": "Führt den Laden besser als du. Das sagt sie dir auch.", "lohn": 0.14, "umsatz": 0.15, "service": 0.45, "krank": 0.01},
+    {"id": "dennis", "name": "Dennis mit dem Lastenrad", "text": "Liefert bis an die Tür. Meistens an die richtige.", "lohn": 0.06, "umsatz": 0.13, "service": 0.05, "krank": 0.12},
+    {"id": "gisela", "name": "Gisela vom Empfang", "text": "Lächelt. Keiner weiß warum, aber es wirkt.", "lohn": 0.07, "umsatz": 0.06, "service": 0.4, "krank": 0.05},
+    {"id": "marvin", "name": "Minijob-Marvin", "text": "Anwesend. Das ist die Stärke.", "lohn": 0.03, "umsatz": 0.07, "service": 0, "krank": 0.15},
+    {"id": "roswitha", "name": "Qualitäts-Roswitha", "text": "Wischt dreimal nach und siezt sogar die Kaffeemaschine.", "lohn": 0.08, "umsatz": 0.07, "service": 0.45, "krank": 0.04},
+    {"id": "kevin", "name": "Verkaufstalent Kevin", "text": "Hat seiner Oma ihren eigenen Teppich verkauft. Zweimal.", "lohn": 0.11, "umsatz": 0.19, "service": 0.1, "krank": 0.1},
+    {"id": "erwin", "name": "Nachtschicht-Erwin", "text": "Schläft tagsüber. Und nachts, ehrlich gesagt, auch ein bisschen.", "lohn": 0.04, "umsatz": 0.1, "service": 0.1, "krank": 0.08}
+  ],
+  "preise": [
+    {"id": "kampfpreis", "name": "Kampfpreis", "faktor": 0.8},
+    {"id": "guenstig", "name": "günstig", "faktor": 0.9},
+    {"id": "normal", "name": "normal", "faktor": 1},
+    {"id": "gehoben", "name": "gehoben", "faktor": 1.15},
+    {"id": "touristen", "name": "Touristenpreis", "faktor": 1.3}
+  ],
   "dividenden": [
     {
       "itemId": "firmenanteile",

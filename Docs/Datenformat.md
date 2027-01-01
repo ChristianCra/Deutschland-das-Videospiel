@@ -221,6 +221,8 @@ Abgerechnet wird einmal pro Spielmonat (`monatSekunden`, 0 = wie `ordnung.json`,
 | `immobilien` | siehe unten, zusätzlich `typ`, `miete`, `nebenkosten`, `wertsteigerung` (Anteil pro Monat), `ausfallChance` |
 | `unternehmen` | siehe unten, zusätzlich `typ`, `umsatzMin`, `umsatzMax`, `kosten`, `fraktion` und `rufProMonat` (Ruf pro Monat Besitz), `ausbauten` (IDs in Kaufreihenfolge) |
 | `ausbauten` | `id`, `name`, `kosten`, `umsatzBonus` (Anteil), `kostenProMonat`, `text` |
+| `personal`, `maxPersonal` | Bewerber: `id`, `name`, `text`, `lohn` (Anteil am mittleren Umsatz), `umsatz` (mehr Kundschaft), `service` (0 bis 1, macht hohe Preise erträglich), `krank` (Chance pro Monat, Lohn läuft weiter). Jeder arbeitet nur in einem Unternehmen |
+| `preise` | Preisstufen mit `id`, `name`, `faktor`. Eine braucht `faktor` 1, sie gilt ohne Auswahl und in alten Spielständen |
 | `ereignisse` | Pro Unternehmen und Monat höchstens eins: `typen` (leer = alle), `chance`, `faktor` auf den Umsatz, einmalige `gebuehr`, `text` |
 | `dividenden` | Feste Einnahme pro Monat, solange `itemId` im Inventar liegt |
 | `zinsen` | Ab Freischaltung `brauchtUnlock`: `satz` auf den Kontostand, höchstens `maximum` |

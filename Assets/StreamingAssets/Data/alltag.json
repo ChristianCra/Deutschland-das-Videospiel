@@ -1737,6 +1737,22 @@
         "beschreibung": "Ein Auto komplett ausgebaut.",
         "ziel": 1,
         "zaehler": "tuning_voll"
+      },
+      {
+        "id": "firma_personal",
+        "steamId": "ACH_CHEF",
+        "name": "Arbeitgeber des Monats",
+        "beschreibung": "Den ersten Menschen eingestellt.",
+        "ziel": 1,
+        "zaehler": "personal_eingestellt"
+      },
+      {
+        "id": "firma_voll",
+        "steamId": "ACH_BETRIEB",
+        "name": "Mittelstand",
+        "beschreibung": "Alle Stellen in einem Unternehmen besetzt.",
+        "ziel": 1,
+        "zaehler": "firma_voll"
       }
     ]
   }

@@ -38,6 +38,10 @@ namespace Deutschland.Economy
         public int gekauftFuer;
         public List<string> ausbauten = new List<string>();
         public int letzterGewinn;
+        /// <summary>IDs der Angestellten aus wirtschaft.json → personal.</summary>
+        public List<string> personal = new List<string>();
+        /// <summary>ID der Preisstufe. Leer = Normalpreis.</summary>
+        public string preis;
     }
 
     /// <summary>
@@ -45,7 +49,7 @@ namespace Deutschland.Economy
     /// mit Miete, Umsatz, Ereignissen, Steuern, Rundfunkbeitrag, Dividenden und Zinsen.
     /// Reines C#, die Welt-Objekte (Schilder) rufen nur die öffentlichen Methoden auf.
     /// </summary>
-    public class Wirtschaft
+    public partial class Wirtschaft
     {
         readonly GameDatabase _db;
         readonly PlayerStats _stats;
@@ -113,8 +117,7 @@ namespace Deutschland.Economy
             {
                 var d = Data.Unternehmen(b.id);
                 if (d == null) continue;
-                Werte(d, b, out float bonus, out int extraKosten);
-                sum += (d.umsatzMin + d.umsatzMax) * 0.5f * (1f + bonus) - d.kosten - extraKosten;
+                sum += Schaetzung(d, b, Preis(b));
             }
             if (HatIrgendwas) sum -= Data.rundfunkbeitrag;
             return Mathf.RoundToInt(sum);
@@ -280,7 +283,8 @@ namespace Deutschland.Economy
                 var d = Data.Unternehmen(b.id);
                 if (d == null) continue;
                 Werte(d, b, out float bonus, out int extraKosten);
-                float umsatz = UnityEngine.Random.Range(d.umsatzMin, d.umsatzMax + 1) * (1f + bonus);
+                var krank = b.personal.FindAll(p => UnityEngine.Random.value < (Data.Person(p)?.krank ?? 0f));
+                float umsatz = UnityEngine.Random.Range(d.umsatzMin, d.umsatzMax + 1) * (1f + bonus) * Betrieb(b, Preis(b), krank);
                 int gebuehren = 0;
                 string ereignis = null;
                 foreach (var e in Data.ereignisse)
@@ -292,11 +296,12 @@ namespace Deutschland.Economy
                     ereignis = e.text;
                     break; // Ein Ereignis pro Unternehmen und Monat reicht.
                 }
-                int gewinn = Mathf.RoundToInt(umsatz) - d.kosten - extraKosten - gebuehren;
+                int gewinn = Mathf.RoundToInt(umsatz) - d.kosten - extraKosten - gebuehren - Loehne(d, b);
                 b.letzterGewinn = gewinn;
                 summe += gewinn;
                 if (gewinn > 0) steuerpflichtig += gewinn;
-                zeilen.Add($"{d.name}: {(gewinn >= 0 ? "+" : "")}{gewinn:N0} €" + (ereignis != null ? $" ({ereignis})" : ""));
+                zeilen.Add($"{d.name}: {(gewinn >= 0 ? "+" : "")}{gewinn:N0} €" + (ereignis != null ? $" ({ereignis})" : "")
+                    + (krank.Count > 0 ? $" (krank: {string.Join(", ", krank.ConvertAll(p => Data.Person(p).name))})" : ""));
                 if (!string.IsNullOrEmpty(d.fraktion) && d.rufProMonat != 0)
                     FactionSystem.GiveRep(_db, _stats, d.fraktion, d.rufProMonat);
             }

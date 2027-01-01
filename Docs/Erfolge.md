@@ -55,3 +55,5 @@ Neue Erfolge: in `alltag.json` eintragen (mit `steamId`), hier in die Liste und 
 | `ACH_RENNEN_GOLD` | Vollgas-Alman | Gold in allen sechs Rennen. | Zähler `rennen_gold` ≥ 6 |  |
 | `ACH_TUNING` | Nicht eingetragen | Das erste Tuningteil eingebaut. | Zähler `tuning_teile` ≥ 1 |  |
 | `ACH_TUNING_VOLL` | Tiefer, breiter, lauter | Ein Auto komplett ausgebaut. | Zähler `tuning_voll` ≥ 1 |  |
+| `ACH_CHEF` | Arbeitgeber des Monats | Den ersten Menschen eingestellt. | Zähler `personal_eingestellt` ≥ 1 |  |
+| `ACH_BETRIEB` | Mittelstand | Alle Stellen in einem Unternehmen besetzt. | Zähler `firma_voll` ≥ 1 |  |
