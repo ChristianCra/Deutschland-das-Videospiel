@@ -24,6 +24,11 @@ namespace Deutschland.Data
         public UnternehmenData[] unternehmen = new UnternehmenData[0];
         public AusbauData[] ausbauten = new AusbauData[0];
         public WirtschaftsEreignis[] ereignisse = new WirtschaftsEreignis[0];
+        /// <summary>So viele Leute passen in ein Unternehmen.</summary>
+        public int maxPersonal = 3;
+        public PersonalData[] personal = new PersonalData[0];
+        /// <summary>Preisstufen von billig nach teuer. Ohne Auswahl gilt die Stufe mit faktor 1.</summary>
+        public PreisStufe[] preise = new PreisStufe[0];
         public Dividende[] dividenden = new Dividende[0];
         public Zinsen zinsen = new Zinsen();
         public WirtschaftTexte texte = new WirtschaftTexte();
@@ -43,6 +48,12 @@ namespace Deutschland.Data
         public AusbauData Ausbau(string id)
         {
             foreach (var a in ausbauten) if (a.id == id) return a;
+            return null;
+        }
+
+        public PersonalData Person(string id)
+        {
+            foreach (var p in personal) if (p.id == id) return p;
             return null;
         }
     }
@@ -119,6 +130,28 @@ namespace Deutschland.Data
         /// <summary>Zusätzliche feste Kosten pro Monat.</summary>
         public int kostenProMonat;
         public string text;
+    }
+
+    /// <summary>Bewerber. Jeder arbeitet nur in einem Unternehmen. Die id steht im Spielstand.</summary>
+    [Serializable]
+    public class PersonalData
+    {
+        public string id, name, text;
+        /// <summary>Monatslohn als Anteil am mittleren Umsatz, damit er zum Kiosk wie zum Casino passt.</summary>
+        public float lohn;
+        /// <summary>Mehr Kundschaft als Anteil (0.1 = +10 %).</summary>
+        public float umsatz;
+        /// <summary>Service, 0 bis 1 über alle zusammen: Guter Service verzeiht hohe Preise.</summary>
+        public float service;
+        /// <summary>Chance pro Monat auf eine Krankschreibung. Der Lohn läuft weiter.</summary>
+        public float krank;
+    }
+
+    [Serializable]
+    public class PreisStufe
+    {
+        public string id, name;
+        public float faktor = 1f;
     }
 
     /// <summary>

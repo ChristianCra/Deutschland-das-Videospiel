@@ -64,7 +64,7 @@ namespace Deutschland.UI
             {
                 var d = data.Unternehmen(b.id);
                 if (d == null) continue;
-                sb.Append($"   {d.name}: letzter Monat {(b.letzterGewinn >= 0 ? "+" : "")}{b.letzterGewinn:N0} €, Ausbauten {b.ausbauten.Count}/{d.ausbauten.Length}\n");
+                sb.Append($"   {d.name}: letzter Monat {(b.letzterGewinn >= 0 ? "+" : "")}{b.letzterGewinn:N0} €, Ausbauten {b.ausbauten.Count}/{d.ausbauten.Length}, Personal {b.personal.Count}/{data.maxPersonal}, {w.Preis(b).name}\n");
             }
             if (w.State.letzteAbrechnung.Count > 0)
             {

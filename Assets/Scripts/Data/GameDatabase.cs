@@ -264,6 +264,10 @@ namespace Deutschland.Data
                 foreach (var a in u.ausbauten)
                     if (w.Ausbau(a) == null) errors.Add($"Unternehmen '{u.id}': Ausbau '{a}' fehlt in ausbauten.");
             }
+            var leute = new HashSet<string>();
+            foreach (var p in w.personal)
+                if (!leute.Add(p.id)) errors.Add($"Personal: ID '{p.id}' ist doppelt.");
+            if (!System.Array.Exists(w.preise, p => p.faktor == 1f)) errors.Add("Wirtschaft: Eine Preisstufe braucht faktor 1, das ist der Normalpreis.");
             foreach (var d in w.dividenden)
                 if (GetItem(d.itemId) == null) errors.Add($"Dividende: Gegenstand '{d.itemId}' fehlt in world.json.");
             if (w.zinsen != null && !string.IsNullOrEmpty(w.zinsen.brauchtUnlock) && !unlocks.Contains(w.zinsen.brauchtUnlock))

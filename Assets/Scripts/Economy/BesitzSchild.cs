@@ -12,7 +12,7 @@ namespace Deutschland.Economy
     /// Makler-Schild vor einer Immobilie oder einem Unternehmen (Phase 6).
     /// [E] zeigt Preis und Ertrag und bietet Kaufen, Verkaufen oder Ausbauen an.
     /// </summary>
-    public class BesitzSchild : Interactable
+    public partial class BesitzSchild : Interactable
     {
         public string besitzId;
         public bool istUnternehmen;
@@ -99,6 +99,8 @@ namespace Deutschland.Economy
                         w.Ausbauen(besitzId, out var m);
                         GameEvents.RaiseToast(m);
                     }));
+                choices.Add(new DialogueChoice($"Personal ({b.personal.Count}/{data.maxPersonal})", () => Personal()));
+                choices.Add(new DialogueChoice($"Preise ({w.Preis(b).name})", Preise));
                 int preis = w.Rueckkaufpreis(b);
                 choices.Add(new DialogueChoice($"{data.texte.verkaufen} ({preis:N0} €)", () =>
                 {
