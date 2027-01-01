@@ -224,15 +224,6 @@ Comic-Stil (`UI/UiStyle.cs`): helle Papier-Karten mit dicken Tinten-Umrissen und
 - **Dackel** aus dem Tierheim „Wuff & Weg“ an der Südallee (120 € Schutzgebühr, 10 € Hundesteuer im Monat): Name aussuchen, er läuft hinterher, fährt im Auto mit, bringt ab und zu Müll zum Trennen. Braucht Gassi (zu Fuß gehen) und Futter (Tierheim), sonst bellt er, auch in der Ruhezeit. **G** ruft und streichelt. Eigenes Modell: `Assets/Resources/Figuren/dackel` (mit Animator bekommt es `Tempo`).
 - **Erfolge**: 27 Stück, von „Formular A ausgefüllt“ und „Pünktlicher Zug gesehen“ bis „Grand mit Vieren“. Liste mit Steam-API-Namen und Anleitung für Steamworks: `Docs/Erfolge.md`.
 
-## Steam
-
-Alles für die Steam-Beta liegt in [`Docs/Steam/`](Docs/Steam/). Anfangen mit der [Launch-Checkliste](Docs/Steam/LAUNCH-CHECKLISTE.md).
-
-- **Steamworks.NET** ist als Paket eingebettet (`Packages/com.rlabrecque.steamworks.net`). `SteamManager` startet Steam beim Spielstart und schickt freigeschaltete Erfolge. Ohne Steam läuft das Spiel normal.
-- **App-ID** steht in `Assets/Scripts/Steam/SteamKonfig.cs` und ist bis zur echten App die 480 (Valves Testspiel). Umstellen mit `python Tools/steam_ids.py <AppID> <DepotID>`.
-- **Build**: Deutschland → Steam → Windows-Build (Beta), oder `Tools\build_windows.bat`. Ergebnis in `Builds/Windows/`.
-- **Upload**: `Tools\steam_upload.bat <Steam-Login>` lädt per SteamPipe hoch und setzt den Build auf den Branch `beta`.
-
 ## Koop
 
 Bis zu vier Leute laufen und fahren zusammen durch die Stadt: Hauptmenü oder Pause → **Koop**. Einer öffnet ein Spiel und bekommt einen Code, die anderen tippen ihn ein. Im selben WLAN geht es auch ohne Internet mit der Adresse des Gastgebers, mit Steam zusätzlich über die Freundesliste.
@@ -242,7 +233,16 @@ Bis zu vier Leute laufen und fahren zusammen durch die Stadt: Hauptmenü oder Pa
 - In der Pause läuft die Zeit weiter, solange Koop an ist.
 - Geparkte Autos der anderen sieht man noch nicht, nur gefahrene.
 - **Code**: `Assets/Scripts/Koop/`. `KoopPaket` ist das Format. Wer es ändert, zählt `Version` hoch, dann bekommen Spieler mit alter Version eine klare Meldung.
-- **Koop-Server**: `Server/koop_server.py` reicht die Pakete weiter, es läuft auf `games.vennovations.de`, UDP-Port 27028, im Ordner `~/koop-server`. Er speichert nichts. Die IP-Adresse kennt er nur, solange jemand verbunden ist, das gehört in die Datenschutzangaben. Starten: `docker compose up -d`, testen: `python Server/koop_server.py --test`. Die Adresse im Spiel steht in `CodeNetz.cs`.
+- **Koop-Server**: `Server/koop_server.py` reicht die Pakete weiter und läuft auf `games.vennovations.de`, UDP-Port 27028, im Ordner `~/koop-server`. Er speichert nichts. Die IP-Adresse kennt er nur, solange jemand verbunden ist, das gehört in die Datenschutzangaben. Starten: `docker compose up -d`, testen: `python Server/koop_server.py --test`. Die Adresse im Spiel steht in `CodeNetz.cs`.
+
+## Steam
+
+Alles für die Steam-Beta liegt in [`Docs/Steam/`](Docs/Steam/). Anfangen mit der [Launch-Checkliste](Docs/Steam/LAUNCH-CHECKLISTE.md).
+
+- **Steamworks.NET** ist als Paket eingebettet (`Packages/com.rlabrecque.steamworks.net`). `SteamManager` startet Steam beim Spielstart und schickt freigeschaltete Erfolge. Ohne Steam läuft das Spiel normal.
+- **App-ID** steht in `Assets/Scripts/Steam/SteamKonfig.cs` und ist bis zur echten App die 480 (Valves Testspiel). Umstellen mit `python Tools/steam_ids.py <AppID> <DepotID>`.
+- **Build**: Deutschland → Steam → Windows-Build (Beta), oder `Tools\build_windows.bat`. Ergebnis in `Builds/Windows/`.
+- **Upload**: `Tools\steam_upload.bat <Steam-Login>` lädt per SteamPipe hoch und setzt den Build auf den Branch `beta`.
 
 ## Projektstruktur
 
