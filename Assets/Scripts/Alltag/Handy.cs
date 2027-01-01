@@ -110,17 +110,17 @@ namespace Deutschland.Alltag
             tabs.SetParent(screen, false);
             MenuKit.Stretch(tabs, 8, 52, 8, 820 - 160);
             var grid = tabs.GetComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(144, 48);
+            grid.cellSize = new Vector2(107, 48);
             grid.spacing = new Vector2(6, 6);
             grid.childAlignment = TextAnchor.UpperCenter;
 
             _tabs.Clear();
-            _tabs.AddRange(new[] { "Feed", "Quests", "Konto", "Wetter", "Zettel" });
+            _tabs.AddRange(new[] { "Feed", "Quests", "Konto", "Wetter", "Zettel", "Zwerge" });
             foreach (var app in Apps) _tabs.Add(app.Key);
             for (int i = 0; i < _tabs.Count; i++)
             {
                 int idx = i;
-                var b = MenuKit.AddButton(tabs, _tabs[i], () => { _tab = idx; _nextRefresh = 0f; }, 48f, 20);
+                var b = MenuKit.AddButton(tabs, _tabs[i], () => { _tab = idx; _nextRefresh = 0f; }, 48f, 18);
                 var t = MenuKit.LabelOf(b);
                 if (t != null) t.alignment = TextAnchor.MiddleCenter;
                 _tabKnoepfe.Add(b);
@@ -187,6 +187,7 @@ namespace Deutschland.Alltag
                 case "Quests": _inhalt.text = Quests(gm); break;
                 case "Konto": _inhalt.text = Konto(gm); break;
                 case "Wetter": _inhalt.text = WetterApp(); break;
+                case "Zwerge": _inhalt.text = Stadt.Gartenzwerg.HandyText(gm); break;
                 case "Zettel": _inhalt.text = ZettelApp(); break;
                 default:
                     foreach (var app in Apps)

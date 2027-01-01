@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Deutschland.Stadt
 {
     /// <summary>
-    /// Baut beim Start alles aus stadt.json: Werkstätten, Bushaltestellen, Ladentheken und Pfandflaschen.
+    /// Baut beim Start alles aus stadt.json: Werkstätten, Bushaltestellen, Ladentheken, Pfandflaschen und Gartenzwerge.
     /// Wie content.json sind das nur ein paar Dutzend Objekte, sie stehen dauerhaft und werden nicht gestreamt.
     /// Die Gebäude dazu (Bäckerei, Autohaus, Krankenhaus ...) sind Wahrzeichen in map.json.
     /// </summary>
@@ -50,6 +50,11 @@ namespace Deutschland.Stadt
                     go.AddComponent<Pfandflasche>().Init(s.pfand.itemId, s.pfand.respawnSekunden);
                 }
             }
+
+            var zwerge = new GameObject("Gartenzwerge").transform;
+            zwerge.SetParent(root, false);
+            for (int i = 0; i < s.zwerge.orte.Length; i++)
+                new GameObject("Zwerg " + s.zwerge.orte[i].id).AddComponent<Gartenzwerg>().Attach(zwerge).Init(s.zwerge, s.zwerge.orte[i], i);
         }
 
         static T Attach<T>(this T component, Transform parent) where T : Component
