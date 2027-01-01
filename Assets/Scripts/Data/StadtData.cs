@@ -19,6 +19,7 @@ namespace Deutschland.Data
         public LadenData[] laeden = new LadenData[0];
         public PfandEinstellungen pfand = new PfandEinstellungen();
         public ZwergeEinstellungen zwerge = new ZwergeEinstellungen();
+        public RennStrecke[] rennen = new RennStrecke[0];
 
         public HaltestelleData Haltestelle(string id)
         {
@@ -229,6 +230,45 @@ namespace Deutschland.Data
     {
         public string id;
         public float x, y, z, rotY;
+    }
+
+    /// <summary>
+    /// Rennen (mit gegner) oder Zeitfahren (ohne). Die id steht im Spielstand, also nicht umbenennen.
+    /// Die Starttafel steht bei x, z, gefahren wird vom ersten bis zum letzten Punkt.
+    /// </summary>
+    [Serializable]
+    public class RennStrecke
+    {
+        public string id, name, sprecher, text;
+        public float x, z, rotY;
+        /// <summary>Geliehenes Fahrzeug (world.json). Leer = mit dem eigenen Auto.</summary>
+        public string fahrzeug;
+        /// <summary>Höchsttempo des geliehenen Fahrzeugs, 0 = wie in world.json.</summary>
+        public float fahrzeugKmh;
+        /// <summary>false: Die Polizei weiß von nichts und fährt entsprechend mit.</summary>
+        public bool genehmigt = true;
+        /// <summary>Für Gold. Silber bringt die Hälfte, Bronze ein Drittel.</summary>
+        public int preisgeld;
+        /// <summary>Zeiten in Sekunden, nur ohne Gegner.</summary>
+        public float gold, silber, bronze;
+        /// <summary>So nah (Meter) muss man an einen Kontrollpunkt heran.</summary>
+        public float radius = 12f;
+        public RennGegner[] gegner = new RennGegner[0];
+        public RennPunkt[] punkte = new RennPunkt[0];
+    }
+
+    [Serializable]
+    public class RennGegner
+    {
+        public string name, fahrzeug;
+        /// <summary>Höchsttempo, 0 = wie in world.json.</summary>
+        public float kmh;
+    }
+
+    [Serializable]
+    public class RennPunkt
+    {
+        public float x, z;
     }
 
     /// <summary>Event-IDs, die die Stadt an das Quest-System meldet (Ziel-Typ "interact").</summary>

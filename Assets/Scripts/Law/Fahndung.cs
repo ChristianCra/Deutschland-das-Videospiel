@@ -207,6 +207,7 @@ namespace Deutschland.Law
             if (Stufe == 0) return;
             string verstoss = Aktuell.violationId;
             Ende(null);
+            Stadt.Rennen.Instance?.Abbruch("Rennen vorbei. Die Siegerehrung findet auf der Wache statt.");
             var texte = vonZollstock ? Regeln.gefasstZollstock : Regeln.gefasstStreife;
             string name = vonZollstock ? GameManager.Instance.Database.GetCharacter(Zollstock)?.name ?? "Zollstock" : "Streifenpolizist";
             var zeilen = new List<DialogueLine>();

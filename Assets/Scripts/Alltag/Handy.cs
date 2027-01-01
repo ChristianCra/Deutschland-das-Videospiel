@@ -115,7 +115,7 @@ namespace Deutschland.Alltag
             grid.childAlignment = TextAnchor.UpperCenter;
 
             _tabs.Clear();
-            _tabs.AddRange(new[] { "Feed", "Quests", "Konto", "Wetter", "Zettel", "Zwerge" });
+            _tabs.AddRange(new[] { "Feed", "Quests", "Konto", "Wetter", "Zettel", "Zwerge", "Rennen" });
             foreach (var app in Apps) _tabs.Add(app.Key);
             for (int i = 0; i < _tabs.Count; i++)
             {
@@ -188,6 +188,7 @@ namespace Deutschland.Alltag
                 case "Konto": _inhalt.text = Konto(gm); break;
                 case "Wetter": _inhalt.text = WetterApp(); break;
                 case "Zwerge": _inhalt.text = Stadt.Gartenzwerg.HandyText(gm); break;
+                case "Rennen": _inhalt.text = Stadt.Rennen.HandyText(gm); break;
                 case "Zettel": _inhalt.text = ZettelApp(); break;
                 default:
                     foreach (var app in Apps)

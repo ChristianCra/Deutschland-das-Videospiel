@@ -95,6 +95,8 @@ namespace Deutschland.UI
         Text _fahndungText;
         RectTransform _radio;
         Text _radioText;
+        RectTransform _rennen;
+        Text _rennenText;
         readonly Queue<string> _toasts = new Queue<string>();
         float _toastUntil;
         float _nextRefresh;
@@ -223,6 +225,13 @@ namespace Deutschland.UI
             _radioText = UIFactory.Label(_radio, "RadioText", 24, TextAnchor.MiddleCenter, UiStyle.Text, 0f);
             MenuKit.Stretch((RectTransform)_radioText.transform, 20, 8, 20, 8);
             _radio.gameObject.SetActive(false);
+
+            // Rennen: Zeit, Platz und nächster Kontrollpunkt unter der Uhr.
+            _rennen = UIFactory.Panel(root, "Rennen", new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -90), new Vector2(350, 108), UiStyle.CardStrong);
+            _rennen.GetComponent<Image>().raycastTarget = false;
+            _rennenText = UIFactory.Label(_rennen, "RennenText", 23, TextAnchor.MiddleCenter, UiStyle.Text, 0f);
+            MenuKit.Stretch((RectTransform)_rennenText.transform, 12, 8, 12, 8);
+            _rennen.gameObject.SetActive(false);
 
             // Meldungen: Pille oben Mitte unter den Balken.
             _toastPanel = UIFactory.Panel(root, "Toast", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(860, 60), UiStyle.CardStrong);
@@ -602,6 +611,14 @@ namespace Deutschland.UI
             bool an = _gameplayVisible && !string.IsNullOrEmpty(text);
             if (_radio.gameObject.activeSelf != an) _radio.gameObject.SetActive(an);
             if (an) _radioText.text = text;
+        }
+
+        /// <summary>Stand im laufenden Rennen. null blendet aus.</summary>
+        public void SetRennen(string text)
+        {
+            bool an = _gameplayVisible && !string.IsNullOrEmpty(text);
+            if (_rennen.gameObject.activeSelf != an) _rennen.gameObject.SetActive(an);
+            if (an) _rennenText.text = text;
         }
 
         void UpdateBuffBar()

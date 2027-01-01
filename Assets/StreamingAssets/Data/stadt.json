@@ -1146,6 +1146,102 @@
       "Der Automat piept und spuckt eine Flasche wieder aus. Er mag dich nicht."
     ]
   },
+  "rennen": [
+    {
+      "id": "traktor",
+      "name": "Großer Preis von Bayerndorf",
+      "sprecher": "Schorsch Huber",
+      "text": "Zwei Runden über die Wiese, drei Bauern, null Bremsen. Den Traktor stell ich, frisiert hab ihn nicht ich.",
+      "x": 1338,
+      "z": -1400,
+      "rotY": 45,
+      "fahrzeug": "traktor",
+      "fahrzeugKmh": 55,
+      "preisgeld": 3000,
+      "radius": 14,
+      "gegner": [
+        {"name": "Turbo-Toni", "fahrzeug": "traktor", "kmh": 52},
+        {"name": "Hilde Vollgas", "fahrzeug": "traktor", "kmh": 55},
+        {"name": "Bauer Obermoser", "fahrzeug": "traktor", "kmh": 49}
+      ],
+      "punkte": [{ "x": 1330, "z": -1404 }, { "x": 1278, "z": -1463.7 }, { "x": 1211, "z": -1471 }, { "x": 1203.7, "z": -1526.8 }, { "x": 1278, "z": -1541.7 }, { "x": 1367, "z": -1526.8 }, { "x": 1426.6, "z": -1519.4 }, { "x": 1441.4, "z": -1463.7 }, { "x": 1367, "z": -1445 }, { "x": 1330, "z": -1404 }, { "x": 1278, "z": -1463.7 }, { "x": 1211, "z": -1471 }, { "x": 1203.7, "z": -1526.8 }, { "x": 1278, "z": -1541.7 }, { "x": 1367, "z": -1526.8 }, { "x": 1426.6, "z": -1519.4 }, { "x": 1441.4, "z": -1463.7 }, { "x": 1367, "z": -1445 }, { "x": 1330, "z": -1404 }]
+    },
+    {
+      "id": "altstadtring",
+      "name": "Altstadtring-Zeitfahren",
+      "sprecher": "Rennleiterin Annegret",
+      "text": "Einmal um die Altstadt, gegen die Uhr. Der Ring ist nicht gesperrt, der Stau gehört zur Wertung.",
+      "x": -512.5,
+      "z": 96,
+      "rotY": 90,
+      "preisgeld": 2000,
+      "gold": 125,
+      "silber": 150,
+      "bronze": 190,
+      "punkte": [{ "x": -520, "z": 100 }, { "x": -520, "z": 400 }, { "x": -66, "z": 500 }, { "x": -66, "z": 44 }, { "x": -66, "z": -400 }, { "x": -520, "z": -400 }, { "x": -520, "z": 100 }]
+    },
+    {
+      "id": "rhein",
+      "name": "Rheinbrücken-Sprint",
+      "sprecher": "Rennleiterin Annegret",
+      "text": "Über die Brücke und die Landstraße bis kurz vor Schanzendorf. Der Blitzer auf der Brücke macht heute nur Zielfotos.",
+      "x": -545,
+      "z": -2.7,
+      "rotY": 0,
+      "preisgeld": 2500,
+      "gold": 70,
+      "silber": 85,
+      "bronze": 105,
+      "punkte": [{ "x": -540, "z": -10 }, { "x": -880, "z": -10 }, { "x": -1250, "z": -10 }, { "x": -1486, "z": 1100 }]
+    },
+    {
+      "id": "hafen",
+      "name": "Hafen-Cup",
+      "sprecher": "Kranführer Detlef",
+      "text": "Vom Zubringer über die Kaistraße ans Stahlwerk und rüber zum Stadion. Wer im Becken landet, wird gewertet, aber nicht geborgen.",
+      "x": 188,
+      "z": 392.3,
+      "rotY": 180,
+      "preisgeld": 4000,
+      "gegner": [
+        {"name": "Container-Conny", "fahrzeug": "pickup"},
+        {"name": "Gabelstapler-Gerd", "fahrzeug": "kombi"}
+      ],
+      "punkte": [{ "x": 185, "z": 400 }, { "x": 700, "z": 400 }, { "x": 1250, "z": 560 }, { "x": 1250, "z": 900 }, { "x": 1530, "z": 225 }]
+    },
+    {
+      "id": "feierabend",
+      "name": "Feierabendrennen A 0815",
+      "sprecher": "Der mit der Sonnenbrille",
+      "text": "Kein Aushang, kein Amt, keine Warnweste. Autobahn, Stadion, Stahlwerk. Wenn einer fragt: Wir sind ein Chor.",
+      "x": 285,
+      "z": -17.7,
+      "rotY": 180,
+      "genehmigt": false,
+      "preisgeld": 6000,
+      "gegner": [
+        {"name": "Tiefergelegt-Timo", "fahrzeug": "limousine"},
+        {"name": "Leasing-Lars", "fahrzeug": "mastang"}
+      ],
+      "punkte": [{ "x": 290, "z": -10 }, { "x": 1300, "z": -10 }, { "x": 1650, "z": 200 }, { "x": 1530, "z": 225 }, { "x": 1250, "z": 900 }]
+    },
+    {
+      "id": "semmel",
+      "name": "Semmel-Express",
+      "sprecher": "Bäckermeister Krume",
+      "text": "Vom Wohnviertel bis zum Bankenviertel, bevor die Semmeln kalt sind. Den Lieferwagen stell ich. Der Motor ist neu, die Bremsen sind von gestern.",
+      "x": 879,
+      "z": -495.3,
+      "rotY": -7.6,
+      "fahrzeug": "lieferwagen",
+      "fahrzeugKmh": 130,
+      "preisgeld": 2000,
+      "gold": 105,
+      "silber": 130,
+      "bronze": 180,
+      "punkte": [{ "x": 880, "z": -502.7 }, { "x": 150, "z": -600 }, { "x": -66, "z": -400 }, { "x": -66, "z": 44 }, { "x": -66, "z": 470 }]
+    }
+  ],
   "zwerge": {
     "belohnung": 50,
     "sprueche": [

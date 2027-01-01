@@ -27,6 +27,7 @@ namespace Deutschland.UI
         static readonly Color Landmark = new Color32(136, 209, 241, 255);
         static readonly Color Stop = new Color32(123, 225, 175, 255);
         static readonly Color Workshop = new Color32(242, 151, 110, 255);
+        static readonly Color Race = new Color32(240, 120, 190, 255);
         static readonly Color QuestGiver = new Color32(255, 242, 211, 255);
         static readonly Color Route = new Color32(117, 230, 246, 255);
         static readonly Color You = new Color32(255, 219, 104, 255);
@@ -178,14 +179,15 @@ namespace Deutschland.UI
             _location.resizeTextForBestFit = true;
             _location.resizeTextMinSize = 16;
             _location.resizeTextMaxSize = 23;
-            Marker(legend, 24f).anchoredPosition = new Vector2(-94f, 65f);
-            CardLabel(legend, "Du · Blickrichtung", new Vector2(15f, 65f), new Vector2(174f, 26f), 17, Street)
+            Marker(legend, 24f).anchoredPosition = new Vector2(-94f, 50f);
+            CardLabel(legend, "Du · Blickrichtung", new Vector2(15f, 50f), new Vector2(174f, 26f), 17, Street)
                 .alignment = TextAnchor.MiddleLeft;
-            LegendRow(legend, "Wahrzeichen", Landmark, 24);
-            LegendRow(legend, "Haltestelle", Stop, -17);
+            LegendRow(legend, "Wahrzeichen", Landmark, 8);
+            LegendRow(legend, "Haltestelle", Stop, -25);
             LegendRow(legend, "Werkstatt", Workshop, -58);
-            LegendRow(legend, "Autobahn", Highway, -99);
-            LegendRow(legend, "Questgeber", QuestGiver, -140);
+            LegendRow(legend, "Autobahn", Highway, -91);
+            LegendRow(legend, "Questgeber", QuestGiver, -124);
+            LegendRow(legend, "Rennen", Race, -157);
             _routeLabel = CardLabel(legend, ChooseTarget, new Vector2(0, -183), new Vector2(216, 50), 17, Route);
             CardLabel(legend, "[Esc] Karte schließen", new Vector2(0, -232), new Vector2(224, 26), 17, Color.white);
             var zoomBar = Box(shade, "Zoom", new Vector2(424f, -167f), new Vector2(242f, 62f), Ink);
@@ -329,6 +331,7 @@ namespace Deutschland.UI
             {
                 foreach (var h in db.Stadt.haltestellen) Dot(root, h.name, ToMap(h.x, h.z), Stop, expanded ? 6f : 4f);
                 foreach (var w in db.Stadt.werkstaetten) Dot(root, w.name, ToMap(w.x, w.z), Workshop, expanded ? 7f : 4f);
+                foreach (var r in db.Stadt.rennen) Dot(root, r.name, ToMap(r.x, r.z), Race, expanded ? 8f : 4f);
             }
         }
 

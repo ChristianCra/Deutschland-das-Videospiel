@@ -71,7 +71,7 @@ namespace Deutschland.Traffic
             if (!Active || _running || _checkedThisShift) return;
             var tm = TrafficManager.Instance;
             var car = tm != null ? tm.PlayerVehicle : null;
-            if (car == null) return;
+            if (car == null || Stadt.Rennen.FreieFahrt) return;
             Vector3 p = car.transform.position;
             p.y = 0f;
             if (Vector3.Distance(p, _roadPoint) > 9f) return;

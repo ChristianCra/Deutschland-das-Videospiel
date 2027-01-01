@@ -1697,6 +1697,30 @@
         "beschreibung": "Alle 50 Gartenzwerge befreit.",
         "ziel": 50,
         "zaehler": "gartenzwerge"
+      },
+      {
+        "id": "rennen_erste",
+        "steamId": "ACH_RENNEN",
+        "name": "Startnummer 1",
+        "beschreibung": "Die erste Medaille bei einem Rennen geholt.",
+        "ziel": 1,
+        "zaehler": "rennen_medaillen"
+      },
+      {
+        "id": "rennen_traktor",
+        "steamId": "ACH_TRAKTOR",
+        "name": "Herr der Furchen",
+        "beschreibung": "Den Großen Preis von Bayerndorf gewonnen.",
+        "ziel": 1,
+        "zaehler": "rennen_traktor_gold"
+      },
+      {
+        "id": "rennen_gold",
+        "steamId": "ACH_RENNEN_GOLD",
+        "name": "Vollgas-Alman",
+        "beschreibung": "Gold in allen sechs Rennen.",
+        "ziel": 6,
+        "zaehler": "rennen_gold"
       }
     ]
   }
