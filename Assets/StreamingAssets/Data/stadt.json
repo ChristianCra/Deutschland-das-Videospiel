@@ -1242,6 +1242,88 @@
       "punkte": [{ "x": 880, "z": -502.7 }, { "x": 150, "z": -600 }, { "x": -66, "z": -400 }, { "x": -66, "z": 44 }, { "x": -66, "z": 470 }]
     }
   ],
+  "tuning": {
+    "lackPreis": 600,
+    "farben": [
+      { "name": "Feuerwehrrot", "hex": "#D9473F" },
+      { "name": "Amtsblau", "hex": "#2F7FD6" },
+      { "name": "Postgelb", "hex": "#F2B632" },
+      { "name": "Schrebergrün", "hex": "#4BAA5E" },
+      { "name": "Warnwestenorange", "hex": "#F07F2E" },
+      { "name": "Lila Laune", "hex": "#7A5CC7" },
+      { "name": "Kalkweiß", "hex": "#EDEDE6" },
+      { "name": "Behördengrau", "hex": "#A7B0B8" },
+      { "name": "Trauerrandschwarz", "hex": "#26282E" },
+      { "name": "Magentafrei-Pink", "hex": "#E0529C" },
+      { "name": "Mintgrün wie Omas Bad", "hex": "#8ED1B8" },
+      { "name": "Gold, aber ehrlich", "hex": "#C9A13B" }
+    ],
+    "teile": [
+      {
+        "id": "motor",
+        "name": "Motor",
+        "wirkung": "mehr Tempo",
+        "preise": [
+          1500,
+          4000,
+          9000
+        ],
+        "sprueche": [
+          "Chip drin. Der Wagen denkt jetzt, er wär ein größerer.",
+          "Andere Nockenwelle, anderer Auspuff, andere Nachbarn.",
+          "Mehr geht nicht. Ab jetzt ist das kein Auto mehr, das ist eine Beschwerde."
+        ]
+      },
+      {
+        "id": "bremsen",
+        "name": "Bremsen",
+        "wirkung": "kürzerer Bremsweg",
+        "preise": [
+          800,
+          2200
+        ],
+        "sprueche": [
+          "Neue Beläge. Die alten waren mehr so eine Empfehlung.",
+          "Rennbremsen. Bitte die Brille festhalten."
+        ]
+      },
+      {
+        "id": "reifen",
+        "name": "Reifen",
+        "wirkung": "bessere Lenkung, mehr Halt bei Nässe",
+        "preise": [
+          600,
+          1600
+        ],
+        "sprueche": [
+          "Von O bis O, wie es sich gehört.",
+          "Breitreifen. Passt gerade so unters Blech und gerade nicht in die Garage."
+        ]
+      },
+      {
+        "id": "spoiler",
+        "name": "Heckflügel",
+        "wirkung": "nur fürs Auge",
+        "preise": [
+          450
+        ],
+        "sprueche": [
+          "Pommestheke montiert. Da passt auch ein Bier drauf. Nur im Stand."
+        ]
+      },
+      {
+        "id": "neon",
+        "name": "Unterbodenlicht",
+        "wirkung": "nur fürs Auge",
+        "preise": [
+          350
+        ],
+        "sprueche": [
+          "Leuchtet. Der Maulwurf hat sich schon beschwert."
+        ]
+      }
+    ]
+  },
   "zwerge": {
     "belohnung": 50,
     "sprueche": [

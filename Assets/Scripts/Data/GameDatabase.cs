@@ -222,6 +222,10 @@ namespace Deutschland.Data
                 if (!zwerge.Add(z.id)) errors.Add($"Gartenzwerg: ID '{z.id}' ist doppelt.");
                 if (!Map.Contains(z.x, z.z)) errors.Add($"Gartenzwerg '{z.id}' steht außerhalb der Karte.");
             }
+            foreach (var f in s.tuning.farben)
+                if (!UnityEngine.ColorUtility.TryParseHtmlString(f.hex, out _)) errors.Add($"Tuning: Farbe '{f.name}' hat keinen gültigen Farbwert '{f.hex}'.");
+            foreach (var t in s.tuning.teile)
+                if (t.preise.Length == 0) errors.Add($"Tuning '{t.id}' hat keine Preise.");
             var rennen = new HashSet<string>();
             foreach (var r in s.rennen)
             {

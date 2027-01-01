@@ -92,7 +92,9 @@ namespace Deutschland.Vehicles
         public bool OutOfFuel => Fuel <= 0.001f;
 
         /// <summary>Höchstgeschwindigkeit in m/s. Ein schlechter Zustand kostet bis zur Hälfte.</summary>
-        public float MaxSpeedMs => Data == null ? 0f : Data.maxSpeedKmh / 3.6f * (0.5f + 0.5f * Zustand / 100f);
+        public float MaxSpeedMs => Data == null ? 0f : Data.maxSpeedKmh / 3.6f * (0.5f + 0.5f * Zustand / 100f) * (1f + 0.06f * Stufe("motor"));
+
+        int Stufe(string teil) => Record != null ? Record.Stufe(teil) : 0;
 
         public float Length => Data != null ? Data.laenge : 4f;
         public float Width => Data != null ? Data.breite : 1.8f;
@@ -286,7 +288,8 @@ namespace Deutschland.Vehicles
             bool boosting = IsPlayerDriven && BoostHeld && engine && Throttle > 0.01f
                 && Brake <= 0.01f && !Handbrake && speed >= 0f;
             float maxSpeed = MaxSpeedMs * (boosting ? 1.2f : 1f);
-            float acceleration = Data.beschleunigung * (boosting ? 1.5f : 1f);
+            float acceleration = Data.beschleunigung * (boosting ? 1.5f : 1f) * (1f + 0.15f * Stufe("motor"));
+            float bremskraft = 9f * (1f + 0.2f * Stufe("bremsen"));
             // Nach Loslassen des Boosts baut der Rollwiderstand das zusätzliche Tempo ab.
             float speedCap = IsPlayerDriven ? Mathf.Max(maxSpeed, speed) : maxSpeed;
 
@@ -295,12 +298,12 @@ namespace Deutschland.Vehicles
 
             if (engine && Throttle > 0.01f)
             {
-                if (speed < -0.3f) brakeDecel = 9f * Throttle; // erst bremsen, dann vorwärts
+                if (speed < -0.3f) brakeDecel = bremskraft * Throttle; // erst bremsen, dann vorwärts
                 else accel = Throttle * acceleration * Mathf.Clamp01(1f - speed / Mathf.Max(0.1f, maxSpeed));
             }
             if (Brake > 0.01f)
             {
-                if (speed > 0.5f) brakeDecel = Mathf.Max(brakeDecel, 9f * Brake);
+                if (speed > 0.5f) brakeDecel = Mathf.Max(brakeDecel, bremskraft * Brake);
                 else if (AllowReverse && engine) accel -= Brake * Data.beschleunigung * 0.6f * Mathf.Clamp01(1f + speed / MaxReverseMs);
                 else brakeDecel = Mathf.Max(brakeDecel, 9f);
             }
@@ -311,7 +314,8 @@ namespace Deutschland.Vehicles
             }
 
             // Glätte: längere Bremswege, schwammige Lenkung, Auto zieht leicht zur Seite.
-            float glatt = IsPlayerDriven ? Mathf.Clamp01(Glaette) : 0f;
+            int reifen = Stufe("reifen");
+            float glatt = IsPlayerDriven ? Mathf.Clamp01(Glaette) * (1f - 0.3f * reifen) : 0f;
             if (glatt > 0f)
             {
                 brakeDecel *= 1f - 0.65f * glatt;
@@ -326,7 +330,7 @@ namespace Deutschland.Vehicles
 
             // Lenken: langsam wendig, schnell träge. Im Stand dreht nichts (außer beim KI-Wenden).
             float speedFactor = Mathf.Clamp01(Mathf.Abs(speed) / 4f);
-            float steerDegPerSecond = Mathf.Lerp(95f, 35f, Mathf.Clamp01(Mathf.Abs(speed) / 30f));
+            float steerDegPerSecond = Mathf.Lerp(95f, 35f, Mathf.Clamp01(Mathf.Abs(speed) / 30f)) * (1f + 0.1f * reifen);
             float yaw = Steer * steerDegPerSecond * speedFactor * Mathf.Sign(speed) * (1f - 0.45f * glatt) + ExtraYawPerSecond;
             if (glatt > 0.5f && Mathf.Abs(speed) > 8f) yaw += (Mathf.PerlinNoise(Time.time * 0.7f, 0.3f) - 0.5f) * 30f * glatt;
             if (Mathf.Abs(yaw) > 0.01f)
