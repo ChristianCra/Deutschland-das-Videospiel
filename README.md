@@ -233,6 +233,10 @@ Alles für die Steam-Beta liegt in [`Docs/Steam/`](Docs/Steam/). Anfangen mit de
 - **Build**: Deutschland → Steam → Windows-Build (Beta), oder `Tools\build_windows.bat`. Ergebnis in `Builds/Windows/`.
 - **Upload**: `Tools\steam_upload.bat <Steam-Login>` lädt per SteamPipe hoch und setzt den Build auf den Branch `beta`.
 
+## itch.io
+
+`Tools\itch_build.bat` baut die Version ohne Steam und packt sie als zip. Ablauf, Einstellungen und Seitentext: [`Docs/Itch/Release.md`](Docs/Itch/Release.md).
+
 ## Projektstruktur
 
 ```

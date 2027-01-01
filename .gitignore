@@ -47,6 +47,9 @@ Thumbs.db
 /Assets/StreamingAssets/Stimmen/radio_lokal/
 /Assets/StreamingAssets/Stimmen/radio_lokal.meta
 
+# itch.io: Upload-Werkzeug butler
+/Itch/butler/
+
 # SteamPipe: Upload-Protokolle und Cache von steamcmd
 /Steam/output/
 /Steam/steamcmd/

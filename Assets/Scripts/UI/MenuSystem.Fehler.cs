@@ -84,7 +84,12 @@ namespace Deutschland.UI
 
             var reihe = MenuKit.Row(col, "Senden", 52f, 12f);
             MenuKit.AddButton(reihe, "Bericht speichern", () => SubmitBug(false), 52f, 26);
+#if ITCH_BUILD
+            if (BugReporter.ItchSeite.Length > 0)
+                MenuKit.AddButton(reihe, "Auf itch.io melden", () => SubmitBug(true), 52f, 26);
+#else
             MenuKit.AddButton(reihe, "Auf GitHub melden", () => SubmitBug(true), 52f, 26);
+#endif
             MenuKit.AddButton(col, "Ordner mit Berichten öffnen", () => BugReporter.OpenFolder(_bugLastDir), 40f, 24);
 
             var status = MenuKit.Heading(col, _bugStatus ?? "", 22, UIFactory.Gold, 50f);
@@ -94,7 +99,7 @@ namespace Deutschland.UI
             MenuKit.Select(first.GetComponent<Selectable>());
         }
 
-        void SubmitBug(bool github)
+        void SubmitBug(bool online)
         {
             if (_bugText.Trim().Length < 5)
             {
@@ -111,11 +116,16 @@ namespace Deutschland.UI
             else
             {
                 _bugLastDir = dir;
-                if (github)
+                if (online)
                 {
+#if ITCH_BUILD
+                    BugReporter.OpenItch(category, _bugText);
+                    _bugStatus = "Der Bericht liegt in der Zwischenablage. Auf der Spielseite mit Strg+V in die Kommentare einfügen.";
+#else
                     BugReporter.OpenGitHub(category, _bugText, dir);
                     BugReporter.OpenFolder(dir);
                     _bugStatus = "Im Browser ist die Meldung vorausgefüllt. Bildschirmfoto aus dem Ordner einfach hineinziehen.";
+#endif
                 }
                 else
                 {
