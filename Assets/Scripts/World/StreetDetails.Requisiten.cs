@@ -533,7 +533,7 @@ namespace Deutschland.World
             LowPoly.Box(walls, Vector3.down * .5f, Vector3.one, 0f, 0f, false);
             for (int i = 0; i < walls.uvs.Count; i++)
                 walls.uvs[i] = Vector2.Scale(walls.uvs[i], new Vector2(Mathf.Abs(walls.normals[i].z) > .5f ? a : b, v));
-            cube.GetComponent<MeshFilter>().sharedMesh = walls.ToMesh("Fassade " + cube.name);
+            cube.GetComponent<MeshFilter>().sharedMesh = walls.ToMesh(CityMesher.BuildingMeshPrefix + " Fassade " + cube.name);
             cube.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Facade(fassade, tint);
 
             var dach = VehicleFactory.Prop(cube.transform, "Dach", PrimitiveType.Cube, Vector3.zero, Vector3.one, tint);

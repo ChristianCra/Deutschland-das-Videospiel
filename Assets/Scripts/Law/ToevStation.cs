@@ -40,6 +40,7 @@ namespace Deutschland.Law
                 var wand = VehicleFactory.Prop(transform, "Hallenwand", PrimitiveType.Cube, center + transform.forward * 3f + transform.right * side + Vector3.up * 2.5f, new Vector3(0.4f, 5f, 6f), new Color(0.85f, 0.85f, 0.85f), keepCollider: true);
                 wand.transform.rotation = transform.rotation;
             }
+            World.StreetDetails.Toev(transform);
             var schild = new GameObject("TÖV Schild");
             schild.transform.SetParent(transform, false);
             schild.transform.position = center - transform.forward * 5f;

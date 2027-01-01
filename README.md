@@ -135,7 +135,7 @@ Alle anderen 29 Quests stehen schon in `quests.json`. Solange `GameManager.proto
 - **Charakterauswahl** mit Maus und Tastatur, Porträtfläche in der Figurenfarbe, Zurück ins Hauptmenü.
 - **Pausenmenü** auf Esc: die Zeit steht. Weiterspielen, Speichern, Laden, Optionen, Hauptmenü, Beenden (die letzten beiden fragen nach).
 - **Speicherplätze**: Schnellspeicher (F5/F9, wie bisher `spielstand.json`), drei freie Plätze und ein automatischer Spielstand alle 5 Minuten Spielzeit (`GameManager.autosaveSeconds`). Die Liste zeigt Figur, Kontostand, Spielzeit und Datum.
-- **Optionen** (in den PlayerPrefs, unabhängig vom Spielstand): Lautstärken, Qualitätsstufe, Vollbild, Auflösung, VSync, Bildratenbegrenzung, Sichtweite, Schatten, Nachbearbeitung, Kameraabstand, Tastenhinweise im HUD, Tastenbelegung zum Nachlesen.
+- **Optionen** (in den PlayerPrefs, unabhängig vom Spielstand): Lautstärken, Qualitätsstufe, Vollbild, Auflösung, VSync, Bildratenbegrenzung, Sichtweite, Schatten, Nachbearbeitung, Kameraabstand, Tastenhinweise im HUD (gehen nach fünf Minuten Spielzeit einmal von selbst aus), Tastenbelegung zum Nachlesen.
 - **Credits** laufen durch und kommen aus `StreamingAssets/Data/credits.txt` (`#` und `##` sind Überschriften).
 - Alte Szenen bekommen Menü und EventSystem beim Start automatisch. Neu bauen schadet trotzdem nicht.
 

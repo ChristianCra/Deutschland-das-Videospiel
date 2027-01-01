@@ -411,10 +411,12 @@ namespace Deutschland.World
             }
 
             GameObject rescueShell = null;
+            var teile = new List<GameObject>();
             foreach (var p in l.parts)
             {
                 var go = GameObject.CreatePrimitive(Shape(p.shape));
                 go.name = l.name + " " + p.shape;
+                teile.Add(go);
                 go.transform.SetParent(root.transform, false);
                 go.transform.localPosition = new Vector3(p.x, p.y, p.z);
                 go.transform.localRotation = Quaternion.Euler(0f, p.rotY, 0f);
@@ -468,6 +470,14 @@ namespace Deutschland.World
                 ParkRescueVehicle(root.transform, tile, "Feuerwehr-Einsatzwagen", new Vector3(-9f, .07f, -14f), 0f);
                 ParkRescueVehicle(root.transform, tile, "Feuerwehr-Leiterwagen", new Vector3(9f, .07f, -14f), 180f);
             }
+
+            var ausbau = StreetDetails.Wahrzeichen(root.transform, l, teile);
+            if (ausbau != null && tile != null)
+                foreach (var solid in ausbau.GetComponentsInChildren<Collider>())
+                {
+                    solid.enabled = false;
+                    tile.colliders.Add(solid);
+                }
 
             // Text an einem eigenen, unskalierten Objekt, sonst verzerrt die Skalierung die Schrift.
             if (!string.IsNullOrEmpty(l.label))

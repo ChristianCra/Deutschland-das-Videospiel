@@ -195,7 +195,9 @@ namespace Deutschland.Stadt
             go.transform.position = new Vector3(d.x, d.sy * 0.5f, d.z);
             go.transform.rotation = Quaternion.Euler(0f, d.rotY, 0f);
             go.transform.localScale = new Vector3(d.sx, tall ? d.sy * 0.5f : d.sy, d.sz);
-            go.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(VehicleFactory.ParseColor(d.color, new Color(0.8f, 0.7f, 0.45f)));
+            var tint = VehicleFactory.ParseColor(d.color, new Color(0.8f, 0.7f, 0.45f));
+            go.GetComponent<Renderer>().sharedMaterial = WorldMaterials.Get(tint);
+            if (type == PrimitiveType.Cube) StreetDetails.Theke(parent, go, tint);
             var laden = go.AddComponent<Laden>();
             laden.Init(d);
             if (!string.IsNullOrEmpty(d.label))

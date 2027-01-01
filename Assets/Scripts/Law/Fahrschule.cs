@@ -29,6 +29,7 @@ namespace Deutschland.Law
             haus.transform.rotation = transform.rotation;
             var schild = VehicleFactory.Prop(transform, "Fahrschul-Schild", PrimitiveType.Cube, center + Vector3.up * 4.4f - transform.forward * 3.6f, new Vector3(6f, 0.8f, 0.15f), new Color(0.1f, 0.3f, 0.7f));
             schild.transform.rotation = transform.rotation;
+            World.StreetDetails.Fahrschule(transform, haus, schild);
 
             // Schalter vor dem Eingang: dieser Collider macht die Fahrschule mit E benutzbar.
             var schalter = new GameObject("Schalter");
