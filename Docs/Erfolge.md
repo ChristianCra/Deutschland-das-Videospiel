@@ -50,3 +50,6 @@ Neue Erfolge: in `alltag.json` eintragen (mit `steamId`), hier in die Liste und 
 | `ACH_ZWERG` | Zwergenfreund | Den ersten Gartenzwerg befreit. | Zähler `gartenzwerge` ≥ 1 |  |
 | `ACH_ZWERGE_25` | Zwergenbeauftragter | 25 Gartenzwerge befreit. | Zähler `gartenzwerge` ≥ 25 |  |
 | `ACH_ZWERGE_50` | Zwergenkönig | Alle 50 Gartenzwerge befreit. | Zähler `gartenzwerge` ≥ 50 |  |
+| `ACH_RENNEN` | Startnummer 1 | Die erste Medaille bei einem Rennen geholt. | Zähler `rennen_medaillen` ≥ 1 |  |
+| `ACH_TRAKTOR` | Herr der Furchen | Den Großen Preis von Bayerndorf gewonnen. | Zähler `rennen_traktor_gold` ≥ 1 |  |
+| `ACH_RENNEN_GOLD` | Vollgas-Alman | Gold in allen sechs Rennen. | Zähler `rennen_gold` ≥ 6 |  |

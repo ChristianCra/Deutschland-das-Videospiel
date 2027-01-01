@@ -197,6 +197,13 @@ namespace Deutschland.Player
                 else toev.Pruefen(v);
                 return;
             }
+            var rennen = Stadt.Rennstart.At(v.transform.position);
+            if (rennen != null)
+            {
+                if (v.SpeedKmh > 2f) GameEvents.RaiseToast("Erst anhalten, dann anmelden. Fliegende Starts kosten extra.");
+                else rennen.Anmelden(v);
+                return;
+            }
             var station = GasStation.At(v.transform.position);
             if (station == null)
             {
@@ -261,6 +268,8 @@ namespace Deutschland.Player
                 hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] {werkstattHier.Data.name}: Reparatur (Zustand {v.Zustand:0} %)");
             else if (ToevStation.At(v.transform.position) != null)
                 hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] Hauptuntersuchung beim TÖV ({gm.Database.Ordnung.toev.kosten} €)");
+            else if (Stadt.Rennstart.At(v.transform.position) is { } rennen)
+                hud.SetPrompt($"[{KeyBindings.Label(GameKey.Refuel)}] {rennen.Prompt}");
             else if (station != null)
             {
                 float price = station.PriceFor(v.Data.kraftstoff);

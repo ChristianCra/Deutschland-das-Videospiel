@@ -345,6 +345,14 @@ namespace Deutschland.Traffic
             return false;
         }
 
+        /// <summary>Setzt den Verkehr rund um einen Ort woandershin, z. B. vor einem Rennstart.</summary>
+        internal void Raeumen(Vector3 ort, float radius)
+        {
+            foreach (var ai in _ai)
+                if (ai != null && !ai.Crashed && Vector3.Distance(ai.transform.position, ort) < radius && FindFreeSpot(ai.Length, out var edge, out float t, radius + 20f))
+                    ai.Respawn(edge, t);
+        }
+
         bool HasVehicleNear(Vector3 p, float radius)
         {
             foreach (var a in _ai)
@@ -465,6 +473,8 @@ namespace Deutschland.Traffic
                 Law.Fahndung.Instance?.Rempler();
                 return;
             }
+            // Im Rennen gehört Drängeln dazu, da nimmt niemand die Personalien auf.
+            if (other.GetComponent<Stadt.Rennfahrer>() != null) return;
 
             var gm = GameManager.Instance;
 

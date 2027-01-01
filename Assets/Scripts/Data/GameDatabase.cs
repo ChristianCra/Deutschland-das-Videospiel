@@ -222,6 +222,17 @@ namespace Deutschland.Data
                 if (!zwerge.Add(z.id)) errors.Add($"Gartenzwerg: ID '{z.id}' ist doppelt.");
                 if (!Map.Contains(z.x, z.z)) errors.Add($"Gartenzwerg '{z.id}' steht außerhalb der Karte.");
             }
+            var rennen = new HashSet<string>();
+            foreach (var r in s.rennen)
+            {
+                if (!rennen.Add(r.id)) errors.Add($"Rennen: ID '{r.id}' ist doppelt.");
+                if (r.punkte.Length < 2) errors.Add($"Rennen '{r.id}' braucht mindestens Start und Ziel.");
+                if (!string.IsNullOrEmpty(r.fahrzeug) && GetVehicle(r.fahrzeug) == null) errors.Add($"Rennen '{r.id}': unbekanntes Fahrzeug '{r.fahrzeug}'.");
+                foreach (var g in r.gegner)
+                    if (GetVehicle(g.fahrzeug) == null) errors.Add($"Rennen '{r.id}': unbekanntes Fahrzeug '{g.fahrzeug}'.");
+                foreach (var p in r.punkte)
+                    if (!Map.Contains(p.x, p.z)) errors.Add($"Rennen '{r.id}': Punkt ({p.x}, {p.z}) liegt außerhalb der Karte.");
+            }
         }
 
         void ValidateWirtschaft(List<string> errors)
