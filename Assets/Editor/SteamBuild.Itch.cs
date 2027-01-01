@@ -73,7 +73,7 @@ namespace Deutschland.EditorTools
                     Debug.LogWarning($"[itch.io] WARNUNG: Stimmen/{m.Groups[1].Value}.mp3 fehlt, das Radio überspringt die Sendung.");
 
             if (File.ReadAllText(Path.Combine(assets, "Data", "credits.txt")).Contains(CreditsLuecke))
-                Debug.LogWarning("[itch.io] WARNUNG: In credits.txt fehlt noch der Rechteinhaber der Radio-Aufnahmen.");
+                Debug.LogWarning("[itch.io] WARNUNG: In credits.txt fehlt noch der Rechteinhaber des Hörer-Anrufs.");
         }
     }
 }

@@ -6,7 +6,7 @@ Stand der itch.io-Regeln: 1. Januar 2027. Seitentext: [Seitentext.md](Seitentext
 
 - Steam startet nicht, `steam_api64.dll` fliegt raus.
 - Das Autoradio ist komplett dabei, auch der Hörer-Anruf und „Cantina Band“ aus `Stimmen/radio_lokal`. Christian hat die Rechte laut eigener Angabe geklärt (1. Januar 2027). Der Ordner liegt nur auf Christians PC und kommt nicht ins öffentliche Repo. Fehlt dort etwas, warnt der Build.
-- Anruf und Lied weglassen: in `SteamBuild.Itch.cs` `ItchMitRadioLokal` auf `false` setzen und neu bauen. Dann auch die Zeile in `credits.txt` löschen.
+- Anruf und Lied weglassen: in `SteamBuild.Itch.cs` `ItchMitRadioLokal` auf `false` setzen und neu bauen. Dann auch beide Einträge in `credits.txt` löschen.
 - F8 führt nicht zu GitHub. „Auf itch.io melden“ kopiert den Bericht und öffnet die Spielseite. Ohne Adresse in `Itch/seite.txt` bleibt nur „Bericht speichern“.
 - Spielstände liegen unter `AppData\LocalLow\Deutschland Meme World\`. Der Name ist ab dem ersten Release fest (`ItchFirma` in `SteamBuild.Itch.cs`). Spielstände aus dem Editor oder dem bisherigen Build tauchen dort nicht auf.
 
@@ -77,6 +77,6 @@ Das Cover zeigt nur das Titelfeld, damit der Titel auch klein lesbar ist. Auf de
 
 ## Vor dem Veröffentlichen klären
 
-- [ ] **Radio-Aufnahmen**: In `Assets/StreamingAssets/Data/credits.txt` den Platzhalter `[Rechteinhaber eintragen]` ersetzen. Er ist sonst im Spiel zu lesen.
-- [x] **Musik**: Die vier Stücke hat Christian selbst gemacht (1. Januar 2027), steht in den Credits.
+- [ ] **Hörer-Anruf**: In `Assets/StreamingAssets/Data/credits.txt` den Platzhalter `[Rechteinhaber eintragen]` ersetzen. Er ist sonst im Spiel zu lesen.
+- [x] **Musik**: Die vier Stücke und „Cantina Band“ sind laut Christian eigene Werke (1. Januar 2027), steht in den Credits.
 - [ ] **Sichtbarkeit in der Suche**: Die Seite ist sofort per Link erreichbar. In Suche und Übersicht kann sie bei neuen Konten erst nach einer Prüfung auftauchen ([Getting indexed](https://itch.io/docs/creators/getting-indexed)).

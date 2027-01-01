@@ -11,11 +11,11 @@ mit Unterstützung von Claude Code
 Stimmen, Soundeffekte und Cover entstanden mit ElevenLabs
 Bellen von Brandon Morris (Augmentality), CC0
 Miauen von IgnasD, CC0
-Anruf und „Cantina Band“ im Autoradio: [Rechteinhaber eintragen]
+Hörer-Anruf im Autoradio: [Rechteinhaber eintragen]
 
 ## Musik
-Stadtbummel, Letzte Straßenbahn, Rheinlicht
-und Bass im Sauerkraut von Christian
+Stadtbummel, Letzte Straßenbahn, Rheinlicht,
+Bass im Sauerkraut und Cantina Band von Christian
 
 ## Engine
 Unity 6
