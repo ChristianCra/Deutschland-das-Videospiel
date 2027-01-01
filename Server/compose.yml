@@ -1,0 +1,19 @@
+# Starten: docker compose up -d
+services:
+  koop:
+    image: python:3.13-alpine
+    command: python -u /koop_server.py
+    volumes:
+      - ./koop_server.py:/koop_server.py:ro
+    ports:
+      - "27028:27028/udp"
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.5
+    restart: unless-stopped
+    init: true
+    logging:
+      options: { max-size: "1m", max-file: "2" }

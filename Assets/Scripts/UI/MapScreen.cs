@@ -131,6 +131,7 @@ namespace Deutschland.UI
             _player.anchoredPosition = _mapContent.anchoredPosition + mapPosition * _zoom;
             _player.localRotation = rotation;
             _player.gameObject.SetActive(_mapViewport.rect.Contains(_player.anchoredPosition));
+            MitspielerZeigen(mapPosition);
             if (!blocked) UpdateQuestGivers(position);
             if (!expanded) return;
 
@@ -653,6 +654,39 @@ namespace Deutschland.UI
             rect.anchoredPosition = Vector2.zero;
             rect.sizeDelta = size * factor;
             rect.localScale = Vector3.one / factor;
+        }
+
+        readonly List<(RectTransform gross, RectTransform klein)> _mitspieler = new List<(RectTransform, RectTransform)>();
+        static readonly Color MitspielerFarbe = new Color(0.35f, 0.8f, 1f);
+
+        /// <summary>Koop: blaue Pfeile für die anderen. Auf der kleinen Karte bleiben sie am Rand stehen und zeigen die Richtung.</summary>
+        void MitspielerZeigen(Vector2 ich)
+        {
+            var spieler = Koop.KoopManager.Instance != null ? Koop.KoopManager.Instance.Spieler : null;
+            int anzahl = spieler != null ? spieler.Count : 0;
+            while (_mitspieler.Count < anzahl)
+            {
+                var neu = (Marker(_mapViewport, PlayerSize), Marker(_miniPlayer.parent, MiniPlayerSize));
+                neu.Item1.GetComponent<MapDirection>().color = MitspielerFarbe;
+                neu.Item2.GetComponent<MapDirection>().color = MitspielerFarbe;
+                _mitspieler.Add(neu);
+            }
+            const float rand = MiniPixels * .5f - 10f;
+            for (int i = 0; i < _mitspieler.Count; i++)
+            {
+                var (gross, klein) = _mitspieler[i];
+                bool da = i < anzahl && spieler[i].Stand.imSpiel;
+                klein.gameObject.SetActive(da);
+                gross.gameObject.SetActive(da);
+                if (!da) continue;
+                var t = spieler[i].transform;
+                var ort = ToMap(t.position.x, t.position.z);
+                var weg = (ort - ich) * _miniScale;
+                klein.anchoredPosition = new Vector2(Mathf.Clamp(weg.x, -rand, rand), Mathf.Clamp(weg.y, -rand, rand));
+                gross.anchoredPosition = _mapContent.anchoredPosition + ort * _zoom;
+                gross.gameObject.SetActive(_mapViewport.rect.Contains(gross.anchoredPosition));
+                klein.localRotation = gross.localRotation = Quaternion.Euler(0f, 0f, -t.eulerAngles.y);
+            }
         }
 
         static RectTransform Marker(Transform parent, float size)

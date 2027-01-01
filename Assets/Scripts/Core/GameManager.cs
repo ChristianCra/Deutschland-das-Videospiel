@@ -100,6 +100,7 @@ namespace Deutschland.Core
             if (FindFirstObjectByType<Alltag.AlltagSystem>() == null) gameObject.AddComponent<Alltag.AlltagSystem>();
             // Haustüren und Innenräume fürs eigene Zuhause.
             if (FindFirstObjectByType<Deutschland.Wohnen.ZuhauseWelt>() == null) gameObject.AddComponent<Deutschland.Wohnen.ZuhauseWelt>();
+            if (FindFirstObjectByType<Koop.KoopManager>() == null) gameObject.AddComponent<Koop.KoopManager>();
         }
 
         void Start()
@@ -247,13 +248,14 @@ namespace Deutschland.Core
         {
             var driver = PlayerDriver.Instance;
             if (driver != null && driver.IsDriving) driver.Exit(force: true);
+            Koop.KoopManager.Instance?.Aussteigen(force: true);
         }
 
-        /// <summary>Pausenmenü: Zeit anhalten und Spielfigur sperren.</summary>
+        /// <summary>Pausenmenü: Zeit anhalten und Spielfigur sperren. Im Koop läuft die Zeit weiter, die anderen warten nicht.</summary>
         public void SetPaused(bool paused)
         {
             Paused = paused;
-            Time.timeScale = paused ? 0f : 1f;
+            Time.timeScale = paused && !Koop.KoopManager.Aktiv ? 0f : 1f;
             bool dialog = Dialogue.DialogueManager.Instance != null && Dialogue.DialogueManager.Instance.IsOpen;
             if (player != null && !InCharacterSelect) player.InputLocked = paused || dialog || Alltag.MinispielFenster.Offen != null;
         }
@@ -293,6 +295,7 @@ namespace Deutschland.Core
             Vector3 position = player != null ? player.transform.position : Vector3.zero;
             // Im Auto gespeichert: nach dem Laden steht man neben dem Auto.
             if (driver != null && driver.IsDriving) position = driver.ExitPosition();
+            position = Koop.KoopManager.Instance?.Ausstieg ?? position;
             // Im eigenen Zuhause gespeichert: nach dem Laden steht man vor der Haustür.
             var heim = Deutschland.Wohnen.ZuhauseWelt.Instance;
             if (heim != null && heim.Drinnen) position = heim.AussenPosition;

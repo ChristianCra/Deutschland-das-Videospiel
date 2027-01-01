@@ -475,6 +475,8 @@ namespace Deutschland.Traffic
             }
             // Im Rennen gehört Drängeln dazu, da nimmt niemand die Personalien auf.
             if (other.GetComponent<Stadt.Rennfahrer>() != null) return;
+            // Unter Mitspielern bleibt es beim Blechschaden.
+            if (other.Mode == VehicleMode.Koop) return;
 
             var gm = GameManager.Instance;
 

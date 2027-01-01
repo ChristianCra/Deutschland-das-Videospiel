@@ -233,6 +233,17 @@ Alles für die Steam-Beta liegt in [`Docs/Steam/`](Docs/Steam/). Anfangen mit de
 - **Build**: Deutschland → Steam → Windows-Build (Beta), oder `Tools\build_windows.bat`. Ergebnis in `Builds/Windows/`.
 - **Upload**: `Tools\steam_upload.bat <Steam-Login>` lädt per SteamPipe hoch und setzt den Build auf den Branch `beta`.
 
+## Koop
+
+Bis zu vier Leute laufen und fahren zusammen durch die Stadt: Hauptmenü oder Pause → **Koop**. Einer öffnet ein Spiel und bekommt einen Code, die anderen tippen ihn ein. Im selben WLAN geht es auch ohne Internet mit der Adresse des Gastgebers, mit Steam zusätzlich über die Freundesliste.
+
+- **Jeder behält seinen Spielstand.** Geld, Quests, Firmen, Verkehr und Passanten laufen bei jedem für sich. Gemeinsam sind Uhr und Wetter, die bestimmt der Gastgeber.
+- **E** an einem Auto mit Mitspieler: mitfahren. Im Koop-Menü kann man zu einem Mitspieler reisen. Auf der Karte sind sie blaue Pfeile.
+- In der Pause läuft die Zeit weiter, solange Koop an ist.
+- Geparkte Autos der anderen sieht man noch nicht, nur gefahrene.
+- **Code**: `Assets/Scripts/Koop/`. `KoopPaket` ist das Format. Wer es ändert, zählt `Version` hoch, dann bekommen Spieler mit alter Version eine klare Meldung.
+- **Koop-Server**: `Server/koop_server.py` reicht die Pakete weiter, es läuft auf `games.vennovations.de`, UDP-Port 27028, im Ordner `~/koop-server`. Er speichert nichts. Die IP-Adresse kennt er nur, solange jemand verbunden ist, das gehört in die Datenschutzangaben. Starten: `docker compose up -d`, testen: `python Server/koop_server.py --test`. Die Adresse im Spiel steht in `CodeNetz.cs`.
+
 ## Projektstruktur
 
 ```
