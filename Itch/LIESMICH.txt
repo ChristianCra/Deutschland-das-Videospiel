@@ -24,6 +24,11 @@ F5 / F9          Schnellspeichern / Schnellladen
 F8               Fehler melden
 Esc              Pause, zurück
 
+KOOP
+Hauptmenü oder Pause, dann "Koop". Einer öffnet das Spiel und gibt den Code
+weiter, die anderen tippen ihn ein. Alle brauchen dieselbe Version.
+Fragt die Windows-Firewall nach, den Zugriff erlauben.
+
 SPIELSTÄNDE
 %USERPROFILE%\AppData\LocalLow\Deutschland Meme World\Deutschland - Meme World
 Sie bleiben bei Updates erhalten.
