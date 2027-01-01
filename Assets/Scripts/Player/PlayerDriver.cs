@@ -120,19 +120,20 @@ namespace Deutschland.Player
             if (HUD.Instance != null) HUD.Instance.SetVehicleInfo(null);
         }
 
+        public Vector3 ExitPosition() => Current == null ? transform.position : FreierPlatz(Current);
+
         /// <summary>Freier Platz neben dem Auto: links (Fahrerseite), sonst rechts, sonst dahinter.</summary>
-        public Vector3 ExitPosition()
+        public static Vector3 FreierPlatz(Vehicle auto)
         {
-            if (Current == null) return transform.position;
-            var t = Current.transform;
-            float side = Current.Width * 0.5f + 0.9f;
+            var t = auto.transform;
+            float side = auto.Width * 0.5f + 0.9f;
             Vector3 basePos = new Vector3(t.position.x, 1.05f, t.position.z);
             Vector3[] candidates =
             {
                 basePos - t.right * side,
                 basePos + t.right * side,
-                basePos - t.forward * (Current.Length * 0.5f + 1f),
-                basePos + t.forward * (Current.Length * 0.5f + 1f)
+                basePos - t.forward * (auto.Length * 0.5f + 1f),
+                basePos + t.forward * (auto.Length * 0.5f + 1f)
             };
             foreach (var c in candidates)
             {

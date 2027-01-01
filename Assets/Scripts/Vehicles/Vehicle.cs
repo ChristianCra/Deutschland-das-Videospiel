@@ -17,7 +17,9 @@ namespace Deutschland.Vehicles
         /// <summary>Fremdes Auto, nur ansehen. Deutschland vor GTA: Autos klauen gibt es nicht.</summary>
         Locked,
         /// <summary>Wird von der Verkehrs-KI gefahren.</summary>
-        Ai
+        Ai,
+        /// <summary>Fährt ein Mitspieler im Koop. Position und Tempo kommen aus dem Netz, man kann mitfahren.</summary>
+        Koop
     }
 
     /// <summary>
@@ -47,6 +49,17 @@ namespace Deutschland.Vehicles
         public static float Glaette;
 
         public bool IsPlayerDriven { get; private set; }
+
+        /// <summary>Koop: der Mitspieler am Steuer.</summary>
+        public Koop.Mitspieler Fahrer { get; set; }
+
+        /// <summary>Koop: Werte für Räder, Bremslicht und Blinker aus dem Netz.</summary>
+        public void Fernsteuern(float tempo, float lenkung, bool bremst)
+        {
+            SpeedMs = tempo;
+            Steer = lenkung;
+            Brake = bremst ? 1f : 0f;
+        }
 
         /// <summary>Fahrschulwagen für die Prüfungsfahrt (Phase 3). Gehört nicht in die Garage.</summary>
         public bool IsExamVehicle { get; set; }
@@ -173,6 +186,7 @@ namespace Deutschland.Vehicles
                 switch (Mode)
                 {
                     case VehicleMode.Owned: return $"Einsteigen ({Data.name})";
+                    case VehicleMode.Koop: return $"Bei {Fahrer.Stand.name} mitfahren";
                     case VehicleMode.ForSale: return $"{Data.name} kaufen für {Kaufpreis:N0} € (Zustand {Zustand:0} %)";
                     default: return WaitingToBeFound ? $"{Data.name} sicherstellen" : $"{Data.name} ansehen";
                 }
@@ -187,6 +201,9 @@ namespace Deutschland.Vehicles
                 case VehicleMode.Owned:
                     var driver = player.GetComponent<PlayerDriver>();
                     if (driver != null) driver.Enter(this);
+                    break;
+                case VehicleMode.Koop:
+                    Koop.KoopManager.Instance?.Mitfahren(Fahrer);
                     break;
                 case VehicleMode.ForSale:
                     TryBuy();
@@ -279,7 +296,7 @@ namespace Deutschland.Vehicles
 
         void FixedUpdate()
         {
-            if (Data == null) return;
+            if (Data == null || Mode == VehicleMode.Koop) return;
             float dt = Time.fixedDeltaTime;
             Vector3 forward = transform.forward;
             Vector3 velocity = _rb.linearVelocity;

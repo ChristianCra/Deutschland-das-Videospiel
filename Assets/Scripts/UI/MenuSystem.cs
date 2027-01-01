@@ -17,7 +17,7 @@ namespace Deutschland.UI
     {
         public static MenuSystem Instance { get; private set; }
 
-        enum Screen { None, Main, Pause, Options, Controls, Slots, Credits, BugReport }
+        enum Screen { None, Main, Pause, Options, Controls, Slots, Credits, BugReport, Koop }
 
         Canvas _canvas;
         RectTransform _root;
@@ -92,6 +92,7 @@ namespace Deutschland.UI
                 return;
             }
 
+            KoopAuffrischen();
             if (_screen == Screen.Credits && _creditsScroll != null)
             {
                 _creditsScroll.anchoredPosition += new Vector2(0f, 45f * Time.unscaledDeltaTime);
@@ -125,6 +126,7 @@ namespace Deutschland.UI
                 case Screen.Slots: BuildSlots(); break;
                 case Screen.Credits: BuildCredits(); break;
                 case Screen.BugReport: BuildBugReport(); break;
+                case Screen.Koop: BuildKoop(); break;
             }
         }
 
@@ -248,6 +250,7 @@ namespace Deutschland.UI
             if (first == null) first = neu;
             var laden = MenuKit.AddButton(col, "Spiel laden", () => OpenSlots(false));
             laden.interactable = latest >= 0;
+            MenuKit.AddButton(col, "Koop", () => Open(Screen.Koop));
             MenuKit.AddButton(col, "Optionen", () => Open(Screen.Options));
             MenuKit.AddButton(col, "Credits", () => Open(Screen.Credits));
             MenuKit.ConfirmButton(col, "Beenden", "Wirklich beenden? Nochmal drücken", Quit);
@@ -329,6 +332,7 @@ namespace Deutschland.UI
                 });
             var laden = MenuKit.AddButton(col, "Laden", () => OpenSlots(false));
             laden.interactable = SaveSystem.HasAnySave;
+            MenuKit.AddButton(col, "Koop", () => Open(Screen.Koop));
             MenuKit.AddButton(col, "Optionen", () => Open(Screen.Options));
             MenuKit.ConfirmButton(col, "Hauptmenü", "Ungespeichertes geht verloren. Nochmal drücken", () =>
             {

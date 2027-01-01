@@ -19,7 +19,7 @@ namespace Deutschland.Player
         {
             // Im Auto setzt PlayerDriver den Hinweis selbst.
             var driver = PlayerDriver.Instance;
-            if (driver != null && driver.IsDriving)
+            if ((driver != null && driver.IsDriving) || Koop.KoopManager.FaehrtMit)
             {
                 _current = null;
                 return;
