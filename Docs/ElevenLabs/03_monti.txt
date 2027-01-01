@@ -1,5 +1,5 @@
 Monti (monti)
-47 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
+75 Zeilen, Ordner Assets/StreamingAssets/Stimmen/monti/
 
 --- greeting_1.mp3 (Begrüßung)
 Bruder. Digga. Bruder!
@@ -141,3 +141,87 @@ Digga, was für ein Abend! Der Chat ist durchgedreht, Bruder, und das Finanzamt 
 
 --- das_turnier_complete_3.mp3 (Das Turnier: Abschluss (Anruf))
 Agatha lässt dich übrigens grüßen, Bruder. Hat sie mir vorhin gesagt. Ganz leise, Digga.
+
+--- radio_1.mp3 (Autoradio)
+Bruder, hier ist Monti! Digga, heute geht's um GTA 6, Bruder. Es ist wirklich da!
+
+--- radio_2.mp3 (Autoradio)
+Digga, als der letzte Teil rauskam, hatte ich noch Geld, Bruder.
+
+--- radio_3.mp3 (Autoradio)
+Bruder, ich hab in GTA 6 in einer Stunde drei Autos geklaut, Digga. Und aus Gewohnheit alle drei finanziert.
+
+--- radio_4.mp3 (Autoradio)
+Digga, das sind keine Gegner, Bruder. Das ist Berufsverkehr.
+
+--- radio_17.mp3 (Autoradio)
+Bruder, ich war dabei, Digga. Zu Hause stehen die schnellen Autos, und ich fahr mit dem Seniorenmobil durch Polen, Bruder.
+
+--- radio_18.mp3 (Autoradio)
+Digga, wir waren zu langsam für ein Schiff, Bruder. Für ein SCHIFF!
+
+--- radio_5.mp3 (Autoradio)
+Bruder, was ist da drin, Digga?
+
+--- radio_6.mp3 (Autoradio)
+Digga, das schmeckt wie Wassermelone-Eis und Steuerbescheid, Bruder. Ich nehm zwei Kisten.
+
+--- radio_19.mp3 (Autoradio)
+Bruder, mich hat eine Schnecke überholt, Digga. In Frankreich! Die hatte Angst vor der Mittagspause, Bruder.
+
+--- radio_20.mp3 (Autoradio)
+Digga, der ist ein Dreieck, Bruder. Die Autos haben ihm alle Vorfahrt gewährt.
+
+--- radio_25.mp3 (Autoradio)
+Digga, Mr. Geil hat sein Seniorenmobil gehackt, Bruder. Das fuhr danach acht statt sechs. Kilometer pro Stunde, Digga!
+
+--- radio_26.mp3 (Autoradio)
+Bruder, und Mr. Geil sagt: Der ist nicht mein Kaliber, oder was? Digga, der Rentner hat noch gewunken.
+
+--- radio_7.mp3 (Autoradio)
+Kompetenzbrause, Bruder! Digga, das steht auf der Dose!
+
+--- radio_8.mp3 (Autoradio)
+Bruder, das ist Abzocke, Digga. Respekt.
+
+--- radio_9.mp3 (Autoradio)
+Bruder, Agatha hat GTA 6 schon durch, Digga. Hundert Prozent. In einer Nacht.
+
+--- radio_10.mp3 (Autoradio)
+Digga, die ist gerade raus, Bruder. Pfand wegbringen. Seit November.
+
+--- radio_29.mp3 (Autoradio)
+Bruder, was für ein Brett, Digga. Und was spielen wir als Nächstes?
+
+--- radio_30.mp3 (Autoradio)
+Digga, bester Sender, Bruder.
+
+--- radio_21.mp3 (Autoradio)
+Bruder, ich hab bis zur Grenze geschoben, Digga.
+
+--- radio_22.mp3 (Autoradio)
+Digga, Agatha ist auch mitgefahren, Bruder. Ganz hinten. So weit hinten, dass sie keiner gesehen hat.
+
+--- radio_11.mp3 (Autoradio)
+Bruder, ich hab's probiert, Digga. Jetzt steht mein Rollator im Brunnen. Und es war nicht mal meiner.
+
+--- radio_12.mp3 (Autoradio)
+Digga, und Agatha auf den Rücksitz, Bruder. Die sitzt schon. Glaub ich.
+
+--- radio_23.mp3 (Autoradio)
+Bruder, diesmal schlafen wir gleich auf dem Schiff, Digga. Dann kann es nicht ohne uns losfahren.
+
+--- radio_24.mp3 (Autoradio)
+Digga, der war von Agatha, Bruder.
+
+--- radio_13.mp3 (Autoradio)
+Bruder, mir ist eine Dose im Auto geplatzt, Digga. Jetzt klebt der Sitz, und ich komm nicht mehr raus.
+
+--- radio_14.mp3 (Autoradio)
+Digga, das schreiben wir auf die Dose, Bruder!
+
+--- radio_15.mp3 (Autoradio)
+Bruder, wenn du in GTA Mist baust, kommt die Polizei mit dem Hubschrauber, Digga.
+
+--- radio_16.mp3 (Autoradio)
+Digga, dann lieber Hubschrauber, Bruder.

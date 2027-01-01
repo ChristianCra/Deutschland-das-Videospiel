@@ -43,6 +43,10 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 
+# Fremde Aufnahmen fürs Autoradio (TV-Anruf, Lied): nur lokal, nicht im öffentlichen Repo
+/Assets/StreamingAssets/Stimmen/radio_lokal/
+/Assets/StreamingAssets/Stimmen/radio_lokal.meta
+
 # SteamPipe: Upload-Protokolle und Cache von steamcmd
 /Steam/output/
 /Steam/steamcmd/

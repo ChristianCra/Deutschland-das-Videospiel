@@ -76,6 +76,7 @@ namespace Deutschland.UI
                 (Key(GameKey.Jump), "Handbremse"), (Key(GameKey.Interact), "Aussteigen"),
                 (Key(GameKey.Sprint), "Boost"), (Key(GameKey.Refuel), "Tanken, TÖV"),
                 (Key(GameKey.BreakdownHelp), "Pannenhilfe"), (Key(GameKey.Horn), "Hupen"),
+                (Key(GameKey.Radio), "Radio"),
                 (Key(GameKey.Quests), "Questübersicht"), ("Esc", "Menü")
             } : new (string, string)[]
             {
@@ -92,6 +93,8 @@ namespace Deutschland.UI
         RectTransform _fahndung;
         readonly Image[] _kellen = new Image[Law.Fahndung.MaxStufe];
         Text _fahndungText;
+        RectTransform _radio;
+        Text _radioText;
         readonly Queue<string> _toasts = new Queue<string>();
         float _toastUntil;
         float _nextRefresh;
@@ -213,6 +216,13 @@ namespace Deutschland.UI
             _promptText = UIFactory.Label(_promptPanel, "PromptText", 24, TextAnchor.MiddleLeft, UiStyle.Text, 0f);
             ((RectTransform)_promptText.transform).offsetMin = new Vector2(70, 0);
             ((RectTransform)_promptText.transform).offsetMax = new Vector2(-24, 0);
+
+            // Darüber: Untertitel vom Autoradio.
+            _radio = UIFactory.Panel(root, "Radio", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 168), new Vector2(860, 92), UiStyle.CardStrong);
+            _radio.GetComponent<Image>().raycastTarget = false;
+            _radioText = UIFactory.Label(_radio, "RadioText", 24, TextAnchor.MiddleCenter, UiStyle.Text, 0f);
+            MenuKit.Stretch((RectTransform)_radioText.transform, 20, 8, 20, 8);
+            _radio.gameObject.SetActive(false);
 
             // Meldungen: Pille oben Mitte unter den Balken.
             _toastPanel = UIFactory.Panel(root, "Toast", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(860, 60), UiStyle.CardStrong);
@@ -584,6 +594,14 @@ namespace Deutschland.UI
             for (int i = 0; i < _kellen.Length; i++)
                 _kellen[i].color = i >= stufe ? UiStyle.BarBack : gesehen ? UiStyle.Coral : UiStyle.Sun;
             _fahndungText.text = text;
+        }
+
+        /// <summary>Was im Autoradio gerade gesagt wird. null blendet aus.</summary>
+        public void SetRadio(string text)
+        {
+            bool an = _gameplayVisible && !string.IsNullOrEmpty(text);
+            if (_radio.gameObject.activeSelf != an) _radio.gameObject.SetActive(an);
+            if (an) _radioText.text = text;
         }
 
         void UpdateBuffBar()

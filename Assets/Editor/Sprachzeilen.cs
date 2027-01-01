@@ -95,6 +95,9 @@ namespace Deutschland.EditorTools
                     Add(list, c, db.Ordnung.fahndung.zurufe, "fahndung_zuruf", "Verfolgung: ruft vom Fahrrad");
                     Add(list, c, db.Ordnung.fahndung.gefasstZollstock, "fahndung_gefasst", "Verfolgung: gefasst");
                 }
+                foreach (var sendung in db.Radio.sendungen)
+                    foreach (var z in sendung.zeilen)
+                        if (z.figur == c.id && string.IsNullOrEmpty(z.datei)) list.Add(Make(c, "radio_" + z.nr, "Autoradio", z.text));
                 if (MitRuelpser.Contains(c.id))
                     for (int r = 1; r <= Deutschland.Npcs.NPC.RuelpserAnzahl; r++)
                         list.Add(Make(c, $"ruelpser_{r}", "Rülpser (nur Geräusch, kein Text)", "*rülps*"));

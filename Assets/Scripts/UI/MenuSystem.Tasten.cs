@@ -18,7 +18,7 @@ namespace Deutschland.UI
             (GameKey.Map, "Stadtkarte"), (GameKey.Quests, "Questübersicht"),
             (GameKey.Factions, "Fraktionen"), (GameKey.Property, "Besitz"),
             (GameKey.Save, "Schnellspeichern"), (GameKey.Load, "Schnellladen"),
-            (GameKey.PayFines, "Bußgelder bezahlen"),
+            (GameKey.PayFines, "Bußgelder bezahlen"), (GameKey.Radio, "Autoradio"),
         };
 
         const string BindingHelp = "Wähle eine Aktion, um ihre Taste zu ändern.";

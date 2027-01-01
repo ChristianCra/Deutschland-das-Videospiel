@@ -36,6 +36,7 @@ namespace Deutschland.Audio
         readonly List<AudioSource> _pool = new List<AudioSource>();
         AudioSource _engine, _steps, _music, _rewoutMusic;
         BoxCollider _rewoutRoom;
+        Autoradio _radio;
         float _rewoutMix;
         readonly List<AudioClip> _musicClips = new List<AudioClip>();
         int _musicIndex;
@@ -92,6 +93,7 @@ namespace Deutschland.Audio
             StartCoroutine(Load(MusicFolder, "Orte/bass_im_sauerkraut", clip => _rewoutMusic.clip = clip));
             foreach (var n in Names) StartCoroutine(Load(Folder, n, clip => _clips[n] = clip));
             StartCoroutine(LoadMusic());
+            _radio = gameObject.AddComponent<Autoradio>();
 
             GameEvents.Toast += OnToast;
             GameEvents.QuestFinished += OnQuestFinished;
@@ -243,7 +245,7 @@ namespace Deutschland.Audio
         void UpdateMusic()
         {
             if (_musicClips.Count == 0) return;
-            _music.volume = GameSettings.Music01 * 0.6f * (1f - _rewoutMix);
+            _music.volume = GameSettings.Music01 * 0.6f * (1f - _rewoutMix) * (_radio.Lied ? 0f : _radio.Spricht ? 0.3f : 1f);
             if (GameSettings.Music01 == 0f)
             {
                 if (_music.isPlaying)
