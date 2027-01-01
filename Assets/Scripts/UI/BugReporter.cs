@@ -198,6 +198,40 @@ namespace Deutschland.UI
             Application.OpenURL(new Uri(dir).AbsoluteUri);
         }
 
+        // ---------- itch.io ----------
+
+        static string _itchSeite;
+
+        /// <summary>Adresse der Spielseite im itch.io-Build, sonst leer. Der Build legt "benutzer/spiel" in StreamingAssets ab.</summary>
+        public static string ItchSeite
+        {
+            get
+            {
+                if (_itchSeite != null) return _itchSeite;
+                _itchSeite = "";
+#if ITCH_BUILD
+                try
+                {
+                    string datei = Path.Combine(Application.streamingAssetsPath, "itch_seite.txt");
+                    if (File.Exists(datei))
+                    {
+                        string[] teile = File.ReadAllText(datei).Trim().Split('/');
+                        if (teile.Length == 2) _itchSeite = $"https://{teile[0]}.itch.io/{teile[1]}";
+                    }
+                }
+                catch (Exception e) { Debug.LogWarning("itch.io-Seite nicht lesbar: " + e.Message); }
+#endif
+                return _itchSeite;
+            }
+        }
+
+        /// <summary>Legt den Bericht in die Zwischenablage und öffnet die Spielseite. Eingefügt wird er dort als Kommentar.</summary>
+        public static void OpenItch(string category, string text)
+        {
+            GUIUtility.systemCopyBuffer = Body(category, text, false);
+            Application.OpenURL(ItchSeite);
+        }
+
         static string Shorten(string s, int max) => s.Length <= max ? s : s.Substring(0, max - 1) + "…";
     }
 }

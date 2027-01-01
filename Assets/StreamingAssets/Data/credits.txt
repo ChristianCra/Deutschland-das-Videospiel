@@ -7,6 +7,16 @@ Christian
 Christian
 mit Unterstützung von Claude Code
 
+## Stimmen und Ton
+Stimmen, Soundeffekte und Cover entstanden mit ElevenLabs
+Bellen von Brandon Morris (Augmentality), CC0
+Miauen von IgnasD, CC0
+Hörer-Anruf im Autoradio: [Rechteinhaber eintragen]
+
+## Musik
+Stadtbummel, Letzte Straßenbahn, Rheinlicht,
+Bass im Sauerkraut und Cantina Band von Christian
+
 ## Engine
 Unity 6
 
@@ -17,7 +27,7 @@ beide unter der SIL Open Font License 1.1
 
 ## Grafik
 Prozedurale Low-Poly-Stadt, im Code gebaut
-Asset-Pakete (CC0) werden hier aufgeführt, sobald sie im Spiel sind
+Hund und Katze von Quaternius (Animal Pack Vol. 2), CC0
 
 ## Besonderer Dank
 an alle Almans, Falschparker-Melder,

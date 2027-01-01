@@ -13,7 +13,7 @@ namespace Deutschland.EditorTools
     /// Ohne Editor (Batch): Tools/build_windows.bat, ruft <see cref="BuildWindowsBatch"/> auf.
     /// Ergebnis: Builds/Windows/DeutschlandMemeWorld.exe plus Daten. Diesen Ordner lädt Steam/app_build.vdf hoch.
     /// </summary>
-    public static class SteamBuild
+    public static partial class SteamBuild
     {
         public const string Version = "0.9.0-beta";
         public const string ExeName = "DeutschlandMemeWorld.exe";
@@ -23,10 +23,10 @@ namespace Deutschland.EditorTools
         const string SteamPaket = "com.rlabrecque.steamworks.net";
 
         [MenuItem("Deutschland/Steam/Windows-Build (Beta)", priority = 40)]
-        public static void BuildWindowsMenu() => Bauen(entwicklung: false, batch: false);
+        public static void BuildWindowsMenu() => Bauen(entwicklung: false, batch: false, itch: false);
 
         [MenuItem("Deutschland/Steam/Windows-Build mit Entwickler-Konsole", priority = 41)]
-        public static void BuildWindowsDevMenu() => Bauen(entwicklung: true, batch: false);
+        public static void BuildWindowsDevMenu() => Bauen(entwicklung: true, batch: false, itch: false);
 
         [MenuItem("Deutschland/Steam/Build-Ordner öffnen", priority = 42)]
         public static void OrdnerOeffnen()
@@ -39,11 +39,12 @@ namespace Deutschland.EditorTools
         public static void BuildWindowsBatch()
         {
             bool dev = Environment.GetCommandLineArgs().Contains("-entwicklung");
-            Bauen(dev, batch: true);
+            Bauen(dev, batch: true, itch: false);
         }
 
-        static void Bauen(bool entwicklung, bool batch)
+        static void Bauen(bool entwicklung, bool batch, bool itch)
         {
+            string ausgabe = itch ? ItchAusgabe : Ausgabe;
             if (!File.Exists(Szene))
             {
                 if (batch)
@@ -64,28 +65,45 @@ namespace Deutschland.EditorTools
             {
                 // Reihenfolge aus den Build-Einstellungen: Ladebildschirm mit Cover zuerst, dann das Spiel.
                 scenes = EditorBuildSettings.scenes.Where(x => x.enabled).Select(x => x.path).ToArray(),
-                locationPathName = Path.Combine(Ausgabe, ExeName),
+                locationPathName = Path.Combine(ausgabe, ExeName),
                 target = BuildTarget.StandaloneWindows64,
                 targetGroup = BuildTargetGroup.Standalone,
                 options = entwicklung ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None,
+                // Gilt nur für diesen Build, die Projekteinstellungen bleiben unberührt.
+                extraScriptingDefines = itch ? new[] { ItchDefine } : null,
             };
 
             // Alten Build wegräumen, sonst bleiben gelöschte Dateien im Depot liegen.
-            if (Directory.Exists(Ausgabe)) Directory.Delete(Ausgabe, true);
-            Directory.CreateDirectory(Ausgabe);
+            if (Directory.Exists(ausgabe)) Directory.Delete(ausgabe, true);
+            Directory.CreateDirectory(ausgabe);
 
-            BuildReport report = BuildPipeline.BuildPlayer(optionen);
+            string firma = PlayerSettings.companyName;
+            BuildReport report;
+            try
+            {
+                if (itch) PlayerSettings.companyName = ItchFirma;
+                report = BuildPipeline.BuildPlayer(optionen);
+            }
+            finally { PlayerSettings.companyName = firma; }
+
             var s = report.summary;
             bool ok = s.result == BuildResult.Succeeded;
-            if (ok) Aufraeumen();
+            string mangel = null;
+            if (ok)
+            {
+                Aufraeumen(ausgabe);
+                if (itch) mangel = ItchFertigstellen();
+                ok = mangel == null;
+            }
 
             string text = ok
-                ? $"Build fertig: {Path.GetFullPath(Ausgabe)} ({s.totalSize / (1024 * 1024)} MB, {s.totalTime.TotalSeconds:0} s). Version {Version}."
+                ? $"Build fertig: {Path.GetFullPath(ausgabe)} ({s.totalSize / (1024 * 1024)} MB, {s.totalTime.TotalSeconds:0} s). Version {Version}."
+                : mangel != null ? "itch.io-Build unvollständig: " + mangel
                 : $"Build fehlgeschlagen: {s.result}, {s.totalErrors} Fehler. Details in der Konsole.";
             if (ok) Debug.Log("[Build] " + text); else Debug.LogError("[Build] " + text);
 
             if (batch) EditorApplication.Exit(ok ? 0 : 1);
-            else if (ok) EditorUtility.RevealInFinder(Path.GetFullPath(Path.Combine(Ausgabe, ExeName)));
+            else if (ok) EditorUtility.RevealInFinder(Path.GetFullPath(Path.Combine(ausgabe, ExeName)));
             else EditorUtility.DisplayDialog("Build", text, "OK");
         }
 
@@ -103,16 +121,16 @@ namespace Deutschland.EditorTools
         }
 
         /// <summary>Ordner, die Unity neben den Build legt, aber nicht ins Depot gehören.</summary>
-        static void Aufraeumen()
+        static void Aufraeumen(string ausgabe)
         {
-            foreach (var dir in Directory.GetDirectories(Ausgabe))
+            foreach (var dir in Directory.GetDirectories(ausgabe))
             {
                 string name = Path.GetFileName(dir);
                 if (name.EndsWith("_BurstDebugInformation_DoNotShip") || name.EndsWith("_BackUpThisFolder_ButDontShipItWithYourGame"))
                     Directory.Delete(dir, true);
             }
             // steam_appid.txt gehört nicht in den ausgelieferten Build: Über Steam gestartet weiß Steam die ID selbst.
-            string appid = Path.Combine(Ausgabe, "steam_appid.txt");
+            string appid = Path.Combine(ausgabe, "steam_appid.txt");
             if (File.Exists(appid)) File.Delete(appid);
         }
 

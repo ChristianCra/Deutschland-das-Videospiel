@@ -1,0 +1,40 @@
+DEUTSCHLAND - MEME WORLD (Beta)
+
+STARTEN
+1. Die zip-Datei komplett entpacken (Rechtsklick, "Alle extrahieren").
+2. DeutschlandMemeWorld.exe starten.
+Windows warnt vielleicht vor einer unbekannten App, weil das Spiel nicht
+signiert ist. Dann "Weitere Informationen" und "Trotzdem ausführen".
+
+STEUERUNG
+WASD / Pfeile    Laufen, im Auto fahren und lenken
+Umschalt         Rennen
+Leertaste        Handbremse
+E                Sprechen, untersuchen, ein- und aussteigen
+1, 2, ...        Antwort im Dialog (oder anklicken)
+M                Stadtkarte
+Tab              Handy
+F / B            Fraktionen / Besitz
+H / N            Hupe / Autoradio
+T                Tanken, Hauptuntersuchung beim TÖV
+R                Pannenhilfe bei leerem Tank
+P                Bußgelder bezahlen
+V                Vape (wenn du eine hast)
+F5 / F9          Schnellspeichern / Schnellladen
+F8               Fehler melden
+Esc              Pause, zurück
+
+SPIELSTÄNDE
+%USERPROFILE%\AppData\LocalLow\Deutschland Meme World\Deutschland - Meme World
+Sie bleiben bei Updates erhalten.
+
+FEHLER MELDEN
+F8 drücken, kurz beschreiben, speichern. Den Bericht kannst du in die
+Kommentare auf der itch.io-Seite kopieren.
+
+HINWEIS
+Dieses Spiel ist Satire. Alkohol, eine E-Zigarette und ein Glücksrad mit
+Spielgeld kommen vor. Es gibt keine Käufe mit echtem Geld.
+Stimmen, Soundeffekte und Cover entstanden mit KI-Werkzeugen (ElevenLabs),
+Code und Texte mit Unterstützung eines KI-Assistenten (Claude).
+Das Spiel selbst erzeugt beim Spielen keine KI-Inhalte.

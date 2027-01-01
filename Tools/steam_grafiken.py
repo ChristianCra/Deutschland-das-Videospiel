@@ -1,7 +1,7 @@
 """Erzeugt Store-/Bibliotheksgrafiken für Steam und den Menü-Hintergrund aus dem Cover.
 
 Aufruf:  python Tools/steam_grafiken.py [pfad/zum/cover.png]
-Standard: Steam/grafiken/cover-original.png. Ausgabe: Steam/grafiken/*.png|jpg
+Standard: Steam/grafiken/Glänzende Deutschland-Meme-Collage mit Glatzkopf.png. Ausgabe: Steam/grafiken/*.png|jpg
 und Assets/Resources/Grafik/Cover.png + MenuHintergrund.jpg.
 
 Das Cover selbst wird nicht verändert, nur zugeschnitten und skaliert.
@@ -78,7 +78,7 @@ def save(img, name, folder=OUT, quality=92):
 
 
 def main():
-    src_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(OUT, "cover-original.png")
+    src_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(OUT, "Glänzende Deutschland-Meme-Collage mit Glatzkopf.png")
     src = Image.open(src_path).convert("RGB")
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(RES, exist_ok=True)

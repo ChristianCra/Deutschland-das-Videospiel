@@ -39,4 +39,5 @@ Einen Effekt austauschen: Datei mit gleichem Namen ersetzen. Neue Effekte in `Sf
 
 ## Musik
 
-Alle Dateien in `Assets/StreamingAssets/Musik/` laufen nacheinander in Schleife. Noch keine dabei.
+Alle Dateien in `Assets/StreamingAssets/Musik/` laufen nacheinander in Schleife.
+`stadtbummel`, `letzte_strassenbahn`, `rheinlicht` und `Orte/bass_im_sauerkraut` hat Christian selbst gemacht.
